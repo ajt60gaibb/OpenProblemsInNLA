@@ -43,11 +43,18 @@ $`2s_m-1`$, where $`(s_0,s_1,s_2,s_3)=(1,1,2,4)`$. In particular, the
 $`E_m(\delta)=\Theta((1-\delta)^{s_m})`$ uniformly in $`\delta`$ for
 these four budgets. For $`m=0,1`$ the exact error is
 $`(1-\delta)/(1+\delta)`$, and the proof gives the exact cubic formula
-for $`m=2`$. The three-product case uses the fact that every real octic
-has a three-product evaluation, so odd septics can be approximated
-arbitrarily closely in coefficient space in the same budget. The proof
-also gives a high-order recursive upper bound at larger budgets. Matching
-bounds with an unrestricted, increasing multiplication budget remain open.
+for $`m=2`$. The three-product equality is a consequence of the theorem
+of Rubensson, Jarlebring, and Lorentzon that every real polynomial of
+degree exactly eight has a three-product evaluation. Their theorem
+extends Sastre's earlier construction for octics under coefficient
+conditions. Applying the theorem to degree-eight perturbations of odd
+septics gives the required approximation within the budget.
+[Rubensson–Jarlebring–Lorentzon, §3, Theorem 1](https://arxiv.org/html/2606.24701v1#S3) ·
+[Sastre, *Efficient evaluation of matrix polynomials* (2018)](https://doi.org/10.1016/j.laa.2017.11.010).
+
+The note also gives a high-order recursive upper bound at larger
+budgets. Matching bounds with an unrestricted, increasing multiplication
+budget remain open.
 
 ### Sources
 

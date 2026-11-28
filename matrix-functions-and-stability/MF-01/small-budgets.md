@@ -15,30 +15,20 @@ The odd part of any polynomial has no larger sign error on the symmetric
 set $`I_\delta`$, by the triangle inequality and oddness of sign. This
 gives all four lower bounds. Linear polynomials have zero cost, and
 every odd cubic uses only the products forming $`x^2`$ and $`x^3`$.
-For $`m=3`$, we prove that every polynomial of degree exactly eight has
-a three-product evaluation. Consequently a polynomial of degree at most
-seven lies in the coefficient-space closure of the three-product set,
-by adding $`\varepsilon x^8`$ and sending $`\varepsilon`$ to zero. This is
-sufficient for the infimum since convergence is uniform on $`I_\delta`$.
 
-## Three products evaluate any real octic
+For $`m=3`$, use Rubensson, Jarlebring, and Lorentzon's Theorem 1.
+Every real polynomial of degree exactly eight has a three-product
+evaluation with real coefficients. Their construction extends Sastre's
+earlier scheme, which applies under restrictions on the coefficients.
+[Rubensson–Jarlebring–Lorentzon, §3, Theorem 1](https://arxiv.org/html/2606.24701v1#S3) ·
+[Sastre, *Efficient evaluation of matrix polynomials* (2018)](https://doi.org/10.1016/j.laa.2017.11.010).
 
-Normalize the leading coefficient to one. Let $`p_i`$ be the coefficients
-of the resulting polynomial. The first two products form $`x^2`$ and
-$`Q=x^2(x^2+a x)`$. Set $`a=p_7/2`$. The third product will be
-
-```math
-\bigl(Q+u x^2+v x\bigr)\bigl(Q+u' x^2+v' x\bigr).
-```
-
-Set $`S=u+u'=p_6-a^2`$ and $`T=v+v'=p_5-aS`$ to match degrees six
-and five. Put $`u=S/2+1`$ and $`u'=S/2-1`$. Write $`v=T/2+b`$ and
-$`v'=T/2-b`$ with $`b`$ to be chosen. The degree-four coefficient is
-$`aT+uu'`$, independent of $`b`$. Adding $`hQ`$ with
-$`h=p_4-aT-uu'`$ matches degree four. The resulting degree-three
-coefficient is $`ST/2-2b+ah`$, so choose $`b`$ to match $`p_3`$.
-Free additions handle degrees zero through two. All scalar parameters
-are real, and the leading coefficient can be restored at zero cost.
+To apply the theorem to the sign problem, take any odd polynomial $`p`$
+of degree at most seven and evaluate $`p+\varepsilon x^8`$ within the
+three-product budget for $`\varepsilon\ne0`$. The additional sign error
+is at most $`|\varepsilon|`$ on $`I_\delta`$. Taking the infimum and then
+sending $`\varepsilon`$ to zero gives $`E_3\le e_4`$. The odd-part bound
+above gives equality.
 
 ## Values and uniform dependence on the gap
 
