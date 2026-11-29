@@ -34,7 +34,7 @@ conjecture},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-11}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-10-06}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -77,8 +77,7 @@ Does the inequality
 hold for every such \(n,A,G,\chi\)? The character expression is real for
 Hermitian \(A\), so the comparison is an ordinary real inequality.
 
-\hypertarget{relevance}{%
-\subsection{Relevance}\label{relevance}}
+\subsection{Relevance}\label{relevance}
 
 Generalized matrix functions include the determinant and immanants. The
 conjecture seeks a common upper bound across these structured matrix
@@ -86,8 +85,7 @@ polynomials on the positive-semidefinite cone. It is part of matrix
 computation and matrix inequality theory, with links to symmetry
 reductions of tensor powers.
 
-\hypertarget{references}{%
-\subsection{References}\label{references}}
+\subsection{References}\label{references}
 
 \begin{itemize}
 \tightlist
@@ -115,8 +113,7 @@ reductions of tensor powers.
   (\href{https://arxiv.org/abs/2609.13412v1}{version 1 abstract}).
 \end{itemize}
 
-\hypertarget{status-check-2026-09-10}{%
-\subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}}
+\subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}
 
 Searches for the exact conjecture name and ``proof'',
 ``counterexample'', and 2025--2026 found no general resolution. The
@@ -135,9 +132,8 @@ concerns a stronger real-stable-polynomial assertion, not the displayed
 PSD statement. This is a bounded literature check, not a proof that no
 solution exists.
 
-\hypertarget{literature-update-2026-10-06}{%
 \subsection{Literature update ---
-2026-10-06}\label{literature-update-2026-10-06}}
+2026-10-06}\label{literature-update-2026-10-06}
 
 Li's September 11 preprint reports that every normalized ordinary
 irreducible immanant is bounded by the permanent for every complex
@@ -156,4 +152,44 @@ all orders, subgroups, and characters. The status remains
 \textbf{Partially resolved}. This update records the primary abstract's
 scope; no independent audit of the full proof or its finite and formal
 certificates was performed.
+
+\subsection{Literature update ---
+2026-11-29}\label{literature-update-2026-11-29}
+
+Zeng proves the full subgroup and irreducible-character assertion in
+order four. McBee extends it to order five and then order six. These
+results cover all subgroups of the corresponding symmetric group on
+complex Hermitian positive semidefinite matrices. They include proper
+subgroups beyond the ordinary-immanant results above.
+\href{https://arxiv.org/abs/2608.21749v1}{Zeng, order four} ·
+\href{https://hexagonmath.org/pdf/2611.01248v1}{McBee, order five,
+Theorem 1.1} · \href{https://hexagonmath.org/pdf/2611.01309v1}{McBee,
+order six, Theorem 1.1}.
+
+McBee's pinned Lean declarations for orders five and six quantify over
+every subgroup, every finite-dimensional irreducible complex
+representation, and every complex positive semidefinite matrix of the
+stated order. The shared definition uses the product of the entries in
+positions \((i,\sigma(i))\), weights each product by \(\chi(\sigma)\),
+and divides by \(\chi(e)\). The declarations give reality of the
+normalized sum and its real-part comparison with the permanent. The
+author reports a Lean 4.33.1 build and transitive checks using only the
+standard axioms. This catalog checked the pinned definitions and
+declarations against the statement above. It did not rerun the Lean
+build or axiom audit.
+\href{https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder5/Main.lean}{Order-five
+declaration} ·
+\href{https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder6/Main.lean}{Order-six
+declaration} ·
+\href{https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder5/Defs.lean}{Shared
+definition} ·
+\href{https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/README.md}{Author's
+build and verification record}.
+
+An arbitrary nonzero complex representation decomposes into
+irreducibles. The normalized character expression is the weighted
+average of their normalized expressions, with weights proportional to
+their dimensions and multiplicities. Thus orders four, five and six
+match the general character convention in the problem. The unrestricted
+subgroup assertion for orders seven and above remains open.
 \end{document}

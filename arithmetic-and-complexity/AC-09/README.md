@@ -4,7 +4,7 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because deterministic symbolic nonsingularity is a central derandomization barrier; broad importance links matrix-space rank, polynomial identity testing and complexity theory.  
 **Provenance:** source-stated problem, with rational input and bit complexity made explicit.  
-**Last checked:** 2026-09-10  
+**Last checked:** 2026-11-29
 
 **Status:** Partially resolved  
 
@@ -35,6 +35,19 @@ This is exact rank and nonsingularity testing for a parametrized matrix space. R
 ## Status check — 2026-09-10
 
 Rechecked [Chatterjee et al., ECCC TR26-100, §1.1](https://eccc.weizmann.ac.il/report/2026/100/download/), and searched for later commutative Edmonds algorithms. The July 2026 revision explicitly states that no deterministic polynomial-time algorithm is known generally. [Ivanyos et al.](https://arxiv.org/abs/1307.6429) gives algorithms for restricted matrix spaces, substantive solved subclasses. Deterministic noncommutative-rank algorithms and bipartite matching do not settle unrestricted commuting symbolic determinants. No full resolution was located.
+
+## Literature update — 2026-11-29
+
+Lakhani and Mukhopadhyay give a deterministic $`\mathrm{NC}^3`$ algorithm
+that, for every fixed $`0<\varepsilon<1`$, returns a rational matrix in the
+input space whose rank is at least $`1-\varepsilon`$ times the maximum
+commutative rank of that space. Theorem 1.1 parallelizes the prior
+polynomial-time approximation scheme. Section 5.1 accounts for polynomial
+bit lengths of the rational candidates. The fixed-accuracy guarantee need
+not distinguish maximum rank $`n`$ from $`n-1`$. The proof's complexity
+depends on the fixed accuracy, so substituting an error below $`1/n`$
+does not give a polynomial-time exact test.
+[Lakhani–Mukhopadhyay, ECCC TR26-185, October 29 revision](https://eccc.weizmann.ac.il/report/2026/185/revision/1/download/).
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

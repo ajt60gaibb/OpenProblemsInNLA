@@ -34,7 +34,7 @@ rank},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-22}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -131,12 +131,17 @@ question would imply finiteness; no converse is asserted.
 2026-11-27}\label{literature-update-2026-11-27}
 
 Liu's Corollary 3.4 determines the asymptotic rank of any three-tensor
-with flattening ranks \(D,r_2,r_3\) when \(D\ge2\) and
-\(r_2,r_3\le D^{\sqrt5/4}\). The first flattening gives the lower bound
-\(D\). For the matching upper bound, the triangle in Theorem 3.1 has
-side lengths \(1,\sqrt5/4,\sqrt5/4\) in units of \(\log D\). Its base
-midpoint gives the rectangular matrix multiplication exponent
-\(\omega(1/4,1/2,1/2)=1\).
+with flattening ranks \(D,r_2,r_3\) when \(D\ge2\) and, for some
+\(u\in[0,1]\),
+
+\[r_2\le D^{g(1-u)},\qquad r_3\le D^{g(u)},\qquad
+g(u)=\sqrt{u^3(4-3u)}.\]
+
+The first flattening gives the lower bound \(D\). At \(u=1/2\), both of
+the smaller ranks may be as large as \(D^{\sqrt5/4}\). In that case the
+triangle in Theorem 3.1 has side lengths \(1,\sqrt5/4,\sqrt5/4\) in
+units of \(\log D\). Its base midpoint gives the rectangular matrix
+multiplication exponent \(\omega(1/4,1/2,1/2)=1\).
 \href{https://hexagonmath.org/pdf/2611.00972v1}{Liu, \emph{A uniform
 exponent bound for asymptotic tensor rank}, Theorem 3.1 and Corollary
 3.4}.
@@ -148,8 +153,14 @@ locus in every format
 generic border rank exceeds \(D\) by the secant dimension bound. For
 example, in format \(64\times10\times10\), every tensor with first
 flattening rank 64 has asymptotic rank 64 and the generic border rank is
-at least 79. Finiteness across all tensors of a fixed format still
-requires controlling the other flattening-rank strata.
+at least 79. At \(u=1/3\), the exponents are \(g(2/3)=4/(3\sqrt3)>3/4\)
+and \(g(1/3)=1/3\). For every integer \(m\ge1\), this gives asymptotic
+rank \(D=2^{12m}\) throughout the full first-flattening-rank locus in
+the asymmetric format \(D\times 2^{9m}\times 2^{4m}\). Its generic
+border rank again exceeds \(D\) because the product of the smaller
+dimensions exceeds the sum of the three dimensions minus two. Finiteness
+across all tensors of a fixed format still requires controlling the
+other flattening-rank strata.
 
 Vrana and Zuiddam prove that the spectral values of a \emph{fixed}
 complex tensor form the interval from its asymptotic subrank to its
@@ -196,4 +207,25 @@ a sum of \(r\) pure tensors. This gives every positive value in the
 claimed spectrum, and the zero tensor gives zero. Permuting factors and
 inserting one-dimensional factors preserves these conclusions. General
 fixed-format finiteness beyond such families remains open.
+
+\subsubsection{Literature update ---
+2026-11-29}\label{literature-update-2026-11-29}
+
+Alman, Michałek and Vassilevska Williams's Theorem 1.1 bounds the
+universal asymptotic-rank exponent of cubic three-tensors between
+\(2/\sqrt3\) and \(10161/8503\) over every field. Corollary 11.2 gives
+\(\widetilde R(T)\le d^{10161/8503}\) for any nonzero three-tensor with
+largest flattening rank \(d\). The reported upper bound uses an exact
+finite computation as part of its proof. The theorem bounds the possible
+values in each format without controlling how many distinct values
+occur.
+\href{https://hexagonmath.org/pdf/2611.01211v1}{Alman--Michałek--Vassilevska
+Williams, Theorem 1.1 and §11}.
+
+The universal irreducibility assertion discussed in the September status
+check has since been resolved negatively in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-23/README.md}{TR-23}.
+Zhu, Chen and Nie's Theorem 1.1 exhibits a reducible sublevel in the
+complex order-four format \((3,3,3,2)\). This leaves fixed-format
+finiteness and the order-three irreducibility question open.
 \end{document}

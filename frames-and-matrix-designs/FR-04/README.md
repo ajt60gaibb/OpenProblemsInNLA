@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Partially resolved
-**Last checked:** 2026-11-28
+**Last checked:** 2026-11-29
 
 **Rating rationale:** A universal bound over every full-spark measurement design requires a structural obstruction beyond the Gaussian analysis; it matters for stable phase retrieval.
 
@@ -46,6 +46,30 @@ changes with subexponential spectral condition number.
 [Proof](vandermonde-frames.md)
 
 The conjecture for all full-spark real frames remains open.
+
+## Random measurement ensembles — 2026-11-29
+
+Yitzchak Shmalo’s Gaussian exponential-rate result was published online
+in the *Bulletin of the Australian Mathematical Society* on 14 October
+2026. At the critical row count, it gives $`\omega(A_n)=4^{-n+o_P(n)}`$
+for independent standard Gaussian entries.
+[Journal article](https://doi.org/10.1017/S0004972726101713).
+
+Christian E. Häggblom’s September preprint gives finer localization in
+the same Gaussian model. If $`b_n=(\sqrt n\binom{2n-1}{n})^{-1}`$, then
+$`b_n/w_n\le\omega(A_n)\le b_nw_n`$ with probability tending to one
+for every $`w_n\to\infty`$ with $`\log w_n=o(n)`$.
+[Preprint, abstract and Theorem 4](https://arxiv.org/html/2609.28198v1).
+
+Shu Wen, Christian E. Häggblom and Xiufan Yang’s November preprint
+extends the logarithmic law to i.i.d. centered variance-one real
+subgaussian entries with a bounded Lebesgue density. With $`2n-1+r_n`$
+rows and $`(r_n+1)\log n=o(n)`$, the optimal lower Lipschitz constant of
+the amplitude map has logarithm $`(-\log 4+o_P(1))n/(r_n+1)`$. It equals
+$`\omega(A_n)`$ at $`r_n=0`$, the row count in this problem. The same
+logarithmic limit holds almost surely for matrices on a common probability
+space. The all-frames deterministic bound remains open.
+[Preprint, Section 1.2 and Corollaries 6.5 and 6.7](https://arxiv.org/html/2611.06736v1).
 
 ## References
 

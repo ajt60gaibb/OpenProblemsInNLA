@@ -34,7 +34,7 @@ steps},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-20}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-13}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -208,4 +208,34 @@ particular, the supplied bounds do not match in the regime \(K=n^2\),
 record and verified affiliation}. Substantial AI assistance is
 disclosed. The review is informal automated review, not external human
 peer review or formal verification. No Lean verification was performed.
+
+\subsection{Independent dense CG estimate and a rounding example ---
+2026-11-29}\label{independent-dense-cg-estimate-and-a-rounding-example-2026-11-29}
+
+Sinha's Theorem 4 and Corollary 2 give an explicit sufficient
+significand precision of order \(n^3\log(2+n\kappa_2(A)/\varepsilon)\)
+for an accurate iterate within \(n\) updates from zero with unbounded
+exponents. The analysis uses the nonfused left-to-right dense
+recurrence. Its true-residual test only selects an iterate and leaves
+the recurrence state intact. The matrix-only backward error it bounds
+also bounds the error in IE-20. The proof propagates errors one scalar
+operation at a time. Charging the first addition from zero in every sum
+leaves the operation count of order \(n^3\). Reusing a residual dot
+product corresponds to assigning identical errors to its repeated
+evaluations. In the unbounded-exponent model, the power-of-two scalings
+in §5.1 preserve the relative-error bounds and the backward-error
+ratios. This gives a separate sufficient estimate alongside Holden's
+bounds. \href{https://arxiv.org/html/2609.08066v1\#S5.SS2}{Sinha,
+\emph{Finite-Precision Symmetric Krylov Methods}, §5.2}.
+
+Proposition 5 supplies a representable two-dimensional example in
+round-to-nearest arithmetic. At unit roundoff \(u=2^{-p}\), take
+\(A=\left(\begin{smallmatrix}1+2u&-1\\-1&1-u\end{smallmatrix}\right)\)
+and \(b=(1-u,1)^T\). The matrix is positive definite with
+\(1/u<\kappa_2(A)\le81/(8u)\). The first row product \((1+2u)(1-u)\)
+rounds to one before the subtraction. The second row cancels exactly, so
+the first computed CG denominator is zero while the initial true
+backward error is one. This gives a concrete round-to-nearest
+realization of a conditioning obstruction. The matching worst-case
+precision as a function of all three parameters remains open.
 \end{document}

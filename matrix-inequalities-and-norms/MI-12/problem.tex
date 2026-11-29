@@ -34,7 +34,7 @@ permanents},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-12}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -59,16 +59,22 @@ to specialist\par}
 longstanding permanent conjecture; its immediate payoff is the
 specialized theory of PSD block permanents.
 
-For a square matrix \(C\) of order \(r\), write \[
-\operatorname{per}C=\sum_{\sigma\in S_r}\prod_{i=1}^r c_{i,\sigma(i)}.
-\] Let \(m,k\ge2\) be arbitrary integers and let
+For a square matrix \(C\) of order \(r\), write
+
+\[\mathop{\mathrm{per}}\nolimits C=\sum_{\sigma\in S_r}\prod_{i=1}^r c_{i,\sigma(i)}.\]
+
+Let \(m,k\ge2\) be arbitrary integers and let
 \(A\in\mathbb C^{mk\times mk}\) be Hermitian positive semidefinite.
 Partition \(A\) into an \(m\times m\) array of \(k\times k\) blocks
-\(A_{ij}\), and form \[
-G=(g_{ij})_{i,j=1}^m,\qquad g_{ij}=\operatorname{per}(A_{ij}).
-\] Must \[
-\operatorname{per}A\ge\operatorname{per}G
-\] always hold?
+\(A_{ij}\), and form
+
+\[G=(g_{ij})_{i,j=1}^m,\qquad g_{ij}=\mathop{\mathrm{per}}\nolimits(A_{ij}).\]
+
+Must
+
+\[\mathop{\mathrm{per}}\nolimits A\ge\mathop{\mathrm{per}}\nolimits G\]
+
+always hold?
 
 \subsection{Relevance}\label{relevance}
 
@@ -116,4 +122,28 @@ its following paragraph. The \(m=2\) theorem and a real-matrix regime
 are partial cases; later searches for the permanent-of-permanents
 inequality found no unrestricted resolution. This is a bounded
 literature check, not a proof that no solution exists.
+
+\subsection{Three and four blocks, and a large-block regime ---
+2026-11-29}\label{three-and-four-blocks-and-a-large-block-regime-2026-11-29}
+
+Daniel Tubbenhauer proves the inequality for every block size when
+\(m\le4\), for \(m=5\) when \(k\ge3\), and for arbitrary \(m\ge2\)
+whenever
+
+\[2^k-1\ \ge\ \frac{m(m-1)(2m-1)}{6\lfloor m/2\rfloor}.\]
+
+In particular, \(k\ge2\log_2m\) suffices. Theorem 1A.1 has the same
+complex Hermitian positive-semidefinite hypothesis and the same block
+permanent as the statement above. Section 1C places the result after
+Lieb's two-block theorem, Lavi's announced case \((m,k)=(3,2)\), and
+Pate's large-block result over the reals. Section 1D and the proof at
+the end of §8 identify the arguments for the separate parameter ranges.
+\href{https://arxiv.org/html/2611.22058v1\#S1.SS1}{Tubbenhauer,
+\emph{Positivity in symmetric webs and block permanents}, Theorem 1A.1}.
+
+The author reports a Lean development whose inputs include results from
+the literature as axioms (Remark 1A.3). The five-block case \(k=2\) and
+the smaller block sizes outside the stated condition for \(m\ge6\)
+remain open. Section 9 exhibits an obstruction to positivity of an
+intermediate term in the proof strategy.
 \end{document}
