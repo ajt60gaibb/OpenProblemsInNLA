@@ -4,7 +4,7 @@
 **Importance:** interesting to specialist  
 **Provenance:** explicit conjecture  
 **Status:** Partially resolved  
-**Last checked:** 2026-09-10
+**Last checked:** 2026-11-29
 
 **Rating rationale:** The all-order assertion is a longstanding sharp permanent inequality; its immediate implications are concentrated in stochastic-matrix permanent theory.
 
@@ -34,6 +34,26 @@ Mixing with the flat matrix is a basic averaging operation on stochastic matrice
 The arXiv record remains its December 2023 v1, but the May 2024 published paper has materially narrower claims than that preprint's abstract. Published Theorem 2.1 covers order four; Theorem 2.2 covers only certain order-six matrices and $`t\in[0.7836,1]`$. The general-dimensional assertion survives. Searches used `Lih Wang conjecture 2026 permanent`, `Lih-Wang permanent counterexample proof 2025 2026`, and the exact journal title. No full resolution was located. The full journal theorem statements were read; the 1982 paper was traced through their references. The failed extension to all $`t\in[0,1]`$ is a different assertion.
 
 **Audit update (2026-09-10):** Rechecked the published Theorems 2.1–2.2, rather than substituting the broader preprint abstract, and searched for later Lih–Wang resolutions. Order four and the restricted order-six result leave the general target unresolved. This is a bounded literature check, not a proof that no solution exists.
+
+## Literature update — 2026-11-29
+
+Zhu and Wang's Theorem 1 proves the complete order-five case for every
+real doubly stochastic matrix and all $`t\in[1/2,1]`$, with equality
+exactly when $`A=J_5`$ or $`t=1`$. The paper denotes this mixing
+parameter by $`\alpha`$. Its reduction to the midpoint uses Bernstein
+coefficients, followed by an exhaustive Birkhoff-face analysis with
+exact rational sum-of-squares certificates. The authors disclose AI
+assistance, and Section 6 links the certificate inputs, reconstruction
+script and verification instructions. An independent enumeration
+reproduced all 489 connected support classes with at least four zeros,
+including the three terminal classes, and the classification of all 7,762
+one-edge deletions from the 486 nonterminal classes. An exact expansion
+also reproduced the midpoint polynomial for the ten-edge terminal
+class. The rational sum-of-squares certificate checks are reported by
+the authors and have not been replayed for this catalog. The
+unrestricted higher-order conjecture remains open.
+[Theorem 1 and Sections 5–6](https://hexagonmath.org/pdf/2611.01331v1) ·
+[Certificate and verification files](https://hexagonmath.org/src/2611.01331v1/files).
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

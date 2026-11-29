@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-26
+**Last checked:** 2026-11-29
 
 **Rating rationale:** This longstanding all-order sign-design conjecture underlies optimal real transforms and has broad consequences in combinatorics, coding and experiment design.
 
@@ -39,6 +39,34 @@ at further orders. Section 4 and Table 5 of the November revision
 list 2396 as the smallest order with no known construction in their
 survey. Existence at every admissible order remains open.
 [Preprint, version 2, §§3–4 and Table 5](https://arxiv.org/html/2610.27175v2).
+
+## Literature update — 2026-11-29
+
+Alexander Kolpakov gives constructions at 34 orders reported as new and
+nine infinite families in Theorem 1 of the revised preprint. The listed
+orders start at 7572, and the families include $`7572\cdot 5^r`$ for
+$`r\ge 0`$. The constructions use exact finite-field correlation identities
+and restriction of scalars. The accompanying repository supplies finite
+data checks and Lean proof sources. The first Hexagon version contains
+18 orders and six families. The expanded counts come from the current
+author-hosted manuscript.
+[Expanded manuscript, Theorem 1](https://sashakolpakov.github.io/butson_towers/butson-towers-paper.pdf) ·
+[Hexagon version 1](https://hexagonmath.org/2611.01070v1) ·
+[Verification sources](https://github.com/sashakolpakov/butson_towers).
+
+Charles O’Neill, Max Kirkby and Astra give a bordered Goethals–Seidel
+construction at order $`4792=8\cdot599`$, with explicit input data and
+programs that check the Gram identity. An independent reconstruction
+from the twelve sign masks checked all 11,479,236 distinct row pairs in
+exact arithmetic and matched the published matrix checksum. The release identifies
+$`2396=4\cdot599`$ as the smallest order with no known construction.
+Existence at every admissible order remains open.
+[Preprint and verification data](https://charlesponeill.com/maths-releases/hadamard-4792/).
+
+For order 2396, Cinna Davis gives a conditional construction from a
+Legendre pair of length 1197 on an abelian group. Existence of the required
+pair remains open there.
+[Construction and Lean scope](https://itsdavis.com/solved-conjectures/results/hadamard-2396/#actual-legendre-pair-matrix-and-quotient-transport).
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

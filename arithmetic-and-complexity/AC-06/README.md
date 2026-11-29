@@ -8,7 +8,8 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because explicit superlinear tensor lower bounds remain far below generic quadratic behavior; broad importance is the construction of hard instances for bilinear computation and circuit lower bounds.  
 **Topic:** explicit lower bounds for tensor decompositions  
-**Last checked:** 2026-11-26  
+**Last checked:** 2026-11-29
+
 **Status:** Open  
 
 ## Context and notation
@@ -114,6 +115,64 @@ it because each border-rank sublevel set is closed.
 
 The original target is still a quadratic lower bound for a polynomial-time
 rational family.
+
+## Progress — a polynomial-time Boolean family from asymptotic rank
+
+There is a single deterministic polynomial-time family of Boolean tensors
+$`F_n\in\mathbb Q^{n\times n\times n}`$ such that, for every fixed
+$`0<\beta<2/\sqrt3`$, its complex border rank is
+$`\Omega_\beta(n^\beta)`$. In particular the attainable exponent improves
+on $`9/8`$, since $`2/\sqrt3\approx1.15470`$.
+
+Write $`\alpha_{\mathbb C}`$ for the supremum of
+$`\log_d\widetilde R(S)`$ over nonzero complex tensors of cubic side
+length $`d\ge2`$. Alman, Michałek and Vassilevska Williams's Theorem 4.1
+gives $`\alpha_{\mathbb C}\ge2/\sqrt3`$. Its lower-bound argument uses
+the Euclidean spectral-value and exact-extension theorems, through an
+equilateral triangle. The finite computation in the same paper is used
+for its separate upper bound. Kaski and Michałek's Theorem 6 gives a
+sequence of Boolean tensors whose normalized asymptotic ranks tend to
+$`\alpha_{\mathbb C}`$ when taken over $`\mathbb C`$. In particular, for
+each $`\beta<2/\sqrt3`$ there exists a Boolean tensor $`S`$ of some side
+length $`d\ge2`$ with $`\widetilde R(S)>d^\beta`$.
+[Alman–Michałek–Vassilevska Williams, Theorem 4.1](https://hexagonmath.org/pdf/2611.01211v1) ·
+[Kaski–Michałek, ITCS 2025, Theorem 6](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2025.64).
+
+To obtain one construction for every $`n`$, enumerate all Boolean cubic
+tensors of side length at least two in order of side length, then
+lexicographically by their entries. Denote the $`j`$-th tensor by $`S_j`$
+and its side length by $`d_j`$. For $`1\le j\le\lfloor\log_2 n\rfloor`$,
+reserve a coordinate block of side length $`L_j=\lfloor n/2^j\rfloor`$
+in each of the three factors, disjoint from the other blocks in that
+factor. The lengths sum to at most $`n`$. When $`L_j\ge d_j`$, take the
+largest integer $`h_j\ge1`$ with $`d_j^{h_j}\le L_j`$ and place
+$`S_j^{\boxtimes h_j}`$ in this block. Set every unused entry to zero.
+Computing the first $`\lfloor\log_2 n\rfloor`$ enumeration entries takes
+polylogarithmic time in $`n`$. Each coefficient of a used block is the
+product of its $`h_j=O(\log n)`$ Boolean entries indexed by the base-$`d_j`$
+digits of the three coordinates. The algorithm writes the entire tensor
+in $`O(n^3\mathop{\mathrm{polylog}}\nolimits(n+1))`$ bit operations.
+
+Fix $`\beta`$ and choose an index $`j`$ with
+$`\widetilde R(S_j)>d_j^\beta`$ as above. For $`n\ge 2^j d_j`$, the block
+restriction, Bini's inequality, and the definition of asymptotic rank give
+
+```math
+\underline R_{\mathbb C}(F_n)
+\ge \underline R_{\mathbb C}(S_j^{\boxtimes h_j})
+\ge \widetilde R(S_j)^{h_j}
+> (d_j^{h_j})^\beta
+> \left(\frac{n}{2^{j+1}d_j}\right)^\beta.
+```
+
+Here $`d_j^{h_j}>L_j/d_j`$ by maximality and $`L_j\ge n/2^{j+1}`$.
+The identity $`\widetilde R(S^{\boxtimes h})=\widetilde R(S)^h`$ follows
+by taking the subsequence of powers divisible by $`h`$ in the defining
+limit. The construction needs neither the index that witnesses a
+particular exponent nor an effective bound on when that block first
+appears. The earlier square-multiplication family supplies a separate
+explicit finite-$`n`$ lower bound. A quadratic lower bound remains open.
+[Bini's inequality as stated in Alman–Li, §1](https://arxiv.org/html/2605.21738v1#S1).
 
 ## References and status
 

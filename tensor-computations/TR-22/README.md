@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Status:** Partially resolved
 
-**Last checked:** 2026-11-28
+**Last checked:** 2026-11-29
 
 **Rating rationale:** Finiteness would impose a general structural restriction on computational costs defined through arbitrarily large tensor powers, beyond known one-sided discreteness. This foundational constraint matters to the tensor-complexity community.
 
@@ -47,11 +47,18 @@ Checked the June 2026 arXiv revision, §5 first bullet and Corollary 4.8, the ST
 ### Literature update — 2026-11-27
 
 Liu's Corollary 3.4 determines the asymptotic rank of any three-tensor with
-flattening ranks $`D,r_2,r_3`$ when $`D\ge2`$ and
-$`r_2,r_3\le D^{\sqrt5/4}`$. The first flattening gives the lower bound $`D`$.
-For the matching upper bound, the triangle in Theorem 3.1 has side lengths
-$`1,\sqrt5/4,\sqrt5/4`$ in units of $`\log D`$. Its base midpoint gives the
-rectangular matrix multiplication exponent $`\omega(1/4,1/2,1/2)=1`$.
+flattening ranks $`D,r_2,r_3`$ when $`D\ge2`$ and, for some $`u\in[0,1]`$,
+
+```math
+r_2\le D^{g(1-u)},\qquad r_3\le D^{g(u)},\qquad
+g(u)=\sqrt{u^3(4-3u)}.
+```
+
+The first flattening gives the lower bound $`D`$. At $`u=1/2`$, both of
+the smaller ranks may be as large as $`D^{\sqrt5/4}`$. In that case the
+triangle in Theorem 3.1 has side lengths $`1,\sqrt5/4,\sqrt5/4`$ in units
+of $`\log D`$. Its base midpoint gives the rectangular matrix multiplication
+exponent $`\omega(1/4,1/2,1/2)=1`$.
 [Liu, *A uniform exponent bound for asymptotic tensor rank*, Theorem 3.1 and Corollary 3.4](https://hexagonmath.org/pdf/2611.00972v1).
 
 This yields the single value $`D`$ on the full first-flattening-rank locus
@@ -60,6 +67,12 @@ fixed $`1/2< t\le\sqrt5/4`$ and sufficiently large $`D`$. In these formats the
 generic border rank exceeds $`D`$ by the secant dimension bound. For example,
 in format $`64\times10\times10`$, every tensor with first flattening rank
 64 has asymptotic rank 64 and the generic border rank is at least 79.
+At $`u=1/3`$, the exponents are $`g(2/3)=4/(3\sqrt3)>3/4`$ and
+$`g(1/3)=1/3`$. For every integer $`m\ge1`$, this gives asymptotic rank
+$`D=2^{12m}`$ throughout the full first-flattening-rank locus in the
+asymmetric format $`D\times 2^{9m}\times 2^{4m}`$. Its generic border
+rank again exceeds $`D`$ because the product of the smaller dimensions
+exceeds the sum of the three dimensions minus two.
 Finiteness across all tensors of a fixed format still requires controlling
 the other flattening-rank strata.
 
@@ -101,3 +114,20 @@ $`r`$ pure tensors. This gives every positive value in the claimed
 spectrum, and the zero tensor gives zero. Permuting factors and inserting
 one-dimensional factors preserves these conclusions. General
 fixed-format finiteness beyond such families remains open.
+
+### Literature update — 2026-11-29
+
+Alman, Michałek and Vassilevska Williams's Theorem 1.1 bounds the universal
+asymptotic-rank exponent of cubic three-tensors between $`2/\sqrt3`$ and
+$`10161/8503`$ over every field. Corollary 11.2 gives
+$`\widetilde R(T)\le d^{10161/8503}`$ for any nonzero three-tensor with
+largest flattening rank $`d`$. The reported upper bound uses an exact
+finite computation as part of its proof. The theorem bounds the possible
+values in each format without controlling how many distinct values occur.
+[Alman–Michałek–Vassilevska Williams, Theorem 1.1 and §11](https://hexagonmath.org/pdf/2611.01211v1).
+
+The universal irreducibility assertion discussed in the September status
+check has since been resolved negatively in [TR-23](../TR-23/README.md).
+Zhu, Chen and Nie's Theorem 1.1 exhibits a reducible sublevel in the
+complex order-four format $`(3,3,3,2)`$. This leaves fixed-format finiteness
+and the order-three irreducibility question open.
