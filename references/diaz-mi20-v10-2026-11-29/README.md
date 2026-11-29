@@ -6,7 +6,7 @@
 ## Contents
 
 - `MI20_V10_Subquadratic_Lee_Constants_Journal_Paper_Diaz_2026.pdf` — Self-contained 16-page journal manuscript presenting the complete unconditional resolution and explicit compact attainment at both $p = 3/2$ and $p = 4/3$, the unconditional all-$p \in [4/3, 2)$ operator theory and $\mathcal{S}_{2\kappa}(\ell^2)$ compactness theorem, global complex $2\times 2$ capped duality, all-$p \in (1, 2)$ bounds and symmetric-split/fidelity duals, and the remaining open frontier on $(1, 2) \setminus \{4/3, 3/2\}$.
-- `MI20_V10_FormalProof.lean` — Standalone zero-dependency bare Lean 4 formalization (`15,467` lines, `702` total theorems/lemmas, `251` `#print axioms`-audited flagship theorems, zero Mathlib, zero `sorry`, zero `native_decide`, verified on Lean `v4.35.0` and `v4.36.0`).
+- `MI20_V10_FormalProof.lean` — Standalone zero-dependency bare Lean 4 formalization (`15,991` lines, `751` total theorems/lemmas, `267` `#print axioms`-audited (including `v10_lean_module.lean` / `namespace MI20V10`) flagship theorems, zero Mathlib, zero `sorry`, zero `native_decide`, verified on Lean `v4.35.0` and `v4.36.0`).
 - `v11_*.{py,md}` (10 packages, 20 files) — Self-contained verification scripts and technical proof reports covering:
   1. Complete unconditional closure of both $p = 4/3$ boundary-phase and right-edge decay proofs (`v11_p43_boundary_phase_lemma`);
   2. Universal power-gap domination & unconditional all-$p \in [4/3, 2)$ $\mathcal{S}_{2\kappa}(\ell^2)$ compactness, all-$p \in (1, 2)$ polar/symmetric-split theory, and Wall 2 $r = 3$/all-$r$ closure (`v11_all_p_compactness_polar_and_wall2_closure`);
