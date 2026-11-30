@@ -10,7 +10,17 @@
 **Topic:** explicit lower bounds for tensor decompositions  
 **Last checked:** 2026-11-29
 
-**Status:** Open  
+**Status:** Partially resolved  
+
+## Partial resolution — 29 November 2026
+
+A single deterministic polynomial-time Boolean family achieves complex
+border rank $`\Omega_\beta(n^\beta)`$ for every fixed
+$`0<\beta<2/\sqrt{3}`$. The [finite-alphabet counting argument](#quadratic-border-rank-with-random-bits)
+below reaches quadratic complex border rank with a polynomial-time randomized
+construction and an exponentially small failure probability. The remaining
+question is whether a deterministic polynomial-time rational-output algorithm
+can achieve a quadratic bound for all sufficiently large dimensions.
 
 ## Context and notation
 
@@ -171,8 +181,100 @@ by taking the subsequence of powers divisible by $`h`$ in the defining
 limit. The construction needs neither the index that witnesses a
 particular exponent nor an effective bound on when that block first
 appears. The earlier square-multiplication family supplies a separate
-explicit finite-$`n`$ lower bound. A quadratic lower bound remains open.
+explicit finite-$`n`$ lower bound. A deterministic polynomial-time
+quadratic construction remains open.
 [Bini's inequality as stated in Alman–Li, §1](https://arxiv.org/html/2605.21738v1#S1).
+
+## Quadratic border rank with random bits
+
+Choose all $`n^3`$ tensor entries independently and uniformly from
+$`\{0,1\}`$. Then
+
+```math
+\mathbb P\!\left\{\underline R_{\mathbb C}(T)>
+    \left\lfloor n^2/24\right\rfloor\right\}
+\ \ge\ 1-2^{-n^3/8}.
+```
+
+An integer alphabet with $`O(n^2)`$ bits per entry also gives a
+polynomial-time sampler whose output has the maximum complex border rank
+with probability at least $`1-2^{-n^3}`$ for each $`n\ge4`$.
+
+### Counting low-border-rank points on a grid
+
+Write $`M=n^3`$. Fix a nonnegative integer $`r`$. In each of the $`r`$
+summands of a rank decomposition, set the first coordinate of the first
+two vectors to one. This gives a polynomial map $`\Phi:\mathbb C^s\to\mathbb C^M`$
+of degree at most three with $`s=(3n-2)r`$. Every tensor of rank at most
+$`r`$ is in the Euclidean closure of this map's image. Indeed, pad its
+decomposition with zero terms if needed, perturb the first coordinates of
+the first two vectors in each term to be nonzero, and absorb their
+scalings into the third vector. The perturbed tensors converge to the
+original. Since every image point has rank at most $`r`$, the closure
+is exactly the border-rank-at-most-$`r`$ set.
+
+For an integer $`q\ge2`$, let $`B`$ be the intersection of that set with
+$`\{0,\ldots,q-1\}^M`$. For each $`b\in B`$, take the product of the
+univariate Lagrange polynomials that indicate its coordinates on the grid.
+This gives a polynomial $`P_b`$ of total degree at most $`(q-1)M`$ that
+equals one at $`b`$ and zero at every other grid point.
+The polynomials $`P_b\circ\Phi`$ are linearly independent. If a linear
+combination vanishes identically after composition, the corresponding
+combination of the $`P_b`$ vanishes on the image of $`\Phi`$ and hence
+on its closure by continuity. Evaluation at each $`b`$ makes its
+coefficient zero. Counting the monomials in $`s`$ variables of total
+degree at most $`3(q-1)M`$ gives
+
+```math
+|B|\ \le\ \binom{s+3(q-1)M}{s}.
+```
+
+This adapts the polynomial-dimension counting method of
+[Rónyai–Babai–Ganapathy, §3](https://people.cs.uchicago.edu/~laci/papers/zero.pdf)
+to grid points in the closure. Holden's earlier
+[Proposition 1.2 and Appendix A](../../references/holden-ac-2026-09-14/AC-06-submission.pdf)
+use the same cubic pullback to construct a bounded-degree annihilator
+at border-rank threshold $`\lfloor n^2/4\rfloor`$.
+
+### Two choices of alphabet
+
+For $`q=2`$ and $`r=\lfloor n^2/24\rfloor`$, we have $`s\le M/8`$.
+For $`z>0`$ the binomial theorem gives
+$`\binom{N}{s}\le z^{-s}(1+z)^N`$.
+With $`N=s+3M`$ and $`z=1/32`$, this yields
+
+```math
+|B|\ \le\ 32^s(1+1/32)^{s+3M}
+\ \le\ 2^{5M/8}\exp(25M/256)\ <\ 2^{7M/8}.
+```
+
+The last inequality uses $`25/256<(\log 2)/4`$. Divide by $`2^M`$ to
+bound the failure probability.
+
+For the larger alphabet, set $`r=\lceil M/(3n-2)\rceil-1`$ and
+$`h=M-s\ge1`$. Take $`q=2^{5\lceil M/h\rceil}`$ and sample each
+entry from $`\{0,\ldots,q-1\}`$ using $`\log_2 q`$ fair bits.
+The binomial estimate with $`z=1/(3q)`$ and
+$`N=s+3(q-1)M\le3qM`$ gives
+
+```math
+\frac{|B|}{q^M}
+\ \le\ \frac{(3q)^s e^M}{q^M}
+\ \le\ (3e)^M q^{-h}
+\ \le\ (3e/32)^M
+\ <\ 2^{-M}.
+```
+
+Thus a sample exceeds $`r`$ with the stated probability. For $`n\ge4`$,
+$`r+1=\lceil n^3/(3n-2)\rceil`$ is the maximum complex border rank by
+[Lickteig's generic-rank theorem, Corollary 4.5](https://people.tamu.edu/~jml/lickteig.pdf#page=16).
+To bound the bit length, $`27h\equiv (3n)^3\equiv8\pmod{3n-2}`$.
+The positive multiple $`27h-8`$ is therefore at least $`3n-2`$,
+which gives $`h\ge(3n+6)/27`$. Hence $`\log_2 q=O(n^2)`$, and the
+maximum-rank sampler uses $`O(n^5)`$ random bits in total. The Boolean
+sampler uses $`n^3`$ random bits. Writing each entry over denominator one
+satisfies the rational encoding convention. Selecting a successful
+output deterministically in polynomial time remains open.
 
 ## References and status
 
@@ -199,4 +301,4 @@ Rechecked the [2025 Landsberg–Michałek paper](https://www.theoryofcomputing.o
 
 Theorems 2.1–5.3 prove compaction, conditional reductions and a scoped method ceiling. Section 6 supplies finite certificates for dimensions 2–9. A polynomial-time detecting family and all-dimension quadratic lower bound remain missing.
 
-**Status: Open.** [Report](../../references/holden-ac-2026-09-14/AC-06-submission.pdf) · [Independent AI-agent audit and limitations](../../references/holden-ac-2026-09-14/verification/review-ac05-ac06.md). AI assistance disclosed; no external human review, formal verification or Lean checks. Original target and prior-source credit retained.
+**Status at the time of submission: Open.** [Report](../../references/holden-ac-2026-09-14/AC-06-submission.pdf) · [Independent AI-agent audit and limitations](../../references/holden-ac-2026-09-14/verification/review-ac05-ac06.md). AI assistance disclosed; no external human review, formal verification or Lean checks. Original target and prior-source credit retained.

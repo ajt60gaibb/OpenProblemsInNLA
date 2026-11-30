@@ -6,7 +6,7 @@
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [MD-05](MD-05/README.md) | The sharp universal Spencer discrepancy constant | **🔵 OPEN** | extreme | interesting to the community | [PDF](MD-05/problem.pdf) · [TeX](MD-05/problem.tex) |
+| [MD-05](MD-05/README.md) | The sharp universal Spencer discrepancy constant | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MD-05/problem.pdf) · [TeX](MD-05/problem.tex) |
 
 ## Retained entries outside the open count
 

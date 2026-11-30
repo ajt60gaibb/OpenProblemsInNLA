@@ -1,6 +1,6 @@
 # All problems and their status
 
-**78 problems with open targets:** 7 open and 71 partially resolved. **140 other retained entries**, excluded from the open count.
+**78 problems with open targets:** 5 open and 73 partially resolved. **140 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 43 solved (published or independently audited); 90 solved with Lean verification.
 
@@ -290,7 +290,7 @@ Retained entries outside the open count:
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [MD-05](matrix-discrepancy-and-optimization/MD-05/README.md) | The sharp universal Spencer discrepancy constant | **🔵 OPEN** | extreme | interesting to the community | [PDF](matrix-discrepancy-and-optimization/MD-05/problem.pdf) · [TeX](matrix-discrepancy-and-optimization/MD-05/problem.tex) |
+| [MD-05](matrix-discrepancy-and-optimization/MD-05/README.md) | The sharp universal Spencer discrepancy constant | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](matrix-discrepancy-and-optimization/MD-05/problem.pdf) · [TeX](matrix-discrepancy-and-optimization/MD-05/problem.tex) |
 
 Retained entries outside the open count:
 
@@ -309,7 +309,7 @@ Retained entries outside the open count:
 | --- | --- | --- | --- | --- | --- |
 | [AC-02](arithmetic-and-complexity/AC-02/README.md) | Exact bilinear rank of the $`3\times3`$ matrix product | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](arithmetic-and-complexity/AC-02/problem.pdf) · [TeX](arithmetic-and-complexity/AC-02/problem.tex) |
 | [AC-03](arithmetic-and-complexity/AC-03/README.md) | Border rank of the $`3\times3`$ matrix product | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](arithmetic-and-complexity/AC-03/problem.pdf) · [TeX](arithmetic-and-complexity/AC-03/problem.tex) |
-| [AC-06](arithmetic-and-complexity/AC-06/README.md) | Explicit tensors with quadratic border rank | **🔵 OPEN** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-06/problem.pdf) · [TeX](arithmetic-and-complexity/AC-06/problem.tex) |
+| [AC-06](arithmetic-and-complexity/AC-06/README.md) | Explicit tensors with quadratic border rank | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-06/problem.pdf) · [TeX](arithmetic-and-complexity/AC-06/problem.tex) |
 | [AC-07](arithmetic-and-complexity/AC-07/README.md) | Scholz–Brauer inequality for multiplication chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](arithmetic-and-complexity/AC-07/problem.pdf) · [TeX](arithmetic-and-complexity/AC-07/problem.tex) |
 | [AC-08](arithmetic-and-complexity/AC-08/README.md) | Knuth–Stolarsky lower bound for addition chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](arithmetic-and-complexity/AC-08/problem.pdf) · [TeX](arithmetic-and-complexity/AC-08/problem.tex) |
 | [AC-09](arithmetic-and-complexity/AC-09/README.md) | Deterministic polynomial-time commutative Edmonds problem | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-09/problem.pdf) · [TeX](arithmetic-and-complexity/AC-09/problem.tex) |
