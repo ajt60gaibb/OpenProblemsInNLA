@@ -34,7 +34,7 @@ count},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}FR-01}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-26}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ deterministic restricted isometries with nearly linear row count\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} broadly
 interesting\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -158,4 +158,126 @@ mathematical bounds and discuss the running time separately.
 \href{https://arxiv.org/html/2611.14475v1}{Preprint, Theorem 1 and §4.3}
 · \href{https://github.com/ckuemmerle/ExplicitRIPTwoThirds}{Authors'
 Lean source}.
+
+\subsection{Partial resolution --- a uniform construction with fewer
+rows}\label{partial-resolution-a-uniform-construction-with-fewer-rows}
+
+Let \(h=\lceil\log_2(2s)\rceil\). For every \(N,s\) in the problem, a
+deterministic polynomial-time algorithm outputs a rational matrix with
+the squared-norm distortion interval \([1/2,3/2]\) and
+
+\[m=O\!\left(\min\{N,\ (sh)^{3/2}+(N\sqrt{sh})^{3/4}\}\right).\]
+
+This gives \(m=o(N)\) for every sequence \(s=o(N^{2/3}/\log(2N))\). In
+particular, it compresses at every fixed exponent
+\(s=\lfloor N^\alpha\rfloor\) with \(1/2<\alpha<2/3\), where a
+quadratic-in-sparsity coherence estimate with an identity fallback
+supplies only \(O(N)\) rows. The proof uses the Kümmerle--Mixon matrices
+and sharpens their estimate (16) by replacing \(\log(2s)\) with
+\(\sqrt{\log(2s)}\). For their choice \(L=\lfloor\log p\rfloor\), the
+new bound guarantees constant distortion at sparsity
+\(\lfloor c p^2/(\log p)^3\rfloor\) for sufficiently small absolute
+\(c>0\), compared with \(\lfloor c p^2/(\log p)^4\rfloor\) from (16).
+\href{https://arxiv.org/html/2611.14475v1}{Kümmerle and Mixon,
+Proposition 8 and equation (16)}.
+
+\subsubsection{Spectral estimate}\label{spectral-estimate}
+
+In the notation of that preprint, choose a prime \(p\equiv3\bmod4\) and
+\(L\le p\) translates. The resulting frame has \(Lp^3\) columns,
+\(m=(p-1)(p^2+1)\) rows, and Gram matrix \(G=I-\mu H+\nu\bar H\). Here
+\(H\) is the adjacency matrix of the induced graph, \(\bar H\) is its
+complement, \(\mu=O(1/p)\), and \(\nu=O(1/p^2)\). Proposition 8 bounds
+the number of edges induced by each subset \(U\) of at most \(p^2\)
+vertices by \(CL|U|^{3/2}\) for an absolute \(C\). Fix any support \(S\)
+with \(|S|\le s\le p^2\). If \(I,J\subseteq S\) and \(1\le |I|\le|J|\),
+partition \(J\) into at most \(2|J|/|I|\) pieces of cardinality at most
+\(|I|\). The edges between \(I\) and each piece are counted at most
+twice in the corresponding induced subgraph. This gives, with an
+adjusted absolute constant,
+
+\[\boldsymbol{1}_I^T H\boldsymbol{1}_J
+\le CL |J|\sqrt{|I|}.\]
+
+By symmetry, the right-hand side for arbitrary \(I,J\subseteq S\) is at
+most \(CL(|J|\sqrt{|I|}+|I|\sqrt{|J|})\). For a nonnegative unit vector
+\(x\) supported on \(S\), set \(S_t=\{i:x_i>t\}\). Integrate the last
+inequality for \(I=S_t,J=S_u\) over \(t,u\ge0\) to obtain
+
+\[x^THx\le 2CL
+  \left(\int_0^\infty |S_t|\,dt\right)
+  \left(\int_0^\infty\sqrt{|S_t|}\,dt\right).\]
+
+The first integral is \(\|x\|_1\le\sqrt{s}\). If
+\(x_1^*\ge\cdots\ge x_s^*\ge0\) are the ordered coordinates with zeros
+appended, the second is \(\sum_{j=1}^s x_j^*(\sqrt j-\sqrt{j-1})\) by
+summation by parts. Cauchy--Schwarz bounds it by
+\(\sqrt{1+\tfrac14\sum_{j=1}^{s-1}1/j}\). Since \(H\) has nonnegative
+entries, taking entrywise absolute values bounds the quadratic form for
+arbitrary real unit vectors on \(S\). The complement has row sums at
+most \(s\) on that support. Therefore
+
+\[\|G_S-I\|_2
+\le C'\left(\frac{L\sqrt{sh}}p+\frac{s}{p^2}\right).\]
+
+\subsubsection{Choice of parameters and rational
+output}\label{choice-of-parameters-and-rational-output}
+
+Choose \(p\equiv3\bmod4\) within a constant factor above
+\(K\max\{\sqrt{sh},(N\sqrt{sh})^{1/4}\}\), with fixed absolute \(K\)
+large enough. The prime number theorem in arithmetic progressions
+supplies a prime in that range. Trial division finds it in time
+polynomial in \(N\). Take \(L=\lceil N/p^3\rceil\le p\), which holds
+since \(p^4\ge N\). Then \(s\le p^2\) and the spectral estimate is at
+most \(1/4\), because \(L\le1+N/p^3\). Retain any \(N\) columns. Section
+4.3 constructs the rational Gram matrix and factors it in polynomial
+time to any prescribed polynomial bit precision. Round the factor with
+Frobenius error at most \(1/16\), using \(O(\log(2Nm))\) fractional bits
+per entry. On a unit \(s\)-sparse vector the norm changes by at most
+\(1/16\), so its square remains in \([1/2,3/2]\). Use the identity if
+\(m\ge N\). Multiplying the rounded factor by \(3/2\) gives the original
+distortion interval \([1,2]\) in norm.
+\href{https://arxiv.org/html/2611.14475v1}{Kümmerle and Mixon, §4.3} ·
+\href{https://kskedlaya.org/ant/chap-primes-in-ap.html}{Prime number
+theorem in arithmetic progressions}.
+
+\subsubsection{The original row target at polylogarithmic
+sparsity}\label{the-original-row-target-at-polylogarithmic-sparsity}
+
+The standard coherence approach gives the original row target for every
+fixed \(b>0\) on the range \(1\le s\le(\log(2N))^b\). In fact, the
+rational construction below has \(m=O(s^2\log(2N))\), which is
+\(O(s\log^{b+1}(2N))=o(N)\) on that range as \(N\to\infty\).
+\href{https://arxiv.org/abs/1202.1234}{Bandeira, Fickus, Mixon and Wong,
+§2.1}.
+
+For an explicit polynomial-time guarantee, index the columns by distinct
+\(j\in\mathbb F_2^d\), where \(d=\lceil\log_2 N\rceil\). Each row uses a
+point \(z\in\mathbb F_2^d\) and entries \((-1)^{z\cdot j}\). Put
+\(\eta=1/(8s)\), \(t=1+\eta\), and take \(m=q^2\), the first square at
+least \(512s^2\lceil\log_2(2N)\rceil\). For every nonzero mask
+\(u\in\mathbb F_2^d\), write
+\(C_u=\sum_{\ell=1}^m(-1)^{z_\ell\cdot u}\). With rows initially
+independent and uniform, the expectation of
+\(\sum_{u\ne0}(t^{C_u}+t^{-C_u})\) is
+
+\[2(2^d-1)\left(\frac{t+t^{-1}}2\right)^m
+\le 4N e^{m\eta^2/2}
+< e^{m\eta^2}.\]
+
+The first inequality uses \((t+t^{-1})/2=1+\eta^2/(2(1+\eta))\). If
+\(|C_u|\ge2m\eta\) for some mask then the same potential is at least
+\(t^{2m\eta}\ge e^{m\eta^2}\). Fix the rows one at a time by conditional
+expectation. Each step tests at most \(2N\) candidate rows and at most
+\(2N\) masks, and each term is a rational power of \(t\) times a shared
+factor from the unfixed rows. All integer exponents and rational bit
+lengths are polynomial in \(N\). A candidate with conditional
+expectation at most the current value exists by averaging. Thus all
+\(|C_u|/m<1/(4s)\). Dividing the sign rows by \(q\) gives rational unit
+columns with those correlations. Gershgorin's theorem gives squared-norm
+distortion in \([3/4,5/4]\) on every support of size at most \(s\).
+Scaling by \(3/2\) gives the norm interval of the original problem.
+
+The row bounds above leave the nearly linear row target at general
+sparsity and the uniform optimal-row target open.
 \end{document}

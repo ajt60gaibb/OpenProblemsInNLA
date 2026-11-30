@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-20}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-27}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,122 @@ subquadratic Lee constants for sums of matrices\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Determining a sharp two-parameter function
 after the proposed formula failed is challenging; matrix-sum bounds
 affect norm estimates used across NLA.
+
+\subsection{Partial resolution --- a prescribed sum of
+moduli}\label{partial-resolution-a-prescribed-sum-of-moduli}
+
+Fix \(1< p<2\) and a nonzero positive semidefinite matrix \(B\). Write
+\(q=p/(2-p)\). For matrices satisfying \(\sum_j |A_j|=B\), the following
+bound is attained for every \(B\) when
+\(m\ge\mathop{\mathrm{rank}}\nolimits(B)\):
+
+\[\left\|\sum_{j=1}^m A_j\right\|_p
+\le (\mathop{\mathrm{tr}}\nolimits B)^{1/2}
+    (\mathop{\mathrm{tr}}\nolimits B^q)^{1/(2q)}.\]
+
+This gives an exact fixed-dimension constant when \(m\ge n\). For two
+summands the bound is attained precisely when the nonzero eigenvalues of
+
+\[H=B-\frac{\mathop{\mathrm{tr}}\nolimits B}{\mathop{\mathrm{tr}}\nolimits B^q}\,B^q\]
+
+come in opposite pairs, including multiplicities. This criterion also
+applies to prescribed sums of moduli of arbitrarily large rank. The
+dimension-independent constant \(C_p(m)\) still requires controlling
+unrestricted \(B\) of rank greater than \(m\).
+
+The
+\href{https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex}{Evidence
+Press candidate, Theorem 2.1 and Lemma 5.1} gives the spectral bound,
+its rectangular Hölder equality condition, and the exact constant when
+\(m\ge n\). The argument below uses that condition to test attainability
+for each prescribed \(B\). The source credits Pang's extremal
+construction and Zhang's Frobenius argument.
+
+\subsubsection{Equality for a prescribed
+spectrum}\label{equality-for-a-prescribed-spectrum}
+
+Set \(P_j=|A_j|\) and write \(A_j=U_jP_j\) by polar decomposition,
+extending each polar factor to a unitary. Form the block rows
+\(X=[U_jP_j^{1/2}]_{j=1}^m\) and \(Y=[P_j^{1/2}]_{j=1}^m\). Then
+\(XY^*=\sum_j A_j\), \(YY^*=B\), and
+\(\|X\|_2^2=\mathop{\mathrm{tr}}\nolimits B\). Schatten Hölder with
+exponents \(2,2q\) gives the bound.
+
+Put
+\(k=(\mathop{\mathrm{tr}}\nolimits B/\mathop{\mathrm{tr}}\nolimits B^q)^{1/2}\).
+Equality forces \(X=kWB^{(q-1)/2}Y\) for an isometry \(W\) on the
+support of \(B\). To see the equality requirement, take a dual maximizer
+\(Z\) with \(\|Z\|_{p'}=1\), \(p'=p/(p-1)\). The Hölder proof bounds
+\(|\mathop{\mathrm{tr}}\nolimits(ZY)^*X|\) by \(\|X\|_2\|ZY\|_2\), then
+bounds \(\|ZY\|_2^2=\mathop{\mathrm{tr}}\nolimits(Z^*Z B)\) by
+\(\|Z^*Z\|_{p'/2}\|B\|_q\). Equality in positive trace Hölder gives
+\(Z^*Z\) proportional to \(B^{q-1}\). Equality in Hilbert--Schmidt
+Cauchy--Schwarz makes \(X\) proportional to \(ZY\). The Frobenius norm
+of \(X\) fixes \(k\), with the phase absorbed into \(W\).
+
+Work on the support of \(B\) and define \(E_j=B^{-1/2}P_j B^{-1/2}\).
+The equality requirement gives \(A_j=kWB^{(q-1)/2}P_j\). Comparing
+\(A_j^*A_j\) with \(P_j^2\) therefore yields
+
+\[E_jHE_j=0,\qquad E_j\succeq0,\qquad \sum_j E_j=I.\]
+
+Conversely, any such \(E_j\) yield \(A_j=kB^{q/2}E_jB^{1/2}\). Directly,
+\(A_j^*A_j=(B^{1/2}E_jB^{1/2})^2\), so their moduli sum to \(B\). Their
+sum is \(kB^{(q+1)/2}\), which attains the bound because \(p(q+1)/2=q\).
+This proves the criterion.
+
+The matrix \(H\) is traceless. Any traceless Hermitian matrix has an
+orthonormal basis on which its quadratic form has zero diagonal. Choose
+a unit vector of quadratic form zero by taking a linear combination of
+eigenvectors with opposite eigenvalue signs unless the matrix is zero.
+Its orthogonal compression is again traceless, so induction constructs
+the basis. The rank-one projections on these vectors satisfy the
+criterion. Extra summands can be zero. Maximizing the resulting exact
+expression over the eigenvalues \(\lambda_i\ge0\) of \(B\) gives the
+fixed-order constant for \(m\ge n\):
+
+\[\max_{\substack{\lambda_i\ge0\\\sum_i\lambda_i=1}}
+\frac{(\sum_i\lambda_i^q)^{1/(2q)}}{(\sum_i\lambda_i^p)^{1/p}}.\]
+
+The source's Lemma 3.1 further reduces this maximum to a single
+eigenvalue ratio. The construction also gives this constant for the
+class \(\mathop{\mathrm{rank}}\nolimits(B)\le m\) in arbitrary ambient
+dimensions, with \(n=m\) in the displayed scalar problem.
+
+For two summands write \(E=E_1\) and \(E_2=I-E\). The form of \(H\)
+vanishes between any two vectors in the range of either effect. Any
+vector in both ranges is in the kernel of \(H\), since the two ranges
+together span the support of \(B\). In particular the eigenspaces of
+\(E\) for eigenvalues in \((0,1)\) lie in that kernel. On the remaining
+orthogonal sum of the \(0\) and \(1\) eigenspaces, both diagonal blocks
+of \(H\) vanish. Changing the sign of one of these blocks' subspaces
+conjugates \(H\) to \(-H\), so the spectrum has the claimed symmetry.
+Conversely, pair orthonormal eigenvectors \(u,v\) of \(H\) for opposite
+nonzero eigenvalues. The vectors \((u+v)/\sqrt2\) span one subspace on
+which the form vanishes and \((u-v)/\sqrt2\) span its orthogonal
+counterpart. Assign the kernel to either subspace. Their projections are
+the two required effects. In the nonsymmetric case the bound is strict
+because the set of tuples with fixed modulus sum is closed and bounded
+in finite dimensions.
+
+The same criterion gives an exact summand threshold when \(H\) has only
+one positive or only one negative eigenvalue. Compress all the effects
+to the support of \(H\), of dimension
+\(d=\mathop{\mathrm{rank}}\nolimits(H)\). Their ranges still carry the
+zero form of \(H\). A subspace on which this form vanishes projects
+injectively to each of the positive and negative eigenspaces, so each
+compressed effect has rank at most one under the stated hypothesis. They
+sum to identity there, giving \(m\ge d\). Conversely a neutral
+orthonormal basis on that support gives \(d\) effects, with the kernel
+of \(H\) assigned to one of them. Thus the spectral bound is attained
+exactly when \(m\ge d\) in this case.
 
 \subsection{Structural non-attainment and exact 2×2 collapse --- 27
 November
@@ -106,10 +215,9 @@ matrix order; numerical optimizers are not the proof. The independent
 review identified and corrected the conjugation in the cyclic-reduction
 construction before accepting the publication version.
 
-Status remains \textbf{Open}: the bounds do not match, and the exact
+The September report gives different upper and lower bounds. The exact
 function for every \(m\ge2\) and \(1< p<2\) remains undetermined. The
-positive power-system characterization is a reduction, not an evaluation
-of that function.
+report characterizes the constant by a positive power system.
 
 The
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-continuations-2026-09-13/verification/MI-20/review.md}{independent
@@ -131,8 +239,7 @@ and verified affiliation}.
 1--4} give the known positive dual formulation (Qiu, Proposition 3.1), a
 fixed-dimension binary projection reduction, and an all-summands
 projective dilation preserving the supremum over dimensions. These
-lemmas do not determine \(C_p(m)\) for the requested parameter range;
-the target remains Open.
+lemmas leave the dimension-independent constant undetermined.
 
 A separate
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-matrix-2026-09-12/verification/MI-20-MI-27-review.md}{independent

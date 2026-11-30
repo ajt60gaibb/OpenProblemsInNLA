@@ -7,7 +7,7 @@
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [TR-05](TR-05/README.md) | Infinite mean condition number in every identifiable tensor format | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](TR-05/problem.pdf) · [TeX](TR-05/problem.tex) |
-| [TR-09](TR-09/README.md) | Subquadratic overparameterization for iterative decomposition of smoothed tensors | **🔵 OPEN** | extreme | broadly interesting | [PDF](TR-09/problem.pdf) · [TeX](TR-09/problem.tex) |
+| [TR-09](TR-09/README.md) | Subquadratic overparameterization for iterative decomposition of smoothed tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](TR-09/problem.pdf) · [TeX](TR-09/problem.tex) |
 | [TR-10](TR-10/README.md) | Border Comon's conjecture over the complex numbers | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-10/problem.pdf) · [TeX](TR-10/problem.tex) |
 | [TR-11](TR-11/README.md) | Generic identifiability of tensors at strictly subcritical ranks | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-11/problem.pdf) · [TeX](TR-11/problem.tex) |
 | [TR-12](TR-12/README.md) | Classification of perfect tensor formats with generic unique decomposition | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-12/problem.pdf) · [TeX](TR-12/problem.tex) |
