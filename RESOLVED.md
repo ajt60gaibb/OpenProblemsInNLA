@@ -19,6 +19,36 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## AC-06 — explicit superlinear and randomized quadratic border rank
+
+**Partially resolved, 29 November 2026.** The canonical construction
+gives a single deterministic polynomial-time Boolean family with complex
+border rank $`\Omega_\beta(n^\beta)`$ for every fixed $`\beta<2/\sqrt3`$,
+using Alman–Michałek–Vassilevska Williams's universal asymptotic-rank
+lower bound and Kaski–Michałek's Boolean universality theorem.
+The new counting proof gives randomized polynomial-time integer
+constructions with quadratic complex border rank. Uniform random
+Boolean entries already beat $`\lfloor n^2/24\rfloor`$ with probability
+at least $`1-2^{-n^3/8}`$. A larger alphabet attains the maximum border
+rank for $`n\ge4`$ with probability at least $`1-2^{-n^3}`$.
+Separate informal Codex reviews checked the normalized rank
+parametrization, the closure argument and the probability estimates.
+The deterministic polynomial-time quadratic construction remains open.
+[Proof and prior-source credit](arithmetic-and-complexity/AC-06/README.md#quadratic-border-rank-with-random-bits).
+
+## MD-05 — a stronger universal Spencer discrepancy bound
+
+**Partially resolved, 29 November 2026.** An adjustment of Reis and Song's
+potential yields $`C_*\le\sqrt{39}/2<\sqrt{10}`$ for square sign
+matrices of every order. The proof uses a revised capped scalar
+inequality and an exact parity and binomial certificate for the
+small orders. Separate informal Codex review reproduced the scalar
+and finite-order inequalities with rational arithmetic and checked
+the continuous minimization and rounding proof. The exact value
+of $`C_*`$ remains open.
+[Proof and exact checks](matrix-discrepancy-and-optimization/MD-05/README.md#improved-universal-upper-bound--2026-11-29) ·
+[Reis–Song, Section 3](https://arxiv.org/html/2609.34471v1#S3).
+
 ## MI-10 — Chollet's permanent inequality
 
 **Solved affirmatively, recorded 27 November 2026.** Theorem 1.1 of

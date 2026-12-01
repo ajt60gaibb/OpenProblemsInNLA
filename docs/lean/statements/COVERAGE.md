@@ -23,7 +23,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [AC-03](../../../arithmetic-and-complexity/AC-03/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-04](../../../arithmetic-and-complexity/AC-04/README.md) | Solved | missing-statement | Not audited here. |
 | [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Solved | missing-statement | Not audited here. |
-| [AC-06](../../../arithmetic-and-complexity/AC-06/README.md) | Open | missing-statement | Not audited here. |
+| [AC-06](../../../arithmetic-and-complexity/AC-06/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-07](../../../arithmetic-and-complexity/AC-07/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-08](../../../arithmetic-and-complexity/AC-08/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-09](../../../arithmetic-and-complexity/AC-09/README.md) | Partially resolved | missing-statement | Not audited here. |
@@ -93,7 +93,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MD-02](../../../matrix-discrepancy-and-optimization/MD-02/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [MD-03](../../../matrix-discrepancy-and-optimization/MD-03/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [MD-04](../../../matrix-discrepancy-and-optimization/MD-04/README.md) | Lean verified | shared-statement-source | Not audited here. |
-| [MD-05](../../../matrix-discrepancy-and-optimization/MD-05/README.md) | Open | missing-statement | Not audited here. |
+| [MD-05](../../../matrix-discrepancy-and-optimization/MD-05/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MD-06](../../../matrix-discrepancy-and-optimization/MD-06/README.md) | Solved | shared-statement-source | Graph probability and local-minimum semantics remain parameters of an abstract Semantics structure. |
 | [MF-01](../../../matrix-functions-and-stability/MF-01/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MF-02](../../../matrix-functions-and-stability/MF-02/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -241,5 +241,5 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
 - **Solved (12):** AC-04, AC-05, AC-12, IE-07, KE-02, MI-10, MI-14, NR-02, TR-23, TR-25, TR-28, TR-29.
-- **Partially resolved (71):** AC-02, AC-03, AC-07, AC-08, AC-09, AC-11, AC-13, AV-03, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IE-28, IS-01, IS-05, KE-01, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-01, RA-11, RA-14, RA-15, RA-17, RA-18, RE-01, RE-02, RE-03, SP-01, SP-02, SP-03, SP-07, SP-08, SP-09, SP-10, TR-03, TR-05, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
-- **Open (7):** AC-06, AC-10, FR-01, MD-05, MI-20, RA-16, TR-09.
+- **Partially resolved (73):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-11, AC-13, AV-03, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IE-28, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-01, RA-11, RA-14, RA-15, RA-17, RA-18, RE-01, RE-02, RE-03, SP-01, SP-02, SP-03, SP-07, SP-08, SP-09, SP-10, TR-03, TR-05, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
+- **Open (5):** AC-10, FR-01, MI-20, RA-16, TR-09.
