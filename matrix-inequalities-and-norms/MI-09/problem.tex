@@ -34,7 +34,7 @@ modulus},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-09}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-11}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -71,10 +71,10 @@ For every \(m\ge2\), the exact dimension-two operator-norm constant is
 single constant valid simultaneously for every unitarily invariant norm
 on \(M_2\).
 
-\textbf{Still open:} This does not determine each individual finite
-Schatten constant. The cases \(1<p<\infty\) remain open; the previously
-established trace endpoint and higher-dimensional operator endpoint are
-retained. The ratings apply to this surviving question.
+\textbf{Scope of the September result.} It determined the common
+dimension-two constant valid for all unitarily invariant norms. The
+December result below determines the sharp constant for each individual
+norm.
 
 \textbf{Primary manuscript:}
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-09/solution.pdf}{complete
@@ -89,6 +89,58 @@ draft was AI-assisted; this is independent agent verification, not
 external human peer review or formal certification.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/colbrook-matrix-2026-09-11/README.md}{Submission
 record}.
+
+\subsection{Further partial result ---
+2026-12-01}\label{further-partial-result-2026-12-01}
+
+\textbf{Partial result by Danilo Hernandez (\textit{@unbowedgod})}, with
+AI assistance (Claude Opus 5.5). The catalog independently reviewed the
+written proof and replayed all 26 exact-arithmetic checks. The author
+reports compilation with Lean 4.36.0 and Mathlib and an audit of 177
+declarations using only \textit{propext}, \textit{Classical.choice}, and
+\textit{Quot.sound}. The catalog audit did not replay the Lean build.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/reviews/2026-12-01-hernandez-submissions.md}{Audit
+and reproduction}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Full dimension-two resolution for every finite Schatten
+  exponent:} For every real \(1\le p< \infty\) and every integer
+  \(m\ge2\),
+\end{enumerate}
+
+\[c_p^{\rm sym}(m,2)=\max_{0\le r\le1}\frac{(1+r^p)^{\frac12-\frac1p}\,\bigl((1+r-r^p)^p+r^p\bigr)^{1/p}}{(1+2r-r^p)^{1/2}},\]
+
+attained by two real rank-one matrices and independent of \(m\). In
+particular, for the Frobenius norm (\(p=2\)), \(c_2^{\rm sym}(m,2)^2\)
+is the unique positive root of \(x^3+16x^2-8x-10\)
+(\(c_2^{\rm sym}(m,2)\approx1.0178984906\)). The written proof of
+Theorem 2 gives the sharp constant for every individual unitarily
+invariant norm on \(M_2(\mathbb C)\). At \(p=\infty\) its attaining
+family specializes to Colbrook's pair up to common scaling and order. 2.
+\textbf{Improved higher-dimensional lower bound (\(n\ge3\)):} For every
+\(n\ge3\), \(m\ge2\), and \(1\le p< \infty\),
+
+\[c_p^{\rm sym}(m,n)\ge\Bigl(2^{(p-3)/2}+2^{-(p+1)/2}\Bigr)^{1/p}
+=\Bigl(\frac{3}{2\sqrt2}\Bigr)^{1/p}\Bigl(\frac{2^{p/2}+2^{1-p/2}}{3}\Bigr)^{1/p},\]
+
+An exponent-dependent rescaling of Zhang's rank-one construction
+improves his displayed lower bound by a factor of
+\((3/(2\sqrt2))^{1/p}\) for every finite \(p\). For example,
+\(c_2^{\rm sym}(m,n)\ge\sqrt{3/(2\sqrt2)}\approx1.02988\).
+
+\textbf{Still open:} Determining the exact constant
+\(c_p^{\rm sym}(m,n)\) for \(n\ge3\) and \(1< p< \infty\) remains open.
+
+\textbf{Artifacts.}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mi09-2026-12-01/SOLUTION.md}{Written
+proof and scope} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mi09-2026-12-01/Proof.lean}{Submitted
+Lean source} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mi09-2026-12-01/verify_mi09.py}{Exact-arithmetic
+check script}.
 
 \subsection{Problem statement}\label{problem-statement}
 
