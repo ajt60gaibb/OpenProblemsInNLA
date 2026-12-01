@@ -136,6 +136,15 @@ The mirror branch $`a<-s`$ and Proposition 3 are included in the written proof.
 
 The author reports that the Lean source compiled and that the axiom audit of 66 declarations found only `propext`, `Classical.choice`, and `Quot.sound`. The catalog's independent informal audit reviewed the written proof and reran `verify_ie28.py` from the submitted commit, with 375 of 375 finite exact checks passing. [Audit and pinned Lean reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
 
+**Pinned Lean project (added by the author after the review).** From this directory, with Elan:
+
+```bash
+lake exe cache get
+lake build Proof CheckAxioms
+```
+
+`lean-toolchain` and `lake-manifest.json` pin Lean 4.36.0 and Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. `CheckAxioms.lean` audits all 66 declarations compiled from `Proof.lean` and fails the build on any axiom other than `propext`, `Classical.choice`, and `Quot.sound`. The author's run on macOS (arm64) passed; this is author-reported and is not an independent replay.
+
 ## What remains open
 
 Arbitrary prescribed nodes for $`s\ge4`$. Each family here has one shape parameter, against $`s-1`$ for general node sets.
