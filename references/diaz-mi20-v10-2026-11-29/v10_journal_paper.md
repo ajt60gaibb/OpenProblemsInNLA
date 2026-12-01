@@ -53,7 +53,7 @@ Our first two main theorems completely resolve Open Problem `MI-20` at both rati
 >    C_{p, m}^{\mathbb{R}}(n) \;\le\; C_{p, m}^{\mathbb{C}}(n) \;<\; C_p^{\mathbb{R}}(m) \;=\; C_p^{\mathbb{C}}(m) \;=\; C_{\mathrm{cont}}^{(p)}(m) \;=\; \left(\frac{\Lambda_{\mathrm{cont}}^{(p)}(m)}{2^{2\kappa - 1}}\right)^{1/(2\kappa)}, \tag{1.5}
 >    $$
 >    *where $\Lambda_{\mathrm{cont}}^{(p)}(m) > 2^{2\kappa - 1}$ is the unique root of the continuum balayage equation at $m$. In particular, no finite-dimensional maximizer exists, while the finite-rank RG constants $C_{\mathrm{RG}, r}^{(p)}(m)$ converge strictly monotonically to $C_p^{\mathbb{C}}(m)$ as $r \to \infty$.*
-> 2. **Explicit Compact Attainment in $(\mathcal{S}_p(\ell^2))^m$:** *There exists an explicit $m$-tuple $(A_1, \dots, A_m) \in (\mathcal{S}_p(\ell^2))^m$ of compact self-adjoint operators on $\ell^2(\mathbb{N}_0)$ attaining the exact supremum:*
+> 2. **Explicit Compact Attainment in $(\mathcal{S}_p(\ell^2))^m$:** *There exists an explicit $m$-tuple $(A_1, \dots, A_m) \in (\mathcal{S}_p(\ell^2))^m$ of non-self-adjoint compact operators on $\ell^2(\mathbb{N}_0)$ (given by $A_k = T^\kappa P_{\mathrm{F}, k} T^{\kappa - 1}$ with positive self-adjoint sum $\sum_{k=1}^m A_k = T^{2\kappa - 1}$ and moduli $|A_k|$, since every self-adjoint tuple has Lee ratio at most $1$) attaining the exact supremum:*
 >    $$
 >    \frac{\bigl\lVert \sum_{k=1}^m A_k \bigr\rVert_p}{\bigl\lVert \sum_{k=1}^m |A_k| \bigr\rVert_p} \;=\; C_p^{\mathbb{R}}(m) \;=\; C_p^{\mathbb{C}}(m). \tag{1.6}
 >    $$
@@ -165,7 +165,7 @@ the boundary value problem lifts to a scalar Riemann–Hilbert problem on $\math
 To prove the matching lower bound $C_{3/2}^{\mathbb{R}}(m) \ge C_{\mathrm{cont}}^{(3/2)}(m)$, we prove that for every $r \ge 2$ and every $\Lambda > 4$, an irreducible symmetric rank-$r$ RG block $(D_r, Q_r)$ exists and its charge $c_r(\Lambda)$ converges to $c_{\mathrm{cont}}^{(3/2)}(\Lambda)$ as $r \to \infty$.
 
 > **Theorem 3.1 (Complete Resolution of `MI-20` at $p = 3/2$).**
-> *For every $m \ge 2$, $C_{3/2}^{\mathbb{R}}(m) = C_{3/2}^{\mathbb{C}}(m) = C_{\mathrm{cont}}^{(3/2)}(m)$, attained explicitly by a compact self-adjoint $m$-tuple in $(\mathcal{S}_{3/2}(\ell^2))^m$.*
+> *For every $m \ge 2$, $C_{3/2}^{\mathbb{R}}(m) = C_{3/2}^{\mathbb{C}}(m) = C_{\mathrm{cont}}^{(3/2)}(m)$, attained explicitly by a non-self-adjoint compact $m$-tuple $(A_1, \dots, A_m) \in (\mathcal{S}_{3/2}(\ell^2))^m$ (of the form $A_k = T^{3/2} P_{\mathrm{F}, k} T^{1/2}$ with positive self-adjoint sum $T^2$ and moduli $|A_k|$).*
 
 *Proof structure (six zero-gap links).*
 1. **Palais Slice and Zero Fake Roots:** The polynomial system (3.1) is the gradient of a degree-$9$ potential $\Phi_\Lambda(D_\perp, Q)$ whose free-algebra syzygy $[E_H, M] - \Lambda[W, D] \equiv 0$ eliminates spurious stationary points. Restricting to the global transverse $Q$-Lanczos tridiagonal slice $\Sigma_r$ (whose transversality determinant is $(-1)^{\binom{r - 1}{2}} \prod_{i=0}^{r-3} b_i^{r-2-i} \ne 0$) yields a square map whose zeros are in bijection with irreducible rank-$r$ RG blocks.

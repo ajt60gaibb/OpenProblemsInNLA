@@ -2063,6 +2063,318 @@ theorem mi20_global_hadamard_bound {n m : ℕ} (hm : 1 ≤ m) {p : ℝ}
     simp only [θ]; ring
   rwa [hconst] at hmain
 
+/-! ### Section 6: Self-Adjoint Lee Ratio `≤ 1` and Non-Self-Adjoint Tree-Summand Identities -/
+
+section SelfAdjointBarrierAndTreeSummands
+
+variable {n : ℕ}
+
+/-- For a Hermitian matrix `X`, `|X|` equals the spectral functional calculus of `x ↦ |x|`. -/
+lemma matrixAbs_of_isHermitian {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.IsHermitian) :
+    matrixAbs X = spectralFun hX (fun x => ((|x| : ℝ) : ℂ)) := by
+  apply posSemidef_eq_of_sq_eq (matrixAbs_posSemidef X)
+    (spectralFun_posSemidef hX (fun x => |x|) (fun _ => abs_nonneg _))
+  rw [matrixAbs_mul_self, hX.eq, spectralFun_mul]
+  have hsq : spectralFun hX (fun x => ((|x| : ℝ) : ℂ) * ((|x| : ℝ) : ℂ)) =
+      spectralFun hX (fun x => (x : ℂ) * (x : ℂ)) := by
+    congr 1
+    ext x
+    norm_cast
+    exact abs_mul_abs_self x
+  rw [hsq, ← spectralFun_mul, spectralFun_id]
+
+/-- For a Hermitian matrix `X`, `|X| - X` is positive semidefinite. -/
+lemma matrixAbs_sub_self_posSemidef {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.IsHermitian) :
+    (matrixAbs X - X).PosSemidef := by
+  have hEq : matrixAbs X - X = spectralFun hX (fun x => ((|x| - x : ℝ) : ℂ)) := by
+    rw [matrixAbs_of_isHermitian hX]
+    conv_lhs => rhs; rw [← spectralFun_id hX]
+    unfold spectralFun
+    rw [← Matrix.sub_mul, ← Matrix.mul_sub]
+    congr 2
+    ext i j
+    by_cases hij : i = j
+    · subst hij; simp
+    · simp [hij]
+  rw [hEq]
+  exact spectralFun_posSemidef hX (fun x => |x| - x) (fun i => sub_nonneg.mpr (le_abs_self _))
+
+/-- For a Hermitian matrix `X`, `|X| + X` is positive semidefinite. -/
+lemma matrixAbs_add_self_posSemidef {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.IsHermitian) :
+    (matrixAbs X + X).PosSemidef := by
+  have hEq : matrixAbs X + X = spectralFun hX (fun x => ((|x| + x : ℝ) : ℂ)) := by
+    rw [matrixAbs_of_isHermitian hX]
+    conv_lhs => rhs; rw [← spectralFun_id hX]
+    unfold spectralFun
+    rw [← Matrix.add_mul, ← Matrix.mul_add]
+    congr 2
+    ext i j
+    by_cases hij : i = j
+    · subst hij; simp
+    · simp [hij]
+  rw [hEq]
+  exact spectralFun_posSemidef hX (fun x => |x| + x) (fun i => by linarith [neg_le_abs (hX.eigenvalues i)])
+
+/-- For any matrix `A`, `‖|A|‖_p = ‖A‖_p`. -/
+lemma schattenNorm_matrixAbs (p : ℝ) (A : Matrix (Fin n) (Fin n) ℂ) :
+    schattenNorm p (matrixAbs A) = schattenNorm p A := by
+  obtain ⟨U, hUA⟩ := exists_unitary_mul_matrixAbs A
+  conv_rhs => rw [hUA]
+  exact (schattenNorm_unitary_mul p U (matrixAbs A)).symm
+
+/-- **Self-Adjoint Barrier Theorem:** Every tuple of Hermitian (self-adjoint) matrices
+`A_1, ..., A_m ∈ M_n(ℂ)` has Schatten `p`-norm Lee ratio at most `1` for every `p ≥ 1`:
+`‖∑ k, A k‖_p ≤ ‖∑ k, |A k|‖_p`. In particular, any attaining tuple with ratio strictly above `1`
+must consist of non-self-adjoint operators. -/
+theorem schattenNorm_sum_le_of_isHermitian {m : ℕ} {p : ℝ} (hp : 1 ≤ p)
+    (A : Fin m → Matrix (Fin n) (Fin n) ℂ)
+    (hA : ∀ k : Fin m, (A k).IsHermitian) :
+    schattenNorm p (∑ k : Fin m, A k) ≤
+      schattenNorm p (∑ k : Fin m, matrixAbs (A k)) := by
+  set S : Matrix (Fin n) (Fin n) ℂ := ∑ k : Fin m, A k
+  set H : Matrix (Fin n) (Fin n) ℂ := ∑ k : Fin m, matrixAbs (A k)
+  have hS : S.IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_sum]
+    exact Finset.sum_congr rfl fun k _ => (hA k).eq
+  have hH_psd : H.PosSemidef := by
+    have hsum : ∀ s : Finset (Fin m), (∑ k ∈ s, matrixAbs (A k)).PosSemidef := by
+      intro s
+      induction s using Finset.cons_induction with
+      | empty => simp [Matrix.PosSemidef.zero]
+      | cons a s ha ih =>
+        rw [Finset.sum_cons]
+        exact (matrixAbs_posSemidef (A a)).add ih
+    exact hsum Finset.univ
+  have hSub_psd : (H - S).PosSemidef := by
+    have hEq : H - S = ∑ k : Fin m, (matrixAbs (A k) - A k) := by
+      simp [H, S, Finset.sum_sub_distrib]
+    rw [hEq]
+    have hsum : ∀ s : Finset (Fin m), (∑ k ∈ s, (matrixAbs (A k) - A k)).PosSemidef := by
+      intro s
+      induction s using Finset.cons_induction with
+      | empty => simp [Matrix.PosSemidef.zero]
+      | cons a s ha ih =>
+        rw [Finset.sum_cons]
+        exact (matrixAbs_sub_self_posSemidef (hA a)).add ih
+    exact hsum Finset.univ
+  have hAdd_psd : (H + S).PosSemidef := by
+    have hEq : H + S = ∑ k : Fin m, (matrixAbs (A k) + A k) := by
+      simp [H, S, Finset.sum_add_distrib]
+    rw [hEq]
+    have hsum : ∀ s : Finset (Fin m), (∑ k ∈ s, (matrixAbs (A k) + A k)).PosSemidef := by
+      intro s
+      induction s using Finset.cons_induction with
+      | empty => simp [Matrix.PosSemidef.zero]
+      | cons a s ha ih =>
+        rw [Finset.sum_cons]
+        exact (matrixAbs_add_self_posSemidef (hA a)).add ih
+    exact hsum Finset.univ
+  -- Unitary change-of-basis matrix `W = U_S^* * U_H`
+  set US : Matrix.unitaryGroup (Fin n) ℂ := hS.eigenvectorUnitary
+  set UH : Matrix.unitaryGroup (Fin n) ℂ := hH_psd.isHermitian.eigenvectorUnitary
+  set W : Matrix.unitaryGroup (Fin n) ℂ := star US * UH
+  have hS_diag : star (US : Matrix (Fin n) (Fin n) ℂ) * S * (US : Matrix (Fin n) (Fin n) ℂ) =
+      Matrix.diagonal (fun j => (hS.eigenvalues j : ℂ)) := by
+    conv_lhs => arg 1; arg 2; rw [← spectralFun_id hS]
+    unfold spectralFun
+    simp only [US, ← Matrix.mul_assoc, Unitary.coe_star_mul_self, Matrix.one_mul]
+    rw [Matrix.mul_assoc, Unitary.coe_star_mul_self, Matrix.mul_one]
+  have hH_conj : star (US : Matrix (Fin n) (Fin n) ℂ) * H * (US : Matrix (Fin n) (Fin n) ℂ) =
+      (W : Matrix (Fin n) (Fin n) ℂ) *
+        Matrix.diagonal (fun i => (hH_psd.isHermitian.eigenvalues i : ℂ)) *
+        star (W : Matrix (Fin n) (Fin n) ℂ) := by
+    conv_lhs => arg 1; arg 2; rw [← spectralFun_id hH_psd.isHermitian]
+    unfold spectralFun
+    have hW_coe : (W : Matrix (Fin n) (Fin n) ℂ) =
+        star (US : Matrix (Fin n) (Fin n) ℂ) * (UH : Matrix (Fin n) (Fin n) ℂ) := rfl
+    have hW_star : star (W : Matrix (Fin n) (Fin n) ℂ) =
+        star (UH : Matrix (Fin n) (Fin n) ℂ) * (US : Matrix (Fin n) (Fin n) ℂ) := by
+      rw [hW_coe, star_mul, star_star]
+    rw [hW_star, hW_coe]
+    simp only [UH, Matrix.mul_assoc]
+  -- Diagonal entry formula: `(U_S^* H U_S)_{j, j} = ∑ i, ‖W_{j, i}‖^2 * λ_i(H)`
+  have hH_diag_re : ∀ j : Fin n,
+      ((star (US : Matrix (Fin n) (Fin n) ℂ) * H * (US : Matrix (Fin n) (Fin n) ℂ)) j j).re =
+        ∑ i : Fin n, ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 *
+          hH_psd.isHermitian.eigenvalues i := by
+    intro j
+    rw [hH_conj, Matrix.mul_apply]
+    simp only [Matrix.mul_diagonal, Matrix.star_eq_conjTranspose,
+      Matrix.conjTranspose_apply, Complex.re_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hmul : (W : Matrix (Fin n) (Fin n) ℂ) j i *
+        (hH_psd.isHermitian.eigenvalues i : ℂ) *
+        (starRingEnd ℂ) ((W : Matrix (Fin n) (Fin n) ℂ) j i) =
+        ((‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 *
+          hH_psd.isHermitian.eigenvalues i : ℝ) : ℂ) := by
+      have h1 : (W : Matrix (Fin n) (Fin n) ℂ) j i *
+          (starRingEnd ℂ) ((W : Matrix (Fin n) (Fin n) ℂ) j i) =
+          ((‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 : ℝ) : ℂ) := by
+        rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      calc (W : Matrix (Fin n) (Fin n) ℂ) j i *
+            (hH_psd.isHermitian.eigenvalues i : ℂ) *
+            (starRingEnd ℂ) ((W : Matrix (Fin n) (Fin n) ℂ) j i)
+          = ((W : Matrix (Fin n) (Fin n) ℂ) j i *
+              (starRingEnd ℂ) ((W : Matrix (Fin n) (Fin n) ℂ) j i)) *
+              (hH_psd.isHermitian.eigenvalues i : ℂ) := by ring
+        _ = ((‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 : ℝ) : ℂ) *
+              (hH_psd.isHermitian.eigenvalues i : ℂ) := by rw [h1]
+        _ = _ := by push_cast; ring
+    rw [Complex.star_def, hmul, Complex.ofReal_re]
+  -- Pointwise eigenvalue domination: `|μ_j(S)| ≤ ∑ i, ‖W_{j, i}‖^2 * λ_i(H)`
+  have hdom : ∀ j : Fin n,
+      |hS.eigenvalues j| ≤
+        ∑ i : Fin n, ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 *
+          hH_psd.isHermitian.eigenvalues i := by
+    intro j
+    have hSub_conj : (star (US : Matrix (Fin n) (Fin n) ℂ) * (H - S) *
+        (US : Matrix (Fin n) (Fin n) ℂ)).PosSemidef := by
+      simpa [Matrix.star_eq_conjTranspose] using
+        hSub_psd.conjTranspose_mul_mul_same (US : Matrix (Fin n) (Fin n) ℂ)
+    have hAdd_conj : (star (US : Matrix (Fin n) (Fin n) ℂ) * (H + S) *
+        (US : Matrix (Fin n) (Fin n) ℂ)).PosSemidef := by
+      simpa [Matrix.star_eq_conjTranspose] using
+        hAdd_psd.conjTranspose_mul_mul_same (US : Matrix (Fin n) (Fin n) ℂ)
+    have hSub_jj : 0 ≤ ((star (US : Matrix (Fin n) (Fin n) ℂ) * (H - S) *
+        (US : Matrix (Fin n) (Fin n) ℂ)) j j).re := by
+      have h0 := hSub_conj.diag_nonneg (i := j)
+      exact (RCLike.nonneg_iff.mp h0).1
+    have hAdd_jj : 0 ≤ ((star (US : Matrix (Fin n) (Fin n) ℂ) * (H + S) *
+        (US : Matrix (Fin n) (Fin n) ℂ)) j j).re := by
+      have h0 := hAdd_conj.diag_nonneg (i := j)
+      exact (RCLike.nonneg_iff.mp h0).1
+    have hSub_split : star (US : Matrix (Fin n) (Fin n) ℂ) * (H - S) *
+        (US : Matrix (Fin n) (Fin n) ℂ) =
+        star (US : Matrix (Fin n) (Fin n) ℂ) * H * (US : Matrix (Fin n) (Fin n) ℂ) -
+        star (US : Matrix (Fin n) (Fin n) ℂ) * S * (US : Matrix (Fin n) (Fin n) ℂ) := by
+      rw [Matrix.mul_sub, Matrix.sub_mul]
+    have hAdd_split : star (US : Matrix (Fin n) (Fin n) ℂ) * (H + S) *
+        (US : Matrix (Fin n) (Fin n) ℂ) =
+        star (US : Matrix (Fin n) (Fin n) ℂ) * H * (US : Matrix (Fin n) (Fin n) ℂ) +
+        star (US : Matrix (Fin n) (Fin n) ℂ) * S * (US : Matrix (Fin n) (Fin n) ℂ) := by
+      rw [Matrix.mul_add, Matrix.add_mul]
+    rw [hSub_split, Matrix.sub_apply, Complex.sub_re, hH_diag_re j, hS_diag,
+      Matrix.diagonal_apply_eq, Complex.ofReal_re] at hSub_jj
+    rw [hAdd_split, Matrix.add_apply, Complex.add_re, hH_diag_re j, hS_diag,
+      Matrix.diagonal_apply_eq, Complex.ofReal_re] at hAdd_jj
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  -- Apply Jensen's inequality for `t ↦ t^p` (`p ≥ 1`) and sum over `j`
+  have hp_pos : 0 < p := by linarith
+  have hsum_le : ∑ j : Fin n, |hS.eigenvalues j| ^ p ≤
+      ∑ i : Fin n, (hH_psd.isHermitian.eigenvalues i) ^ p := by
+    calc ∑ j : Fin n, |hS.eigenvalues j| ^ p
+        ≤ ∑ j : Fin n, (∑ i : Fin n, ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 *
+            hH_psd.isHermitian.eigenvalues i) ^ p := by
+          refine Finset.sum_le_sum fun j _ => ?_
+          exact Real.rpow_le_rpow (abs_nonneg _) (hdom j) (le_of_lt hp_pos)
+      _ ≤ ∑ j : Fin n, ∑ i : Fin n, ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2 *
+            (hH_psd.isHermitian.eigenvalues i) ^ p := by
+          refine Finset.sum_le_sum fun j _ => ?_
+          have hjensen := (convexOn_rpow hp).map_sum_le
+            (t := Finset.univ)
+            (w := fun i : Fin n => ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2)
+            (p := fun i : Fin n => hH_psd.isHermitian.eigenvalues i)
+            (fun i _ => sq_nonneg _)
+            (unitary_sum_norm_sq_row W j)
+            (fun i _ => hH_psd.eigenvalues_nonneg i)
+          simpa [smul_eq_mul] using hjensen
+      _ = ∑ i : Fin n, (∑ j : Fin n, ‖(W : Matrix (Fin n) (Fin n) ℂ) j i‖ ^ 2) *
+            (hH_psd.isHermitian.eigenvalues i) ^ p := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.sum_mul]
+      _ = ∑ i : Fin n, (hH_psd.isHermitian.eigenvalues i) ^ p := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [unitary_sum_norm_sq_col W i, one_mul]
+  -- Conclude `‖S‖_p ≤ ‖H‖_p`
+  rw [← schattenNorm_matrixAbs p S, matrixAbs_of_isHermitian hS,
+    schattenNorm_spectralFun_of_nonneg hS (fun x => |x|) (fun _ => abs_nonneg _) p,
+    schattenNorm_posSemidef hH_psd p]
+  exact Real.rpow_le_rpow
+    (Finset.sum_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) p)
+    hsum_le (div_nonneg zero_le_one (le_of_lt hp_pos))
+
+/-- **Non-Self-Adjoint Tree-Summand Identities:** In the `m`-ary tree attainment construction
+`A_k := T₁ * P_k * T₀` (with `T₁ = T^κ`, `T₀ = T^{κ-1}`), the individual summands `A_k` are
+non-self-adjoint whenever `[T₁, P_k] ≠ 0`, while their sum `∑ k, A_k = T₁ * T₀` and their moduli
+`|A_k| = T₀ * P_k * D * P_k * T₀` (summing to `T₀ * D * T₀`) are positive self-adjoint. -/
+theorem tree_summand_identities {m : ℕ}
+    {T₁ T₀ D : Matrix (Fin n) (Fin n) ℂ}
+    (hT₁ : T₁.PosSemidef) (hT₀ : T₀.PosSemidef) (hD : D.PosSemidef)
+    (P : Fin m → Matrix (Fin n) (Fin n) ℂ)
+    (hP_herm : ∀ k, (P k).IsHermitian)
+    (hP_idem : ∀ k, P k * P k = P k)
+    (hP_sum : ∑ k : Fin m, P k = 1)
+    (hPD_comm : ∀ k, P k * D = D * P k)
+    (h_bal : ∀ k, P k * (T₁ * T₁) * P k = P k * (D * (T₀ * T₀) * D) * P k) :
+    (∑ k : Fin m, T₁ * P k * T₀ = T₁ * T₀) ∧
+    (∀ k : Fin m, (T₀ * P k * D * P k * T₀).PosSemidef) ∧
+    (∀ k : Fin m, matrixAbs (T₁ * P k * T₀) = T₀ * P k * D * P k * T₀) ∧
+    (∑ k : Fin m, matrixAbs (T₁ * P k * T₀) = T₀ * D * T₀) := by
+  have hsumA : ∑ k : Fin m, T₁ * P k * T₀ = T₁ * T₀ := by
+    calc ∑ k : Fin m, T₁ * P k * T₀
+        = (∑ k : Fin m, T₁ * P k) * T₀ := by rw [Finset.sum_mul]
+      _ = (T₁ * ∑ k : Fin m, P k) * T₀ := by rw [Finset.mul_sum]
+      _ = T₁ * T₀ := by rw [hP_sum, Matrix.mul_one]
+  have hY_psd : ∀ k : Fin m, (T₀ * P k * D * P k * T₀).PosSemidef := by
+    intro k
+    have hEq : T₀ * P k * D * P k * T₀ = (P k * T₀)ᴴ * D * (P k * T₀) := by
+      rw [Matrix.conjTranspose_mul, hT₀.isHermitian.eq, (hP_herm k).eq]
+      simp only [Matrix.mul_assoc]
+    rw [hEq]
+    exact hD.conjTranspose_mul_mul_same (P k * T₀)
+  have hAbs : ∀ k : Fin m, matrixAbs (T₁ * P k * T₀) = T₀ * P k * D * P k * T₀ := by
+    intro k
+    apply posSemidef_eq_of_sq_eq (matrixAbs_posSemidef _) (hY_psd k)
+    rw [matrixAbs_mul_self]
+    have hLHS : (T₁ * P k * T₀)ᴴ * (T₁ * P k * T₀) =
+        T₀ * (P k * (T₁ * T₁) * P k) * T₀ := by
+      rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+        hT₀.isHermitian.eq, (hP_herm k).eq, hT₁.isHermitian.eq]
+      simp only [Matrix.mul_assoc]
+    have hRHS : (T₀ * P k * D * P k * T₀) * (T₀ * P k * D * P k * T₀) =
+        T₀ * (P k * (D * (T₀ * T₀) * D) * P k) * T₀ := by
+      calc (T₀ * P k * D * P k * T₀) * (T₀ * P k * D * P k * T₀)
+          = T₀ * (P k * D) * (P k * T₀) * (T₀ * (P k * D) * P k) * T₀ := by
+            simp only [Matrix.mul_assoc]
+        _ = T₀ * (D * P k) * P k * (T₀ * T₀) * (D * P k) * P k * T₀ := by
+            rw [hPD_comm k]
+            simp only [Matrix.mul_assoc]
+        _ = T₀ * D * (P k * P k) * (T₀ * T₀) * D * (P k * P k) * T₀ := by
+            simp only [Matrix.mul_assoc]
+        _ = T₀ * D * P k * (T₀ * T₀) * D * P k * T₀ := by
+            rw [hP_idem k]
+        _ = T₀ * (P k * D) * (T₀ * T₀) * D * P k * T₀ := by
+            simp only [Matrix.mul_assoc]
+            rw [← Matrix.mul_assoc D (P k), ← hPD_comm k]
+            simp only [Matrix.mul_assoc]
+        _ = T₀ * (P k * (D * (T₀ * T₀) * D) * P k) * T₀ := by
+            simp only [Matrix.mul_assoc]
+    rw [hLHS, h_bal k, hRHS]
+  have hsumAbs : ∑ k : Fin m, matrixAbs (T₁ * P k * T₀) = T₀ * D * T₀ := by
+    simp_rw [hAbs]
+    have hterm : ∀ k : Fin m, T₀ * P k * D * P k * T₀ = T₀ * P k * D * T₀ := by
+      intro k
+      calc T₀ * P k * D * P k * T₀
+          = T₀ * (P k * D) * P k * T₀ := by simp only [Matrix.mul_assoc]
+        _ = T₀ * (D * P k) * P k * T₀ := by rw [hPD_comm k]
+        _ = T₀ * D * (P k * P k) * T₀ := by simp only [Matrix.mul_assoc]
+        _ = T₀ * D * P k * T₀ := by rw [hP_idem k]
+        _ = T₀ * (P k * D) * T₀ := by
+            simp only [Matrix.mul_assoc]
+            rw [← Matrix.mul_assoc D (P k), ← hPD_comm k]
+            simp only [Matrix.mul_assoc]
+        _ = T₀ * P k * D * T₀ := by simp only [Matrix.mul_assoc]
+    simp_rw [hterm]
+    calc ∑ k : Fin m, T₀ * P k * D * T₀
+        = (∑ k : Fin m, T₀ * P k) * (D * T₀) := by
+          simp only [Matrix.mul_assoc, Finset.sum_mul]
+      _ = (T₀ * ∑ k : Fin m, P k) * (D * T₀) := by rw [Finset.mul_sum]
+      _ = T₀ * D * T₀ := by rw [hP_sum, Matrix.mul_one, Matrix.mul_assoc]
+  exact ⟨hsumA, hY_psd, hAbs, hsumAbs⟩
+
+end SelfAdjointBarrierAndTreeSummands
+
 end NLA.Proofs.MI20.HadamardGlobalBound
 
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.exists_unitary_mul_matrixAbs
@@ -2071,3 +2383,5 @@ end NLA.Proofs.MI20.HadamardGlobalBound
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.schattenNorm_two_sum_le
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.schattenNorm_hadamard_three_lines
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.mi20_global_hadamard_bound
+#print axioms NLA.Proofs.MI20.HadamardGlobalBound.schattenNorm_sum_le_of_isHermitian
+#print axioms NLA.Proofs.MI20.HadamardGlobalBound.tree_summand_identities
