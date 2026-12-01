@@ -8,7 +8,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Status:** Partially resolved  
-**Last checked:** 2026-09-13
+**Last checked:** 2026-12-01
 
 **Rating rationale:** The problem is a uniform existence assertion for a positive diagonal solution of nonlinear spectral equations. It underlies parallel iteration for implicit Runge–Kutta and spectral deferred-correction methods.
 
@@ -84,3 +84,17 @@ The eleven-stage obstruction in Theorem 6.2 excludes a stronger nonnegative-coef
 These restricted results passed an [independent informal AI-agent review](../../references/holden-ie-extensions-2026-09-13/verification/review-ie28.md). **Partially resolved:** existence for arbitrary prescribed positive distinct nodes at every stage count $`s\ge4`$ remains open outside the established families.
 
 [Submission record and verified affiliation](../../references/holden-ie-extensions-2026-09-13/README.md). Substantial AI assistance is disclosed. The review is informal automated review, not external human peer review or formal verification. No Lean verification was performed.
+
+## Further partial result — 2026-12-01
+
+**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5) and **Lean 4.36.0 + Mathlib machine-checked verification** (`Proof.lean`, 66 declarations, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, zero `sorry`).
+
+Using a polynomial chain criterion (Lemma 1) and root-interlacing lemma (Lemma 2), we construct **two explicit one-parameter families of distinct positive collocation nodes at every stage count $`s\ge1`$** admitting closed-form positive diagonal preconditioners $`D`$ with $`(I_s-D^{-1}A)^s=0`$:
+
+1. **Family I (affine diagonal):** For every $`s\ge1`$ and $`a>0`$, the polynomial $`\sum_{k=0}^s (-1)^k \binom{s}{k}(k+a)^s y^k`$ has $`s`$ distinct roots $`y_i\in(0,1)`$, and the nodes $`c_i=1-y_i\in(0,1)`$ satisfy $`(I_s-D^{-1}A)^s=0`$ with $`D=\mathop{\mathrm{diag}}\nolimits((1-c_i)/a)`$ (recovering scaled Laguerre nodes as $`a\to\infty`$; an analogous $`a< -s`$ branch is proved on paper).
+2. **Family II (quadratic diagonal):** For every $`s\ge1`$ and $`0< \gamma< 1`$, the Eulerian-type recursion $`G_0=1`$, $`G_{j+1}=(1-\gamma-t)G_j+t(1-t)G_j'`$ yields $`G_s`$ with $`s`$ distinct roots $`c_i\in(0,1)`$ satisfying $`(I_s-D^{-1}A)^s=0`$ with $`D=\mathop{\mathrm{diag}}\nolimits(c_i(1-c_i)/\gamma)`$.
+3. **Separated nodes (paper only, Proposition 3):** Widely separated node families at every stage count $`s\ge2`$.
+
+**Still open:** Existence for arbitrary prescribed positive distinct nodes with $`s\ge4`$ remains open.
+
+**Artifacts:** [Complete proof & scope](../../references/hernandez-ie28-2026-12-01/SOLUTION.md) · [Lean 4.36.0 proof (66 decls)](../../references/hernandez-ie28-2026-12-01/Proof.lean) · [Exact-arithmetic check script (375/375 pass)](../../references/hernandez-ie28-2026-12-01/verify_ie28.py).
