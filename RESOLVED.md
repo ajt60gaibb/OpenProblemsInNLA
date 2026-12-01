@@ -19,6 +19,158 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## Three partial resolutions by Danilo Hernandez — 1 December 2026
+
+- **MI-09** gives the sharp constant for every unitarily invariant norm
+  in dimension two and improves the published Schatten lower bound in
+  dimensions at least three. The latter dimensions remain open at
+  intermediate exponents. [Proof](references/hernandez-mi09-2026-12-01/SOLUTION.md).
+- **IE-28** gives affine and quadratic families of positive nilpotent
+  diagonals at every stage count, as well as a separate result for a
+  family of widely separated nodes. Arbitrary prescribed nodes remain
+  open at general stage counts. [Proof](references/hernandez-ie28-2026-12-01/SOLUTION.md).
+- **MF-25** proves Conjecture 2, $`\lim_{m\to\infty}d(m)/m^2=1`$,
+  in the real same-degree model. Conjecture 1 for the exact finite-budget
+  formula remains open. [Proof](references/hernandez-mf25-2026-12-01/SOLUTION.md).
+
+Separate informal Codex reviews checked the written proofs and replayed
+the exact-arithmetic scripts. Hernandez disclosed AI assistance and
+supplied Lean source with author-reported verification.
+[Audit and reproduction](reviews/2026-12-01-hernandez-submissions.md).
+
+## AC-10 — deterministic Cauchy rigidity and randomized maximal rigidity
+
+**Partially resolved, 29 November 2026.** The rational Cauchy family
+gives a deterministic polynomial-time lower bound of order
+$`n\log\log n\,\log\log\log n`$ at the original rank scale. A finite-grid
+count yields a randomized polynomial-time integer family attaining
+maximum rigidity at every rank simultaneously with exponentially
+small failure probability. A deterministic polynomial-time family
+with a fixed power improvement over linear rigidity at the original
+rank scale remains open.
+[Construction, proof, and prior-source credit](arithmetic-and-complexity/AC-10/README.md#partial-resolution--explicit-lower-bound-and-randomized-maximal-rigidity).
+
+## FR-01 — uniform deterministic restricted isometries
+
+**Partially resolved, 29 November 2026.** A refinement of Kümmerle and
+Mixon's spectral bound yields a uniform deterministic rational
+construction with a fixed distortion and $`o(N)`$ rows whenever
+$`s=o(N^{2/3}/\log(2N))`$. A deterministic rational coherence construction
+meets the original row bound throughout each fixed polylogarithmic
+sparsity range. The general nearly linear and optimal row-count targets
+remain open.
+[Construction and proof](frames-and-matrix-designs/FR-01/README.md#partial-resolution--a-uniform-construction-with-fewer-rows).
+
+## MI-20 — exact Lee bounds for prescribed sums of moduli
+
+**Partially resolved, 29 November 2026.** The fixed-modulus spectral
+bound is attained whenever the number of summands is at least the
+rank of their summed modulus. For two summands, attainability is
+equivalent to symmetry of the nonzero spectrum of the associated
+traceless matrix. The result uses the Evidence Press rectangular
+Hölder equality condition and has a separate informal Codex audit.
+The unrestricted dimension-independent constant remains open.
+[Proof and prior-source credit](matrix-inequalities-and-norms/MI-20/README.md#partial-resolution--a-prescribed-sum-of-moduli).
+
+## RA-16 — sharp coordinate subcubes of the zero-permanent event
+
+**Partially resolved, 29 November 2026.** A conditional parity bound
+shows that a coordinate subcube of zero permanents must fix at least
+$`n2^k`$ entries for $`k=\lfloor\log_2(n+1)\rfloor`$. The bound
+is attained for $`n=2^k+t`$ with $`0\le t<k`$, and every zero is
+isolated under single-entry flips at powers of two. The asymptotic
+upper bound on the full zero event remains open.
+[Proof and sharp constructions](randomized-and-low-rank-approximation/RA-16/zero-subcubes.md).
+
+## TR-09 — random-start ALS in the nearly orthogonal smoothed model
+
+**Partially resolved, 29 November 2026.** An input-independent random
+initializer and a specified block ALS procedure with exactly $`r`$
+slots give arbitrary relative Frobenius accuracy in polynomial exact
+arithmetic time for nearly orthonormal base frames in dimension
+$`n\ge r^{72}`$. The three mode scales are arbitrary, and the theorem
+includes the all-Gaussian zero-base model. The proof bounds the
+smoothing event, conditional restart success, deflation errors and
+convergence of full-mode refinement. Separate informal Codex review
+checked the algorithm and its estimates. Arbitrary base-factor
+geometry remains open.
+[Algorithm, proof, and prior work](tensor-computations/TR-09/random-start-orthogonal.md).
+
+## AC-06 — explicit superlinear and randomized quadratic border rank
+
+**Partially resolved, 29 November 2026.** The canonical construction
+gives a single deterministic polynomial-time Boolean family with complex
+border rank $`\Omega_\beta(n^\beta)`$ for every fixed $`\beta<2/\sqrt3`$,
+using Alman–Michałek–Vassilevska Williams's universal asymptotic-rank
+lower bound and Kaski–Michałek's Boolean universality theorem.
+The new counting proof gives randomized polynomial-time integer
+constructions with quadratic complex border rank. Uniform random
+Boolean entries already beat $`\lfloor n^2/24\rfloor`$ with probability
+at least $`1-2^{-n^3/8}`$. A larger alphabet attains the maximum border
+rank for $`n\ge4`$ with probability at least $`1-2^{-n^3}`$.
+Separate informal Codex reviews checked the normalized rank
+parametrization, the closure argument and the probability estimates.
+The deterministic polynomial-time quadratic construction remains open.
+[Proof and prior-source credit](arithmetic-and-complexity/AC-06/README.md#quadratic-border-rank-with-random-bits).
+
+## MD-05 — a stronger universal Spencer discrepancy bound
+
+**Partially resolved, 29 November 2026.** An adjustment of Reis and Song's
+potential yields $`C_*\le\sqrt{39}/2<\sqrt{10}`$ for square sign
+matrices of every order. The proof uses a revised capped scalar
+inequality and an exact parity and binomial certificate for the
+small orders. Separate informal Codex review reproduced the scalar
+and finite-order inequalities with rational arithmetic and checked
+the continuous minimization and rounding proof. The exact value
+of $`C_*`$ remains open.
+[Proof and exact checks](matrix-discrepancy-and-optimization/MD-05/README.md#improved-universal-upper-bound--2026-11-29) ·
+[Reis–Song, Section 3](https://arxiv.org/html/2609.34471v1#S3).
+
+## MI-10 — Chollet's permanent inequality
+
+**Solved affirmatively, recorded 27 November 2026.** Theorem 1.1 of
+[Zhouding Liu's preprint](https://doi.org/10.5281/zenodo.24423034) gives
+the inequality for complex Hermitian positive semidefinite pairs of
+all sizes. [Yi Yu's independent scalar proof](https://doi.org/10.5281/zenodo.24562562)
+supplies the edge-budget nonnegativity used in Liu's reduction. The
+[independent informal Codex audit](matrix-inequalities-and-norms/MI-10/solution.md)
+checked the reduction and replayed the exact box partition and all
+360,174 rigorous interval checks for the nonnegativity certificate.
+
+## FR-07 — Maximal complex equiangular tight frames
+
+**Lean verified, registered 26 November 2026 and recorded 27 November
+2026.** Radchenko and Wheeler's [reciprocity preprint](https://hexagonmath.org/2610.00186v1),
+Section 9.2, establishes all-dimensional SIC existence using
+Appleby–Flammia–Kopp's construction. Yaoling Yang's
+[registered formalization](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000040&version=1),
+checked by Palomar, proves that every positive dimension admits the
+unit vectors with the required squared overlaps. The
+[statement comparison and verification evidence](frames-and-matrix-designs/FR-07/README.md#lean-proof-and-verification-evidence)
+derive the tight-frame identity and give the pinned proof, axiom
+report and reproduction commands.
+
+## AC-12 — Triangular realization of sign-matrix permanents
+
+**Solved negatively, recorded 27 November 2026.** Theorem 1.1 of the
+[OpenBMB preprint deposited by Weiming Zhang](https://hexagonmath.org/2611.00424v1)
+gives an order-eleven sign matrix of permanent 2,029,568 and proves
+that every sign matrix of the same order with all entries below the
+diagonal equal to one has a different permanent. The [independent
+informal Codex audit](arithmetic-and-complexity/AC-12/solution.md)
+reproduced the exhaustive enumeration and verified the witness and
+the terminal exclusion by separate exact calculations.
+
+## MI-14 — The complex Lu–Wenzel spectral conjecture
+
+**Solved affirmatively, recorded 27 November 2026.** Theorem 1 in Qiyue
+Tang's [November preprint](https://hexagonmath.org/2611.00179v2) proves
+all the required complex spectral partial sums and gives a stronger
+trace-centered bound. The [independent informal Codex
+audit](matrix-inequalities-and-norms/MI-14/solution.md) checks Sections
+2–5 and Appendix A, including the maximum set and the rank-one
+reduction. The preprint discloses AI assistance.
+
 ## IE-08 — stronger logarithmic-precision Schur theorem, Lean verified
 
 **Lean verified; registered 23 November 2026; recorded 24 November 2026.** Matthew J. Colbrook, [*Schur decomposition with logarithmic precision in cubic time up to logarithmic factors*](https://arxiv.org/abs/2611.29923), **Theorem 1**, strengthens the earlier affirmative resolution to $`O(n^3\log^2(n/(\delta p)))`$ arithmetic operations and $`O(\log(n/(\delta p)))`$ mantissa bits, with joint success probability at least $`1-p`$ for every $`0<p<1/2`$. Taking $`p=0.01`$ recovers the original target with exponent two. Exact triangularity and the work bound hold on every execution.
@@ -53,6 +205,19 @@ All six targets were open at the September review. Sidney Holden (Center for Com
 The passing scopes include AC-01's small-CW upper bound (also relevant to AC-04), restricted AC-02 support and Sun-block results, elementary AC-03 geometric/Fourier arguments, AC-04 symmetric extraction and local rigidity, AC-05 power classifications, and AC-06 certificate compaction and finite checks. Missing verifier artifacts prevent a full audit of the AC-02 continuation and AC-03 package; their stronger unverified claims are explicitly excluded from the passing scope. None settles its original target or supports a Solved designation. No external human peer review, formal verification or novelty claim is asserted. No Lean verification was performed. Permanent IDs, original targets and the open count are unchanged.
 
 ## Resolved catalog entries
+
+### ✅ NR-02 — Cartesian-product additivity fails for slack matrices
+
+**Negative resolution, recorded 27 November 2026.** Minhao Liu,
+[*Extension complexity is not additive under Cartesian products*](https://arxiv.org/html/2611.33631v1),
+Theorem 1 and §5.3, gives a rational 24-dimensional polytope $`P`$ with
+extension complexity 40 whose Cartesian square has extension complexity 79.
+Yannakakis' factorization theorem converts this into the strict
+nonnegative-rank inequality for the full slack matrices in the original
+NR-02 question. The [independent Codex proof note](nonnegative-and-positive-factorizations/NR-02/solution.md)
+checks a counterexample by a compactness argument for Liu's construction
+and verifies the passage to full facet–vertex slack matrices.
+[Canonical entry](nonnegative-and-positive-factorizations/NR-02/README.md#negative-resolution--27-november-2026).
 
 ### 🏆 AC-01 — the square matrix multiplication exponent is nine fourths
 
@@ -1561,7 +1726,7 @@ Author: **Matthew J. Colbrook**, University of Cambridge. [Complete proof](refer
 
 **[AA-01](arithmetic-and-complexity/AA-01/README.md): Solved.** Theorem 1.1 gives an always-halting decision procedure for the exact constant-free finite-tree model in the statement. In every signed ordering chart $x_{\pi(i)}=\sigma_i(y_1+\cdots+y_i)$, the coefficientwise absolute majorant of $q(y)=p(x(y))$ must be bounded by $C|q(y)|$ on $y\geq0$. This finite real-quantifier criterion is necessary and sufficient; Sections 2-4 prove the equivalence and construct an evaluator when it holds. Both independent reviews cover comparisons, branching, stored-value reuse and arbitrary independent rounding errors.
 
-Author: **Matthew J. Colbrook**, University of Cambridge. [Complete proof](references/colbrook-arithmetic-2026-09-11/manuscripts/AA-01.pdf), [first review](references/colbrook-arithmetic-2026-09-11/verification/reviews/AA-01-review.md), [second review](references/colbrook-arithmetic-2026-09-11/verification/reviews/AA-01-second-review.md), and [submission record](references/colbrook-arithmetic-2026-09-11/README.md). AI assistance and missing experimental sources are disclosed. Agent review is not external human peer review or formal certification. Historical ratings and the exact original target are retained. The accompanying AC-11 and AC-12 finite cases remain partial.
+Author: **Matthew J. Colbrook**, University of Cambridge. [Complete proof](references/colbrook-arithmetic-2026-09-11/manuscripts/AA-01.pdf), [first review](references/colbrook-arithmetic-2026-09-11/verification/reviews/AA-01-review.md), [second review](references/colbrook-arithmetic-2026-09-11/verification/reviews/AA-01-second-review.md), and [submission record](references/colbrook-arithmetic-2026-09-11/README.md). AI assistance and missing experimental sources are disclosed. Agent review is not external human peer review or formal certification. Historical ratings and the exact original target are retained. The accompanying AC-11 and AC-12 results establish finite ranges. AC-12 was later refuted at order eleven as recorded above.
 
 ## Published resolutions of historical questions
 

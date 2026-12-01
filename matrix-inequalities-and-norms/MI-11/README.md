@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-10-06
+**Last checked:** 2026-11-29
 
 **Rating rationale:** This half-century-old dominance problem unifies many generalized matrix functions; its reach is substantial within matrix and representation theory.
 
@@ -44,6 +44,39 @@ hold for every such $`n,A,G,\chi`$? The character expression is real for Hermiti
 Li's September 11 preprint reports that every normalized ordinary irreducible immanant is bounded by the permanent for every complex Hermitian positive-semidefinite matrix of order $`n\le15`$. Its abstract identifies the previously remaining partitions $`(4,4,3,3)`$, $`(5,4,3,3)`$, and $`(3^5)`$, and also reports infinite families including $`(m,4,3,3)`$ for $`m\ge4`$, $`(a,b,3,3)`$ for $`a\ge b\ge4`$ and $`5a\ge8b`$, and sufficiently long first rows with fixed tails. These are new ordinary-immanant subcases of the displayed conjecture ([primary abstract](https://arxiv.org/abs/2609.13412v1)).
 
 **Scope and remaining gap:** The reported results concern irreducible characters of the full symmetric group in the stated orders and families. They do not supply a proof of the displayed statement for all orders, subgroups, and characters. The status remains **Partially resolved**. This update records the primary abstract's scope; no independent audit of the full proof or its finite and formal certificates was performed.
+
+## Literature update — 2026-11-29
+
+Zeng proves the full subgroup and irreducible-character assertion in
+order four. McBee extends it to order five and then order six. These
+results cover all subgroups of the corresponding symmetric group on
+complex Hermitian positive semidefinite matrices. They include proper
+subgroups beyond the ordinary-immanant results above.
+[Zeng, order four](https://arxiv.org/abs/2608.21749v1) ·
+[McBee, order five, Theorem 1.1](https://hexagonmath.org/pdf/2611.01248v1) ·
+[McBee, order six, Theorem 1.1](https://hexagonmath.org/pdf/2611.01309v1).
+
+McBee's pinned Lean declarations for orders five and six quantify over every subgroup,
+every finite-dimensional irreducible complex representation, and
+every complex positive semidefinite matrix of the stated order. The
+shared definition uses the product of the entries in positions
+$`(i,\sigma(i))`$, weights each product by $`\chi(\sigma)`$, and divides
+by $`\chi(e)`$. The declarations give reality of the normalized sum and
+its real-part comparison with the permanent. The author reports a
+Lean 4.33.1 build and transitive checks using only the standard axioms.
+This catalog checked the pinned definitions and declarations against
+the statement above. It did not rerun the Lean build or axiom audit.
+[Order-five declaration](https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder5/Main.lean) ·
+[Order-six declaration](https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder6/Main.lean) ·
+[Shared definition](https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/Conjectures/LiebOrder5/Defs.lean) ·
+[Author's build and verification record](https://github.com/coracle-us/conjectures/blob/7cee005b1cdd6623c312b3bf4d44647974813069/formal/README.md).
+
+An arbitrary nonzero complex representation decomposes into
+irreducibles. The normalized character expression is the weighted
+average of their normalized expressions, with weights proportional
+to their dimensions and multiplicities. Thus orders four, five and
+six match the general character convention in the problem. The
+unrestricted subgroup assertion for orders seven and above remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

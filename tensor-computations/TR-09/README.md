@@ -7,14 +7,37 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because a uniform convergence guarantee must handle arbitrary smoothed factors, random initialization and near-exact recovery below quadratic overparameterization; broad importance includes nonconvex optimization and machine learning.  
-**Status:** Open  
-**Last checked:** 2026-09-13
+**Status:** Partially resolved
+
+**Last checked:** 2026-11-29
+
+## Partial resolution — 29 November 2026
+
+For $`n\ge r^{72}`$, take three arbitrary unknown orthonormal frames in
+$`\mathbb R^n`$. In each mode the base matrix may be an arbitrary
+nonnegative scalar multiple of that frame with a columnwise perturbation
+of norm at most $`r^{-35}`$ before scaling. The scales may differ by mode,
+and the class includes zero bases. Under the stated Gaussian smoothing
+for any fixed $`q>0`$, random-start ALS with $`k=r`$ achieves every requested
+relative accuracy in polynomial arithmetic time. For all sufficiently
+large $`r`$, the smoothing event has probability at least $`1-240r^{-10}`$,
+and the conditional success probability on that event is at least
+$`1-r\exp(-r^5)`$. The initializer and updates are independent of the unknown
+orientations and scales except through the input tensor in the updates.
+
+The procedure uses polynomially many random single-slot trials on each
+successive residual, then full-mode cyclic ALS on the retained slots.
+Each trial begins from a zero term, so its initial pair can be installed
+by two flat least-squares blocks. The updates of a retained slot are
+least-squares minimizers of the full-width residual. The proof covers
+the nearly orthogonal subclass above. Arbitrary base matrices remain open.
+[Algorithm, convergence proof, and prior work](random-start-orthogonal.md).
 
 ## Supporting results — 2026-09-13
 
 Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) gives [local ALS rates and a separate algebraic comparator](../../references/holden-tr09-2026-09-13/report.pdf). Theorem 4.1 and Corollary 4.2 prove a derivative bound and pointwise local convergence for a specified mixed-block ALS cycle when two normalized factor Gram matrices are close to identity. Theorem 5.1 supplies a smoothing event for two orthogonal base modes. Theorem 7.1 gives exact $`2r-1`$-term algebraic recovery under its stated rank and noncollinearity assumptions.
 
-**TR-09 remains Open.** No input-independent random-start basin probability is proved, even for the restricted base family. The global algebraic method is outside the required optimization class. The supporting proofs passed a separate [independent informal Codex AI-agent review](../../references/holden-tr09-2026-09-13/independent-review.md); this does not establish a full or restricted random-start resolution. [Authorship, verified affiliation and provenance](../../references/holden-tr09-2026-09-13/README.md). No Lean verification, external human peer review or novelty certification is claimed. The original target below is retained unchanged.
+The September submission supplies local convergence results and an algebraic comparator. Its local results do not quantify entry from an input-independent random start, and the comparator uses a different algorithmic model. The supporting proofs passed a separate [independent informal Codex AI-agent review](../../references/holden-tr09-2026-09-13/independent-review.md). [Authorship, verified affiliation and provenance](../../references/holden-tr09-2026-09-13/README.md).
 
 ## Problem statement
 

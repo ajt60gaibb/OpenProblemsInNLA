@@ -8,7 +8,8 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because closing the exponent gap is a longstanding central barrier in algebraic algorithms; broad importance follows from matrix multiplication’s role throughout NLA and computational complexity.  
 **Topic:** arithmetic complexity of dense matrix multiplication  
-**Last checked:** 2026-11-26  
+**Last checked:** 2026-11-29
+
 **Status:** Lean verified  
 
 ## Negative resolution — 24 November 2026
@@ -61,6 +62,36 @@ import OAI.LinearAlgebra.SpectralBooks.ExactExponent
 EOF
 lake env lean "$check_dir/MatrixExponentAxioms.lean"
 ```
+
+## Related result — exact rectangular exponents, 2026-11-29
+
+For a field $`F`$, let $`\omega_F(a,b,c)`$ be the formal arithmetic exponent
+for multiplying matrices of dimensions $`\lceil n^a\rceil\times\lceil n^b\rceil`$
+and $`\lceil n^b\rceil\times\lceil n^c\rceil`$. For sorted weights
+$`a\ge b\ge c\ge0`$, the exact formula is
+
+```math
+\omega_F(a,b,c)=
+\begin{cases}
+a+b, & c(a+b)\le ab,\\
+\dfrac{(ab+ac+bc)^2}{4abc}, & c(a+b)>ab.
+\end{cases}
+```
+
+Permutation symmetry covers the other orderings. In particular the dual
+exponent $`\sup\{k\ge0:\omega_F(1,k,1)=2\}`$ is $`1/2`$ over every field.
+Virginia Vassilevska Williams's preprint gives a written argument for the
+matching lower bound in Theorem 1 and states the dual exponent in
+Corollary 2. It credits the upper bound to Uznański and to Amanov, van den
+Berg and Zuiddam.
+[Vassilevska Williams, *The exponents for rectangular matrix multiplication are also tight*](https://people.csail.mit.edu/virgi/rectangularmultopt.pdf).
+
+The November 24 Lean release proves this formula for division-free
+programs required to satisfy polynomial identities. Toledo's external
+audit checked its `rectangular_exponent` theorem against two independently
+written statements.
+[Pinned Lean source](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean#L43-L56) ·
+[Audit, row F2](https://carlostoledo.co/omega/).
 
 ## Problem statement
 

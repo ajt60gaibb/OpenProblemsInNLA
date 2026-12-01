@@ -4,9 +4,9 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because an explicit family at Valiant’s rank scale would break a longstanding linear-circuit lower-bound barrier; broad importance connects sparse perturbations, matrix structure and computational complexity.  
 **Provenance:** rational-field specialization of a source-stated explicit-rigidity target.  
-**Last checked:** 2026-09-10  
+**Last checked:** 2026-11-29  
 
-**Status:** Open  
+**Status:** Partially resolved  
 
 For $`A\in\mathbb Q^{n\times n}`$ and an integer $`0\leq r\leq n`$, define its rigidity over $`\mathbb Q`$ by
 
@@ -30,6 +30,93 @@ R_{A_n}^{\mathbb Q}
 for every sufficiently large integer $`n`$. Here $`\log`$ denotes the natural logarithm. The output convention requires polynomial total bit length; an exponentially long algebraic description does not meet this requirement.
 
 Rigidity measures how resistant a matrix is to rank reduction by sparse entry changes. An explicit family at this scale would supply hard instances for linear circuit computation. The source states the target over a field; this entry explicitly selects rational entries and rational perturbations, rather than asserting that all choices of field are equivalent.
+
+## Partial resolution — explicit lower bound and randomized maximal rigidity
+
+At the requested rank $`r_n=\lfloor n/\log\log n\rfloor`$, rational
+Cauchy matrices give a deterministic polynomial-time lower bound
+$`\Omega(n\log\log n\,\log\log\log n)`$. Randomized polynomial-time
+sampling attains the maximum possible rigidity $`(n-r)^2`$
+simultaneously for every rank $`r`$, with failure probability below
+$`2^{-n^2}`$. Obtaining $`n^{1+\delta}`$ at $`r_n`$ by a deterministic
+polynomial-time rational construction remains open.
+
+### Deterministic construction at the stated rank
+
+Output the rational matrix $`C_{ij}=1/(i+j)`$ for $`1\le i,j\le n`$.
+Every square submatrix is nonsingular by the Cauchy determinant formula.
+Theorem 3.1 of Shokrollahi, Spielman and Stemann gives a
+rigidity lower bound of order $`(n^2/r)\log(n/r)`$ throughout the
+stated range $`\log^2 n\le r\le n/2`$. To translate their
+below-$`r`$ convention to rank at most $`r_n`$, apply it at
+$`r=r_n+1`$. For all sufficiently large $`n`$ this is in the
+theorem's range, and the bound is the one displayed above. The same
+matrix also gives $`\Omega_\eta(n^{1+\eta}\log n)`$ at rank
+$`\lfloor n^{1-\eta}\rfloor`$ for every fixed $`0<\eta<1`$. Each
+denominator has $`O(\log n)`$ bits and the full output takes polynomial
+bit time in the unary input.
+[Shokrollahi–Spielman–Stemann, Theorem 3.1](https://cs-www.cs.yale.edu/homes/spielman/PAPERS/rigid.pdf).
+
+### Randomized construction at every rank
+
+Write $`M=n^2`$ and take $`q=2^{7M}`$. Sample each entry independently
+and uniformly in $`\{0,\ldots,q-1\}`$ using $`7M`$ fair bits. For
+every $`0\le r< n`$, put $`t=(n-r)^2-1`$. If the resulting matrix
+$`A`$ can be made rank at most $`r`$ over $`\mathbb C`$ by changing
+at most $`t`$ entries, then $`A=B+E`$, where $`B`$ has rank at
+most $`r`$ and $`E`$ is supported on one of the $`\binom Mt`$
+coordinate sets of size $`t`$.
+
+Extend the column space of $`B`$ to a subspace of dimension $`r`$.
+Choose a set of $`r`$ rows on which the coordinate projection of
+this subspace is invertible. The basis matrix $`U`$ with identity
+on these rows has $`r(n-r)`$ free coordinates, and $`B=UV`$ for
+an arbitrary $`r\times n`$ coefficient matrix $`V`$. This also
+covers $`r=0`$, with the empty basis and $`B=0`$. For each choice
+of rows and support, $`UV+E`$ is the image of a polynomial map
+of degree at most two in
+
+```math
+s=r(n-r)+rn+t=M-1
+```
+
+variables. For every grid point $`b`$ in this image, multiply the
+univariate Lagrange interpolants that indicate its $`M`$ coordinates.
+The resulting polynomial equals one at $`b`$ and zero at all other
+grid points, and has total degree at most $`(q-1)M`$. Its pullback
+through the map has degree at most $`2(q-1)M`$. These pullbacks
+are linearly independent because evaluation at one preimage of
+each grid point gives the identity matrix. Consequently the number
+of grid points in an image is at most
+
+```math
+\binom{s+2(q-1)M}{s}\ \le\ (2q)^s e^M.
+```
+
+For the bound, use $`\binom Ns z^s\le(1+z)^N`$ with
+$`z=1/(2q)`$ and $`N=s+2(q-1)M\le2qM`$.
+Dividing by $`q^M`$ shows that each image has sampling probability at most
+$`(2e)^M/q`$. Summing over the row choices, support choices and
+$`n`$ ranks costs at most a factor $`2^{3M}`$. The probability of
+any failure is therefore at most $`(e/8)^M<2^{-M}`$.
+
+For any rational $`A`$ of rank greater than $`r>0`$, choose an
+invertible $`r\times r`$ submatrix, permute it to the leading block,
+and replace the trailing block by the product of the off-diagonal
+blocks with the leading block's inverse between them. The changed
+matrix has rational entries and rank $`r`$, and at most $`(n-r)^2`$
+entries were replaced. A matrix already of rank at most $`r`$ needs
+no changes, and for $`r=0`$ setting the whole matrix to zero gives
+the same upper bound. Hence the sampler attains the maximum
+simultaneously over both $`\mathbb Q`$ and $`\mathbb C`$. It uses
+$`7n^4`$ random bits and writes integer numerators over denominator
+one in polynomial bit time.
+
+The argument quantifies the classical generic maximal-rigidity
+phenomenon on a finite integer grid. It uses a polynomial-dimension
+count as in Rónyai–Babai–Ganapathy.
+[Counting method, §3](https://people.cs.uchicago.edu/~laci/papers/zero.pdf) ·
+[Generic maximal rigidity and elimination, §2](https://arxiv.org/abs/0910.5301).
 
 ## References
 

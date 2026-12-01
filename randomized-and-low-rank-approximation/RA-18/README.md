@@ -7,7 +7,7 @@
 **Difficulty:** challenging
 **Importance:** interesting to the community
 **Status:** Partially resolved
-**Last checked:** 2026-09-13
+**Last checked:** 2026-11-29
 
 **Rating rationale:** Improving the classical bound is challenging and would sharpen stability guarantees for skeleton/CUR approximation.
 
@@ -50,6 +50,29 @@ The real case $`r=1`$ is elementary.
 Nesterenko [6] proved the real case $`n=4`$, $`r=2`$; Sengupta–Pautov [7] subsequently proved $`r=2`$ for all $`n`$.
 Orthogonal completion gives $`t(r,n)=t(n-r,n)`$, leaving $`3\le r\le n-3`$ as the general open range.
 These inverse norms control pseudoskeleton approximation errors [1, Thms. 3.1–3.2].
+
+## Literature update — 2026-11-29
+
+Bonan Sun strengthens the real two-column result to positive weights
+$`w_1,\ldots,w_n`$ with $`\sum_i w_i\le 1`$. Theorem 1.1 gives a nonsingular
+row pair $`I=\{i,j\}`$ such that
+
+```math
+\bigl\|U_I^{-1}\mathop{\mathrm{diag}}\nolimits(\sqrt{w_i},\sqrt{w_j})\bigr\|_2\le 1.
+```
+
+Choosing $`w_i=1/n`$ recovers the $`\sqrt n`$ inverse norm bound. The
+row-elimination construction in Section 3 finds a qualifying pair in one
+pass with $`O(n)`$ arithmetic operations by retaining at most three weighted
+rows after each step.
+[Preprint, Theorem 1.1 and Section 3](https://arxiv.org/html/2611.34506v1).
+
+On the explicit family in Proposition 4.2, global maximum-volume
+selection, local maximum-volume swaps under the stated initialization or
+swap tolerance, pivoted QR, Bischof–Stewart QR and partial-pivoted LU all
+return pairs with inverse norm exceeding $`\sqrt n`$. The real existence
+question for $`3\le r\le n-3`$ remains open.
+[Preprint, Proposition 4.2](https://arxiv.org/html/2611.34506v1).
 
 ## Proposed complex extension (retained statement; refuted below)
 

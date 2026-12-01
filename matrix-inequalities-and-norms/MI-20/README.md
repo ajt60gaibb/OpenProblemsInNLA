@@ -6,23 +6,23 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Open  
-**Last checked:** 2026-11-30
+**Status:** Partially resolved  
+**Last checked:** 2026-12-01
 
 **Rating rationale:** Determining a sharp two-parameter function after the proposed formula failed is challenging; matrix-sum bounds affect norm estimates used across NLA.
 
-## Publication-grade journal edition, end-to-end Mathlib Lean 4 proof of Theorem 7.1, 100% all-$`p \in (1, 2)`$ complex $`2 \times 2`$ closure, and complete rank-3 closure on $`[4/3, 2)`$ (Version 11) — 30 November 2026
+## Publication-grade journal edition, end-to-end Mathlib Lean 4 proof of Theorem 7.1, 100% all-$`p \in (1, 2)`$ complex $`2 \times 2`$ closure, and complete rank-3 closure on $`[4/3, 2)`$ (Version 11) — 30 November 2026 (revised 1 December 2026)
 
 **Author:** Marcio Diaz (Space AI). [Version 11 Journal Paper PDF](../../references/diaz-mi20-v11-2026-11-30/MI20_V11_Subquadratic_Lee_Constants_Journal_Paper_Diaz_2026.pdf) · [Zenodo Version 11 DOI 10.5281/zenodo.24684860](https://doi.org/10.5281/zenodo.24684860) · [Zenodo Concept DOI 10.5281/zenodo.24625176](https://doi.org/10.5281/zenodo.24625176) · [End-to-end Mathlib Lean 4 proof](../../lean-statements/NLA/Proofs/MI20/HadamardGlobalBound.lean) · [V11 archive and audit notes](../../references/diaz-mi20-v11-2026-11-30/README.md).
 
-Version 11 expands the journal manuscript to 19 pages with full self-contained proofs and adds five newly audited operator-theory packages plus a **complete, zero-`sorry`, end-to-end Mathlib Lean 4 proof** (`lean-statements/NLA/Proofs/MI20/HadamardGlobalBound.lean`, 2,073 lines, `leanprover/lean4:v4.33.1`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+Version 11 expands the journal manuscript to 19 pages with full self-contained proofs and adds five newly audited operator-theory packages plus a **complete, zero-`sorry`, end-to-end Mathlib Lean 4 proof** (`lean-statements/NLA/Proofs/MI20/HadamardGlobalBound.lean`, 2,387 lines, `leanprover/lean4:v4.33.1`, standard axioms `[propext, Classical.choice, Quot.sound]` only; 8 top-level `#print axioms`-audited theorems):
 
-1. **End-to-End Mathlib Lean 4 Proof of All-$`(p, m, n)`$ Global Bounds (Theorem 7.1):** Completely independent of Holden's reduction, `HadamardGlobalBound.lean` proves polar decomposition, Schatten Hölder, $`p = 1`$, exact $`p = 2`$ ($`C_2(m) = \sqrt{(1 + \sqrt{m})/2}`$), Hadamard Three-Lines log-convexity in $`1/p`$, and the dimension-independent global inequality $`\lVert \sum_{k=1}^m A_k \rVert_p \le ((1 + \sqrt{m})/2)^{1 - 1/p} \lVert \sum_{k=1}^m |A_k| \rVert_p`$ for every $`n \ge 1`$, every $`m \ge 1`$, and every $`p \in (1, 2)`$ (**unconditionally**), directly from raw complex matrices `Matrix (Fin n) (Fin n) ℂ`. Interpolating across the four exact all-$`m`$ anchors $`\{1, 4/3, 3/2, 2\}`$ encloses $`C_p(2)`$ unconditionally within $`0.09\%`$–$`0.48\%`$ across all $`p \in (1, 2)`$ (and within $`\le 2.4041 \times 10^{-3}`$ uniformly / $`1.39 \times 10^{-7}`$ at $`p = 5/3`$ via 8-anchor certification).
+1. **End-to-End Mathlib Lean 4 Proof of All-$`(p, m, n)`$ Global Bounds (Theorem 7.1) & Non-Self-Adjoint Attainment Verification:** Completely independent of Holden's reduction, `HadamardGlobalBound.lean` proves polar decomposition, Schatten Hölder, $`p = 1`$, exact $`p = 2`$ ($`C_2(m) = \sqrt{(1 + \sqrt{m})/2}`$), Hadamard Three-Lines log-convexity in $`1/p`$, and the dimension-independent global inequality $`\lVert \sum_{k=1}^m A_k \rVert_p \le ((1 + \sqrt{m})/2)^{1 - 1/p} \lVert \sum_{k=1}^m |A_k| \rVert_p`$ for every $`n \ge 1`$, every $`m \ge 1`$, and every $`p \in (1, 2)`$ (**unconditionally**), directly from raw complex matrices `Matrix (Fin n) (Fin n) ℂ`. It additionally machine-checks `schattenNorm_sum_le_of_isHermitian` (every self-adjoint tuple has Lee ratio at most $`1`$ for all $`p \ge 1`$) and `tree_summand_identities` (confirming that our attaining compact operators $`A_k = T^\kappa P_{\mathrm{F}, k} T^{\kappa - 1} \in \mathcal{S}_p(\ell^2)`$ are non-self-adjoint summands whose sum $`\sum_k A_k = T^{2\kappa - 1}`$ and moduli $`|A_k|`$ are positive self-adjoint). Interpolating across the four exact all-$`m`$ anchors $`\{1, 4/3, 3/2, 2\}`$ encloses $`C_p(2)`$ unconditionally within $`0.09\%`$–$`0.48\%`$ across all $`p \in (1, 2)`$ (and within $`\le 2.4041 \times 10^{-3}`$ uniformly / $`1.39 \times 10^{-7}`$ at $`p = 5/3`$ via 8-anchor certification).
 2. **100% Closure of Complex $`2 \times 2`$ Capped Duality and Wall 1A Across All $`p \in (1, 2)`$ (Theorem 6.1):** Closes supercritical Regime III ($`p \in (1, 4/3]`$, $`\kappa \in [2, \infty)`$) via universal Kubo–Ando polar domination, a 10-line *Book* proof of scalar $`\mathcal{S}_{\kappa/2}^{\mathrm{sym}}(x_-, x_+) > 0`$, and a gap-free `17`-piece zero-float `mpmath.iv` atlas (`342,292` evaluations, `0` remaining boxes), completing complex $`2 \times 2`$ closure across 100% of $`(1, 2)`$.
 3. **100% Closure of Rank-$`3`$ Existence and Uniqueness on $`[4/3, 2)`$ (Theorem 6.3):** Pure analytic tails paired with a `148`-tile / `19,297`-box zero-float `mpmath.iv` proof establish $`\mathrm{numC}'(d_1) > 0`$ across all $`p \in [4/3, 2)`$ and $`\Lambda > 2^{2\kappa - 1}`$, fixing exact Brouwer degree $`d_3(\Lambda, p) \equiv -1`$ and unconditional Whyburn attainment of $`\mathrm{RG}_3(m)`$ for every $`m > 1`$.
 4. **Regime III $`e_0`$-Cyclicity, Exact All-$`p`$ Averaged-Branching Trace Law, and $`n \ge 3`$ Variational Sandwich (Theorems 5.1–5.3, 6.2):** Extends $`e_0`$-cyclicity and strip normality to $`[6/5, 4/3]`$; proves the exact all-$`p \in (1, 2)`$ trace law $`\frac{\sigma_+}{m - 1}(1 - \rho_r) = \frac{1}{\Lambda}\mathop{\mathrm{Tr}}\nolimits((D_r - H_r) M_r^{2\kappa - 1})`$ resolving pointwise `(B2) > 1` in Regime III; establishes the all-$`n`$, all-$`p`$ inverse-free sandwich $`\mathcal{S}_{\kappa/2}^{\mathrm{sym}} \ge Q_{\mathrm{mid}} \ge Q_{\mathrm{avg}}`$ with exact $`\kappa = 2`$ Schur's Lemma strict positivity and open-neighborhood $`n \ge 3`$ persistence around $`p = 4/3`$; and proves Bochner–Bhatia–Kosaki / Polar Equivalence with all-$`n`$ Kantorovich–Wielandt closure of $`\mathcal{I}_\kappa \succeq 0`$.
 
-Status remains **Open** for exact 0%-gap equality at arbitrary non-anchor $`p \in (1, 2) \setminus \{4/3, 3/2\}`$ (while $`p = 3/2`$ and $`p = 4/3`$ are completely solved for all $`m \ge 2, n \ge 1`$ with explicit compact attainment); the [audit and reproduction notes](../../references/diaz-mi20-v11-2026-11-30/README.md#audit-notes) record the exact epistemic scope. No external human peer review has yet been performed.
+Status remains **Partially resolved** (exact 0%-gap equality at arbitrary non-anchor $`p \in (1, 2) \setminus \{4/3, 3/2\}`$ remains open, while $`p = 3/2`$ and $`p = 4/3`$ are completely solved for all $`m \ge 2, n \ge 1`$ with explicit non-self-adjoint compact attainment in $`(\mathcal{S}_p(\ell^2))^m`$); the [audit and reproduction notes](../../references/diaz-mi20-v11-2026-11-30/README.md#audit-notes) record the exact epistemic scope. No external human peer review has yet been performed.
 
 ## Journal-grade unification, unconditional all-$`p \in [4/3, 2)`$ compactness & $`2 \times 2`$ capped duality, and erratum-free $`p = 4/3`$ & $`p = 3/2`$ closure (Version 10) — 29 November 2026
 
@@ -96,6 +96,126 @@ The accompanying Lean 4.33.1 + Mathlib formalization comprises 13 proof modules 
 
 Status remains **Open**: proving exact global optimality of the infinite-tree fixed point for $`s \ge 3`$ across $`1 < p < 2`$ and $`m \ge 2`$, evaluating $`C_{p,m}(\infty)`$ in closed form, and ruling out total spectral vanishing for exact global maximizers remain open. The [audit and reproduction notes](../../references/diaz-mi20-v5-2026-11-28/README.md#audit-notes) record the Lean-verified vs. paper-only scope; no external human peer review or catalog-side independent Lean Comparator run has yet been performed.
 
+## Partial resolution — a prescribed sum of moduli
+
+Fix $`1< p<2`$ and a nonzero positive semidefinite matrix $`B`$.
+Write $`q=p/(2-p)`$. For matrices satisfying $`\sum_j |A_j|=B`$,
+the following bound is attained for every $`B`$ when
+$`m\ge\mathop{\mathrm{rank}}\nolimits(B)`$:
+
+```math
+\left\|\sum_{j=1}^m A_j\right\|_p
+\le (\mathop{\mathrm{tr}}\nolimits B)^{1/2}
+    (\mathop{\mathrm{tr}}\nolimits B^q)^{1/(2q)}.
+```
+
+This gives an exact fixed-dimension constant when $`m\ge n`$.
+For two summands the bound is attained precisely when the nonzero
+eigenvalues of
+
+```math
+H=B-\frac{\mathop{\mathrm{tr}}\nolimits B}{\mathop{\mathrm{tr}}\nolimits B^q}\,B^q
+```
+
+come in opposite pairs, including multiplicities. This criterion
+also applies to prescribed sums of moduli of arbitrarily large rank.
+The dimension-independent constant $`C_p(m)`$ still requires controlling
+unrestricted $`B`$ of rank greater than $`m`$.
+
+The [Evidence Press candidate, Theorem 2.1 and Lemma 5.1](https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex)
+gives the spectral bound, its rectangular Hölder equality condition,
+and the exact constant when $`m\ge n`$. The argument below uses
+that condition to test attainability for each prescribed $`B`$.
+The source credits Pang's extremal construction and Zhang's
+Frobenius argument.
+
+### Equality for a prescribed spectrum
+
+Set $`P_j=|A_j|`$ and write $`A_j=U_jP_j`$ by polar decomposition,
+extending each polar factor to a unitary. Form the block rows
+$`X=[U_jP_j^{1/2}]_{j=1}^m`$ and $`Y=[P_j^{1/2}]_{j=1}^m`$.
+Then $`XY^*=\sum_j A_j`$, $`YY^*=B`$, and
+$`\|X\|_2^2=\mathop{\mathrm{tr}}\nolimits B`$. Schatten Hölder with exponents
+$`2,2q`$ gives the bound.
+
+Put $`k=(\mathop{\mathrm{tr}}\nolimits B/\mathop{\mathrm{tr}}\nolimits B^q)^{1/2}`$.
+Equality forces $`X=kWB^{(q-1)/2}Y`$ for an isometry $`W`$
+on the support of $`B`$. To see the equality requirement, take a
+dual maximizer $`Z`$ with $`\|Z\|_{p'}=1`$,
+$`p'=p/(p-1)`$. The Hölder proof bounds
+$`|\mathop{\mathrm{tr}}\nolimits(ZY)^*X|`$ by $`\|X\|_2\|ZY\|_2`$, then
+bounds $`\|ZY\|_2^2=\mathop{\mathrm{tr}}\nolimits(Z^*Z B)`$ by
+$`\|Z^*Z\|_{p'/2}\|B\|_q`$. Equality in positive trace Hölder
+gives $`Z^*Z`$ proportional to $`B^{q-1}`$. Equality in
+Hilbert–Schmidt Cauchy–Schwarz makes $`X`$ proportional to
+$`ZY`$. The Frobenius norm of $`X`$ fixes $`k`$, with the
+phase absorbed into $`W`$.
+
+Work on the support of $`B`$ and define
+$`E_j=B^{-1/2}P_j B^{-1/2}`$. The equality requirement gives
+$`A_j=kWB^{(q-1)/2}P_j`$. Comparing $`A_j^*A_j`$ with $`P_j^2`$
+therefore yields
+
+```math
+E_jHE_j=0,\qquad E_j\succeq0,\qquad \sum_j E_j=I.
+```
+
+Conversely, any such $`E_j`$ yield
+$`A_j=kB^{q/2}E_jB^{1/2}`$. Directly,
+$`A_j^*A_j=(B^{1/2}E_jB^{1/2})^2`$, so their moduli sum to
+$`B`$. Their sum is $`kB^{(q+1)/2}`$, which attains the bound
+because $`p(q+1)/2=q`$. This proves the criterion.
+
+The matrix $`H`$ is traceless. Any traceless Hermitian matrix
+has an orthonormal basis on which its quadratic form has zero
+diagonal. Choose a unit vector of quadratic form zero by taking a
+linear combination of eigenvectors with opposite eigenvalue signs
+unless the matrix is zero. Its orthogonal compression is again
+traceless, so induction constructs the basis. The rank-one
+projections on these vectors satisfy the criterion. Extra summands
+can be zero. Maximizing the resulting exact expression over the
+eigenvalues $`\lambda_i\ge0`$ of $`B`$ gives the fixed-order
+constant for $`m\ge n`$:
+
+```math
+\max_{\substack{\lambda_i\ge0\\\sum_i\lambda_i=1}}
+\frac{(\sum_i\lambda_i^q)^{1/(2q)}}{(\sum_i\lambda_i^p)^{1/p}}.
+```
+
+The source's Lemma 3.1 further reduces this maximum to a single
+eigenvalue ratio. The construction also gives this constant for
+the class $`\mathop{\mathrm{rank}}\nolimits(B)\le m`$ in arbitrary ambient
+dimensions, with $`n=m`$ in the displayed scalar problem.
+
+For two summands write $`E=E_1`$ and $`E_2=I-E`$. The form of
+$`H`$ vanishes between any two vectors in the range of either
+effect. Any vector in both ranges is in the kernel of $`H`$,
+since the two ranges together span the support of $`B`$.
+In particular the eigenspaces of $`E`$ for eigenvalues in $`(0,1)`$
+lie in that kernel. On the remaining orthogonal sum of the
+$`0`$ and $`1`$ eigenspaces, both diagonal blocks of $`H`$ vanish.
+Changing the sign of one of these blocks' subspaces conjugates
+$`H`$ to $`-H`$, so the spectrum has the claimed symmetry.
+Conversely, pair orthonormal eigenvectors $`u,v`$ of $`H`$ for
+opposite nonzero eigenvalues. The vectors $`(u+v)/\sqrt2`$ span
+one subspace on which the form vanishes and $`(u-v)/\sqrt2`$ span
+its orthogonal counterpart. Assign the kernel to either subspace.
+Their projections are the two required effects. In the nonsymmetric
+case the bound is strict because the set of tuples with fixed modulus
+sum is closed and bounded in finite dimensions.
+
+The same criterion gives an exact summand threshold when $`H`$ has
+only one positive or only one negative eigenvalue. Compress all the
+effects to the support of $`H`$, of dimension $`d=\mathop{\mathrm{rank}}\nolimits(H)`$.
+Their ranges still carry the zero form of $`H`$. A subspace on which
+this form vanishes projects injectively to each of the positive and
+negative eigenspaces, so each compressed effect has rank at most one
+under the stated hypothesis. They sum to identity there, giving
+$`m\ge d`$. Conversely a neutral orthonormal basis on that support
+gives $`d`$ effects, with the kernel of $`H`$ assigned to one of them.
+Thus the spectral bound is attained exactly when $`m\ge d`$ in this
+case.
+
 ## Structural non-attainment and exact 2×2 collapse — 27 November 2026
 
 **Author:** Marcio Diaz (Space AI). [Preprint PDF](../../references/diaz-mi20-2026-11-27/mi20_subquadratic_lee_whitepaper.pdf) · [Zenodo DOI 10.5281/zenodo.24591861](https://doi.org/10.5281/zenodo.24591861) · [Submission and reproduction scripts](../../references/diaz-mi20-2026-11-27/README.md).
@@ -126,7 +246,7 @@ record the scope of the informal review.
 
 Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) supplies the uniform bound $`C_{4/3}(2)\le(861/800)^{1/4}`$ and interpolated two-summand bounds in the [corrected fourth-round report](../../references/holden-continuations-2026-09-13/MI-20/report.pdf), interval certificate and interpolation sections. Exact rational certificates cover a full parameter interval in every matrix order; numerical optimizers are not the proof. The independent review identified and corrected the conjugation in the cyclic-reduction construction before accepting the publication version.
 
-Status remains **Open**: the bounds do not match, and the exact function for every $`m\ge2`$ and $`1< p<2`$ remains undetermined. The positive power-system characterization is a reduction, not an evaluation of that function.
+The September report gives different upper and lower bounds. The exact function for every $`m\ge2`$ and $`1< p<2`$ remains undetermined. The report characterizes the constant by a positive power system.
 
 The [independent informal Codex AI-agent review](../../references/holden-continuations-2026-09-13/verification/MI-20/review.md) records its accepted scope and checks. [Submission, original package, reproduction and verified affiliation](../../references/holden-continuations-2026-09-13/README.md). This is not external human peer review or formal verification; no Lean verification was performed.
 
@@ -135,7 +255,7 @@ The [independent informal Codex AI-agent review](../../references/holden-continu
 
 **Author:** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Submission and verified affiliation](../../references/holden-matrix-2026-09-12/README.md).
 
-[Sections 1–4](../../references/holden-matrix-2026-09-12/MI-20/result.md) give the known positive dual formulation (Qiu, Proposition 3.1), a fixed-dimension binary projection reduction, and an all-summands projective dilation preserving the supremum over dimensions. These lemmas do not determine $`C_p(m)`$ for the requested parameter range; the target remains Open.
+[Sections 1–4](../../references/holden-matrix-2026-09-12/MI-20/result.md) give the known positive dual formulation (Qiu, Proposition 3.1), a fixed-dimension binary projection reduction, and an all-summands projective dilation preserving the supremum over dimensions. These lemmas leave the dimension-independent constant undetermined.
 
 A separate [independent Codex AI-agent audit](../../references/holden-matrix-2026-09-12/verification/MI-20-MI-27-review.md) passed this limited scope. This is informal automated review; no complete resolution, historical novelty, external human peer review or formal verification is claimed. No Lean verification was performed.
 
