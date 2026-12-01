@@ -183,6 +183,15 @@ $`Y/3,\ X/3`$. [Zhang, proof of Theorem 8.1](https://arxiv.org/html/2603.01046v1
 - `verify_mi09.py` uses standard-library rational arithmetic to check the polynomial identities and give rational enclosures of $`c_p^{\rm sym}(m,2)`$ for $`p=2,3,4`$. All 26 checks passed on independent replay.
 - `Proof.lean` is the submitted formalization. The author reports a successful Lean 4.36.0 and Mathlib build and an axiom audit of 177 declarations using only `propext`, `Classical.choice`, and `Quot.sound`. The catalog audit did not replay this build.
 
+**Pinned Lean project (added by the author after the review).** From this directory, with Elan:
+
+```bash
+lake exe cache get
+lake build Proof CheckAxioms
+```
+
+`lean-toolchain` and `lake-manifest.json` pin Lean 4.36.0 and Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. `CheckAxioms.lean` audits all 177 declarations compiled from `Proof.lean` and fails the build on any axiom other than `propext`, `Classical.choice`, and `Quot.sound`. The author's run on macOS (arm64) passed; this is author-reported and is not an independent replay.
+
 | Lean declaration | Content |
 | --- | --- |
 | `MI09.symMod`, `MI09.schatten` | definitions for general $`n`$: `CFC.sqrt`-based symmetric modulus; Schatten norm from the singular values (square roots of the eigenvalues of $`X^*X`$) |

@@ -268,6 +268,15 @@ random parameters (for $`n\le700`$) give a monic output of degree $`n`$, and tha
 (modulo a prime, which implies rank $`n`$ over $`\mathbb Q`$). It compares the derivative formula
 with the program itself by exact interpolation when $`n\le120`$.
 
+**Pinned Lean project (added by the author after the review).** From this directory, with Elan:
+
+```bash
+lake exe cache get
+lake build Proof CheckAxioms
+```
+
+`lean-toolchain` and `lake-manifest.json` pin Lean 4.36.0 and Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. `CheckAxioms.lean` audits all 330 declarations compiled from `Proof.lean` and fails the build on any axiom other than `propext`, `Classical.choice`, and `Quot.sound`. The author's run on macOS (arm64) passed; this is author-reported and is not an independent replay.
+
 ## References
 
 - E. Jarlebring and G. Lorentzon, *The Polynomial Set Associated with a Fixed Number of
