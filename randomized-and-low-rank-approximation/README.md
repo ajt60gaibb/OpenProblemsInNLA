@@ -10,7 +10,7 @@
 | [RA-11](RA-11/README.md) | Optimal trace-estimation complexity using Kronecker matrix-vector queries | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-11/problem.pdf) · [TeX](RA-11/problem.tex) |
 | [RA-14](RA-14/README.md) | Optimal query complexity of spectral rank-$`k`$ approximation | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](RA-14/problem.pdf) · [TeX](RA-14/problem.tex) |
 | [RA-15](RA-15/README.md) | Query complexity from Schatten to spectral norms | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-15/problem.pdf) · [TeX](RA-15/problem.tex) |
-| [RA-16](RA-16/README.md) | Super-exponential decay of the zero-permanent probability | **🔵 OPEN** | extreme | interesting to the community | [PDF](RA-16/problem.pdf) · [TeX](RA-16/problem.tex) |
+| [RA-16](RA-16/README.md) | Super-exponential decay of the zero-permanent probability | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-16/problem.pdf) · [TeX](RA-16/problem.tex) |
 | [RA-17](RA-17/README.md) | Minimum linear measurements for uniform recovery of real low-rank matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-17/problem.pdf) · [TeX](RA-17/problem.tex) |
 | [RA-18](RA-18/README.md) | The Goreinov–Tyrtyshnikov–Zamarashkin conjecture on square-submatrix inverse norms | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-18/problem.pdf) · [TeX](RA-18/problem.tex) |
 | [RE-01](RE-01/README.md) | Constant-factor HSS approximation in polynomial time | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RE-01/problem.pdf) · [TeX](RE-01/problem.tex) |

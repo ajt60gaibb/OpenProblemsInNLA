@@ -13,7 +13,7 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 [NLA, explained](https://nla-explained.com/) welcomes papers and videos that explain proofs from this repository, with credit to the original authors and sources. If you would like to help make these results easier to understand, consider contributing an explanation.
 
 <!-- catalog-summary -->
-**78 problems with open targets:** 5 open and 73 partially resolved. **140 other retained entries**, excluded from the open count.
+**78 problems with open targets:** 0 open and 78 partially resolved. **140 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 43 solved (published or independently audited); 90 solved with Lean verification.
 

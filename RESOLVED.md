@@ -19,6 +19,64 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## AC-10 — deterministic Cauchy rigidity and randomized maximal rigidity
+
+**Partially resolved, 29 November 2026.** The rational Cauchy family
+gives a deterministic polynomial-time lower bound of order
+$`n\log\log n\,\log\log\log n`$ at the original rank scale. A finite-grid
+count yields a randomized polynomial-time integer family attaining
+maximum rigidity at every rank simultaneously with exponentially
+small failure probability. A deterministic polynomial-time family
+with a fixed power improvement over linear rigidity at the original
+rank scale remains open.
+[Construction, proof, and prior-source credit](arithmetic-and-complexity/AC-10/README.md#partial-resolution--explicit-lower-bound-and-randomized-maximal-rigidity).
+
+## FR-01 — uniform deterministic restricted isometries
+
+**Partially resolved, 29 November 2026.** A refinement of Kümmerle and
+Mixon's spectral bound yields a uniform deterministic rational
+construction with a fixed distortion and $`o(N)`$ rows whenever
+$`s=o(N^{2/3}/\log(2N))`$. A deterministic rational coherence construction
+meets the original row bound throughout each fixed polylogarithmic
+sparsity range. The general nearly linear and optimal row-count targets
+remain open.
+[Construction and proof](frames-and-matrix-designs/FR-01/README.md#partial-resolution--a-uniform-construction-with-fewer-rows).
+
+## MI-20 — exact Lee bounds for prescribed sums of moduli
+
+**Partially resolved, 29 November 2026.** The fixed-modulus spectral
+bound is attained whenever the number of summands is at least the
+rank of their summed modulus. For two summands, attainability is
+equivalent to symmetry of the nonzero spectrum of the associated
+traceless matrix. The result uses the Evidence Press rectangular
+Hölder equality condition and has a separate informal Codex audit.
+The unrestricted dimension-independent constant remains open.
+[Proof and prior-source credit](matrix-inequalities-and-norms/MI-20/README.md#partial-resolution--a-prescribed-sum-of-moduli).
+
+## RA-16 — sharp coordinate subcubes of the zero-permanent event
+
+**Partially resolved, 29 November 2026.** A conditional parity bound
+shows that a coordinate subcube of zero permanents must fix at least
+$`n2^k`$ entries for $`k=\lfloor\log_2(n+1)\rfloor`$. The bound
+is attained for $`n=2^k+t`$ with $`0\le t<k`$, and every zero is
+isolated under single-entry flips at powers of two. The asymptotic
+upper bound on the full zero event remains open.
+[Proof and sharp constructions](randomized-and-low-rank-approximation/RA-16/zero-subcubes.md).
+
+## TR-09 — random-start ALS in the nearly orthogonal smoothed model
+
+**Partially resolved, 29 November 2026.** An input-independent random
+initializer and a specified block ALS procedure with exactly $`r`$
+slots give arbitrary relative Frobenius accuracy in polynomial exact
+arithmetic time for nearly orthonormal base frames in dimension
+$`n\ge r^{72}`$. The three mode scales are arbitrary, and the theorem
+includes the all-Gaussian zero-base model. The proof bounds the
+smoothing event, conditional restart success, deflation errors and
+convergence of full-mode refinement. Separate informal Codex review
+checked the algorithm and its estimates. Arbitrary base-factor
+geometry remains open.
+[Algorithm, proof, and prior work](tensor-computations/TR-09/random-start-orthogonal.md).
+
 ## AC-06 — explicit superlinear and randomized quadratic border rank
 
 **Partially resolved, 29 November 2026.** The canonical construction

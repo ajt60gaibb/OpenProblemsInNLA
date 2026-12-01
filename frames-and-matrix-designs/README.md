@@ -6,7 +6,7 @@
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [FR-01](FR-01/README.md) | Polynomial-time deterministic restricted isometries with nearly linear row count | **🔵 OPEN** | extreme | broadly interesting | [PDF](FR-01/problem.pdf) · [TeX](FR-01/problem.tex) |
+| [FR-01](FR-01/README.md) | Polynomial-time deterministic restricted isometries with nearly linear row count | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](FR-01/problem.pdf) · [TeX](FR-01/problem.tex) |
 | [FR-02](FR-02/README.md) | Sharp sample complexity for restricted isometries from the cyclic Fourier matrix | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](FR-02/problem.pdf) · [TeX](FR-02/problem.tex) |
 | [FR-03](FR-03/README.md) | Uniform conditioning of large Paley-frame column subsets | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](FR-03/problem.pdf) · [TeX](FR-03/problem.tex) |
 | [FR-04](FR-04/README.md) | Universal exponential deterioration of minimally redundant real phase-retrieval frames | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](FR-04/problem.pdf) · [TeX](FR-04/problem.tex) |

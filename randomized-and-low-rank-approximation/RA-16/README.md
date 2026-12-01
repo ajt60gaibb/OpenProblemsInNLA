@@ -7,8 +7,8 @@
 **Difficulty:** extreme
 **Importance:** interesting to the community
 **Rating rationale:** Extreme difficulty reflects the unresolved passage from a fixed exponential rate to arbitrarily large rates, despite the recent exponential breakthrough. The question concerns a central cancellation phenomenon in combinatorial random-matrix theory, supporting community importance.
-**Status:** Open
-**Last checked:** 2026-11-27
+**Status:** Partially resolved
+**Last checked:** 2026-11-29
 
 ## Problem statement
 
@@ -54,6 +54,30 @@ There is also a classical infinite subsequence with zero probability of
 vanishing, namely $`n=2^k-1`$. See [Wanless, §4](https://users.monash.edu.au/~iwanless/papers/wangconjLAMA.pdf)
 for the result and the attribution to Kräuter–Seifter and Simion–Schmidt.
 
+## Partial progress on zero-forcing entry assignments — 2026-11-29
+
+Let $`m`$ be the largest integer of the form $`2^k-1`$ at most
+$`n`$. After fixing any set of entries, suppose the positions left
+free contain $`n-m`$ positions in distinct rows and columns.
+Conditional on the fixed entries, the permanent is nonzero with
+probability at least $`2^{-(n-m)}`$. In particular, any coordinate
+subcube contained in the zero event must fix at least $`n(m+1)`$
+entries. This bound is sharp for every $`n=2^k+t`$ with
+$`0\le t< k`$. In these orders the largest such subcube has dimension
+$`nt`$. At orders $`n=2^k`$, every single-entry flip of a zero
+permanent produces a nonzero permanent.
+[Conditional bound and sharp constructions](zero-subcubes.md).
+
+This determines the size of the largest set of zero permanents
+certified by fixing individual entries in the stated orders. The
+super-exponential upper bound on the probability of the full zero
+event remains open. A November literature check found the fixed-rate
+bound of Hunter, Kwan and Sauermann and their later estimates for
+reductions modulo fixed odd primes. The latter take the matrix order
+to infinity with the prime fixed.
+[Exponential anticoncentration, Theorem 1.1 and §1.4](https://arxiv.org/html/2509.22577#S1.SS4) ·
+[Finite-field estimates, Theorem 1.4](https://arxiv.org/html/2603.15856#Thmtheorem4).
+
 ## Audit — 2026-09-10
 
-Independently rechecked [Vu, Conjecture 6.12](https://arxiv.org/pdf/2005.02797) and [Hunter–Kwan–Sauermann, Theorem 1.1 and §1.4](https://arxiv.org/html/2509.22577); the latter's arXiv record still lists only its September 2025 version and explicitly leaves super-exponential decay open. The fixed-rate theorem is a weaker bound, so the status remains Open. Targeted later searches also checked the authors' [March 2026 finite-field paper, Theorems 1.3–1.4](https://arxiv.org/html/2603.15856) and the [July 2026 Gaussian paper](https://arxiv.org/abs/2607.20329): their different field or entry distribution does not prove this real Rademacher assertion. No complete resolution was located in this bounded search.
+Independently rechecked [Vu, Conjecture 6.12](https://arxiv.org/pdf/2005.02797) and [Hunter–Kwan–Sauermann, Theorem 1.1 and §1.4](https://arxiv.org/html/2509.22577). The September 2025 manuscript explicitly leaves super-exponential decay open. That theorem establishes a fixed positive exponential rate. Targeted later searches also checked the authors' [March 2026 finite-field paper, Theorems 1.3–1.4](https://arxiv.org/html/2603.15856) and the [July 2026 Gaussian paper](https://arxiv.org/abs/2607.20329): their different field or entry distribution does not prove this real Rademacher assertion. No complete resolution was located in this bounded search.

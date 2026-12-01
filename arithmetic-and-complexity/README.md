@@ -12,7 +12,7 @@
 | [AC-07](AC-07/README.md) | Scholz–Brauer inequality for multiplication chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](AC-07/problem.pdf) · [TeX](AC-07/problem.tex) |
 | [AC-08](AC-08/README.md) | Knuth–Stolarsky lower bound for addition chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](AC-08/problem.pdf) · [TeX](AC-08/problem.tex) |
 | [AC-09](AC-09/README.md) | Deterministic polynomial-time commutative Edmonds problem | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-09/problem.pdf) · [TeX](AC-09/problem.tex) |
-| [AC-10](AC-10/README.md) | An explicit rational Valiant-rigid matrix family | **🔵 OPEN** | extreme | broadly interesting | [PDF](AC-10/problem.pdf) · [TeX](AC-10/problem.tex) |
+| [AC-10](AC-10/README.md) | An explicit rational Valiant-rigid matrix family | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-10/problem.pdf) · [TeX](AC-10/problem.tex) |
 | [AC-11](AC-11/README.md) | The least positive permanent of a sign matrix | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](AC-11/problem.pdf) · [TeX](AC-11/problem.tex) |
 | [AC-13](AC-13/README.md) | Deterministic near-quadratic matrix multiplication verification | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-13/problem.pdf) · [TeX](AC-13/problem.tex) |
 
