@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Real coefficient-space density and sharp degree exclusions must both be established for arbitrary budgets. The result would give a benchmark for designing low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-27  
+**Last checked:** 2026-12-01  
 
 ## Problem statement
 
@@ -380,3 +380,25 @@ all-budget real, same-degree Euclidean conjecture.
 
 [Sastre et al., §4](https://wseas.com/journals/mathematics/2025/b385106-036%282025%29.pdf) ·
 [Alonso et al., §6](https://arxiv.org/html/2603.23143#S6).
+
+## Further partial result — 2026-12-01 (Conjecture 2 resolved)
+
+**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5) and **Lean 4.36.0 + Mathlib machine-checked verification** (`Proof.lean`, 330 declarations, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, zero `sorry`).
+
+In the real, same-degree model above, **Conjecture 2 holds**:
+
+```math
+\lim_{m\to\infty}\frac{d(m)}{m^2}=1.
+```
+
+For integers $`r\ge0`$ and $`q\ge1`$ let $`D_r=7\cdot2^r-3r-6`$. Every real polynomial of degree $`q^2((r^2+r+1)q^2+D_r)`$ admits an exact real straight-line evaluation using at most
+
+```math
+(r+2)q^2+(r+2)(3q+3)+2(3r^2+7r+1)+D_r
+```
+
+nonscalar multiplications. Letting $`q\to\infty`$ and then $`r\to\infty`$ yields $`\liminf_{m\to\infty} d(m)/m^2\ge1`$, while a parameter count yields $`d(m)+1\le m^2+4m+2`$. Consequently, for every fixed $`b< 1`$ and all sufficiently large $`m`$, every real polynomial of degree at most $`bm^2`$ is evaluated **exactly** with $`m`$ nonscalar products, so $`(1+o(1))\sqrt n`$ nonscalar products suffice in degree $`n`$ (improving Paterson–Stockmeyer's preconditioned $`\sqrt{2n}`$ constant $`1/2`$ to $`1`$). An explicit rate $`d(m)\ge m^2-(6+o(1))m^2/\log_2 m`$ is proved on paper.
+
+**Still open:** The result is asymptotic; it gives no new exact value or bound at small budgets (cf. issues #406 and #408) and leaves Conjecture 1 ($`d(m)=m^2-m`$) open. The entry remains **Partially resolved**.
+
+**Artifacts:** [Complete proof & scope](../../references/hernandez-mf25-2026-12-01/SOLUTION.md) · [Lean 4.36.0 proof (330 decls)](../../references/hernandez-mf25-2026-12-01/Proof.lean) · [Exact-arithmetic check script](../../references/hernandez-mf25-2026-12-01/verify_mf25.py).
