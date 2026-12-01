@@ -16,11 +16,13 @@ with real coefficients, by at most $`m`$ nonscalar products. Equivalently, the n
 nonscalar products that suffices for every real polynomial of degree at most $`n`$ is
 $`(1+o(1))\sqrt n`$.
 
-**Evidence.** A complete proof follows. [Proof.lean](Proof.lean) formalizes the model, the
-definition of $`d(m)`$, both bounds and the limit (Lean 4.36.0 with Mathlib 4.36.0; only
-`propext`, `Classical.choice`, `Quot.sound`). [verify_mf25.py](verify_mf25.py) replays the
-construction at small sizes in exact arithmetic. The proof and the formalization are
-AI-derived. They have had no external human review.
+**Evidence.** The written proof follows below. Hernandez submitted
+[Lean source](Proof.lean) for the model, both bounds and the limit, and
+reported verification with Lean 4.36.0 and Mathlib 4.36.0 using standard
+axioms. Independent informal review checked the written proof, and
+[the exact-arithmetic script](verify_mf25.py) was replayed at ten pairs
+of parameters. The work used AI assistance.
+[Audit and reproduction](../../reviews/2026-12-01-hernandez-submissions.md#mf-25-asymptotic-degree).
 
 ## What was already known
 
@@ -30,10 +32,13 @@ AI-derived. They have had no external human review.
   reports $`d(6)\in\{30,32\}`$. Issue
   [#408](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/408) concerns credit for
   degree 20 with five products. Both are fixed-budget statements and are independent of this note.
-- Paterson and Stockmeyer (1973) also have a preconditioned algorithm with about
-  $`\sqrt{2n}+\log_2 n`$ nonscalar products for degree $`n`$. Through it the leading constant
-  $`\tfrac14`$ in the README can be replaced by $`\tfrac12`$. That improvement is theirs.
-  The primary paper was not re-read for this note; the constant is as quoted in secondary sources.
+- Paterson and Stockmeyer (1973), §3.2, Theorem 5 and the calculation
+  on pp. 65–66, give a preconditioned algorithm with
+  $`\sqrt{2n}+\log_2 n+O(1)`$ nonscalar products for degree $`n`$.
+  The scalar coefficients of their program are rational functions of the
+  polynomial coefficients. Their Theorem 3 also uses the parameter count
+  below in the model that permits nonscalar division.
+  [Primary paper](https://doi.org/10.1137/0202007).
 
 **New here:** the leading constant 1 for all budgets. A bounded web, arXiv, GitHub and
 issue-tracker search on 2026-11-30 found no earlier proof. No priority claim is made.
@@ -69,8 +74,10 @@ a=q^2,\quad w=x^a,\quad K=r^2+r+1,\quad D=D_r=7\cdot2^r-3r-6,\quad n=a(Ka+D).
 
 $`D_0=1`$ and $`D_{s+1}=2D_s+3(s+1)`$. Let $`\varepsilon\in\mathbb R`$, to be chosen.
 
-**Stage 0.** Compute $`x^k`$ for $`k\le a+O_r(1)`$ and $`w^k`$ for $`k\le N`$, where
-$`N=3r(r+1)+4r+1`$. Set $`b_k=x^k`$ for $`0\le k< a`$.
+**Stage 0.** Compute $`x^k`$ through $`k=a+N`$, then $`w^k`$
+through $`k=N`$, where $`N=3r(r+1)+4r+1`$. This supplies all
+powers $`x^h`$ with $`h\le r+1`$ even at $`q=1`$. Set $`b_k=x^k`$
+for $`0\le k<a`$.
 
 **Stages $`s=1,\dots,r`$.** For $`0\le i< a`$ form, with one product each,
 
@@ -251,10 +258,10 @@ $`\{\text{coefficient vectors of }\Pi_r\}\subseteq \overline{\{\text{coefficient
 ## Reproduction
 
 ```bash
-python3.12 verify_mf25.py
-python3.12 tools/lean_check.py Proof.lean   # Lean 4.36.0 + Mathlib v4.36.0
+python3 references/hernandez-mf25-2026-12-01/verify_mf25.py
 ```
 
+See the [shared Lean reproduction instructions](../../reviews/2026-12-01-hernandez-submissions.md#lean-source-and-reproduction).
 The script needs only the standard library. At ten pairs $`(r,q)`$ it runs the program over
 $`\mathbb Q`$, counts every nonscalar product, checks that the base value is exactly $`x^n`$, that
 random parameters (for $`n\le700`$) give a monic output of degree $`n`$, and that the differential has rank $`n`$

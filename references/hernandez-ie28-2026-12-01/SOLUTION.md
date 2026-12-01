@@ -2,7 +2,7 @@
 
 **Target:** `linear-systems-and-elimination/IE-28` (van der Houwen–de Swart 1997; Čaklović–Lunet–Götschel–Ruprecht 2025).
 
-**Outcome:** partial resolution. Two explicit one-parameter families of node sets are given at every stage count $`s`$, with closed-form positive diagonals and a short exact proof; both are machine-checked in Lean for all $`s`$ and all parameters. A third, local family (widely separated nodes) is proved on paper. Existence for arbitrary prescribed nodes with $`s\ge4`$ remains open.
+**Outcome.** Danilo Hernandez gives two explicit one-parameter families of node sets at every stage count $`s`$, with closed-form positive diagonals. The accompanying Lean source treats the positive-parameter branches. The author reports a successful Lean build and axiom audit. The written proof also gives a family of widely separated nodes. Existence for arbitrary prescribed nodes with $`s\ge4`$ remains open.
 
 ## What was known, and what is new
 
@@ -66,7 +66,7 @@ As $`v_s=0`$, $`N^{s-j}v_j=0`$ for all $`j`$, and $`Uv_{s-1}=v_{s-1}`$. The vect
 
 ### Lemma 2 (root counting)
 
-Let $`A,B>0`$ and let $`f`$ be a polynomial with $`k`$ distinct zeros in $`(0,1)`$. Then $`g=\bigl(A(1-t)-Bt\bigr)f+t(1-t)f'`$ has $`k+1`$ distinct zeros in $`(0,1)`$.
+Let $`A,B>0`$ and let $`f`$ be a polynomial with $`k`$ distinct zeros in $`(0,1)`$. Then $`g=\bigl(A(1-t)-Bt\bigr)f+t(1-t)f'`$ has at least $`k+1`$ distinct zeros in $`(0,1)`$.
 
 *Proof.* $`\varphi(t)=t^A(1-t)^Bf(t)`$ is continuous on $`[0,1]`$, vanishes at $`0`$, at $`1`$ and at the $`k`$ zeros, and $`\varphi'(t)=t^{A-1}(1-t)^{B-1}g(t)`$ on $`(0,1)`$. Apply Rolle on the $`k+1`$ gaps. $`\square`$
 
@@ -86,36 +86,42 @@ E_j=(-1)^j\sum_k(-1)^k\binom sk(k+a)^jy^k ,
 
 which is the stated polynomial for $`j=s`$. Apply Lemma 1 with $`e_j=E_j`$, $`d(t)=(1-t)/a`$, $`\rho=1/a`$: $`\deg E_j\le s`$, $`E_j(0)=0`$ for $`j<s`$, $`d\,E_j'=E_j+\rho E_{j+1}`$ identically, and $`E_{s-1}(1)=(-a)^{s-1}\ne0`$.
 
-For $`a<-s`$ use $`\varphi(y)=y^{a}E_j`$ on $`(1,\infty)`$: it vanishes at $`y=1`$ (for $`j<s`$), at the zeros of $`E_j`$ in $`(1,\infty)`$, and at $`\infty`$ because $`a+s<0`$; each Rolle gap contains a zero of $`y^{a-1}(yE_j'(y)+aE_j)`$, that is, of $`E_{j+1}`$. So $`E_s`$ has $`s`$ distinct zeros with $`t=1-y<0`$. Lemma 1 applies to these negative nodes with $`d=(1-t)/a<0`$. Replacing $`t`$ by $`-t`$ changes the signs of both $`A`$ and $`D`$. $`\square`$
+For $`a<-s`$, put $`P_j(y)=E_j(1-y)`$. The derivative of $`y^aP_j(y)`$ is $`-y^{a-1}P_{j+1}(y)`$. For $`j<s`$, the function $`y^aP_j(y)`$ vanishes at $`1`$ and tends to zero at infinity because $`a+s<0`$. Its derivative vanishes in every finite gap between consecutive zeros. In the final gap extending to infinity, choose an interior point with nonzero value and a later point with smaller absolute value. The function or its negative attains a positive maximum between the endpoints. Induction gives $`s`$ distinct zeros of $`P_s`$ in $`(1,\infty)`$. Lemma 1 applies to the corresponding negative nodes $`t=1-y`$ with $`d=(1-t)/a<0`$. Reflecting the nodes changes the signs of both the collocation matrix and the diagonal, preserving the nilpotence condition.
+
+For either branch, set $`x=at`$. Since $`(1-t)\partial_t-a=a[(1-x/a)\partial_x-1]`$ and $`t^s=x^s/a^s`$, the polynomials $`E_s(x/a)`$ converge coefficientwise to $`(\partial_x-1)^s x^s=s!L_s(x)`$ as $`|a|\to\infty`$, where $`L_s`$ is the Laguerre polynomial. Its simple positive roots give the limits of the rescaled positive nodes $`|a|c_i`$. $`\square`$
 
 ### Proof of Theorem 2
 
-Let $`F_0=t`$, $`F_{j+1}=t(1-t)F_j'-\gamma F_j`$. Then $`F_j=tG_j`$, and the recursion for $`G_j`$ is Lemma 2 with $`A=1-\gamma`$, $`B=\gamma`$, so $`G_s`$ has $`s`$ distinct zeros in $`(0,1)`$. Apply Lemma 1 with $`e_j=F_j`$, $`d(t)=t(1-t)/\gamma`$, $`\rho=1/\gamma`$: $`\deg F_j\le j+1`$, $`F_j(0)=0`$, $`dF_j'=F_j+\rho F_{j+1}`$, $`F_{s-1}(1)=(-\gamma)^{s-1}\ne0`$. (With $`x=t/(t-1)`$, $`F_j`$ is up to normalization $`\sum_k(k-\gamma)^jx^k`$, so the $`G_j`$ are shifted Eulerian polynomials; $`\gamma=1/2`$ is type $`B`$.) $`\square`$
+Let $`F_0=t`$, $`F_{j+1}=t(1-t)F_j'-\gamma F_j`$. Then $`F_j=tG_j`$, and the recursion for $`G_j`$ is Lemma 2 with $`A=1-\gamma`$ and $`B=\gamma`$. Each step raises the degree of $`F_j`$ by one because the leading term comes from $`-t^2F_j'`$. Thus $`G_s`$ has degree $`s`$ and exactly $`s`$ distinct zeros in $`(0,1)`$. Apply Lemma 1 with $`e_j=F_j`$, $`d(t)=t(1-t)/\gamma`$ and $`\rho=1/\gamma`$. The relations are $`\deg F_j=j+1`$, $`F_j(0)=0`$, $`dF_j'=F_j+\rho F_{j+1}`$ and $`F_{s-1}(1)=(-\gamma)^{s-1}\ne0`$. The change of variable $`x=t/(t-1)`$ sends the recursion operator to $`x\partial_x-\gamma`$. Since $`F_0=-x/(1-x)`$ in this coordinate, the power series is $`F_j=-\sum_{k\ge1}(k-\gamma)^j x^k`$. At $`\gamma=1/2`$ the shifted powers are the odd-number powers in the type-$`B`$ Eulerian generating function. $`\square`$
 
 In both cases $`I-D^{-1}A`$ is a single nilpotent Jordan block: $`N^{s-1}v_0=\rho^{s-1}v_{s-1}\ne0`$.
 
 ### Proof of Proposition 3
 
-By the diagonal similarity of Holden's structural supplement, $`A^{-1}D`$ is similar to $`D^{1/2}BD^{1/2}`$, where $`B_{ii}=a_i:=1/c_i+\sum_{j\ne i}1/(c_i-c_j)`$ and $`B_{ij}=1/(c_i-c_j)`$. As $`\varepsilon\to0`$, $`c_ka_k\to k`$, so $`a_k>0`$ for small $`\varepsilon`$. Put $`d_k=(1+\sqrt\varepsilon\,y_k)/a_k`$. Then $`D^{1/2}BD^{1/2}-I=\sqrt\varepsilon\,(N_0(y)+O(\sqrt\varepsilon))`$ smoothly in $`(y,\sqrt\varepsilon)`$, where $`N_0(y)`$ is tridiagonal with diagonal $`y_k`$ and off-diagonal products $`-q_k`$,
+By the diagonal similarity of Holden's structural supplement, $`A^{-1}D`$ is similar to $`D^{1/2}BD^{1/2}`$, where $`B_{ii}=a_i:=1/c_i+\sum_{j\ne i}1/(c_i-c_j)`$ and $`B_{ij}=1/(c_i-c_j)`$. Write $`z=\sqrt\varepsilon`$. The prescribed ratios give $`c_k=b_k z^{2(s-k)}`$ with fixed $`b_k>0`$. The products $`c_ka_k`$ extend analytically to $`z=0`$ with limit $`k`$. Indeed, in $`c_k/(c_k-c_j)`$ one can factor out the smaller power of $`z`$ from numerator and denominator. The terms with $`j<k`$ tend to one and the terms with $`j>k`$ tend to zero.
+
+Put $`d_k=(1+zy_k)/a_k=z^{2(s-k)}\widehat d_k(z,y)`$, where $`\widehat d_k(z,y)=b_k(1+zy_k)/(c_ka_k)`$ extends to a positive analytic function near $`z=0`$ and each fixed $`y`$. For positive $`z`$ the square roots are $`z^{s-k}\sqrt{\widehat d_k(z,y)}`$. Use this expression on both sides of zero to extend the matrix $`D^{1/2}BD^{1/2}`$ analytically. Its diagonal entries are $`1+zy_k`$, and its off-diagonal entry $`(i,j)`$ is $`z^{|i-j|}`$ times an analytic factor after cancelling powers in $`c_i-c_j`$. Thus $`N(z,y)=(D^{1/2}BD^{1/2}-I)/z`$ has a two-sided analytic extension to $`z=0`$. Write $`N_0(y)=N(0,y)`$. It is tridiagonal with diagonal $`y_k`$ and off-diagonal products $`-q_k`$, where
 
 ```math
 q_k=\lim_{\varepsilon\to0}\frac{1}{\varepsilon}\,\frac{d_kd_{k+1}}{(c_k-c_{k+1})^2}=\frac{k^2(k+1)(s-k)}{k(k+1)}=k(s-k);
 ```
 
-entries at distance $`\ell\ge2`$ from the diagonal are $`O(\varepsilon^{\ell/2})`$. It remains to solve $`e_j(N_0(y))=0`$, $`1\le j\le s`$, with nonsingular Jacobian, and to apply the implicit function theorem.
+The first off-diagonal entries are independent of $`y`$ and skew-symmetric, since $`\widehat d_k(0,y)=b_k/k`$. By Newton's identities, nilpotence is equivalent to $`\operatorname{tr}(N(z,y)^k)=0`$ for $`1\le k\le s`$. We solve these equations at $`z=0`$ and show that their Jacobian in $`y`$ is nonsingular there.
 
-*Solution.* In the $`s`$-dimensional irreducible representation of $`\mathfrak{sl}_2`$, $`N_0(y)`$ with $`y_k=s+1-2k`$ is, up to a diagonal similarity, the image of $`X=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}`$, which is nilpotent.
+*Solution.* Take $`y_k=s+1-2k`$. In the monomial basis $`u^{s-k}v^{k-1}`$ of the $`s`$-dimensional irreducible representation of $`\mathfrak{sl}_2`$, the image of $`X=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}`$ has the same diagonal and off-diagonal products $`-k(s-k)`$. The adjacent coefficients are $`k`$ and $`-(s-k)`$ from the raising and lowering operators. The matching nonzero products give a diagonal similarity by determining successive diagonal ratios. Since $`X`$ is conjugate to the raising matrix, its representing matrix is nilpotent.
 
-*Jacobian.* $`\partial\operatorname{tr}(N_0^{k})/\partial y_i=k\,(N_0^{k-1})_{ii}`$, so the Jacobian is nonsingular iff the vectors $`\operatorname{diag}(N_0^k)`$, $`0\le k\le s-1`$, are independent. Under $`\mathrm{ad}`$, $`\operatorname{End}(V)=\bigoplus_{k=0}^{s-1}V_{2k}`$, diagonal matrices are the sum of the one-dimensional zero-weight spaces, and $`N_0^k`$ lies in $`V_{2k}`$ because it is an extremal vector for the Borel subalgebra containing $`X`$. Its diagonal is its zero-weight component, so it is enough that this component is nonzero. Identify $`V_{2k}`$ with harmonic polynomials of degree $`k`$ on $`\mathbb C^3`$: $`N_0^k`$ corresponds to $`(\mathbf a\cdot\mathbf x)^k`$ with $`\mathbf a`$ isotropic and nonzero third component, and after rescaling its average over rotations about the third axis is Laplace's integral for $`r^kP_k(x_3/r)\ne0`$. $`\square`$
+*Jacobian.* The derivative $`\partial\operatorname{tr}(N_0^{k})/\partial y_i=k\,(N_0^{k-1})_{ii}`$ follows from cyclic invariance of trace. It suffices to show that the vectors $`\operatorname{diag}(N_0^k)`$ for $`0\le k\le s-1`$ are independent. In the $`s`$-dimensional irreducible module $`V`$, the endomorphism representation decomposes as $`\operatorname{End}(V)=\bigoplus_{k=0}^{s-1}V_{2k}`$, where $`V_{2k}=\operatorname{Sym}^{2k}(\mathbb C^2)`$. Taking the diagonal in the weight basis projects onto the direct sum of their one-dimensional zero-weight spaces. Let $`E=\begin{pmatrix}0&1\\0&0\end{pmatrix}`$ and $`g=\begin{pmatrix}1&0\\-1&1\end{pmatrix}`$, so that $`X=gEg^{-1}`$. The $`k`$th power of the representing matrix of $`E`$ is a nonzero highest-weight vector of weight $`2k`$ and belongs to $`V_{2k}`$. In the binary-form realization of $`V_{2k}`$ it is proportional to $`u^{2k}`$. Its conjugate by $`g`$ corresponds to $`(u-v)^{2k}`$, whose zero-weight coefficient is $`(-1)^k\binom{2k}{k}\ne0`$. Hence the zero-weight projections for the distinct summands are independent. The diagonal similarity from the solution step preserves these diagonal projections, giving the required Jacobian condition.
+
+The implicit function theorem gives a real $`y(z)`$ near $`z=0`$ satisfying the trace equations. For sufficiently small positive $`z`$, the resulting diagonal is positive, and the nilpotence of $`N(z,y(z))`$ implies the nilpotence of $`A^{-1}D-I`$ by similarity. Inverting $`A^{-1}D=I+(A^{-1}D-I)`$ by the finite geometric series shows that $`I-D^{-1}A`$ is also nilpotent, with $`s`$th power zero. $`\square`$
 
 ## Structural finding (numerical, not claimed as a theorem)
 
 In the separated limit with arbitrary ratios, the equations $`e_j(N_0(y))=0`$ are exactly the Givental–Kim relations of the quantum cohomology ring of the flag variety with parameters $`q_k>0`$. Perron–Frobenius positivity there singles out one real solution. This suggests a distinguished solution for *every* node set: with $`M=BD`$ and trailing blocks $`M_{(k)}`$ (rows and columns $`s-k+1,\dots,s`$), require that all coefficients of $`\det(zI+M_{(k)}-I)`$ be positive for $`1\le k<s`$. In double-precision experiments on random and highly graded node sets, multi-start Newton found exactly one positive solution with this property in each of the roughly 120, 60 and 12 cases tried for $`s=3,4,5`$, and slow continuation (100 paths in total, $`s=3,4,5`$; step limited to 0.04 in $`\log d`$) never lost it. A first run with coarse steps (limit 0.7) did report a lost sign pattern on 38 of 200 paths for $`s=3`$ and 30 of 100 for $`s=4`$; repeating the first 60 and 30 of those same targets with the small step gave no failure, so the coarse failures are attributed to branch jumping. The other coarse failures were not rerun one by one. A proof that this sign pattern cannot degenerate along a path of node sets would settle the conjecture. No such proof is claimed. The weaker requirements "no real zero $`z\ge0`$" and "constant terms positive" do not single out one solution in the same experiments, so they are not adequate substitutes.
 
-## Exact verification
+## Verification evidence
 
 - `verify_ie28.py` (standard library, rational arithmetic only). It works in $`\mathbb Q[t]/(\pi)`$, so nodes are never approximated; root location is certified by Sturm sequences. It checks Families I and II for $`s\le8`$ and several rational parameters (the mirror branch of Family I for $`s\le6`$), nilpotency index exactly $`s`$, the closed form, and that the node sets are not rescalings of one another or of Laguerre nodes.
-- `Proof.lean` (Lean 4.36.0 + Mathlib, no `sorry`, no `native_decide`, standard axioms only).
+- `Proof.lean` is the submitted Lean 4.36.0 and Mathlib source. The declaration map below describes its scope.
 
 | Lean declaration | Content |
 | --- | --- |
@@ -126,9 +132,9 @@ In the separated limit with arbitrary ratios, the equations $`e_j(N_0(y))=0`$ ar
 | `IE28.affine_family` | Theorem 1 for all $`s\ge1`$ and all real $`a>0`$: existence, ordering and positivity of the nodes, their explicit polynomial, positivity of $`D`$, and $`(I-D^{-1}A)^s=0`$ |
 | `IE28.quadratic_family` | Theorem 2 for all $`s\ge1`$ and all $`\gamma\in(0,1)`$ |
 
-The mirror branch $`a<-s`$ and Proposition 3 are proved above but not formalized.
+The mirror branch $`a<-s`$ and Proposition 3 are included in the written proof.
 
-Checker result (2026-12-01): `lean_check.py --require-compile Proof.lean` exited 0, axiom audit passed on 66 declarations (only `propext`, `Classical.choice`, `Quot.sound`). `verify_ie28.py`: all 375 exact checks passed.
+The author reports that the Lean source compiled and that the axiom audit of 66 declarations found only `propext`, `Classical.choice`, and `Quot.sound`. The catalog's independent informal audit reviewed the written proof and reran `verify_ie28.py` from the submitted commit, with 375 of 375 finite exact checks passing. [Audit and pinned Lean reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
 
 ## What remains open
 
@@ -136,4 +142,4 @@ Arbitrary prescribed nodes for $`s\ge4`$. Each family here has one shape paramet
 
 ## Disclosure
 
-Prepared with substantial AI assistance (Claude). The Lean file is machine-checked; the informal text has not had external human peer review.
+Prepared by Danilo Hernandez with substantial AI assistance (Claude Opus 5.5). The written proof received an informal agent audit.

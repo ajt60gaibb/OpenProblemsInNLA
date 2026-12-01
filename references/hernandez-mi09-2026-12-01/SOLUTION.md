@@ -75,7 +75,7 @@ WX=|X|=\tau^{-1}(X^*X+\delta I),\qquad XW=|X^*|=\tau^{-1}(XX^*+\delta I).
 W^*W=\tau^{-2}\bigl(XX^*+({\rm adj}X)^*{\rm adj}X+\varepsilon\det X\,I+\overline{\varepsilon\det X}\,I\bigr)=I.\qquad\square
 ```
 
-In particular $`\operatorname{tr}(WX)=\tau(X)`$.
+In particular $`\operatorname{tr}(WX)=\tau(X)`$. The expression for $`|X|`$ is the square-root identity used in Colbrook's normal form. [Colbrook's manuscript](../../references/colbrook-matrix-2026-09-11/original-proofs/MI-09-partial.tex).
 
 ### Lemma 2 (certificates)
 
@@ -91,7 +91,7 @@ For $`X\in M_2(\mathbb C)`$, $`V`$ unitary and $`Z=Z^*`$, $`\operatorname{Re}\op
 2\operatorname{Re}\operatorname{tr}(APZ)\le\operatorname{tr}(APA^*)+\operatorname{tr}(ZPZ).
 ```
 
-Here $`APZ=VZXZ`$, and $`\operatorname{tr}(APA^*)=\operatorname{tr}(Z\,W^*PW\,Z)=\operatorname{tr}(Z\,XW\,Z)=\operatorname{tr}(Z|X^*|Z)`$. This is the first claim. Apply Lemma 1 to $`ZTZ`$ to obtain a unitary $`V`$ with $`\operatorname{tr}(VZTZ)=\|ZTZ\|_1`$ and sum the first claim over $`j`$. $`\square`$
+Here $`APZ=VZXZ`$, and $`\operatorname{tr}(APA^*)=\operatorname{tr}(Z\,W^*PW\,Z)=\operatorname{tr}(Z\,XW\,Z)=\operatorname{tr}(Z|X^*|Z)`$. This is the first claim, which also holds for $`X=0`$. If $`ZTZ=0`$, (1) follows from $`D\succeq0`$. Otherwise apply Lemma 1 to $`ZTZ`$ to obtain a unitary $`V`$ with $`\operatorname{tr}(VZTZ)=\|ZTZ\|_1`$ and sum the first claim over $`j`$. $`\square`$
 
 ### Lemma 3 (the key identity)
 
@@ -113,7 +113,7 @@ No ordering of $`s_1,s_2`$ or of $`y_1,y_2`$ is used, and the off-diagonal entri
 
 ### The upper bound
 
-Let $`T=\sum_jA_j\ne0`$. Both sides are unitarily invariant, so assume $`S(T)={\rm diag}(s_1,s_2)`$ with $`s_1\ge s_2`$. Write $`s_{1,2}=\frac\tau2(1\pm P)`$ with $`0\le P\le1`$, and let $`\delta_i=D_{ii}`$. By (1) and (2),
+Let $`T=\sum_jA_j\ne0`$. Simultaneous unitary similarity of the summands lets us assume $`S(T)={\rm diag}(s_1,s_2)`$ with $`s_1\ge s_2`$. Write $`s_{1,2}=\frac\tau2(1\pm P)`$ with $`0\le P\le1`$, and let $`\delta_i=D_{ii}`$. By (1) and (2),
 
 ```math
 y_1\delta_1+y_2\delta_2\ \ge\ \tau\sqrt{y_1(Py_1+(1-P)y_2)}\qquad(y_1,y_2\ge0), \tag{3}
@@ -121,7 +121,7 @@ y_1\delta_1+y_2\delta_2\ \ge\ \tau\sqrt{y_1(Py_1+(1-P)y_2)}\qquad(y_1,y_2\ge0), 
 
 and by pinching $`|||D|||\ge g(\delta_1,\delta_2)`$.
 
-*Schatten norms.* The map $`r\mapsto(1-r^p)/(1+2r-r^p)`$ is continuous on $`[0,1]`$ with values $`1`$ and $`0`$ at the ends, so there is $`r\in[0,1]`$ with $`P=(1-r^p)/K`$, $`K=1+2r-r^p`$; then $`1-P=2r/K`$. Use (3) with $`y=(1,r^{p-1})`$: the right side is $`\tau\sqrt{(1+r^p)/K}`$, and Hölder bounds the left side by $`\|(\delta_1,\delta_2)\|_p(1+r^p)^{1-1/p}`$. Since $`\|S(T)\|_p=\frac{\tau}{K}\bigl((1+r-r^p)^p+r^p\bigr)^{1/p}`$,
+*Schatten norms.* For $`p=1`$, use $`y=(1,1)`$ in (3) to obtain $`\operatorname{tr}D\ge\tau=\|S(T)\|_1`$, while $`\Phi_1(r)=1`$. For $`p>1`$, the map $`r\mapsto(1-r^p)/(1+2r-r^p)`$ is continuous on $`[0,1]`$ with values $`1`$ and $`0`$ at the ends, so there is $`r\in[0,1]`$ with $`P=(1-r^p)/K`$ and $`K=1+2r-r^p`$. It follows that $`1-P=2r/K`$. Use (3) with $`y=(1,r^{p-1})`$. The right side is $`\tau\sqrt{(1+r^p)/K}`$, and Hölder bounds the left side by $`\|(\delta_1,\delta_2)\|_p(1+r^p)^{1-1/p}`$. Since $`\|S(T)\|_p=\frac{\tau}{K}\bigl((1+r-r^p)^p+r^p\bigr)^{1/p}`$,
 
 ```math
 \frac{\|S(T)\|_p}{\|D\|_p}\le\frac{\|S(T)\|_p}{\|(\delta_1,\delta_2)\|_p}\le\Phi_p(r).
@@ -149,7 +149,7 @@ Since $`h^2+b^2=1`$, Lemma 1 gives $`\|A_1+A_2\|_1=4q`$ and $`S(A_1+A_2)=2q\,{\r
 
 ### Corollary 3
 
-For $`p=2`$, $`\Phi_2(r)^2=N(r)/K(r)`$ with $`N=1+2r-2r^3+r^4`$ and $`K=1+2r-r^2`$. Let $`r_0\in(0,1)`$ be a root of $`r^3-3r^2-r+1`$. Modulo that cubic,
+For $`p=2`$, $`\Phi_2(r)^2=N(r)/K(r)`$ with $`N=1+2r-2r^3+r^4`$ and $`K=1+2r-r^2`$. The cubic $`r^3-3r^2-r+1`$ changes sign between zero and one, so choose a root $`r_0\in(0,1)`$. Modulo that cubic,
 
 ```math
 N(r_0)K(s)-N(s)K(r_0)=(s-r_0)^2\bigl[(1-s)(1-r_0)^2+2sr_0^2+K(r_0)s(1-s)\bigr]\ge0\qquad(0\le s\le1),
@@ -157,16 +157,31 @@ N(r_0)K(s)-N(s)K(r_0)=(s-r_0)^2\bigl[(1-s)(1-r_0)^2+2sr_0^2+K(r_0)s(1-s)\bigr]\g
 
 so the maximum is $`x_0=N(r_0)/K(r_0)`$, and $`N^3+16N^2K-8NK^2-10K^3`$ is a multiple of $`r^3-3r^2-r+1`$. Two positive roots $`x,y`$ of the cubic in $`x`$ satisfy $`(x-y)(xy(x+y+16)+10)=0`$, hence coincide. For $`p>1`$, $`\log\Phi_p(r)=\frac12r^2+o(r^2)`$ as $`r\downarrow0`$ (the $`r^p`$ terms cancel), so $`c_p^{\rm sym}(m,2)>1`$. $`\square`$
 
-For $`p=\infty`$ the maximum in Theorem 2 is over $`\sqrt v(1+P)/\max(P+v,1-P)`$, whose best $`v`$ is $`1-2P`$ for $`P\le1/3`$; $`\max_P(1+P)^2(1-2P)/(1-P)^2=6\sqrt3-9`$ at $`P=2-\sqrt3`$, in agreement with Colbrook.
+For $`p=\infty`$ the maximum in Theorem 2 is over
+$`\sqrt v(1+P)/\max(P+v,1-P)`$. For $`P\le1/3`$, the ratio
+increases up to $`v=1-2P`$ and decreases thereafter. On the branch
+where the denominator is $`P+v`$, this follows by differentiating
+$`\sqrt v/(P+v)`$ for $`v\ge P`$. The maximum of the squared
+ratio $`(1+P)^2(1-2P)/(1-P)^2`$ for $`0\le P\le1/3`$ is
+$`6\sqrt3-9`$ at $`P=2-\sqrt3`$, by differentiation. For
+$`P\ge1/3`$ the denominator is always $`P+v`$. The maximizing
+$`v=P`$ gives $`(1+P)/(2\sqrt P)\le2/\sqrt3<\sqrt{6\sqrt3-9}`$.
+At the optimum, dividing the two summands above by $`2\sqrt v`$
+gives Colbrook's pair in reverse order. [Colbrook's manuscript](../../references/colbrook-matrix-2026-09-11/original-proofs/MI-09-partial.tex).
 
 ### Proof of Theorem 4
 
 On the first three coordinates let $`u=(a,1,0)`$, $`w=(0,1,a)`$, $`u'=(a,-1,0)`$, $`w'=(0,1,-a)`$, $`X=uw^T`$, $`Y=u'w'^T`$, with $`a>0`$. All four vectors have the same norm, so $`S(X)+S(Y)={\rm diag}(a^2,2,a^2)`$, while $`X+Y=2a(E_{12}+E_{23})`$ and $`S(X+Y)=a\,{\rm diag}(1,2,1)`$. With $`a^2=2^{1-1/p}`$ the ratio of the $`p`$-norms is the stated value. $`\square`$
 
+This is an exponent-dependent rescaling of Zhang's construction.
+At $`a=\sqrt2`$, expressing Zhang's matrices in the orthonormal
+basis $`(1,0,1)/\sqrt2,\ (0,-1,0),\ (-1,0,1)/\sqrt2`$ gives
+$`Y/3,\ X/3`$. [Zhang, proof of Theorem 8.1](https://arxiv.org/html/2603.01046v1#S8).
+
 ## Exact verification
 
-- `verify_mi09.py` (standard library, rational arithmetic only): all identities above, and rational enclosures of $`c_p^{\rm sym}(m,2)`$ for $`p=2,3,4`$.
-- `Proof.lean` (Lean 4.36.0 + Mathlib, no `sorry`, no `native_decide`, standard axioms only).
+- `verify_mi09.py` uses standard-library rational arithmetic to check the polynomial identities and give rational enclosures of $`c_p^{\rm sym}(m,2)`$ for $`p=2,3,4`$. All 26 checks passed on independent replay.
+- `Proof.lean` is the submitted formalization. The author reports a successful Lean 4.36.0 and Mathlib build and an axiom audit of 177 declarations using only `propext`, `Classical.choice`, and `Quot.sound`. The catalog audit did not replay this build.
 
 | Lean declaration | Content |
 | --- | --- |
@@ -180,7 +195,7 @@ On the first three coordinates let $`u=(a,1,0)`$, $`w=(0,1,a)`$, $`u'=(a,-1,0)`$
 
 Theorem 2 for norms other than the Schatten norms, and the remark $`c_p>1`$, are proved above but not formalized.
 
-Checker result (2026-12-01): `lean_check.py --require-compile Proof.lean` exited 0, axiom audit passed on 177 declarations (only `propext`, `Classical.choice`, `Quot.sound`). `verify_mi09.py`: all 26 exact checks passed.
+The catalog's written proof review, exact-script replay, and instructions for attempting a pinned Lean replay are recorded in the [shared audit](../../reviews/2026-12-01-hernandez-submissions.md).
 
 ## What remains open
 
@@ -188,4 +203,4 @@ The exact value for $`n\ge3`$, $`1<p<\infty`$. Two obstructions found while work
 
 ## Disclosure
 
-Prepared with substantial AI assistance (Claude). The Lean file is machine-checked; the informal text has not had external human peer review.
+Prepared with substantial AI assistance (Claude). The written proof received an independent AI-agent audit. External human peer review has not been reported.

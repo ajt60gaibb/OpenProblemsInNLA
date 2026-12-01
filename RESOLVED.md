@@ -19,6 +19,25 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## Three partial resolutions by Danilo Hernandez — 1 December 2026
+
+- **MI-09** gives the sharp constant for every unitarily invariant norm
+  in dimension two and improves the published Schatten lower bound in
+  dimensions at least three. The latter dimensions remain open at
+  intermediate exponents. [Proof](references/hernandez-mi09-2026-12-01/SOLUTION.md).
+- **IE-28** gives affine and quadratic families of positive nilpotent
+  diagonals at every stage count, as well as a separate result for a
+  family of widely separated nodes. Arbitrary prescribed nodes remain
+  open at general stage counts. [Proof](references/hernandez-ie28-2026-12-01/SOLUTION.md).
+- **MF-25** proves Conjecture 2, $`\lim_{m\to\infty}d(m)/m^2=1`$,
+  in the real same-degree model. Conjecture 1 for the exact finite-budget
+  formula remains open. [Proof](references/hernandez-mf25-2026-12-01/SOLUTION.md).
+
+Separate informal Codex reviews checked the written proofs and replayed
+the exact-arithmetic scripts. Hernandez disclosed AI assistance and
+supplied Lean source with author-reported verification.
+[Audit and reproduction](reviews/2026-12-01-hernandez-submissions.md).
+
 ## AC-10 — deterministic Cauchy rigidity and randomized maximal rigidity
 
 **Partially resolved, 29 November 2026.** The rational Cauchy family

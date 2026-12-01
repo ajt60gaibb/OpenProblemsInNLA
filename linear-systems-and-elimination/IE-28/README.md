@@ -87,14 +87,19 @@ These restricted results passed an [independent informal AI-agent review](../../
 
 ## Further partial result — 2026-12-01
 
-**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5) and **Lean 4.36.0 + Mathlib machine-checked verification** (`Proof.lean`, 66 declarations, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, zero `sorry`).
+**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5).
 
-Using a polynomial chain criterion (Lemma 1) and root-interlacing lemma (Lemma 2), we construct **two explicit one-parameter families of distinct positive collocation nodes at every stage count $`s\ge1`$** admitting closed-form positive diagonal preconditioners $`D`$ with $`(I_s-D^{-1}A)^s=0`$:
+Using a polynomial chain criterion (Lemma 1) and root interlacing (Lemma 2), the submission constructs two explicit one-parameter families of distinct positive collocation nodes at every stage count $`s\ge1`$. Both admit closed-form positive diagonal preconditioners $`D`$ satisfying $`(I_s-D^{-1}A)^s=0`$.
 
-1. **Family I (affine diagonal):** For every $`s\ge1`$ and $`a>0`$, the polynomial $`\sum_{k=0}^s (-1)^k \binom{s}{k}(k+a)^s y^k`$ has $`s`$ distinct roots $`y_i\in(0,1)`$, and the nodes $`c_i=1-y_i\in(0,1)`$ satisfy $`(I_s-D^{-1}A)^s=0`$ with $`D=\mathop{\mathrm{diag}}\nolimits((1-c_i)/a)`$ (recovering scaled Laguerre nodes as $`a\to\infty`$; an analogous $`a< -s`$ branch is proved on paper).
-2. **Family II (quadratic diagonal):** For every $`s\ge1`$ and $`0< \gamma< 1`$, the Eulerian-type recursion $`G_0=1`$, $`G_{j+1}=(1-\gamma-t)G_j+t(1-t)G_j'`$ yields $`G_s`$ with $`s`$ distinct roots $`c_i\in(0,1)`$ satisfying $`(I_s-D^{-1}A)^s=0`$ with $`D=\mathop{\mathrm{diag}}\nolimits(c_i(1-c_i)/\gamma)`$.
-3. **Separated nodes (paper only, Proposition 3):** Widely separated node families at every stage count $`s\ge2`$.
+1. **Family I (affine diagonal).** For every $`s\ge1`$ and $`a>0`$, the polynomial $`\sum_{k=0}^s (-1)^k \binom{s}{k}(k+a)^s y^k`$ has $`s`$ distinct roots $`y_i\in(0,1)`$. At the nodes $`c_i=1-y_i`$, take $`D=\mathop{\mathrm{diag}}\nolimits((1-c_i)/a)`$. The rescaled nodes $`a c_i`$ tend to Laguerre nodes as $`a\to\infty`$. The written proof also gives a reflected branch for $`a<-s`$.
+2. **Family II (quadratic diagonal).** For every $`s\ge1`$ and $`0<\gamma<1`$, the recursion $`G_0=1`$, $`G_{j+1}=(1-\gamma-t)G_j+t(1-t)G_j'`$ gives $`s`$ distinct roots $`c_i\in(0,1)`$ of $`G_s`$. At these nodes take $`D=\mathop{\mathrm{diag}}\nolimits(c_i(1-c_i)/\gamma)`$.
+3. **Separated nodes (Proposition 3).** The written proof gives a family of widely separated node sets at each stage count $`s\ge2`$.
 
-**Still open:** Existence for arbitrary prescribed positive distinct nodes with $`s\ge4`$ remains open.
+Existence for arbitrary prescribed positive distinct nodes with $`s\ge4`$ remains open.
 
-**Artifacts:** [Complete proof & scope](../../references/hernandez-ie28-2026-12-01/SOLUTION.md) · [Lean 4.36.0 proof (66 decls)](../../references/hernandez-ie28-2026-12-01/Proof.lean) · [Exact-arithmetic check script (375/375 pass)](../../references/hernandez-ie28-2026-12-01/verify_ie28.py).
+An independent informal audit reviewed the written proofs and reran all
+375 finite exact checks from the submitted commit. The Lean source covers
+the positive-parameter branches of Families I and II. Compilation and
+axiom checking are author-reported. [Audit and pinned Lean reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
+
+[Written proof](../../references/hernandez-ie28-2026-12-01/SOLUTION.md) · [Lean source](../../references/hernandez-ie28-2026-12-01/Proof.lean) · [Exact-arithmetic check script](../../references/hernandez-ie28-2026-12-01/verify_ie28.py).

@@ -13,29 +13,33 @@
 
 For every $`m\ge2`$, the exact dimension-two operator-norm constant is $`c_\infty^{\rm sym}(m,2)=\sqrt{6\sqrt3-9}`$. This is also the sharp single constant valid simultaneously for every unitarily invariant norm on $`M_2`$.
 
-**Still open:** This does not determine each individual finite Schatten constant. The cases $`1< p<\infty`$ remain open; the previously established trace endpoint and higher-dimensional operator endpoint are retained. The ratings apply to this surviving question.
+**Scope of the September result.** It determined the common dimension-two constant valid for all unitarily invariant norms. The December result below determines the sharp constant for each individual norm.
 
 **Primary manuscript:** [complete proof PDF](solution.pdf), [standalone TeX](solution.tex), Theorem 1.1 and its proof; [authorship and scope](solution.md). The [independent review](../../references/colbrook-matrix-2026-09-11/verification/reviews/MI-09-review.md) checks the full original argument and records its hash. The draft was AI-assisted; this is independent agent verification, not external human peer review or formal certification. [Submission record](../../references/colbrook-matrix-2026-09-11/README.md).
 
 ## Further partial result — 2026-12-01
 
-**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5) and **Lean 4.36.0 + Mathlib machine-checked verification** (`Proof.lean`, 177 declarations, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, zero `sorry`).
+**Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5). The catalog independently reviewed the written proof and replayed all 26 exact-arithmetic checks. The author reports compilation with Lean 4.36.0 and Mathlib and an audit of 177 declarations using only `propext`, `Classical.choice`, and `Quot.sound`. The catalog audit did not replay the Lean build. [Audit and reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
 
 1. **Full dimension-two resolution for every finite Schatten exponent:** For every real $`1\le p< \infty`$ and every integer $`m\ge2`$,
+
 ```math
 c_p^{\rm sym}(m,2)=\max_{0\le r\le1}\frac{(1+r^p)^{\frac12-\frac1p}\,\bigl((1+r-r^p)^p+r^p\bigr)^{1/p}}{(1+2r-r^p)^{1/2}},
 ```
-attained by two real rank-one matrices and independent of $`m`$. In particular, for the Frobenius norm ($`p=2`$), $`c_2^{\rm sym}(m,2)^2`$ is the unique positive root of $`x^3+16x^2-8x-10`$ ($`c_2^{\rm sym}(m,2)\approx1.0178984906`$). On paper (Theorem 2 of the write-up), the same reduction gives the sharp constant for every individual unitarily invariant norm on $`M_2(\mathbb C)`$, recovering Colbrook's $`p=\infty`$ value.
+
+attained by two real rank-one matrices and independent of $`m`$. In particular, for the Frobenius norm ($`p=2`$), $`c_2^{\rm sym}(m,2)^2`$ is the unique positive root of $`x^3+16x^2-8x-10`$ ($`c_2^{\rm sym}(m,2)\approx1.0178984906`$). The written proof of Theorem 2 gives the sharp constant for every individual unitarily invariant norm on $`M_2(\mathbb C)`$. At $`p=\infty`$ its attaining family specializes to Colbrook's pair up to common scaling and order.
 2. **Improved higher-dimensional lower bound ($`n\ge3`$):** For every $`n\ge3`$, $`m\ge2`$, and $`1\le p< \infty`$,
+
 ```math
 c_p^{\rm sym}(m,n)\ge\Bigl(2^{(p-3)/2}+2^{-(p+1)/2}\Bigr)^{1/p}
 =\Bigl(\frac{3}{2\sqrt2}\Bigr)^{1/p}\Bigl(\frac{2^{p/2}+2^{1-p/2}}{3}\Bigr)^{1/p},
 ```
-strictly beating Zhang's published lower bound by $`(3/(2\sqrt2))^{1/p}`$ for every finite $`p`$ (e.g., $`c_2^{\rm sym}(m,n)\ge\sqrt{3/(2\sqrt2)}\approx1.02988`$).
+
+An exponent-dependent rescaling of Zhang's rank-one construction improves his displayed lower bound by a factor of $`(3/(2\sqrt2))^{1/p}`$ for every finite $`p`$. For example, $`c_2^{\rm sym}(m,n)\ge\sqrt{3/(2\sqrt2)}\approx1.02988`$.
 
 **Still open:** Determining the exact constant $`c_p^{\rm sym}(m,n)`$ for $`n\ge3`$ and $`1< p< \infty`$ remains open.
 
-**Artifacts:** [Complete proof & scope](../../references/hernandez-mi09-2026-12-01/SOLUTION.md) · [Lean 4.36.0 proof (177 decls)](../../references/hernandez-mi09-2026-12-01/Proof.lean) · [Exact-arithmetic check script (26/26 pass)](../../references/hernandez-mi09-2026-12-01/verify_mi09.py).
+**Artifacts.** [Written proof and scope](../../references/hernandez-mi09-2026-12-01/SOLUTION.md) · [Submitted Lean source](../../references/hernandez-mi09-2026-12-01/Proof.lean) · [Exact-arithmetic check script](../../references/hernandez-mi09-2026-12-01/verify_mi09.py).
 
 ## Problem statement
 

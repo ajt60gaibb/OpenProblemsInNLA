@@ -34,7 +34,7 @@ budget},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-25}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-27}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -430,4 +430,49 @@ all-budget real, same-degree Euclidean conjecture.
 \href{https://wseas.com/journals/mathematics/2025/b385106-036\%282025\%29.pdf}{Sastre
 et al., §4} · \href{https://arxiv.org/html/2603.23143\#S6}{Alonso et
 al., §6}.
+
+\subsection{Further partial result --- 2026-12-01 (Conjecture 2
+resolved)}\label{further-partial-result-2026-12-01-conjecture-2-resolved}
+
+\textbf{Partial result by Danilo Hernandez} with disclosed AI
+assistance. The written argument passed independent informal review and
+the finite exact-arithmetic checks were replayed. Hernandez also
+supplied Lean source and reported a successful build and standard-axiom
+audit.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/reviews/2026-12-01-hernandez-submissions.md\#mf-25-asymptotic-degree}{Audit
+and reproduction}.
+
+In the real, same-degree model above, \textbf{Conjecture 2 holds}:
+
+\[\lim_{m\to\infty}\frac{d(m)}{m^2}=1.\]
+
+For integers \(r\ge0\) and \(q\ge1\) let \(D_r=7\cdot2^r-3r-6\). Every
+real polynomial of degree \(q^2((r^2+r+1)q^2+D_r)\) admits an exact real
+straight-line evaluation using at most
+
+\[(r+2)q^2+(r+2)(3q+3)+2(3r^2+7r+1)+D_r\]
+
+nonscalar multiplications. Letting \(q\to\infty\) and then
+\(r\to\infty\) yields \(\liminf_{m\to\infty} d(m)/m^2\ge1\), while a
+parameter count yields \(d(m)+1\le m^2+4m+2\). Consequently, for every
+fixed \(b< 1\) and all sufficiently large \(m\), every real polynomial
+of degree at most \(bm^2\) is evaluated \textbf{exactly} with \(m\)
+nonscalar products, so \((1+o(1))\sqrt n\) nonscalar products suffice in
+degree \(n\). Paterson and Stockmeyer's preconditioned construction uses
+\(\sqrt{2n}+\log_2 n+O(1)\) nonscalar products and gives rational
+coefficient preprocessing. The new leading product count is an existence
+result through the real inverse function theorem. The proof also gives
+\(d(m)\ge m^2-(6+o(1))m^2/\log_2 m\).
+\href{https://doi.org/10.1137/0202007}{Paterson--Stockmeyer, §3.2,
+Theorem 5}.
+
+Conjecture 1, \(d(m)=m^2-m\), remains open. This is an asymptotic result
+in the full real same-degree model.
+
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md}{Written
+proof} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/Proof.lean}{Submitted
+Lean source} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/verify_mf25.py}{Exact-arithmetic
+check script}.
 \end{document}
