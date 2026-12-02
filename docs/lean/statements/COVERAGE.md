@@ -1,6 +1,6 @@
 # Lean statement coverage
 
-Published base: `0dfc6f3a3a27adb3ad5c99c140eb53a1ac3a1627`.
+Published base: `7ebc4e21f2a4e19db341a3fb28644ab4e2df7ebf`.
 
 This generated source inventory covers every permanent registered ID. It does not certify proofs, compilation, or mathematical fidelity. Catalog statuses are retained verbatim. A solution file's existence is not evidence that the original target is proved.
 
