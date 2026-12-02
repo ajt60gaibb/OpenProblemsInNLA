@@ -21,21 +21,21 @@ All 15 exported theorems in `Solution.lean` (checked against `Challenge.lean` vi
 
 | Declaration (`NLA.MI20.*`) | Formal Finite-Matrix Statement |
 | :--- | :--- |
-| `matrixAbs_posSemidef` | $`|A| \succeq 0`$ for every $`A \in M_n(\mathbb{C})`$ |
-| `matrixAbs_mul_self` | $`|A|^2 = A^* A`$ for every $`A \in M_n(\mathbb{C})`$ |
+| `matrixAbs_posSemidef` | $`\lvert A \rvert \succeq 0`$ for every $`A \in M_n(\mathbb{C})`$ |
+| `matrixAbs_mul_self` | $`\lvert A \rvert^2 = A^* A`$ for every $`A \in M_n(\mathbb{C})`$ |
 | `posSemidef_eq_of_sq_eq` | Uniqueness of PSD square root: $`P, Q \succeq 0 \land P^2 = Q^2 \implies P = Q`$ |
-| `schattenNorm_one_eq_trace_matrixAbs` | $`\|A\|_1 = \operatorname{Re}\operatorname{Tr}(|A|)`$ |
-| `schattenNorm_two_sq` | $`\|A\|_2^2 = \operatorname{Re}\operatorname{Tr}(A^* A)`$ |
-| `exists_unitary_mul_matrixAbs` | Polar decomposition: $`\exists U \in U(n),\; A = U |A|`$ |
-| `norm_trace_mul_le_schattenHolder` | Schatten Hölder: $`|\operatorname{Tr}(X Y)| \le \|X\|_q \|Y\|_p`$ ($`1/p + 1/q = 1`$) |
-| `schattenNorm_one_sum_le` | $`p = 1`$ bound: $`\|\sum_k A_k\|_1 \le \|\sum_k |A_k|\|_1`$ |
-| `schattenNorm_two_sum_le` | $`p = 2`$ summand bound ($`m \ge 1`$): $`\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{m})/2}\,\|\sum_k |A_k|\|_2`$ |
-| `schattenNorm_two_sum_le_dim` | $`p = 2`$ dimension bound ($`n \ge 1`$): $`\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{n})/2}\,\|\sum_k |A_k|\|_2`$ |
-| `schattenNorm_two_sum_le_min` | Combined sharp $`p = 2`$ bound ($`n, m \ge 1`$): $`\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{\min(m, n)})/2}\,\|\sum_k |A_k|\|_2`$ |
+| `schattenNorm_one_eq_trace_matrixAbs` | $`\lVert A \rVert_1 = \mathrm{Re}\,\mathrm{tr}(\lvert A \rvert)`$ |
+| `schattenNorm_two_sq` | $`\lVert A \rVert_2^2 = \mathrm{Re}\,\mathrm{tr}(A^* A)`$ |
+| `exists_unitary_mul_matrixAbs` | Polar decomposition: $`\exists U \in U(n),\; A = U \lvert A \rvert`$ |
+| `norm_trace_mul_le_schattenHolder` | Schatten Hölder: $`\lvert \mathrm{tr}(X Y) \rvert \le \lVert X \rVert_q \lVert Y \rVert_p`$ ($`1/p + 1/q = 1`$) |
+| `schattenNorm_one_sum_le` | $`p = 1`$ bound: $`\lVert \sum_k A_k \rVert_1 \le \lVert \sum_k \lvert A_k \rvert \rVert_1`$ |
+| `schattenNorm_two_sum_le` | $`p = 2`$ summand bound ($`m \ge 1`$): $`\lVert \sum_k A_k \rVert_2 \le \sqrt{(1 + \sqrt{m})/2}\,\lVert \sum_k \lvert A_k \rvert \rVert_2`$ |
+| `schattenNorm_two_sum_le_dim` | $`p = 2`$ dimension bound ($`n \ge 1`$): $`\lVert \sum_k A_k \rVert_2 \le \sqrt{(1 + \sqrt{n})/2}\,\lVert \sum_k \lvert A_k \rvert \rVert_2`$ |
+| `schattenNorm_two_sum_le_min` | Combined sharp $`p = 2`$ bound ($`n, m \ge 1`$): $`\lVert \sum_k A_k \rVert_2 \le \sqrt{(1 + \sqrt{\min(m, n)})/2}\,\lVert \sum_k \lvert A_k \rvert \rVert_2`$ |
 | `schattenNorm_hadamard_three_lines` | Log-convexity of $`1/p \mapsto \ln c_p(m, n)`$ for all $`1 \le p_0 < p < p_1 < \infty`$ |
-| `mi20_hadamard_bound_min` | Interpolation bound ($`n, m \ge 1,\; 1 < p < 2`$): $`\|\sum_k A_k\|_p \le ((1 + \sqrt{\min(m, n)})/2)^{1 - 1/p}\,\|\sum_k |A_k|\|_p`$ |
-| `mi20_global_hadamard_bound` | Dimension-free bound ($`m \ge 1,\; 1 < p < 2`$, all $`n`$): $`\|\sum_k A_k\|_p \le ((1 + \sqrt{m})/2)^{1 - 1/p}\,\|\sum_k |A_k|\|_p`$ |
-| `schattenNorm_sum_le_of_isHermitian` | Self-adjoint barrier ($`p \ge 1`$): every Hermitian tuple satisfies $`\|\sum_k A_k\|_p \le \|\sum_k |A_k|\|_p`$ |
+| `mi20_hadamard_bound_min` | Interpolation bound ($`n, m \ge 1,\; 1 < p < 2`$): $`\lVert \sum_k A_k \rVert_p \le ((1 + \sqrt{\min(m, n)})/2)^{1 - 1/p}\,\lVert \sum_k \lvert A_k \rvert \rVert_p`$ |
+| `mi20_global_hadamard_bound` | Dimension-free bound ($`m \ge 1,\; 1 < p < 2`$, all $`n`$): $`\lVert \sum_k A_k \rVert_p \le ((1 + \sqrt{m})/2)^{1 - 1/p}\,\lVert \sum_k \lvert A_k \rvert \rVert_p`$ |
+| `schattenNorm_sum_le_of_isHermitian` | Self-adjoint barrier ($`p \ge 1`$): every Hermitian tuple satisfies $`\lVert \sum_k A_k \rVert_p \le \lVert \sum_k \lvert A_k \rvert \rVert_p`$ |
 
 ## Structure and Local Build
 
