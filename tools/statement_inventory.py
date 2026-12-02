@@ -25,7 +25,6 @@ REPOSITORY = "https://github.com/ajt60gaibb/OpenProblemsInNLA"
 # verdict on Lean syntax.  Adding a new reviewed campaign statement can address
 # a gap; retaining the old project must not silently erase the historical issue.
 SCOPE_GAPS = {
-    "IE-21": "The full target is an axiom and the SphericalRowLaw semantic boundary is unimplemented.",
     "IV-02": "ComplexityContract contains unconstrained propositions, without computational semantics.",
     "IV-04": "The complexity target is absent, and raw coordinate sets are required to be intervals instead of defining their hulls.",
     "MD-06": "Graph probability and local-minimum semantics remain parameters of an abstract Semantics structure.",

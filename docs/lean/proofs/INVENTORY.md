@@ -1,16 +1,16 @@
 # Proof inventory for the 47 formerly Solved targets
 
 This source-level inventory records the 47 targets that had `Solved` status
-before the split proof campaign. The ten full-target proofs below now have
-canonical `Lean verified` status after independent scope review and recorded
-kernel verification. The remaining 37 retain `Solved` status. This inventory
-alone does not certify a proof; each promoted canonical README records its
+before the split proof campaign. The first table links eleven full-target
+proofs with canonical `Lean verified` status after independent scope review
+and recorded kernel verification. Later sections record earlier checkpoints.
+Each promoted canonical README records its
 statement comparison, pinned source, successful verification log, and axiom
 audit. Permanent IDs and mathematical targets are unchanged. Historical copies
 under `reviews/`, `verification/`, and archive directories are evidence, not
 live solution sources.
 
-## Full-target local proofs promoted to Lean verified (10)
+## Full-target local proofs promoted to Lean verified (11)
 
 | ID | Live proof source | Evidence and remaining gate |
 | --- | --- | --- |
@@ -24,17 +24,17 @@ live solution sources.
 | MD-04 | [`Proof.lean`](../../../matrix-discrepancy-and-optimization/MD-04/lean/NLA/MD04/Proof.lean) | Proves the complete square-root sparsity target with C=36 by rescaling 0–1 matrices into the pinned MD-03 Komlós theorem. The [independent source review](MD-04/INDEPENDENT_REVIEW.md) and [isolated Linux Comparator/kernel receipt](MD-04/LINUX_CI_RECEIPT.md) pass with only standard axioms. |
 | SP-11 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-11/lean/Solution.lean) | Proves the full frozen unrestricted real symmetric delta Target using actual shared-variable noncancellation and greedy relabeling. Independent [full source/package reviews](SP-11/README.md) and the [actual isolated Linux Comparator/LeanCert kernel receipt](SP-11/LINUX_CI_RECEIPT.md) pass with only standard axioms. The original page, TeX and PDF are archived byte for byte. |
 | SP-12 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-12/lean/Solution.lean) | Proves the full frozen real symmetric PSD/SAP target with nullity at least the actual chromatic number minus one. Independent [statement/source/package reviews](SP-12/README.md), fresh kernel audits and the [actual isolated Linux Comparator/LeanCert kernel receipt](SP-12/LINUX_CI_RECEIPT.md) pass with only standard axioms. The original page, TeX and PDF are archived byte for byte. |
+| IE-21 | [`FiniteSize.lean`](../../../linear-systems-and-elimination/IE-21/lean/NLA/IE21/FiniteSize.lean) | Proves the full spherical-row limit and quantitative bounds for the exact row count and Gaussian integral. The [historical Linux verification](../../../linear-systems-and-elimination/IE-21/lean/verification/linux/OPERATIONAL-REVIEW.md) checks all 23 declarations with Comparator, default kernel replay and LeanCert kernel trust. |
 
 The [17 October campaign inventory](../campaign-2026-10-17/inventory/README.md)
 retains the original immutable snapshots and candidate evidence. MD-03, MD-04,
 and RA-10 were subsequently merged into published main; SP-11 and SP-12 are promoted here.
 
-## Local partial solution projects (9)
+## Local partial solution projects (8)
 
 | ID | Live source | What is actually proved |
 | --- | --- | --- |
 | RA-05 | [`SupportMinimum.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/SupportMinimum.lean) and [`HyperplaneBridge.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/HyperplaneBridge.lean) | Eleven independently reviewed kernel-checked support results establish exact minimum attainment and the all-dimensional arbitrary-weight hyperplane reduction. Neither the full rate classification nor the negative additive answer is proved; [scope/evidence](RA-05/README.md). |
-| IE-21 | [`Solution.lean`](../../../linear-systems-and-elimination/IE-21/lean/Solution.lean) | Zero vector and empty row-energy lemmas. The full target is an axiom and the spherical-row law semantics remain unimplemented. |
 | IE-22 | [`Solution.lean`](../../../linear-systems-and-elimination/IE-22/lean/Solution.lean) | Zero vector and empty row-energy lemmas. The full target is an axiom; complete semantics and proof remain. |
 | IV-02 | [`Solution.lean`](../../../intervals-and-absolute-value-equations/IV-02/lean/Solution.lean) | Rotation identity and positive even layer count. The original complexity claim remains absent from the implemented semantics. |
 | IV-04 | [`Solution.lean`](../../../intervals-and-absolute-value-equations/IV-04/lean/Solution.lean) | A two-by-two corner algebra lemma. The original complexity target is absent and the current statement's interval semantics have a known scope gap. |

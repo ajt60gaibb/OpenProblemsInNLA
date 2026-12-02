@@ -1691,9 +1691,11 @@ to the existing mathematical resolution. See the
 
 ### IE-21 - Affirmative resolution
 
-[Original statement](linear-systems-and-elimination/IE-21/README.md). **Solved.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
+[Original statement](linear-systems-and-elimination/IE-21/README.md). **Lean verified.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
 
 [Complete manuscript](references/colbrook-recovered-2026-09-11/manuscripts/IE-21-22.pdf); [independent review](references/colbrook-recovered-2026-09-11/verification/reviews/IE-21-22-review.md).
+
+The full target and explicit finite-size bounds passed independent source review and Linux Comparator and kernel checks. [Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/1eb284b84ecc0d3c958d022b3e020be7fa111391/linear-systems-and-elimination/IE-21/lean) · [Verification evidence](linear-systems-and-elimination/IE-21/README.md#lean-proof-and-verification-evidence--1-december-2026) · [Linux CI](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/35790039208/job/106956180848).
 
 ### IE-22 - Affirmative sharp-constant resolution
 
