@@ -11,5 +11,5 @@ Mathlib cache. The isolated Linux Comparator run is recorded separately.
 ```
 
 Run `lake exe cache get` and `lake build Solution` from the
-[Lean project](../../../arithmetic-and-complexity/AC-05/lean/README.md).
-[Exact scope and reviewed source digests](../../../arithmetic-and-complexity/AC-05/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
+[Lean project](../../../../arithmetic-and-complexity/AC-05/lean/README.md).
+[Exact scope and reviewed source digests](../../../../arithmetic-and-complexity/AC-05/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
