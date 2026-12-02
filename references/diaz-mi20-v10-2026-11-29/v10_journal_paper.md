@@ -66,7 +66,7 @@ Our first two main theorems completely resolve Open Problem `MI-20` at both rati
 >    \rho_*^{(4/3)}(x) \;=\; O\bigl((a - x)^{\pi / \alpha_a}\bigr) \qquad (x \to a^-) \tag{1.7}
 >    $$
 >    *with zero logarithmic factor across all non-integer, even-integer, and odd-integer values of $\pi/\alpha_a$.*
-> 3. *Both uniformizations share the exact same Golden Ratio phase transition $a_1 = \varphi = \frac{1 + \sqrt{5}}{2}$, corresponding to $m_{\mathrm{crit}}^{(3/2)} = 5.236067977\ldots$ and $m_{\mathrm{crit}}^{(4/3)} = 9.802771310361\ldots$*
+> 3. *Both uniformizations share the exact same Golden Ratio phase transition $a_1 = \varphi = \frac{1 + \sqrt{5}}{2}$ (where $a = \sqrt{x_+}$ at $p = 3/2$ gives $\Lambda_{\mathrm{crit}}^{(3/2)} = (1 + \varphi^2)^2/\varphi = 5\varphi \approx 8.090170$ and $a = x_+$ at $p = 4/3$ gives $\Lambda_{\mathrm{crit}}^{(4/3)} = \varphi^5 \approx 11.090170$), corresponding to continuum summand thresholds $m_{\mathrm{crit}}^{(3/2)} = 21.844018987680\ldots$ (strictly above the V7 eq. (6.5) lower bound $11 + 4\sqrt{5} \approx 19.944272$) and $m_{\mathrm{crit}}^{(4/3)} = 9.802771310361\ldots$*
 
 Our third main theorem establishes the unconditional analytic and operator-theoretic infrastructure across the entire interval $p \in [4/3, 2)$.
 
@@ -301,7 +301,7 @@ At rank $r = 2$, global existence $d_2(\Lambda, p) = -1$ holds unconditionally f
 
 ### 7.1 Scalar-Collapse Classification and Hadamard Three-Lines Enclosures
 
-An exact $\sinh$-ratio calculation shows that one-variable scalar balayage collapses exclusively at the two rational exponents $p \in \{4/3, 3/2\}$. Nevertheless, complex interpolation gives tight unconditional bounds across 100% of $(1, 2)$:
+An exact $\sinh$-ratio calculation shows that one-variable scalar balayage collapses exclusively at the two rational exponents $p \in \{4/3, 3/2\}$. Nevertheless, complex interpolation (established earlier for finite matrices in the Evidence Press candidate [9], Theorem 2.3 and Corollary 2.4) gives tight unconditional bounds across 100% of $(1, 2)$ when anchored at our exact $p \in \{4/3, 3/2\}$ constants:
 
 > **Theorem 7.1 (Global Hadamard Three-Lines Enclosures).**
 > *For every $m \ge 2$, $C_2^{\mathbb{R}}(m) = C_2^{\mathbb{C}}(m) = \sqrt{(1 + \sqrt{m})/2}$, and $\theta \mapsto \ln C_{1/\theta}^{\mathbb{C}}(m)$ is convex on $[1/2, 1]$. Interpolating across the exact anchors $p \in \{1, 4/3, 3/2, 2\}$ encloses $C_p(2)$ unconditionally within $0.09\%$–$0.48\%$ across the entire interval $p \in (1, 2)$.*
@@ -366,3 +366,4 @@ All computer-assisted interval-arithmetic certificates (including the zero-float
 6. E. H. Lieb and W. E. Thirring, *Inequalities for the moments of the eigenvalues of the Schrödinger Hamiltonian and their relation to Sobolev inequalities*, Studies in Mathematical Physics (1976); H. Araki, *On an inequality of Lieb and Thirring*, Lett. Math. Phys. **19** (1990), 167–170.
 7. F. Hansen and G. K. Pedersen, *Jensen's operator inequality*, Bull. London Math. Soc. **35** (2003), 553–564.
 8. M. Diaz (*Space AI*), *MI-20 Reproducible Archive and Bare Lean 4 Formalization*, Zenodo, Concept DOI `10.5281/zenodo.24625176` (2026).
+9. Anonymous (Evidence Press candidate), *Sharp constants for sums of matrix moduli when $1 < p < 2$: The square case, an interpolation bound for Lee's problem, and certified failure of rank-one extremisers*, Version 0.1.0-candidate (15 November 2026), DOI `10.5281/zenodo.24237738`.

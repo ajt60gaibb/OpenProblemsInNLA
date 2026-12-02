@@ -5,9 +5,9 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Open Problem MI-20: Global Hadamard Three-Lines Enclosures (Theorem 7.1)
+# Open Problem MI-20: Finite-Matrix Hadamard Three-Lines Bound, Hermitian Barrier, and Tree-Summand Identities
 
-This file provides a complete, unconditional, zero-`sorry` Mathlib formalization of:
+This file provides a complete, unconditional, zero-`sorry` Mathlib formalization on `M_n(ℂ)` of:
 1. Spectral functional calculus, matrix modulus `|A| := (Aᴴ * A)^{1/2}`, polar decomposition
    `A = U * |A|`, and Schatten `p`-norms `‖A‖_p := (∑ i, σ_i(A)^p)^{1/p}` on `M_n(ℂ)`.
 2. Full Schatten Hölder inequality `‖Tr(X * Y)‖ ≤ ‖X‖_q * ‖Y‖_p` (and `p = 1`, `q = ∞`).
@@ -18,6 +18,25 @@ This file provides a complete, unconditional, zero-`sorry` Mathlib formalization
    `M_n(ℂ)^m`, then `‖∑ k, A k‖_p ≤ C₀^(1-θ) * C₁^θ * ‖∑ k, |A k|‖_p`.
 6. Main Corollary (`mi20_global_hadamard_bound`): for all `n ≥ 1`, `m ≥ 1`, `p ∈ (1, 2)`,
    `‖∑ k, A k‖_p ≤ ((1 + √m) / 2)^(1 - 1/p) * ‖∑ k, |A k|‖_p`.
+7. Finite-Matrix Self-Adjoint Barrier (`schattenNorm_sum_le_of_isHermitian`): every tuple of
+   Hermitian matrices has Schatten `p`-norm Lee ratio at most `1` for every `p ≥ 1`.
+8. Finite-Matrix Tree-Summand Identities and Hermiticity Criteria (`tree_summand_identities`,
+   `tree_summand_isHermitian_iff`, `tree_summand_isHermitian_iff_comm_of_posDef`): algebraic sum,
+   modulus, and Hermiticity identities for finite-matrix summands `T₁ * P_k * T₀` under supplied
+   balance hypotheses.
+
+**Attribution:** The finite-matrix complex-interpolation convexity of `1/p ↦ ln c_p(m, n)` via
+Hadamard Three-Lines and the resulting dimension-free bound `((1 + √m) / 2)^(1 - 1/p)` were proved
+earlier in the Evidence Press candidate manuscript *Sharp constants for sums of matrix moduli when
+1 < p < 2: The square case, an interpolation bound for Lee's problem, and certified failure of
+rank-one extremisers* (Version 0.1.0-candidate, 15 November 2026, DOI `10.5281/zenodo.24237738`,
+Theorem 2.3, Corollary 2.4, and Section 7; citing Lin–Zhang and Tang–Zhang / Zhang for the `p = 2`
+constant). This module mechanizes a self-contained finite-matrix proof of that interpolation bound
+and the companion finite-matrix algebraic identities in Lean 4 / Mathlib.
+
+**Scope:** All declarations in this file are finite-matrix theorems on `M_n(ℂ)`. Existence of
+infinite-dimensional compact extremizers in `(𝒮_p(ℓ²))^m` and evaluation of the sharp anchor
+constants `C_{3/2}(m)` and `C_{4/3}(m)` are not formalized in this module.
 -/
 
 set_option autoImplicit false
@@ -2294,10 +2313,18 @@ theorem schattenNorm_sum_le_of_isHermitian {m : ℕ} {p : ℝ} (hp : 1 ≤ p)
     (Finset.sum_nonneg fun j _ => Real.rpow_nonneg (abs_nonneg _) p)
     hsum_le (div_nonneg zero_le_one (le_of_lt hp_pos))
 
-/-- **Non-Self-Adjoint Tree-Summand Identities:** In the `m`-ary tree attainment construction
-`A_k := T₁ * P_k * T₀` (with `T₁ = T^κ`, `T₀ = T^{κ-1}`), the individual summands `A_k` are
-non-self-adjoint whenever `[T₁, P_k] ≠ 0`, while their sum `∑ k, A_k = T₁ * T₀` and their moduli
-`|A_k| = T₀ * P_k * D * P_k * T₀` (summing to `T₀ * D * T₀`) are positive self-adjoint. -/
+/-- **Finite-Matrix Tree-Summand Identities (under supplied balance hypotheses):**
+Given positive semidefinite matrices `T₁, T₀, D ∈ M_n(ℂ)` and a resolution of the identity by
+Hermitian projections `P_k` commuting with `D` and satisfying the balance equations
+`P_k * T₁^2 * P_k = P_k * (D * T₀^2 * D) * P_k`, the finite-matrix summands `A_k := T₁ * P_k * T₀`
+satisfy `∑ k, A_k = T₁ * T₀`, `|A_k| = T₀ * P_k * D * P_k * T₀ ≽ 0`, and
+`∑ k, |A_k| = T₀ * D * T₀`.
+
+Note that these hypotheses alone do not force `A_k` to be non-Hermitian (for instance `T₁ = T₀`
+gives Hermitian `T₀ * P_k * T₀` even when `[T₀, P_k] ≠ 0`); see `tree_summand_isHermitian_iff`
+and `tree_summand_isHermitian_iff_comm_of_posDef` below for the exact Hermiticity conditions.
+This theorem verifies finite-matrix algebraic identities only; existence of infinite-dimensional
+compact extremizers and evaluation of the sharp anchor constants are not formalized here. -/
 theorem tree_summand_identities {m : ℕ}
     {T₁ T₀ D : Matrix (Fin n) (Fin n) ℂ}
     (hT₁ : T₁.PosSemidef) (hT₀ : T₀.PosSemidef) (hD : D.PosSemidef)
@@ -2373,6 +2400,45 @@ theorem tree_summand_identities {m : ℕ}
       _ = T₀ * D * T₀ := by rw [hP_sum, Matrix.mul_one, Matrix.mul_assoc]
   exact ⟨hsumA, hY_psd, hAbs, hsumAbs⟩
 
+/-- **Exact Hermiticity Criterion for Tree Summands:** For Hermitian matrices `T₁`, `T₀`, `P`,
+the product `T₁ * P * T₀` is Hermitian if and only if `T₀ * P * T₁ = T₁ * P * T₀`.
+In particular, when `T₁ = T₀` (even if `[T₀, P] ≠ 0`), `T₀ * P * T₀` is always Hermitian. -/
+theorem tree_summand_isHermitian_iff
+    {T₁ T₀ P : Matrix (Fin n) (Fin n) ℂ}
+    (hT₁ : T₁.IsHermitian) (hT₀ : T₀.IsHermitian) (hP : P.IsHermitian) :
+    (T₁ * P * T₀).IsHermitian ↔ T₀ * P * T₁ = T₁ * P * T₀ := by
+  rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+    hT₀.eq, hP.eq, hT₁.eq]
+  simp only [Matrix.mul_assoc]
+
+/-- **Distinct-Power Non-Hermiticity Criterion:** When `T₁ = T * T₀` with `T` Hermitian,
+`T₀` positive definite (hence invertible), and `T * T₀ = T₀ * T` (as in the tree summands
+`T₁ = T^κ`, `T₀ = T^{κ-1}` with `T ≻ 0`), the summand `T₁ * P * T₀` is Hermitian if and only
+if `T` and `P` commute. Equivalently, `T₁ * P * T₀` is non-Hermitian iff `T * P ≠ P * T`. -/
+theorem tree_summand_isHermitian_iff_comm_of_posDef
+    {T T₀ P : Matrix (Fin n) (Fin n) ℂ}
+    (hT : T.IsHermitian) (hT₀ : T₀.PosDef) (hP : P.IsHermitian)
+    (hcomm : T * T₀ = T₀ * T) :
+    ((T * T₀) * P * T₀).IsHermitian ↔ T * P = P * T := by
+  have hT₁ : (T * T₀).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, hT₀.isHermitian.eq, hT.eq, hcomm]
+  rw [tree_summand_isHermitian_iff hT₁ hT₀.isHermitian hP]
+  have hLHS : T₀ * P * (T * T₀) = T₀ * (P * T) * T₀ := by
+    simp only [Matrix.mul_assoc]
+  have hRHS : (T * T₀) * P * T₀ = T₀ * (T * P) * T₀ := by
+    rw [hcomm]
+    simp only [Matrix.mul_assoc]
+  rw [hLHS, hRHS]
+  have hu : IsUnit T₀ := hT₀.isUnit
+  constructor
+  · intro h
+    have h1 : P * T * T₀ = T * P * T₀ := by
+      apply hu.mul_left_cancel
+      simpa only [Matrix.mul_assoc] using h
+    exact (hu.mul_right_cancel h1).symm
+  · intro h
+    rw [h]
+
 end SelfAdjointBarrierAndTreeSummands
 
 end NLA.Proofs.MI20.HadamardGlobalBound
@@ -2385,3 +2451,5 @@ end NLA.Proofs.MI20.HadamardGlobalBound
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.mi20_global_hadamard_bound
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.schattenNorm_sum_le_of_isHermitian
 #print axioms NLA.Proofs.MI20.HadamardGlobalBound.tree_summand_identities
+#print axioms NLA.Proofs.MI20.HadamardGlobalBound.tree_summand_isHermitian_iff
+#print axioms NLA.Proofs.MI20.HadamardGlobalBound.tree_summand_isHermitian_iff_comm_of_posDef
