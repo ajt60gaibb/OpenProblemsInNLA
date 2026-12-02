@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "MI-20: finite-matrix Hadamard Three-Lines interpolation bounds and Hermitian barrier"
+  description: >-
+    Formalizes finite-matrix Schatten p-norm inequalities for sums of complex
+    matrices and sums of their moduli: polar decomposition, Schatten Holder,
+    the p = 1 triangle inequality, sharp p = 2 bounds in m, n, and min(m, n),
+    Hadamard Three-Lines log-convexity on M_n(C)^m, the resulting finite-matrix
+    interpolation bounds ((1 + sqrt(min(m, n))) / 2)^(1 - 1/p) and
+    ((1 + sqrt(m)) / 2)^(1 - 1/p) for p in (1, 2), and the p >= 1 self-adjoint
+    barrier (every Hermitian tuple has ratio at most 1). Does not settle the
+    open MI-20 problem of determining exact C_p(m) on 1 < p < 2.
+  authors: [Marcio Diaz]
+  responsible_maintainers: [Marcio Diaz]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+  - title: "MI-20 — Sharp subquadratic Lee constants for sums of matrices"
+    id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/0dfc6f3a81367b4d3e72d7a47762a33d720a7908/matrix-inequalities-and-norms/MI-20/README.md
+    type: web-post
+    location: Problem statement and partial resolution
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Canonical MI-20 problem record (citing E.-Y. Lee 2011, Q. Tang and S. Zhang
+      2026, H. Qiu 2026, X. Li 2026, and the Evidence Press candidate). This
+      project formalizes finite-matrix upper bounds and the self-adjoint barrier;
+      it does not resolve the exact open constants C_p(m) for 1 < p < 2.
+  - title: "Sharp constants for sums of matrix moduli when 1 < p < 2: The square case, an interpolation bound for Lee's problem, and certified failure of rank-one extremisers"
+    authors: [Anonymous]
+    id: https://doi.org/10.5281/zenodo.24237738
+    type: manuscript
+    location: Theorem 2.3, Corollary 2.4, and Section 7 (Interpolation in the exponent)
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Evidence Press candidate, Version 0.1.0-candidate (15 November 2026),
+      https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex.
+      Proved log-convexity of c_p(m, n) in 1/p via Hadamard's three-lines lemma
+      and the resulting bounds ((1 + sqrt(min(m, n))) / 2)^(1 - 1/p) and
+      ((1 + sqrt(m)) / 2)^(1 - 1/p), citing Lin-Zhang, Tang-Zhang, and Zhang
+      (Theorem 6.2) for the p = 2 endpoint constants.
+  - title: "Generalizing Lee's conjecture on the sum of absolute values of matrices"
+    authors: [Q. Tang, S. Zhang]
+    id: https://arxiv.org/abs/2510.16846
+    type: article
+    location: Endpoint p = 2 bound sqrt((1 + sqrt(m)) / 2)
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Published in Linear Algebra Appl. 731 (2026), 196-204. The p = 2 upper
+      bounds in m, n, and min(m, n) are proved directly in NLA.MI20.Proof.
+classification:
+  msc2020: ["15A60", "15A45", "47A30", "47B10"]
+automation:
+  methods:
+    - method: agent
+      framework: Google Antigravity
+      tool_setup: >-
+        Lean 4.33.1 with pinned Mathlib (0df444a360eaa60ab8c11dca51a86af692955474)
+        and pinned LeanCert (621a43d7cf21f87872392a01e874f2f1dbddc926) for
+        kernel-trust auditing.
+      prompting_notes: >-
+        Self-contained finite-matrix formalization starting from raw complex
+        matrices Matrix (Fin n) (Fin n) C using Mathlib spectral theorem,
+        polar decomposition, Schatten Holder, and Complex.HadamardThreeLines.
+  notes: >-
+    AI-assisted formalization directed by Marcio Diaz (Space AI). No external
+    human peer review or source-author endorsement is claimed.
+status:
+  scope: >-
+    Finite-matrix partial results for MI-20 only: proves the finite-matrix
+    Hadamard Three-Lines log-convexity theorem, the p = 1 and sharp p = 2
+    bounds in m, n, and min(m, n), the resulting interpolation bounds for all
+    1 < p < 2, and the p >= 1 self-adjoint barrier (Lee ratio <= 1 for all
+    Hermitian tuples). Does not determine exact C_p(m) on 1 < p < 2 and does
+    not formalize infinite-dimensional compact extremizers.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NLA.MI20.matrixAbs_posSemidef
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.matrixAbs_mul_self
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.posSemidef_eq_of_sq_eq
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_one_eq_trace_matrixAbs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_two_sq
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.exists_unitary_mul_matrixAbs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.norm_trace_mul_le_schattenHolder
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_one_sum_le
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_two_sum_le
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_two_sum_le_dim
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_two_sum_le_min
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_hadamard_three_lines
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.mi20_hadamard_bound_min
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.mi20_global_hadamard_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: NLA.MI20.schattenNorm_sum_le_of_isHermitian
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+fidelity:
+  divergences: >-
+    Formalizes finite square complex matrices Matrix (Fin n) (Fin n) C directly
+    without assuming any external operator-equation reduction. All 15 exported
+    declarations are finite-matrix theorems; the sharp supremum C_p(m) over all
+    n for 1 < p < 2 remains open and is not claimed as formalized here.
+review:
+  status: self-assessed
+  notes: >-
+    Local Lean 4.33.1 compilation, Challenge/Solution definitional type-identity
+    checks, standard-axiom audits, and LeanCert kernel-trust audits passed on
+    macOS. Authoritative Linux Comparator execution runs in GitHub Actions CI
+    (.github/workflows/lean-verification.yml). The 15 deliberate placeholders in
+    Challenge.lean are excluded from proof sorry counts and never imported by
+    Solution.lean. No external human peer review has been performed.
+alignment:
+  - source: Evidence Press candidate (DOI 10.5281/zenodo.24237738), Theorem 2.3 and Section 7
+    declarations: [NLA.MI20.schattenNorm_hadamard_three_lines]
+  - source: Evidence Press candidate (DOI 10.5281/zenodo.24237738), Corollary 2.4
+    declarations: [NLA.MI20.mi20_hadamard_bound_min, NLA.MI20.mi20_global_hadamard_bound]
+  - source: Lin-Zhang, Tang-Zhang, and Zhang (Theorem 6.2) p = 2 endpoint bounds
+    declarations:
+      - NLA.MI20.schattenNorm_two_sum_le
+      - NLA.MI20.schattenNorm_two_sum_le_dim
+      - NLA.MI20.schattenNorm_two_sum_le_min
+  - source: Schatten modulus definitions, polar decomposition, Holder inequality, p = 1 bound, and self-adjoint barrier
+    declarations:
+      - NLA.MI20.matrixAbs_posSemidef
+      - NLA.MI20.matrixAbs_mul_self
+      - NLA.MI20.posSemidef_eq_of_sq_eq
+      - NLA.MI20.schattenNorm_one_eq_trace_matrixAbs
+      - NLA.MI20.schattenNorm_two_sq
+      - NLA.MI20.exists_unitary_mul_matrixAbs
+      - NLA.MI20.norm_trace_mul_le_schattenHolder
+      - NLA.MI20.schattenNorm_one_sum_le
+      - NLA.MI20.schattenNorm_sum_le_of_isHermitian
+acknowledgements: >-
+  Mathlib, LeanCert, Lean Comparator, and the OpenProblemsInNLA verification
+  harness. Earlier informal proofs of the finite-matrix interpolation bound and
+  p = 2 endpoints are due to the Evidence Press candidate (Version 0.1.0-candidate,
+  15 November 2026, DOI 10.5281/zenodo.24237738), Lin-Zhang, Tang-Zhang, and Zhang.
+toolchain:
+  lean: leanprover/lean4:v4.33.1
+  leancert: 621a43d7cf21f87872392a01e874f2f1dbddc926
+  mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+  dependency_manifest: lake-manifest.json
