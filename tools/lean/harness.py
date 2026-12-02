@@ -30,6 +30,7 @@ import tomllib
 import urllib.parse
 import urllib.request
 
+from ac04_source_lock import validate_ac04_source_lock
 from ac05_source_lock import validate_ac05_source_lock
 from upstream_source_lock import validate_mf23_source_lock
 from ra06_source_lock import validate_ra06_source_lock
@@ -42,8 +43,13 @@ LEANCERT_REV = "621a43d7cf21f87872392a01e874f2f1dbddc926"
 MF23_LEANCERT_REV = "7f91b6eb3567437f6cfac03ed279706603ee22f4"
 MF23_MATHLIB_REV = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 MF23_TOOLCHAIN = "leanprover/lean4:v4.34.1"
-LEAN_434_PROFILES = {"mf23": "MF-23", "ac05": "AC-05"}
+LEAN_434_PROFILES = {"mf23": "MF-23", "ac05": "AC-05", "ac04": "AC-04"}
+AC04_PROJECT = "arithmetic-and-complexity/AC-04/lean"
 AC05_PROJECT = "arithmetic-and-complexity/AC-05/lean"
+AC04_THEOREMS = {
+    "AlgebraicComplexity.Examples.canonicalSmallCW_limit_gt_three",
+    "AlgebraicComplexity.Examples.canonicalSmallCW_no_limit_three",
+}
 MF23_TOOLCHAIN_FILES = {
     ".tools/comparator/lean-toolchain",
     ".tools/lean4export/lean-toolchain",
@@ -335,6 +341,11 @@ def validate_project(project: Path, profile: str = "default") -> dict:
             validate_mf23_source_lock(project)
         except ValueError as error:
             raise HarnessError(str(error)) from error
+    if profile == "ac04" or (project / "ac04-source-lock.json").exists():
+        try:
+            validate_ac04_source_lock(project)
+        except ValueError as error:
+            raise HarnessError(str(error)) from error
     if profile == "ac05" or (project / "ac05-source-lock.json").exists():
         try:
             validate_ac05_source_lock(project)
@@ -372,6 +383,8 @@ def validate_project(project: Path, profile: str = "default") -> dict:
             or any(not isinstance(n, str) or not MODULE.fullmatch(n) for n in names)
             or len(set(names)) != len(names)):
         raise HarnessError("theorem_names must contain distinct qualified Lean names")
+    if profile == "ac04" and not AC04_THEOREMS.issubset(names):
+        raise HarnessError("AC-04 Comparator config must select the strict rank limit and its refutation of equality")
     if profile == "ac05" and "NLA.AC05.not_originalConjecture" not in names:
         raise HarnessError("AC-05 Comparator config must select the original conjecture refutation")
     axioms = config["permitted_axioms"]
@@ -622,8 +635,10 @@ def verify(project: Path, tool_dir: Path, profile: str = "default") -> None:
         fresh = Path(temporary) / "project"
         fresh.mkdir()
         provenance, hashes = snapshot(project, fresh)
-        if (provenance["project"] == AC05_PROJECT) != (profile == "ac05"):
-            raise HarnessError("the AC-05 verification profile is required only for the canonical AC-05 project")
+        for target_profile, project_path in (("ac04", AC04_PROJECT), ("ac05", AC05_PROJECT)):
+            if (provenance["project"] == project_path) != (profile == target_profile):
+                problem = LEAN_434_PROFILES[target_profile]
+                raise HarnessError(f"the {problem} verification profile is required only for the canonical {problem} project")
         config = validate_project(fresh, profile)
         if (fresh / "lean-toolchain").read_text().strip() != profile_toolchain(profile, lock):
             raise HarnessError("project toolchain must match the pinned verifier: "

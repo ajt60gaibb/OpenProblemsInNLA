@@ -135,6 +135,17 @@ the upstream Apache-2.0 license. Comparator must select the full refutation
 `NLA.AC05.not_originalConjecture`. The other profiles keep their existing
 source gates.
 
+## AC-04 Lean 4.34.1 profile
+
+CI selects `--profile ac04` for `arithmetic-and-complexity/AC-04/lean`.
+It uses the same 4.34.1 checker and dependency pins as AC-05 and MF-23.
+The AC-04 source lock separately binds the OpenAI matrix-multiplication
+exponent closure and the Ahle tensor-rank and hashing closure with its
+Lean 4.34.1 compatibility fixes. The profile checks the retained compatibility
+patch and each upstream Apache-2.0 license. Comparator must select both
+`AlgebraicComplexity.Examples.canonicalSmallCW_limit_gt_three` and
+`AlgebraicComplexity.Examples.canonicalSmallCW_no_limit_three`.
+
 ## Dependency preparation and isolation
 
 If a cache is unavailable, explicitly set `NLA_LEAN_SKIP_CACHE=1` to request
