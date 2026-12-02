@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: 'AC-04: strict asymptotic rank lower bound for the small Coppersmith–Winograd tensor'
+  description: >-
+    A verified laser extraction bound and a square-exponent bridge exclude
+    rank-root limit three for the original six-term complex tensor.
+  authors:
+  - Thomas Dybdahl Ahle (pinned extraction formalization)
+  - OpenAI mathematics formalization contributors (pinned exponent proof)
+  - OpenAI Codex AI (target, rank-rate and exponent bridges)
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+- title: 'AC-04 — Minimal asymptotic rank of the small Coppersmith–Winograd tensor'
+  id: ../README.md
+  type: web-post
+  location: Problem statement
+  relationship: formalizes
+  author_endorsement: n/a
+- title: 'Lean formalization of matrix multiplication exponent bounds'
+  id: https://github.com/thomasahle/matrix-multiplication/tree/d3fece88a24d632dc4dd5f1c53102e68cac4e381
+  type: formal-proof-and-manuscript
+  location: CoppersmithWinogradEasyHashing and AsymptoticSum
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: 'The matrix multiplication exponent is nine fourths'
+  id: https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f
+  type: formal-proof-and-manuscript
+  location: MatrixExponent.FieldFormula and FieldExtension
+  relationship: adapts
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: >-
+      Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612,
+      and LeanCert 7f91b6eb3567437f6cfac03ed279706603ee22f4.
+status:
+  scope: Negative answer for the exact six-term complex tensor and ordinary grouped-power rank.
+  whole_problem_verified: false
+  canonical_status: Solved
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: AlgebraicComplexity.Examples.canonicalSmallCW_limit_gt_three
+    file: Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    verification_status: Isolated Linux Comparator verification pending.
+  - declaration: AlgebraicComplexity.Examples.canonicalSmallCW_no_limit_three
+    file: Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    verification_status: Isolated Linux Comparator verification pending.
+fidelity:
+  divergences: >-
+    No change to the mathematical statement. The proof uses one zero-padding
+    map to apply the easy-tensor result by monotonicity and then excludes the
+    original limit directly.
+review:
+  status: agent-reviewed-statement
+  reviewers:
+  - /root/spectral
+  - /root/tensor
+  notes: Independent AI-agent scope and proof-structure checks.
+acknowledgements: >-
+  The equal-type extraction formalization is due to Thomas Dybdahl Ahle.
+  The exact exponent is due to the pinned OpenAI release.
