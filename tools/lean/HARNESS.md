@@ -124,6 +124,19 @@ generate the selected-theorem kernel audit. A local macOS build alone does
 not establish that the adapted Comparator and exporter compile and pass on
 Linux; the CI result is the authoritative evidence for this profile.
 
+## AC-05 Lean 4.34.1 profile
+
+CI selects `--profile ac05` for `arithmetic-and-complexity/AC-05/lean`.
+It uses the same Lean, Mathlib, LeanCert, adapted checker files, and
+rejection and isolation controls as MF-23. It checks the distinct
+`ac05-source-lock.json` against the 592-module OpenAI import closure at
+`92b516ef8e2abf66c3db7aa31438d3010bc7956f`, and checks `LICENSE` against
+the upstream Apache-2.0 license. Comparator must select the full refutation
+`NLA.AC05.not_originalConjecture`. The other profiles keep their existing
+source gates.
+
+## Dependency preparation and isolation
+
 If a cache is unavailable, explicitly set `NLA_LEAN_SKIP_CACHE=1` to request
 a source build. This changes build cost, not the statement, proof, axiom
 policy or sandbox. Network is used during public dependency preparation;

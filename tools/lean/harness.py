@@ -30,6 +30,7 @@ import tomllib
 import urllib.parse
 import urllib.request
 
+from ac05_source_lock import validate_ac05_source_lock
 from upstream_source_lock import validate_mf23_source_lock
 from ra06_source_lock import validate_ra06_source_lock
 
@@ -41,6 +42,8 @@ LEANCERT_REV = "621a43d7cf21f87872392a01e874f2f1dbddc926"
 MF23_LEANCERT_REV = "7f91b6eb3567437f6cfac03ed279706603ee22f4"
 MF23_MATHLIB_REV = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 MF23_TOOLCHAIN = "leanprover/lean4:v4.34.1"
+LEAN_434_PROFILES = {"mf23": "MF-23", "ac05": "AC-05"}
+AC05_PROJECT = "arithmetic-and-complexity/AC-05/lean"
 MF23_TOOLCHAIN_FILES = {
     ".tools/comparator/lean-toolchain",
     ".tools/lean4export/lean-toolchain",
@@ -111,13 +114,13 @@ def load_lock() -> dict:
 def profile_toolchain(profile: str, lock: dict) -> str:
     if profile == "default":
         return lock["lean_toolchain"]
-    if profile == "mf23":
+    if profile in LEAN_434_PROFILES:
         return MF23_TOOLCHAIN
     raise HarnessError(f"unsupported Lean verifier profile: {profile}")
 
 
 def expected_source_sha256(entry: dict, profile: str) -> str:
-    if profile == "mf23" and entry["destination"] in MF23_TOOLCHAIN_FILES:
+    if profile in LEAN_434_PROFILES and entry["destination"] in MF23_TOOLCHAIN_FILES:
         return hashlib.sha256((MF23_TOOLCHAIN + "\n").encode()).hexdigest()
     return entry["sha256"]
 
@@ -214,9 +217,9 @@ def fetch_sources(tool_dir: Path, lock: dict, profile: str = "default") -> None:
         path = tool_dir / entry["destination"]
         if path.suffix in {".sh", ".py"}:
             path.chmod(0o755)
-    # MF-23's separately reviewed profile makes only the three explicit
-    # Lean toolchain-file substitutions below. All checker code stays pinned.
-    if profile == "mf23":
+    # The reviewed 4.34.1 adaptation makes only the three toolchain-file
+    # substitutions below. All checker code stays pinned.
+    if profile in LEAN_434_PROFILES:
         for entry in lock["files"]:
             if entry["destination"] in MF23_TOOLCHAIN_FILES:
                 path = tool_dir / entry["destination"]
@@ -332,6 +335,11 @@ def validate_project(project: Path, profile: str = "default") -> dict:
             validate_mf23_source_lock(project)
         except ValueError as error:
             raise HarnessError(str(error)) from error
+    if profile == "ac05" or (project / "ac05-source-lock.json").exists():
+        try:
+            validate_ac05_source_lock(project)
+        except ValueError as error:
+            raise HarnessError(str(error)) from error
     manifest = read_json(project / "lake-manifest.json")
     if manifest.get("packagesDir") != ".lake/packages":
         raise HarnessError("lake-manifest.json must use contained .lake/packages")
@@ -342,8 +350,8 @@ def validate_project(project: Path, profile: str = "default") -> dict:
                 or parsed.query or parsed.fragment):
             raise HarnessError("dependencies must be immutable HTTPS GitHub git revisions; "
                                "path, credential-bearing and floating dependencies are unsupported")
-    if profile == "mf23":
-        pinned_mf23_mathlib(project, manifest)
+    if profile in LEAN_434_PROFILES:
+        pinned_mf23_mathlib(project, manifest, problem=LEAN_434_PROFILES[profile])
         pinned_leancert(project, profile)
     if project_name == "NLARA06":
         pinned_ra06_mathlib(project, manifest)
@@ -364,6 +372,8 @@ def validate_project(project: Path, profile: str = "default") -> dict:
             or any(not isinstance(n, str) or not MODULE.fullmatch(n) for n in names)
             or len(set(names)) != len(names)):
         raise HarnessError("theorem_names must contain distinct qualified Lean names")
+    if profile == "ac05" and "NLA.AC05.not_originalConjecture" not in names:
+        raise HarnessError("AC-05 Comparator config must select the original conjecture refutation")
     axioms = config["permitted_axioms"]
     if (not isinstance(axioms, list) or any(not isinstance(a, str) for a in axioms)
             or len(set(axioms)) != len(axioms) or not set(axioms) <= STANDARD_AXIOMS):
@@ -371,19 +381,19 @@ def validate_project(project: Path, profile: str = "default") -> dict:
     return config
 
 
-def pinned_mf23_mathlib(project: Path, manifest: dict) -> None:
+def pinned_mf23_mathlib(project: Path, manifest: dict, *, problem: str = "MF-23") -> None:
     """Require the exact upstream Mathlib revision in both Lake inputs."""
     url = "https://github.com/leanprover-community/mathlib4.git"
     packages = [p for p in manifest.get("packages", []) if p.get("name") == "mathlib"]
     if (len(packages) != 1 or packages[0].get("url") != url
             or packages[0].get("rev") != MF23_MATHLIB_REV
             or packages[0].get("inputRev") != MF23_MATHLIB_REV):
-        raise HarnessError("MF-23 Mathlib manifest does not match the pinned upstream revision")
+        raise HarnessError(f"{problem} Mathlib manifest does not match the pinned upstream revision")
     lakefile = tomllib.loads((project / "lakefile.toml").read_text())
     requires = [p for p in lakefile.get("require", []) if p.get("name") == "mathlib"]
     if (len(requires) != 1 or requires[0].get("git") != url
             or requires[0].get("rev") != MF23_MATHLIB_REV):
-        raise HarnessError("MF-23 Lakefile must require the pinned Mathlib revision")
+        raise HarnessError(f"{problem} Lakefile must require the pinned Mathlib revision")
 
 
 def pinned_ra06_mathlib(project: Path, manifest: dict) -> None:
@@ -413,8 +423,8 @@ def pinned_leancert(project: Path, profile: str = "default") -> bool:
     if len(packages) > 1:
         raise HarnessError("duplicate LeanCert packages in Lake manifest")
     if not packages:
-        if profile == "mf23":
-            raise HarnessError("MF-23 requires the reviewed LeanCert kernel-audit dependency")
+        if profile in LEAN_434_PROFILES:
+            raise HarnessError(f"{LEAN_434_PROFILES[profile]} requires the reviewed LeanCert kernel-audit dependency")
         return False
     package = packages[0]
     revision = LEANCERT_REV if profile == "default" else MF23_LEANCERT_REV
@@ -612,6 +622,8 @@ def verify(project: Path, tool_dir: Path, profile: str = "default") -> None:
         fresh = Path(temporary) / "project"
         fresh.mkdir()
         provenance, hashes = snapshot(project, fresh)
+        if (provenance["project"] == AC05_PROJECT) != (profile == "ac05"):
+            raise HarnessError("the AC-05 verification profile is required only for the canonical AC-05 project")
         config = validate_project(fresh, profile)
         if (fresh / "lean-toolchain").read_text().strip() != profile_toolchain(profile, lock):
             raise HarnessError("project toolchain must match the pinned verifier: "
@@ -661,14 +673,14 @@ def main() -> int:
     commands = parser.add_subparsers(dest="action", required=True)
     install = commands.add_parser("bootstrap")
     install.add_argument("tool_dir", type=Path)
-    install.add_argument("--profile", choices=("default", "mf23"), default="default")
+    install.add_argument("--profile", choices=("default", *LEAN_434_PROFILES), default="default")
     controls = commands.add_parser("selftest")
     controls.add_argument("tool_dir", type=Path)
-    controls.add_argument("--profile", choices=("default", "mf23"), default="default")
+    controls.add_argument("--profile", choices=("default", *LEAN_434_PROFILES), default="default")
     check = commands.add_parser("verify")
     check.add_argument("project", type=Path)
     check.add_argument("tool_dir", type=Path)
-    check.add_argument("--profile", choices=("default", "mf23"), default="default")
+    check.add_argument("--profile", choices=("default", *LEAN_434_PROFILES), default="default")
     args = parser.parse_args()
     try:
         if args.action == "bootstrap":
