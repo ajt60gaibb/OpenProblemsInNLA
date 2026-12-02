@@ -7,9 +7,19 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-19
+**Last checked:** 2026-12-03
 
 **Rating rationale:** Challenging reflects an all-dimensions rank structure for global spread maximizers; community impact is an extremal spectral problem for entry-bounded symmetric matrices.
+
+## Submitted continuation — 3 December 2026
+
+Nima Sahraneshinsamani submits a continuation package extending the dimension-eight resolution across general dimensions and parameter regimes in the [companion repository](https://github.com/snima/sp08-perron-moment-continuations/tree/3881f9fb17d639a2dad0a779d17da43f87c0c206) and [manuscript](https://github.com/snima/sp08-perron-moment-continuations/blob/3881f9fb17d639a2dad0a779d17da43f87c0c206/paper.pdf). Together with exact rational certificates in `certificates/`, the submission establishes:
+
+1. **Global Perron–Moment upper bound ($`-1 \le a \le (\sqrt{17}-3)/2`$, all $`n \ge 2$`):** Writing $`A = J_n - \beta H`$ with $`\beta = 1 - a`$ and $`H \in [0,1]^{n\times n}_{\text{sym}}`$, symbolic identities verified in `verify_sp08_perron_moment_all_n.py` prove $`s(A) \le 2n/\sqrt{3+a}`$ for every $`n \ge 2`$ and all $`\beta \in [(5-\sqrt{17})/2, 2]`$ (including $`a = 0`$), together with the residual-kernel inequality $`\langle \mathbf{1}, K\mathbf{1}\rangle \ge 2p^2 - p^3/v`$.
+2. **Uniform three-contact barrier and 3-ball collapse ($`-1 \le a < 1$`):** `verify_sp08_three_contact_collapse_all_a.py` proves $`\min_{i,j} \cos^2(\theta_i(a)+\theta_j(a)) = 1/28 > \sin^2(2/13)`$ for all $`a \in [-1,1)`$, collapsing every admissible measure supported inside three uniform balls $`U_{r,3}^+(a)`$ ($`r = 1/13`$) onto Face `(2, 1, 0)` with zero loss of spread, together with the variance bound $`1 - (\int b_0\,d\sigma_A)^2 > 1/(9n)`$.
+3. **Discrete Face `(2, 1, 0)` optimality and finite orders $`n = 8, 9, 10, 11`$:** `verify_sp08_face210_discrete_all_a.py` certifies discrete optimality of Face `(2, 1, 0)` for all $`-1 \le a < 1`$ and $`n \ge 9`$ (and all $`n \ge 2`$ on $`-1 \le a \le 0`$) via 22 exact rational Bernstein boxes, while `verify_sp08_all_a_n8_n9.py` and `verify_sp08_n10_n11.py` provide exact rational characteristic-pencil certificates for $`n = 8, 9, 10, 11`$ across the entire interval $`-1 \le a < 1`$.
+
+Status remains **Partially resolved**: the continuous bound on $`(\sqrt{17}-3)/2 < a < 1`$, an explicit dimension threshold $`N_0(a)`$ bridging Frobenius stability to $`U_{r,3}^+(a)`$, and the remaining intermediate orders $`12 \le n \le N_0(a)`$ remain open. Independent integration review and PDF regeneration (`python3 tools/render_problems.py SP-08`) are pending.
 
 ## Reviewed continuation — 16 November 2026
 
