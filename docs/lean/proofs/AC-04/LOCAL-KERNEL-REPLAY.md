@@ -16,5 +16,5 @@ Mathlib cache. The isolated Linux Comparator run is recorded separately.
 ```
 
 The checkout reproduces the proof with `lake exe cache get` and
-`lake build Solution` from the [Lean project](../../../arithmetic-and-complexity/AC-04/lean/README.md).
-[Exact input scope and reviewed source digests](../../../arithmetic-and-complexity/AC-04/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
+`lake build Solution` from the [Lean project](../../../../arithmetic-and-complexity/AC-04/lean/README.md).
+[Exact input scope and reviewed source digests](../../../../arithmetic-and-complexity/AC-04/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
