@@ -129,6 +129,15 @@ count as in Rónyai–Babai–Ganapathy.
 
 Rechecked [Alman–Liang, §1](https://arxiv.org/html/2502.19580v1) and the [ICALP 2026 spiky-rank paper](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.106), and searched for explicit rational Valiant-rigid constructions. The former’s low-rank bounds and conditional amplification do not meet the displayed n/log-log-n rank scale. No polynomial-time rational family meeting the target was located. The conclusion concerns rigidity over the rationals; results in other fields or for random matrices require a separate comparison.
 
+## Research contribution — 3 December 2026
+
+**Author:** Nima Sahraneshinsamani. [Pinned companion repository (`d7a6f5a`)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/tree/d7a6f5a2caa563ad23e63ffd4dca41f28a4ae3f8) · [Barriers and finite certificates report (`report.pdf`, §4)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/blob/d7a6f5a2caa563ad23e63ffd4dca41f28a4ae3f8/ac06-ac10-barriers-and-certificates/report.pdf).
+
+1. **Non-abelian group-circulant Fourier barriers:** Combining non-abelian group Fourier decomposition, Kivva's Kronecker-product rigidity bound, and $`\mathbb{Q}`$-linear field descent rules out AC-10 exponents $`\delta > \theta_H`$ for group matrices over $`G=H^k`$ ($`\theta_{S_3}\approx 0.257902`$, $`\theta_{D_4}=\theta_{Q_8}=1/6`$), rules out all $`\delta > 0`$ for class functions on $`H^k`$, and rules out all $`\delta > 0`$ whenever $`G`$ contains an abelian subgroup of bounded exponent and index $`N^{o(1)}`$.
+2. **Exact rational Gröbner-basis rigidity in small dimensions:** Using bipartite alternating-product-$`1`$ cycle criteria and exact Gröbner bases over $`\mathbb{Q}`$ (`ac10_rigidity_explorer.py`, `inspect_4x4_and_n6.py`), determines exact rank-$`1`$ rigidity $`R_A^{\mathbb{Q}}(1)`$ at $`n=4,5`$ (showing `DistinctPrimes` attains the optimal forest ceiling $`9`$ and $`16`$), exact rank-$`2`$ rigidity $`R_A^{\mathbb{Q}}(2)`$ across all $`\binom{16}{3}=560`$ three-entry patterns at $`n=4`$ (`Circulant_sq_4` and `RandomInt_4` attain $`4`$, while `Cauchy_arith_4`, `Vandermonde_4`, `ExpQuad_4`, and `DistinctPrimes_4` drop to $`\le 3`$), and bounds $`10\le R_A^{\mathbb{Q}}(2)\le 16`$, $`7\le R_A^{\mathbb{Q}}(3)\le 9`$ on the prime-weighted $`6\times 6`$ $`S_3`$ matrix. Reproduce via [`reproduce_barriers.sh`](https://github.com/snima/ac06-ac10-explicit-lower-bounds/blob/d7a6f5a2caa563ad23e63ffd4dca41f28a4ae3f8/ac06-ac10-barriers-and-certificates/reproduce_barriers.sh).
+
+**Scope and disclosure:** The deterministic $`n^{1+\delta}`$ target at rank $`\lfloor n/\log\log n\rfloor`$ over $`\mathbb{Q}`$ remains open (`Partially resolved` status retained). AI assistance is disclosed; all finite certificates were computed deterministically, and no external human peer review or Lean 4 formalization was performed.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
