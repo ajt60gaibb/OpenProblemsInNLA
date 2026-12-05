@@ -230,19 +230,23 @@ square exponent, including the model with division. [Canonical entry and
 verification evidence](arithmetic-and-complexity/AC-01/README.md#lean-proof-and-verification-evidence) ·
 [Archived audit](https://doi.org/10.5281/zenodo.24537370).
 
-### ✅ AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
+### 🏆 AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
 
 **Negative resolution, 24 November 2026.** Equality to three would force
 $`\omega(\mathbb C)=2`$ by [Alman and Li, Theorem 1.2](https://arxiv.org/html/2605.21738v1).
 The flattening lower bound and the verified AC-01 exponent therefore imply
 strict inequality. [Canonical entry and deduction](arithmetic-and-complexity/AC-04/README.md#negative-resolution--24-november-2026).
 
-### ✅ AC-05 — a counterexample to Strassen's tight-tensor conjecture
+**Lean verified, 4 December 2026.** The checked proof gives a rank-root limit strictly greater than three for the exact six-term complex tensor. Both isolated Linux runs checked the same 625 inputs with only the three foundational Lean axioms. [Statement correspondence, proof and retained verification](arithmetic-and-complexity/AC-04/README.md#lean-proof-and-verification-evidence).
+
+### 🏆 AC-05 — a counterexample to Strassen's tight-tensor conjecture
 
 **Negative resolution, 24 November 2026.** The two-by-two matrix multiplication
 tensor is concise and tight in format $`4\times4\times4`$. Its asymptotic
 rank is $`2^{9/4}>4`$ by Corollary 1.2 of the [November preprint](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
 [Canonical entry and counterexample](arithmetic-and-complexity/AC-05/README.md#negative-resolution--24-november-2026).
+
+**Lean verified, 4 December 2026.** The proof refutes the original universal conjecture for concise tight tensors over $`\mathbb C`$. It checks that the two-by-two multiplication tensor has three flattening ranks equal to four and admits injective tight integer labels. Its exact grouped-power rank-root limit is $`2^{9/4}>4`$. [Verification evidence](arithmetic-and-complexity/AC-05/README.md#lean-proof-and-verification-evidence) · [Isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46780321385/job/143150200194).
 
 ### 🟠 FR-06 — no complete set of mutually unbiased bases in dimension six
 
@@ -1232,6 +1236,8 @@ The original statements, permanent IDs and historical ratings remain retained. T
 
 [Canonical target](tensor-computations/TR-06/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-review.md) · [Second review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-second-review.md). **Theorem and Sections 2–4.** The mean angular condition number is finite for every generically complex-identifiable format and rank in the original volume-Gaussian model. A bounded semialgebraic graph gives finite first-derivative integral on the unit link; conical scaling gives a finite Gaussian radial factor. This does not assert finite regular-condition means or higher moments.
 
+**Lean verified — 1 December 2026.** The exact intrinsic target and ten model and correspondence theorems passed the authoritative [24 October Linux verification](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/40050555644/job/120742137176) at `ba78bccb76fe219b7686cab9bca61b845636ad7a`. All selected declarations use only the three standard Lean axioms. The integration independently replayed the exact-source receipt and retained the formalization and original problem. [Statement correspondence, verification and reproduction](tensor-computations/TR-06/README.md#lean-proof-and-verification-evidence).
+
 #### TR-15 — negative resolution; Lean formalization by George Stepaniants
 
 [Canonical target](tensor-computations/TR-15/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-15-review.md). **“Counterexample” and “The premise is not vacuous”.** The common generating vector $(2,0,1,0,2,0,-1)$ gives an order-three, dimension-three Hankel tensor whose real H-eigenvalues are all positive, and an order-six, dimension-two tensor with H-eigenvalue $-1$. This exactly refutes the odd-order inheritance conjecture; it does not contradict results requiring a positive-semidefinite associated Hankel matrix. The included standard-library checker verifies the contractions and positivity identity in exact integer arithmetic.
@@ -1263,6 +1269,8 @@ controls were verified. No external human peer review is claimed.
 #### TR-04 — affirmative resolution
 
 [Canonical target](tensor-computations/TR-04/README.md) · [Complete proof](references/colbrook-recovered-tensors-2026-09-11/manuscripts/TR-04.pdf) · [Independent review](references/colbrook-recovered-tensors-2026-09-11/verification/reviews/TR-04-review.md). **Theorem 3 and Sections 2–4.** A deterministic algorithm tests at most $n_1$ first-cut singular-subspace choices and TT-SVD completions. It returns a tensor within the prescribed ranks with squared error strictly less than $(d-1)E_*$ whenever $E_*>0$, and exactly reconstructs when $E_*=0$, in the canonical idealized arithmetic/SVD model. This settles the displayed pointwise target. It does not give a smaller uniform factor $c<d-1$ or a finite-precision bit-complexity guarantee; the fixed-format limiting example in Section 5 makes this distinction explicit.
+
+**Lean verified.** The formalization proves the unchanged strict approximation and exact reconstruction target using a fixed finite arithmetic and full-SVD program. The proof package matches all 205 inputs in the isolated Linux Comparator and kernel receipt. [Lean theorem](tensor-computations/TR-04/lean/FullSolution.lean) · [Independent reviews and evidence](docs/lean/proofs/TR-04/README.md).
 
 #### TR-13 — affirmative resolution
 

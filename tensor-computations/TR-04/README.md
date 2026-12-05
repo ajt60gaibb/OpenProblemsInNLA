@@ -1,14 +1,14 @@
 # TR-04 — Improve the worst-case approximation factor for prescribed tensor-train ranks
 
 <!-- navigation -->
-[All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
+[All categories](../../README.md) · [Category index](../README.md) · [Original problem PDF](problem.pdf) · [Original LaTeX source](problem.tex)
 <!-- /navigation -->
 
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Rating rationale:** Extreme because the guarantee must improve a general worst-case approximation barrier without increasing ranks; community importance reflects the central role of TT compression in numerical tensor methods.  
-**Status:** Solved  
-**Last checked:** 2026-09-11  
+**Status:** Lean verified  
+**Last checked:** 2026-10-26  
 
 <!-- colbrook-recovered-tensors -->
 ## Resolution — 2026-09-11
@@ -20,9 +20,11 @@
 The recovered AI-assisted proof passed independent agent review; this is not external human peer review or formal certification. The original target and dated source audit are retained. Difficulty, importance and rating rationale are historical. No novelty or priority claim is made.
 <!-- /colbrook-recovered-tensors -->
 
-## Lean formalization scaffold
+## Lean proof and verification evidence
 
-The repository retains the approved statement boundary and current supporting Lean work in [`lean/`](lean/), including [`Challenge.lean`](lean/Challenge.lean) and [`Solution.lean`](lean/Solution.lean). This is an **unverified, incomplete formalization**; the existing mathematical status and resolution above are unchanged. See [`lean/README.md`](lean/README.md) for scope, blockers, pinned metadata, and review records.
+The complete Lean proof constructs one deterministic finite arithmetic and full-SVD program with operation count at most $`10^6\,\mathrm{Size}^5`$. The program covers every permitted input and every legal full-SVD reply. Its dense output meets the requested unfolding ranks, gives the strict improvement when the optimum is positive, and reconstructs the input exactly when the optimum is zero. [Exact statement](lean/NLA/Statements/TR04.lean) · [Lean theorem](lean/FullSolution.lean).
+
+The retained Linux run compared the frozen statement with the solution and accepted the proof in Lean's default kernel and LeanCert kernel mode. The integration matches all 205 checked project inputs to the original receipt. Matthew J. Colbrook retains mathematical credit. OpenAI Codex agents formalized the result and performed the independent source and evidence audits. [Verification evidence](../../docs/lean/proofs/TR-04/README.md).
 
 ## Problem statement
 

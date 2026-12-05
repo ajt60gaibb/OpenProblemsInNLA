@@ -7,11 +7,11 @@ This generated source inventory covers every permanent registered ID. It does no
 Registered entries: **218**.
 
 - external-statement-source: **8**
-- local-statement-source: **68**
-- missing-statement: **97**
+- local-statement-source: **71**
+- missing-statement: **94**
 - shared-statement-source: **45**
 
-The 4 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
+The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
 
 Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; add `--check` to reject stale generated files. The base commit is explicit so unrelated working-branch commits do not change the inventory.
 
@@ -21,8 +21,8 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [AC-01](../../../arithmetic-and-complexity/AC-01/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [AC-02](../../../arithmetic-and-complexity/AC-02/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-03](../../../arithmetic-and-complexity/AC-03/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [AC-04](../../../arithmetic-and-complexity/AC-04/README.md) | Solved | missing-statement | Not audited here. |
-| [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Solved | missing-statement | Not audited here. |
+| [AC-04](../../../arithmetic-and-complexity/AC-04/README.md) | Lean verified | local-statement-source | Not audited here. |
+| [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [AC-06](../../../arithmetic-and-complexity/AC-06/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-07](../../../arithmetic-and-complexity/AC-07/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-08](../../../arithmetic-and-complexity/AC-08/README.md) | Partially resolved | missing-statement | Not audited here. |
@@ -139,7 +139,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MI-17](../../../matrix-inequalities-and-norms/MI-17/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MI-18](../../../matrix-inequalities-and-norms/MI-18/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MI-19](../../../matrix-inequalities-and-norms/MI-19/README.md) | Lean verified | local-statement-source | Not audited here. |
-| [MI-20](../../../matrix-inequalities-and-norms/MI-20/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [MI-20](../../../matrix-inequalities-and-norms/MI-20/README.md) | Partially resolved | local-statement-source | Not audited here. |
 | [MI-21](../../../matrix-inequalities-and-norms/MI-21/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-22](../../../matrix-inequalities-and-norms/MI-22/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-23](../../../matrix-inequalities-and-norms/MI-23/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -207,9 +207,9 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [SP-15](../../../eigenvalues-and-inverse-problems/SP-15/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [TR-01](../../../randomized-and-low-rank-approximation/TR-01/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [TR-03](../../../randomized-and-low-rank-approximation/TR-03/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [TR-04](../../../tensor-computations/TR-04/README.md) | Solved | shared-statement-source | Unfolding rank is an arbitrary function and the operation count is an unconstrained natural-number output. |
+| [TR-04](../../../tensor-computations/TR-04/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [TR-05](../../../tensor-computations/TR-05/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [TR-06](../../../tensor-computations/TR-06/README.md) | Solved | shared-statement-source | Not audited here. |
+| [TR-06](../../../tensor-computations/TR-06/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [TR-07](../../../randomized-and-low-rank-approximation/TR-07/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [TR-08](../../../randomized-and-low-rank-approximation/TR-08/README.md) | Solved | shared-statement-source | Not audited here. |
 | [TR-09](../../../tensor-computations/TR-09/README.md) | Partially resolved | missing-statement | Not audited here. |
@@ -240,6 +240,6 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
-- **Solved (12):** AC-04, AC-05, AC-12, IE-07, KE-02, MI-10, MI-14, NR-02, TR-23, TR-25, TR-28, TR-29.
-- **Partially resolved (78):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IE-28, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-20, MI-25, MI-30, NM-01, NR-01, PF-01, RA-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-01, SP-02, SP-03, SP-07, SP-08, SP-09, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
+- **Solved (10):** AC-12, IE-07, KE-02, MI-10, MI-14, NR-02, TR-23, TR-25, TR-28, TR-29.
+- **Partially resolved (77):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IE-28, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-01, SP-02, SP-03, SP-07, SP-08, SP-09, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
 - **Open (0):** None.

@@ -135,6 +135,11 @@ Together these imply $`d(4)=12`$ in the formulation above.
 
 ### Five products cover degree 20 exactly
 
+Sastre, Ibáñez, Alonso, and Defez gave an earlier five-product
+construction for degree 20 and demonstrated a real evaluation scheme.
+[Published construction, §4](https://wseas.com/journals/mathematics/2025/b385106-036%282025%29.pdf) ·
+[Coefficient file](https://personales.upv.es/jorsasma/Software/coeffspol_m20.txt).
+
 **Partial result (AI-derived).** Every real degree-20 polynomial has an
 exact five-product evaluation, and no higher degree has real same-degree
 density with five products. Thus $`d(5)=20`$.
