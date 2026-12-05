@@ -34,7 +34,7 @@ steps},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-20}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-03}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -238,4 +238,68 @@ the first computed CG denominator is zero while the initial true
 backward error is one. This gives a concrete round-to-nearest
 realization of a conditioning obstruction. The matching worst-case
 precision as a function of all three parameters remains open.
+
+\subsection{Extended partial resolution outside the 45x horizon cliff
+and benchmark slice ---
+2026-12-03}\label{extended-partial-resolution-outside-the-45x-horizon-cliff-and-benchmark-slice-2026-12-03}
+
+Nima Sahraneshinsamani supplies a self-contained manuscript and exact
+rational verification suite pinned at commit
+\textit{2fc010fa77354dd071af6d5b83944a8d77a5a5da} in
+\href{https://github.com/snima/ie20-cg-precision/tree/2fc010fa77354dd071af6d5b83944a8d77a5a5da}{snima/ie20-cg-precision}
+(\href{https://github.com/snima/ie20-cg-precision/blob/2fc010fa77354dd071af6d5b83944a8d77a5a5da/ie20-cg-precision.pdf}{ie20-cg-precision.pdf},
+\href{https://github.com/snima/ie20-cg-precision/blob/2fc010fa77354dd071af6d5b83944a8d77a5a5da/ie20-cg-precision.tex}{ie20-cg-precision.tex},
+\href{https://github.com/snima/ie20-cg-precision/blob/2fc010fa77354dd071af6d5b83944a8d77a5a5da/run_all.py}{run\_all.py},
+\href{https://github.com/snima/ie20-cg-precision/blob/2fc010fa77354dd071af6d5b83944a8d77a5a5da/generate_figures.py}{generate\_figures.py}).
+The paper classifies \(P_{\mathrm{CG}}(n, K, \varepsilon)\) up to
+universal multiplicative constants across both half-spaces separated by
+the critical horizon
+
+\[m_*(K, \varepsilon) := \min\!\left\{\sqrt{K}\ln\!\left(2 + \frac{1}{\varepsilon K^{3/4}}\right),\; \varepsilon^{-2/3}\right\}.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Large-\(n\) plain (\(n \ge 3\,m_*(K, \varepsilon)\), Theorem
+  F++):} For all \(n \ge 2\) with \(n \ge 3\,m_*(K, \varepsilon)\) (or
+  standalone \(n \ge 5\sqrt{K}\ln(2 + \varepsilon^{-1}K^{-3/4})\) or
+  \(n \ge 3\,\varepsilon^{-2/3}\)),
+
+  \[P_{\mathrm{CG}}(n, K, \varepsilon) = \Theta\!\left(\log_2 \frac{nK}{\varepsilon}\right).\]
+
+  The proof uses exact Jacobi residual matching, Paige containment,
+  reciprocal polynomials, and a projected Toda--Lax identity.
+\item
+  \textbf{Small-\(n\) mountain
+  (\(2 \le n \le \frac{1}{15}\,m_*(K, \varepsilon)\), Theorems B+ and
+  H.1+--H.2+):} For all \(K > 2\) and \(0 < \varepsilon < 2M(K)\) with
+  \(2 \le n \le \frac{1}{15}\,m_*(K, \varepsilon)\),
+
+  \[P_{\mathrm{CG}}(n, K, \varepsilon) = \Theta\!\left(\log_2 \frac{nK}{\varepsilon} + n \log_2\!\left(2 + \min\!\left\{\frac{1}{n^{3/2}\varepsilon},\; \frac{K}{n^2}\ln^2\!\left(3 + \frac{\sqrt{n}}{\varepsilon K}\right)\right\}\right)\right),\]
+
+  The upper bound (Theorem B+) holds for
+  \(2 \le n < 3m_*(K,\varepsilon)\). On the extension \(K \ge 6n^2\),
+  \(1000 \le n \le 0.104\,\varepsilon^{-2/3}\), the two-outlier
+  construction with \(T=6\) and \(\mu=0\) gives
+  \(P_{\mathrm{CG}}=\Omega(\log_2(nK/\varepsilon)+n)\). Theorem B+ gives
+  the matching order \(\Theta(\log_2(nK/\varepsilon)+n)\) where
+  \(U_{\mathrm{term}}\), the minimum inside the displayed logarithm, has
+  a fixed upper bound.
+\item
+  \textbf{Resolution of the benchmark slice
+  \(K = n^2, \varepsilon = n^{-2}\) (Corollary 1.2):} For every integer
+  \(n \ge 2\),
+
+  \[P_{\mathrm{CG}}(n, n^2, n^{-2}) = \Theta\bigl(n \log_2 \log_2(n + 2)\bigr).\]
+\item
+  \textbf{Surviving open region.} Outside Holden's boundary cases and
+  the classified subregimes above, the transition region is
+  \(\frac{1}{15}m_*(K,\varepsilon)< n<3m_*(K,\varepsilon)\). Section 5
+  gives an exact iterate-norm recurrence and reports a \textit{float64}
+  example of loss of norm accuracy.
+\end{enumerate}
+
+AI assistance was used for symbolic exploration, verification, and
+auditing. All eight suites in \textit{run\_all.py} passed. No external
+human peer review or Lean formalization has been performed.
 \end{document}
