@@ -59,6 +59,96 @@ to the community\par}
 after the proposed formula failed is challenging; matrix-sum bounds
 affect norm estimates used across NLA.
 
+\subsection{Lean 4 formalization --- finite-matrix Hadamard Three-Lines
+bounds and self-adjoint
+barrier}\label{lean-4-formalization-finite-matrix-hadamard-three-lines-bounds-and-self-adjoint-barrier}
+
+\textbf{Author:} Marcio Diaz (Space AI).
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean/README.md}{Pinned
+Lean 4.33.1 + Mathlib project} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean/Challenge.lean}{Target
+signatures (\textit{Challenge.lean})} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean/Solution.lean}{Proof
+exports (\textit{Solution.lean})} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean/comparator.json}{Comparator
+config} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean/formalization.yaml}{Metadata
+manifest}.
+
+The pinned project
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/lean}{\textit{matrix-inequalities-and-norms/MI-20/lean}}
+mechanizes 15 finite-matrix theorems on
+\textit{Matrix (Fin n) (Fin n) ℂ} in Lean 4.33.1 + Mathlib with
+zero \textit{sorry} and standard axioms
+\textit{{[}propext,\ Classical.choice,\ Quot.sound{]}} only, verified
+directly by the repository's Lean verification harness
+(\textit{.github/workflows/lean-verification.yml}). Specifically,
+starting from raw complex matrices, it proves:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Modulus characterization, polar decomposition, and Schatten
+  Hölder:} \(|A| \succeq 0\), \(|A|^2 = A^* A\), uniqueness of the PSD
+  square root,
+  \(\|A\|_1 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits|A|)\),
+  \(\|A\|_2^2 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits(A^* A))\),
+  polar decomposition \(A = U|A|\), and
+  \(|\mathop{\mathrm{tr}}\nolimits(X Y)| \le \|X\|_q \|Y\|_p\)
+  (\textit{matrixAbs\_posSemidef}, \textit{matrixAbs\_mul\_self},
+  \textit{posSemidef\_eq\_of\_sq\_eq},
+  \textit{schattenNorm\_one\_eq\_trace\_matrixAbs},
+  \textit{schattenNorm\_two\_sq},
+  \textit{exists\_unitary\_mul\_matrixAbs},
+  \textit{norm\_trace\_mul\_le\_schattenHolder}).
+\item
+  \textbf{Endpoint bounds (\(p = 1\) and sharp \(p = 2\)):} The
+  \(p = 1\) triangle inequality
+  \(\|\sum_k A_k\|_1 \le \|\sum_k |A_k|\|_1\)
+  (\textit{schattenNorm\_one\_sum\_le}), the \(p = 2\) summand-count and
+  matrix-order bounds \(\sqrt{(1 + \sqrt{m})/2}\) and
+  \(\sqrt{(1 + \sqrt{n})/2}\), and their combined sharp form
+  \(\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{\min(m, n)})/2}\,\|\sum_k |A_k|\|_2\)
+  (\textit{schattenNorm\_two\_sum\_le},
+  \textit{schattenNorm\_two\_sum\_le\_dim},
+  \textit{schattenNorm\_two\_sum\_le\_min}).
+\item
+  \textbf{Hadamard Three-Lines log-convexity and finite-matrix
+  interpolation bounds (\(1 < p < 2\)):} Log-convexity of
+  \(1/p \mapsto \ln c_p(m, n)\) for all \(1 \le p_0 < p < p_1 < \infty\)
+  (\textit{schattenNorm\_hadamard\_three\_lines}), yielding for every
+  \(n \ge 1\), \(m \ge 1\), and \(1 < p < 2\)
+  (\textit{mi20\_hadamard\_bound\_min} and
+  \textit{mi20\_global\_hadamard\_bound}):
+\end{enumerate}
+
+\[\left\|\sum_{k=1}^m A_k\right\|_p
+\le \left(\frac{1 + \sqrt{\min(m, n)}}{2}\right)^{1 - 1/p} \left\|\sum_{k=1}^m |A_k|\right\|_p
+\le \left(\frac{1 + \sqrt{m}}{2}\right)^{1 - 1/p} \left\|\sum_{k=1}^m |A_k|\right\|_p.\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Finite-matrix self-adjoint barrier (\(p \ge 1\)):} Every
+  Hermitian tuple \(A_1, \dots, A_m \in \mathbb{C}^{n\times n}\)
+  satisfies \(\|\sum_k A_k\|_p \le \|\sum_k |A_k|\|_p\)
+  (\textit{schattenNorm\_sum\_le\_of\_isHermitian}).
+\end{enumerate}
+
+\textbf{Attribution and scope:} The finite-matrix complex-interpolation
+convexity in \(1/p\) and the resulting bounds above were proved earlier
+in the
+\href{https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex}{Evidence
+Press candidate (Version 0.1.0-candidate, 15 November 2026, DOI
+10.5281/zenodo.24237738, Theorem 2.3, Corollary 2.4, and Section 7)},
+citing Lin--Zhang, Tang--Zhang, and Zhang (Theorem 6.2) for the
+\(p = 2\) endpoint constants. All 15 declarations are finite-matrix
+bounds; determining the exact constants \(C_p(m)\) on \(1 < p < 2\)
+remains open, so status remains \textbf{Partially resolved}.
+
 \subsection{Partial resolution --- a prescribed sum of
 moduli}\label{partial-resolution-a-prescribed-sum-of-moduli}
 
