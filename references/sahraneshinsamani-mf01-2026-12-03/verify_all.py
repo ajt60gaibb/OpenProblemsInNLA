@@ -390,10 +390,11 @@ def main():
     mp.iv.dps = 120
     # Refine t_- to 125 digits so interval radius < 1e-120
     lo_125, hi_125 = num_610.refine_root(lo_610, hi_610, eps=sp.Rational(1, 10**125))
-    t_iv = mp.iv.mpf([
-        mp.mpf(int(lo_125.p)) / mp.mpf(int(lo_125.q)),
-        mp.mpf(int(hi_125.p)) / mp.mpf(int(hi_125.q)),
-    ])
+    assert num_610.eval(lo_125) * num_610.eval(hi_125) < 0
+    lo_iv = mp.iv.mpf(int(lo_125.p)) / mp.iv.mpf(int(lo_125.q))
+    hi_iv = mp.iv.mpf(int(hi_125.p)) / mp.iv.mpf(int(hi_125.q))
+    t_iv = mp.iv.mpf([lo_iv.a, hi_iv.b])
+    assert t_iv.a < t_iv.b
     P610_poly = sp.Poly(P610, x)
     p_iv = []
     for k in range(17):
@@ -430,15 +431,17 @@ def main():
     K_R = sum(abs(F_R[k]) * (u_max**(k - 60)) for k in range(60, len(F_R)))
     K_L = sum(abs(F_L[k]) * (u_max**(k - 60)) for k in range(60, len(F_L)))
     K_rig = max(K_R.b, K_L.b)
-    theta0 = (K_rig**(mp.mpf(1) / 59)) * mp.mpf("0.1")
+    theta_cap = mp.iv.mpf("0.22455")
+    # Raise the positive inequality to an integer power.
+    assert (K_rig * (u_max / theta_cap)**59).b < 1
     err_09 = max(
         abs(sum(F_R[k] * (u_max**k) for k in range(60, len(F_R)))).b,
         abs(sum(F_L[k] * (u_max**k) for k in range(60, len(F_L)))).b,
     )
-    assert K_rig < mp.mpf("5.34e20") and theta0 < mp.mpf("0.2246") and err_09 < mp.mpf("3.24e-42")
+    assert K_rig < mp.iv.mpf("5.332e20").a and err_09 < mp.iv.mpf("3.2383e-42").a
     print(
         f"[PASS] Check 3 (120-digit iv): K_rig <= {float(K_rig.b):.4e}, "
-        f"theta0 <= {float(theta0.b):.6f} < 1, "
+        f"theta0 <= 0.22455 < 1, "
         f"|F(+-0.9)-sgn| <= {float(err_09.b):.4e}."
     )
 
