@@ -7,20 +7,20 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-03
+**Last checked:** 2026-12-05
 
 **Rating rationale:** Challenging reflects an all-dimensions rank structure for global spread maximizers; community impact is an extremal spectral problem for entry-bounded symmetric matrices.
 
-## Submitted continuation — 3 December 2026
+## Submitted continuation — 3 December 2026 (updated 5 December 2026)
 
-Nima Sahraneshinsamani submits a continuation package extending the dimension-eight resolution across general dimensions and parameter regimes in the [companion repository](https://github.com/snima/sp08-perron-moment-continuations/tree/629f471c805bacb358fbf8fec6b47914fec0f846) and [manuscript](https://github.com/snima/sp08-perron-moment-continuations/blob/629f471c805bacb358fbf8fec6b47914fec0f846/paper.pdf). Together with exact rational certificates in `certificates/`, the submission establishes:
+Nima Sahraneshinsamani submits a continuation package extending the dimension-eight resolution across general dimensions and parameter regimes in the [companion repository](https://github.com/snima/sp08-perron-moment-continuations/tree/95ab9eb0de74744afa2b1d9674a974b7d7c3606b) and [manuscript](https://github.com/snima/sp08-perron-moment-continuations/blob/95ab9eb0de74744afa2b1d9674a974b7d7c3606b/paper.pdf). Together with exact rational and interval-arithmetic certificates in `certificates/`, the submission establishes:
 
 1. **Global Perron–Moment upper bound ($`-1 \le a \le (\sqrt{17}-3)/2`$, all $`n \ge 2$`):** Writing $`A = J_n - \beta H`$ with $`\beta = 1 - a`$ and $`H \in [0,1]^{n\times n}_{\text{sym}}`$, symbolic identities verified in `verify_sp08_perron_moment_all_n.py` prove $`s(A) \le 2n/\sqrt{3+a}`$ for every $`n \ge 2`$ and all $`\beta \in [(5-\sqrt{17})/2, 2]`$ (including $`a = 0`$), together with the residual-kernel inequality $`\langle \mathbf{1}, K\mathbf{1}\rangle \ge 2p^2 - p^3/v`$.
 2. **Uniform three-contact barrier and 3-ball collapse ($`-1 \le a < 1$`):** `verify_sp08_three_contact_collapse_all_a.py` proves $`\min_{i,j} \cos^2(\theta_i(a)+\theta_j(a)) = 1/28 > \sin^2(2/13)`$ for all $`a \in [-1,1)`$, collapsing every admissible measure supported inside three uniform balls $`U_{r,3}^+(a)`$ ($`r = 1/13`$) onto Face `(2, 1, 0)` with zero loss of spread, together with the variance bound $`1 - (\int b_0\,d\sigma_A)^2 > 1/(9n)`$.
 3. **Discrete Face `(2, 1, 0)` optimality and finite orders $`n = 8, 9, 10, 11`$:** `verify_sp08_face210_discrete_all_a.py` certifies discrete optimality of Face `(2, 1, 0)` for all $`-1 \le a < 1`$ and $`n \ge 9`$ (and all $`n \ge 2`$ on $`-1 \le a \le 0`$) via 22 exact rational Bernstein boxes, while `verify_sp08_all_a_n8_n9.py` and `verify_sp08_n10_n11.py` provide exact rational characteristic-pencil certificates for $`n = 8, 9, 10, 11`$ across the entire interval $`-1 \le a < 1`$.
-4. **Explicit $`N_0(a)`$ stability-to-collapse bridge ($`-1 < a < (\sqrt{17}-3)/2$`):** `verify_sp08_explicit_n0_bridge.py` combines SymPy-verified perturbed Perron–Moment identities ($`E_p = E(M) - \beta\epsilon`$, $`Q_p = Q(M) - \beta(3-\beta)\epsilon`$), threshold rounding, Davis–Kahan proximity, and Gram–Schmidt vertex replacement to trap every discrete maximizer inside $`U_{1/13,3}^+(a)`$ for explicit $`n \ge N_0(a)`$ (e.g. $`N_0(-1/2) = 2{,}418{,}833{,}313`$, $`N_0(0) = 6{,}597{,}512{,}839`$, $`N_0(1/2) = 78{,}002{,}970{,}490`$).
+4. **Rigorous explicit $`N_0(a)`$ stability-to-collapse bridge ($`-9/10 \le a \le 11/20$`):** `verify_sp08_explicit_n0_bridge.py` combines SymPy-verified perturbed Perron–Moment and negative-definite Frobenius-tail identities ($`E_p = E(M) - \beta\epsilon`$, $`Q_p = Q(M) - \beta(3-\beta)\epsilon`$, closed-form multipliers $`\mu_1(a) = \sqrt{2/(3+a)}`$, $`\mu_2(a) = \sqrt{(4+2a)/(3+a)}`$) with outward-rounded `mpmath.iv` 2D mean-value interval enclosures (74,246 boxes over 9 contiguous subintervals covering $`[-9/10, 11/20]`$, with zero grid sampling) to certify $`\inf_{\theta \notin U_{1/13,3}^+(a)} D_a(\theta) > 0`$ and explicit thresholds $`n \ge N_0(a)`$ trapping every discrete maximizer into $`U_{1/13,3}^+(a)`$ (e.g. $`N_0(-1/2) = 5{,}876{,}479{,}639`$, $`N_0(0) = 15{,}813{,}067{,}035`$, $`N_0(1/2) = 188{,}699{,}520{,}227`$, and uniform interval thresholds across $`[-9/10, 11/20]`$).
 
-Status remains **Partially resolved**: the continuous bound on $`(\sqrt{17}-3)/2 < a < 1`$ and the intermediate finite window $`12 \le n < N_0(a)`$ remain open. Independent integration review and PDF regeneration (`python3 tools/render_problems.py SP-08`) are pending.
+Status remains **Partially resolved**: the continuous bound on $`(\sqrt{17}-3)/2 < a < 1`$, the uncertified boundary strips $`(-1, -9/10)`$ and $`(11/20, (\sqrt{17}-3)/2)`$, and the intermediate finite window $`12 \le n < N_0(a)`$ remain open. Independent integration review and PDF regeneration (`python3 tools/render_problems.py SP-08`) are pending.
 
 ## Reviewed continuation — 16 November 2026
 
