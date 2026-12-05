@@ -23,7 +23,7 @@
 | [AA-01](AA-01/README.md) | Deciding accurate evaluability of real polynomials | **✅ SOLVED** | extreme | broadly interesting | [PDF](AA-01/problem.pdf) · [TeX](AA-01/problem.tex) |
 | [AC-01](AC-01/README.md) | Is the matrix multiplication exponent two? | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](AC-01/problem.pdf) · [TeX](AC-01/problem.tex) |
 | [AC-04](AC-04/README.md) | Minimal asymptotic rank of the small Coppersmith–Winograd tensor | **✅ SOLVED** | extreme | broadly interesting | [PDF](AC-04/problem.pdf) · [TeX](AC-04/problem.tex) |
-| [AC-05](AC-05/README.md) | Strassen's asymptotic rank conjecture for tight tensors | **✅ SOLVED** | extreme | broadly interesting | [PDF](AC-05/problem.pdf) · [TeX](AC-05/problem.tex) |
+| [AC-05](AC-05/README.md) | Strassen's asymptotic rank conjecture for tight tensors | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](AC-05/problem.pdf) · [TeX](AC-05/problem.tex) |
 | [AC-12](AC-12/README.md) | Realizing every sign-matrix permanent with negative entries confined on or above the diagonal | **✅ SOLVED** | challenging | interesting to specialist | [PDF](AC-12/problem.pdf) · [TeX](AC-12/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

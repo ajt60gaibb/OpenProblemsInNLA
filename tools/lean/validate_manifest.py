@@ -14,6 +14,7 @@ import yaml
 # This file is also loaded directly by the repository's metadata tests with
 # importlib, which does not add its directory to Python's import path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ac05_source_lock import validate_ac05_source_lock
 from upstream_source_lock import validate_mf23_source_lock
 from ra06_source_lock import validate_ra06_source_lock
 
@@ -38,6 +39,8 @@ class UniqueSafeLoader(yaml.SafeLoader):
 
 
 def validate(project: Path, schema: dict) -> None:
+    if project.parent.name == "AC-05" and project.name == "lean":
+        validate_ac05_source_lock(project)
     if project.parent.name == "MF-23" and project.name == "lean":
         validate_mf23_source_lock(project)
     if project.parent.name == "RA-06" and project.name == "lean":

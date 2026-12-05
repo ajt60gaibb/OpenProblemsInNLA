@@ -30,6 +30,12 @@ The [17 October campaign inventory](../campaign-2026-10-17/inventory/README.md)
 retains the original immutable snapshots and candidate evidence. MD-03, MD-04,
 and RA-10 were subsequently merged into published main; SP-11 and SP-12 are promoted here.
 
+## Later full-target local proof promotions
+
+| ID | Live proof source | Evidence |
+| --- | --- | --- |
+| AC-05 | [`Solution.lean`](../../../arithmetic-and-complexity/AC-05/lean/Solution.lean) | Refutes the full universal complex concise tight tensor conjecture. The two-by-two multiplication tensor satisfies the hypotheses and has exact grouped-power rank limit $`2^{9/4}>4`$. [Independent statement and source review](../../../arithmetic-and-complexity/AC-05/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md) and [isolated Linux Comparator/kernel receipt](AC-05/LINUX_CI_RECEIPT.md). |
+
 ## Local partial solution projects (8)
 
 | ID | Live source | What is actually proved |
