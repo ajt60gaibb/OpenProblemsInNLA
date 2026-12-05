@@ -17,7 +17,7 @@ optimization, uncertified root finding, or discrete grid sampling:
             - Phase 2: Exact (60,60) divisibility + 120-digit interval-arithmetic
               polynomial-quotient triangle inequality over ALL |u| <= 0.1.
   [Check 4] Recursive Peeling + Cross-Quotient Tower at m = 5 (Jacobian rank 5/5
-            over GF(10^9+7)) and zero-gap Q-sound proof of C_5 <= 239 covering
+            over GF(10^9+7)) and zero-gap Q-sound proof of C_5 <= 238 covering
             all 12 pairs with a <= b, a + b <= 33, a*b >= 240.
   [Check 5] Memory Barrier Theorems:
             - 1-mult arbitrary finite memory impossibility (0 = 1 contradiction).
@@ -446,7 +446,7 @@ def main():
     )
 
     # ------------------------------------------------------------------
-    # CHECK 4: Recursive Peeling Tower Rank 5/5 & Zero-Gap Q-Sound C_5 <= 239
+    # CHECK 4: Recursive Peeling Tower Rank 5/5 & Zero-Gap Q-Sound C_5 <= 238
     # ------------------------------------------------------------------
     MOD = 1000000007
     INV2 = (MOD + 1) // 2
@@ -602,7 +602,15 @@ def main():
     g_u = sp.gcd(sp.gcd(sp.Poly(p13.as_expr().subs(t_sym, 1), u_sym), sp.Poly(p14.as_expr().subs(t_sym, 1), u_sym)), sp.Poly(p15.as_expr().subs(t_sym, 1), u_sym))
     assert g_u.degree() == 1 and sp.solve(g_u.as_expr(), u_sym) == [0]
     assert sp.simplify(P1516.subs({t_sym: 1, u_sym: 0, x: 1}) - P1516.subs({t_sym: 1, u_sym: 0, x: -1})) == 0
-    print("[PASS] Check 4: Peeling tower rank 5/5 & zero-gap Q-sound proof of C_5 <= 239 (all 12 pairs ab >= 240).")
+    # After excluding ab >= 240, the contact-sum bound also excludes 239.
+    capacity_ceiling = max(
+        a * b
+        for a in range(1, 33)
+        for b in range(1, 34 - a)
+        if a * b < 240
+    )
+    assert capacity_ceiling == 238
+    print("[PASS] Check 4: Peeling tower rank 5/5 & zero-gap Q-sound proof of C_5 <= 238 (12 pairs ab >= 240 excluded; a+b <= 33 excludes 239).")
 
     # ------------------------------------------------------------------
     # CHECK 5: Memory Barrier Theorems
