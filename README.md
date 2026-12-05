@@ -137,6 +137,10 @@ Every pair of ratings has a short rationale.
 
 Suggestions, references and corrections are welcome through [GitHub issues](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues) and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for admission criteria, editing and PDF generation, and the [correction or resolution template](.github/ISSUE_TEMPLATE/correction_or_resolution.md) for reporting a solution. A closed issue is not a mathematical status label; the canonical entry and indexes show whether a problem is solved.
 
+## Licensing
+
+See the [licensing guide](docs/licensing/README.md) for Apache 2.0 coverage of specified Lean sources and project tooling, and for existing component license notices.
+
 ## Citing this collection
 
 If you use this collection, please cite:
