@@ -17,11 +17,11 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def unique_pairs(pairs):
+def unique_pairs(pairs, problem="AC-05"):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError(f"duplicate AC-05 source-lock key: {key}")
+            raise ValueError(f"duplicate {problem} source-lock key: {key}")
         result[key] = value
     return result
 
@@ -34,27 +34,33 @@ def validate_ac05_source_lock(project: Path) -> None:
     if (not isinstance(lock, dict) or set(lock) != {"repository", "revision", "sources"}
             or lock["repository"] != PINNED_REPOSITORY or lock["revision"] != PINNED_REVISION):
         raise ValueError("AC-05 source lock does not specify the pinned upstream revision")
-    sources = lock["sources"]
-    normalized = json.dumps(sources, sort_keys=True, separators=(",", ":")).encode()
-    if not isinstance(sources, dict) or sha256(normalized) != PINNED_SOURCES_SHA256:
-        raise ValueError("AC-05 source lock does not match the pinned upstream closure")
+    validate_source_tree(project, "OAI", lock["sources"], PINNED_SOURCES_SHA256, "AC-05")
+    validate_license(project / "LICENSE", PINNED_LICENSE_SHA256, "AC-05")
 
-    directory = project / "OAI"
+
+def validate_source_tree(project: Path, module_directory: str, sources: dict,
+                         expected_digest: str, problem: str) -> None:
+    normalized = json.dumps(sources, sort_keys=True, separators=(",", ":")).encode()
+    if not isinstance(sources, dict) or sha256(normalized) != expected_digest:
+        raise ValueError(f"{problem} source lock does not match the pinned upstream closure")
+
+    directory = project / module_directory
     if directory.is_symlink() or not directory.is_dir():
-        raise ValueError("AC-05 upstream source directory is absent or is a symlink")
+        raise ValueError(f"{problem} upstream source directory is absent or is a symlink: {module_directory}")
     actual = set()
     for path in directory.rglob("*"):
         name = path.relative_to(project).as_posix()
         if path.is_symlink() or not (path.is_dir() or path.is_file()):
-            raise ValueError(f"AC-05 upstream source is not an ordinary entry: {name}")
+            raise ValueError(f"{problem} upstream source is not an ordinary entry: {name}")
         if path.is_file():
             if name not in sources or sha256(path.read_bytes()) != sources[name]:
-                raise ValueError(f"AC-05 upstream source is unexpected or changed: {name}")
+                raise ValueError(f"{problem} upstream source is unexpected or changed: {name}")
             actual.add(name)
     if actual != sources.keys():
-        raise ValueError("AC-05 upstream source closure is missing files")
+        raise ValueError(f"{problem} upstream source closure is missing files: {module_directory}")
 
-    license_file = project / "LICENSE"
+
+def validate_license(license_file: Path, expected_digest: str, problem: str) -> None:
     if (license_file.is_symlink() or not license_file.is_file()
-            or sha256(license_file.read_bytes()) != PINNED_LICENSE_SHA256):
-        raise ValueError("AC-05 upstream Apache-2.0 license is absent or changed")
+            or sha256(license_file.read_bytes()) != expected_digest):
+        raise ValueError(f"{problem} upstream Apache-2.0 license is absent or changed: {license_file.name}")

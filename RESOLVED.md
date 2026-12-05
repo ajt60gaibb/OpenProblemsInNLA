@@ -230,12 +230,14 @@ square exponent, including the model with division. [Canonical entry and
 verification evidence](arithmetic-and-complexity/AC-01/README.md#lean-proof-and-verification-evidence) ·
 [Archived audit](https://doi.org/10.5281/zenodo.24537370).
 
-### ✅ AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
+### 🏆 AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
 
 **Negative resolution, 24 November 2026.** Equality to three would force
 $`\omega(\mathbb C)=2`$ by [Alman and Li, Theorem 1.2](https://arxiv.org/html/2605.21738v1).
 The flattening lower bound and the verified AC-01 exponent therefore imply
 strict inequality. [Canonical entry and deduction](arithmetic-and-complexity/AC-04/README.md#negative-resolution--24-november-2026).
+
+**Lean verified, 4 December 2026.** The checked proof gives a rank-root limit strictly greater than three for the exact six-term complex tensor. Both isolated Linux runs checked the same 625 inputs with only the three foundational Lean axioms. [Statement correspondence, proof and retained verification](arithmetic-and-complexity/AC-04/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 AC-05 — a counterexample to Strassen's tight-tensor conjecture
 
