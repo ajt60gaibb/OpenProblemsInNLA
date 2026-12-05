@@ -15,11 +15,11 @@
 
 **Author:** Marcio Diaz (Space AI). [Pinned Lean 4.33.1 + Mathlib project](lean/README.md) · [Target signatures (`Challenge.lean`)](lean/Challenge.lean) · [Proof exports (`Solution.lean`)](lean/Solution.lean) · [Comparator config](lean/comparator.json) · [Metadata manifest](lean/formalization.yaml).
 
-The pinned project [`matrix-inequalities-and-norms/MI-20/lean`](lean/) mechanizes 15 finite-matrix theorems on `Matrix (Fin n) (Fin n) ℂ` in Lean 4.33.1 + Mathlib with zero `sorry` and standard axioms `[propext, Classical.choice, Quot.sound]` only, verified directly by the repository's Lean verification harness (`.github/workflows/lean-verification.yml`). Specifically, starting from raw complex matrices, it proves:
+The pinned project [`matrix-inequalities-and-norms/MI-20/lean`](lean/) mechanizes 15 finite-matrix theorems on finite square matrices over the complex numbers in Lean 4.33.1 + Mathlib with zero `sorry` and standard axioms `[propext, Classical.choice, Quot.sound]` only, as checked by the [isolated Linux Lean verification](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46837531463/job/143309806276). Specifically, starting from raw complex matrices, it proves:
 
-1. **Modulus characterization, polar decomposition, and Schatten Hölder:** $`|A| \succeq 0`$, $`|A|^2 = A^* A`$, uniqueness of the PSD square root, $`\|A\|_1 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits|A|)`$, $`\|A\|_2^2 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits(A^* A))`$, polar decomposition $`A = U|A|`$, and $`|\mathop{\mathrm{tr}}\nolimits(X Y)| \le \|X\|_q \|Y\|_p`$ (`matrixAbs_posSemidef`, `matrixAbs_mul_self`, `posSemidef_eq_of_sq_eq`, `schattenNorm_one_eq_trace_matrixAbs`, `schattenNorm_two_sq`, `exists_unitary_mul_matrixAbs`, `norm_trace_mul_le_schattenHolder`).
-2. **Endpoint bounds ($`p = 1`$ and sharp $`p = 2`$):** The $`p = 1`$ triangle inequality $`\|\sum_k A_k\|_1 \le \|\sum_k |A_k|\|_1`$ (`schattenNorm_one_sum_le`), the $`p = 2`$ summand-count and matrix-order bounds $`\sqrt{(1 + \sqrt{m})/2}`$ and $`\sqrt{(1 + \sqrt{n})/2}`$, and their combined sharp form $`\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{\min(m, n)})/2}\,\|\sum_k |A_k|\|_2`$ (`schattenNorm_two_sum_le`, `schattenNorm_two_sum_le_dim`, `schattenNorm_two_sum_le_min`).
-3. **Hadamard Three-Lines log-convexity and finite-matrix interpolation bounds ($`1 < p < 2`$):** Log-convexity of $`1/p \mapsto \ln c_p(m, n)`$ for all $`1 \le p_0 < p < p_1 < \infty`$ (`schattenNorm_hadamard_three_lines`), yielding for every $`n \ge 1`$, $`m \ge 1`$, and $`1 < p < 2`$ (`mi20_hadamard_bound_min` and `mi20_global_hadamard_bound`):
+1. **Modulus characterization, polar decomposition, and Schatten Hölder:** $`|A| \succeq 0`$, $`|A|^2 = A^* A`$, uniqueness of the PSD square root, $`\|A\|_1 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits|A|)`$, $`\|A\|_2^2 = \mathop{\mathrm{Re}}\nolimits(\mathop{\mathrm{tr}}\nolimits(A^* A))`$, polar decomposition $`A = U|A|`$, and $`|\mathop{\mathrm{tr}}\nolimits(X Y)| \le \|X\|_q \|Y\|_p`$.
+2. **Endpoint bounds ($`p = 1`$ and sharp $`p = 2`$):** The $`p = 1`$ triangle inequality $`\|\sum_k A_k\|_1 \le \|\sum_k |A_k|\|_1`$, the $`p = 2`$ summand-count and matrix-order bounds $`\sqrt{(1 + \sqrt{m})/2}`$ and $`\sqrt{(1 + \sqrt{n})/2}`$, and their combined sharp form $`\|\sum_k A_k\|_2 \le \sqrt{(1 + \sqrt{\min(m, n)})/2}\,\|\sum_k |A_k|\|_2`$.
+3. **Hadamard Three-Lines log-convexity and finite-matrix interpolation bounds ($`1 < p < 2`$):** Log-convexity of $`1/p \mapsto \ln c_p(m, n)`$ for all $`1 \le p_0 < p < p_1 < \infty`$, yielding for every $`n \ge 1`$, $`m \ge 1`$, and $`1 < p < 2`$:
 
 ```math
 \left\|\sum_{k=1}^m A_k\right\|_p
@@ -27,7 +27,7 @@ The pinned project [`matrix-inequalities-and-norms/MI-20/lean`](lean/) mechanize
 \le \left(\frac{1 + \sqrt{m}}{2}\right)^{1 - 1/p} \left\|\sum_{k=1}^m |A_k|\right\|_p.
 ```
 
-4. **Finite-matrix self-adjoint barrier ($`p \ge 1`$):** Every Hermitian tuple $`A_1, \dots, A_m \in \mathbb{C}^{n\times n}`$ satisfies $`\|\sum_k A_k\|_p \le \|\sum_k |A_k|\|_p`$ (`schattenNorm_sum_le_of_isHermitian`).
+4. **Finite-matrix self-adjoint barrier ($`p \ge 1`$):** Every Hermitian tuple $`A_1, \dots, A_m \in \mathbb{C}^{n\times n}`$ satisfies $`\|\sum_k A_k\|_p \le \|\sum_k |A_k|\|_p`$.
 
 **Attribution and scope:** The finite-matrix complex-interpolation convexity in $`1/p`$ and the resulting bounds above were proved earlier in the [Evidence Press candidate (Version 0.1.0-candidate, 15 November 2026, DOI 10.5281/zenodo.24237738, Theorem 2.3, Corollary 2.4, and Section 7)](https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex), citing Lin–Zhang, Tang–Zhang, and Zhang (Theorem 6.2) for the $`p = 2`$ endpoint constants. All 15 declarations are finite-matrix bounds; determining the exact constants $`C_p(m)`$ on $`1 < p < 2`$ remains open, so status remains **Partially resolved**.
 
