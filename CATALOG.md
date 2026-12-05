@@ -2,7 +2,7 @@
 
 **78 problems with open targets:** 0 open and 78 partially resolved. **140 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 43 solved (published or independently audited); 90 solved with Lean verification.
+**Resolution evidence:** 42 solved (published or independently audited); 91 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -323,7 +323,7 @@ Retained entries outside the open count:
 | --- | --- | --- | --- | --- | --- |
 | [AA-01](arithmetic-and-complexity/AA-01/README.md) | Deciding accurate evaluability of real polynomials | **✅ SOLVED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AA-01/problem.pdf) · [TeX](arithmetic-and-complexity/AA-01/problem.tex) |
 | [AC-01](arithmetic-and-complexity/AC-01/README.md) | Is the matrix multiplication exponent two? | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-01/problem.pdf) · [TeX](arithmetic-and-complexity/AC-01/problem.tex) |
-| [AC-04](arithmetic-and-complexity/AC-04/README.md) | Minimal asymptotic rank of the small Coppersmith–Winograd tensor | **✅ SOLVED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-04/problem.pdf) · [TeX](arithmetic-and-complexity/AC-04/problem.tex) |
+| [AC-04](arithmetic-and-complexity/AC-04/README.md) | Minimal asymptotic rank of the small Coppersmith–Winograd tensor | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-04/problem.pdf) · [TeX](arithmetic-and-complexity/AC-04/problem.tex) |
 | [AC-05](arithmetic-and-complexity/AC-05/README.md) | Strassen's asymptotic rank conjecture for tight tensors | **✅ SOLVED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-05/problem.pdf) · [TeX](arithmetic-and-complexity/AC-05/problem.tex) |
 | [AC-12](arithmetic-and-complexity/AC-12/README.md) | Realizing every sign-matrix permanent with negative entries confined on or above the diagonal | **✅ SOLVED** | challenging | interesting to specialist | [PDF](arithmetic-and-complexity/AC-12/problem.pdf) · [TeX](arithmetic-and-complexity/AC-12/problem.tex) |
 
