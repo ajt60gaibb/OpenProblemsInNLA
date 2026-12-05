@@ -1,9 +1,9 @@
 # MF-01 Partial Resolution Package — 3 December 2026
 
 **Author:** Nima Sahraneshinsamani  
-**Pinned Source Release:** [`snima/mf01-optimal-sign-budget@7f867727`](https://github.com/snima/mf01-optimal-sign-budget/tree/7f8677278b89efdc00fe5e722c9def30897f2572)
+**Pinned Source Release:** [`snima/mf01-optimal-sign-budget@aab84c53`](https://github.com/snima/mf01-optimal-sign-budget/tree/aab84c537aafc713edabb1b67ca3ab1687d30202)
 
-**Manuscript:** [`mf01-sign-approximation.pdf`](https://github.com/snima/mf01-optimal-sign-budget/blob/7f8677278b89efdc00fe5e722c9def30897f2572/mf01-sign-approximation.pdf) ([`mf01-sign-approximation.tex`](https://github.com/snima/mf01-optimal-sign-budget/blob/7f8677278b89efdc00fe5e722c9def30897f2572/mf01-sign-approximation.tex))
+**Manuscript:** [`mf01-sign-approximation.pdf`](https://github.com/snima/mf01-optimal-sign-budget/blob/aab84c537aafc713edabb1b67ca3ab1687d30202/mf01-sign-approximation.pdf) ([`mf01-sign-approximation.tex`](https://github.com/snima/mf01-optimal-sign-budget/blob/aab84c537aafc713edabb1b67ca3ab1687d30202/mf01-sign-approximation.tex))
 
 **Canonical Problem Entry:** [MF-01 — Optimal sign approximation with a multiplication budget](../../matrix-functions-and-stability/MF-01/README.md)
 
@@ -11,7 +11,7 @@
 
 This contribution records structural partial results on **MF-01**; problem status remains **Partially resolved**. Matching asymptotic upper and lower bounds for unrestricted increasing multiplication budget $m$ remain open (in particular, closing $\mathcal{C}_5 < 168$ algebraically and proving an unconditional $m\to\infty$ lower bound separating $\gamma_{\mathrm{conv}} < 2$).
 
-What is proved in [`mf01-sign-approximation.pdf`](https://github.com/snima/mf01-optimal-sign-budget/blob/7f8677278b89efdc00fe5e722c9def30897f2572/mf01-sign-approximation.pdf) and certified without floating-point optimization or grid sampling in [`verify_all.py`](verify_all.py):
+What is proved in [`mf01-sign-approximation.pdf`](https://github.com/snima/mf01-optimal-sign-budget/blob/aab84c537aafc713edabb1b67ca3ab1687d30202/mf01-sign-approximation.pdf) and certified without floating-point optimization or grid sampling in [`verify_all.py`](verify_all.py):
 
 1. **Exact small budgets & Degree Spectrum Gap (Theorem 2.1, Lemma 3.1):** Re-verifies $E_3(\delta) = \mathcal{E}_{\mathrm{deg}}(7, \delta)$ via Rubensson–Jarlebring–Lorentzon Theorem 1 and Chen–Chow $e_2(\delta)$ equioscillation, and proves $\mathcal{D}_m \cap \{3\cdot 2^{m-2}+1, \dots, 2^m - 1\} = \varnothing$ for all $m \ge 3$.
 2. **Exact 4-multiplication contact capacity $\mathcal{C}_4 = 60$ (Theorem 3.2):** Symbolically proves equivalence between the real normal form $(F_1=0, F_2=0, h=d_4^2>0, c_{16}\neq 0)$ and an exact real $4$-multiplication circuit (invariant to $\operatorname{sign}(c_{16})$); excludes $(6,11)$, $(8,8)$, and $(7,9)$ in exact rational/interval arithmetic (including $h=0$); certifies attainment by the $(6,10)$ block $p_{t_-}$ ($t_- \approx -0.0812421752$, $h_- \approx 0.74493154 \in (0,1)$, $c_{16} < 0$) and proves $p_{t_-}'(x) > 0$ on $(-1,1)$ via endpoint positivity (zero overshoot).
@@ -32,8 +32,8 @@ python3 -B references/sahraneshinsamani-mf01-2026-12-03/verify_all.py
 | File | Pinned SHA-256 |
 | --- | --- |
 | `verify_all.py` | `a2f0f8b2aae3ac2a2e27ba151acac7337d0e81f1d36e616a263340f0bda41333` |
-| `mf01-sign-approximation.pdf` (upstream release repo) | `0fae4ca9053418f42a1b41422e4e23fcc61e639d68cad3e651ef1f65579dbc4f` |
-| `mf01-sign-approximation.tex` (upstream release repo) | `ff99e791703b355cff1f978e0872964061d39a4286bb3dfa94ce774337286808` |
+| `mf01-sign-approximation.pdf` (upstream release repo) | `f657ddbbf0c076c9bc1d5cda207e6d5d97c2e58b3e6cc9325009fb7f270069cf` |
+| `mf01-sign-approximation.tex` (upstream release repo) | `f4e95041bec1ccc2f5b4cdf1815a8b4b8a2bd7257b09ba649e8e3a92fa393792` |
 
 ## Verification & Disclosure
 
