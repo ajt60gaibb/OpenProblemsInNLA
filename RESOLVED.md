@@ -237,12 +237,14 @@ $`\omega(\mathbb C)=2`$ by [Alman and Li, Theorem 1.2](https://arxiv.org/html/26
 The flattening lower bound and the verified AC-01 exponent therefore imply
 strict inequality. [Canonical entry and deduction](arithmetic-and-complexity/AC-04/README.md#negative-resolution--24-november-2026).
 
-### ✅ AC-05 — a counterexample to Strassen's tight-tensor conjecture
+### 🏆 AC-05 — a counterexample to Strassen's tight-tensor conjecture
 
 **Negative resolution, 24 November 2026.** The two-by-two matrix multiplication
 tensor is concise and tight in format $`4\times4\times4`$. Its asymptotic
 rank is $`2^{9/4}>4`$ by Corollary 1.2 of the [November preprint](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
 [Canonical entry and counterexample](arithmetic-and-complexity/AC-05/README.md#negative-resolution--24-november-2026).
+
+**Lean verified, 4 December 2026.** The proof refutes the original universal conjecture for concise tight tensors over $`\mathbb C`$. It checks that the two-by-two multiplication tensor has three flattening ranks equal to four and admits injective tight integer labels. Its exact grouped-power rank-root limit is $`2^{9/4}>4`$. [Verification evidence](arithmetic-and-complexity/AC-05/README.md#lean-proof-and-verification-evidence) · [Isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46780321385/job/143150200194).
 
 ### 🟠 FR-06 — no complete set of mutually unbiased bases in dimension six
 

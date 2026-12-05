@@ -22,7 +22,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [AC-02](../../../arithmetic-and-complexity/AC-02/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-03](../../../arithmetic-and-complexity/AC-03/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-04](../../../arithmetic-and-complexity/AC-04/README.md) | Solved | missing-statement | Not audited here. |
-| [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Solved | local-statement-source | Not audited here. |
+| [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [AC-06](../../../arithmetic-and-complexity/AC-06/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-07](../../../arithmetic-and-complexity/AC-07/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-08](../../../arithmetic-and-complexity/AC-08/README.md) | Partially resolved | missing-statement | Not audited here. |
