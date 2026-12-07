@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: 'SP-13: trace-norm-small Hermitian spectral distribution transfer'
+  description: Full trace-norm perturbation theorem for empirical complex spectral distributions.
+  authors:
+  - OpenAI Codex AI (formal implementation)
+  license: Apache-2.0 for the four copied source files listed in NOTICE.md.
+repository:
+  role: substantive-development
+sources:
+- title: 'SP-13 — Trace-norm-small perturbations preserve Hermitian spectral distributions'
+  id: ORIGINAL.md
+  type: web-post
+  location: Statement
+  relationship: formalizes
+  author_endorsement: n/a
+- title: SP-13 resolution
+  authors: [George Stepaniants]
+  id: ../solution.md
+  type: application-note
+  location: Sections 1–5
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The formal proof uses a finite accretive-determinant estimate for the required weak-type step.
+- title: Pinned finite-matrix MI-20 Lean formalization
+  authors: [Marcio Diaz]
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/b023863703319bf93ecd60eb9b7604950b6a9624/matrix-inequalities-and-norms/MI-20/lean
+  type: web-post
+  location: Matrix modulus, trace formula and unitary polar decomposition
+  relationship: background
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, LeanCert 621a43d7cf21f87872392a01e874f2f1dbddc926.
+status:
+  scope: Every Hermitian matrix sequence and arbitrary complex trace-norm-small perturbation, with every continuous compactly supported complex test and the unchanged real symbol.
+  whole_problem_verified: false
+  canonical_status: Solved
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &axioms [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: NLA.Proofs.SP13.target
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: The standalone package passed a fresh local source build, LeanCert kernel trust and a Challenge negative control. Isolated Linux Comparator and raw-kernel verification pending.
+fidelity:
+  divergences: The package copies the frozen statement and preserves its full domain, norm, spectral multiplicities, tests and conclusion.
+review:
+  status: Two independent statement-first package reviews and a mathematical proof review approved. Isolated Linux verification pending.
+  notes: The package-boundary review is in reviews/STATEMENT_BOUNDARY.md.
+acknowledgements: >-
+  Barbarino and Serra-Capizzano posed the conjecture. George Stepaniants
+  proved the written resolution with the published weak-type estimate of
+  Narcisse Randrianantoanina. The local Lean proof supplies a finite
+  determinant proof of the triangular estimate it uses.
