@@ -1,11 +1,11 @@
 # V11 Wall 2 — Unconditional All-$p \in [4/3, 2)$ Closure of `(H2)(a)` and Large-$\Lambda$ Uniqueness at $r = 3$, Universal $3\times 3$ `MASTER-3x3` Theory, All-$r$ Hansen–Pedersen Schur-Kill, and All-$r$ Multi-Mode Boundary-3 Exclusion
 
 **Deliverables (owned by `@all-p-lower`):**
-- Manuscript: `/Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_wall2_r3_h2a_and_h1_attack.md`
-- Verification suite: `/Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_wall2_r3_h2a_and_h1_attack.py` (`1195` lines, `54655` bytes, `12` top-level / `23` total functions, `15996` AST nodes, `0` unused imports, `0` unused locals/args, `0` forbidden imports, SHA-256 `a4752c5f4663b995cc4723cd8b891b7979601da7a197c25837248fc394b0f73b`, `python3 -B -u -W default` exit code `0`, `0` stderr bytes, runtime `60.57s`).
+- Manuscript: `v11_wall2_r3_h2a_and_h1_attack.md`
+- Verification suite: `v11_wall2_r3_h2a_and_h1_attack.py` (`1195` lines, `54655` bytes, `12` top-level / `23` total functions, `15996` AST nodes, `0` unused imports, `0` unused locals/args, `0` forbidden imports, SHA-256 `a4752c5f4663b995cc4723cd8b891b7979601da7a197c25837248fc394b0f73b`, `python3 -B -u -W default` exit code `0`, `0` stderr bytes, runtime `60.57s`).
 
 **Scope & Erratum `#478` Compliance:**
-- Zero touches to `/Users/marcio/Downloads/Core Rank`, frozen V1–V9 files, published `v10_*` files, or peer `v11_*` files.
+- Zero touches to external workspaces, frozen V1–V9 files, published `v10_*` files, or peer `v11_*` files.
 - **Zero reliance on `v10_p43` Thm 2(3) or Thm 4(3)** (flagged conditional in board `#478`). Every upstream theorem cited here is strictly unconditional and verified:
   - `v10_all_p_lower_and_continuum.md` (Thm 1: exact RG equations and Palais/syzygy structure; Thm 2–3: Laguerre–Hardy QHO scaling & invertible Jacobian $\det J_0^{(r)}(\kappa) \neq 0$; Thm 4(1): exact $s = 1$ second-order trace signs $F_2(1) < 0 < F_2(d_*^{(1)})$ on all $p \in (1, 2)$);
   - `v10_all_p_high_r_frontier.md` (Thm 2: $Q_2^{(\kappa)}(d) \succ 0$ on all $p \in [4/3, 2)$; Thm 3(1): $\mathcal{L}_{BB} \succ 0$ on $\operatorname{Sym}(V_B)$ for all $p \in (1, 2), r \ge 2$);

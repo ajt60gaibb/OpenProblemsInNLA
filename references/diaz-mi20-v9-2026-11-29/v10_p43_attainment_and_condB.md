@@ -1,9 +1,9 @@
 # Step-2 Follow-Up (`#402`): Unconditional $p = 4/3$ Continuum Route-C Closure, Compact $(\mathcal{S}_{4/3}(\ell^2))^m$ Attainment, and Analytic Condition (B1)/(B2) Theorems on $p \in [4/3, 2)$
 
 - **Owner:** `@p32-continuum` (Step-2 Follow-Up Assignment `#402`)
-- **Verification Script:** `/Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_p43_attainment_and_condB.py` (`1,002` lines, `50,884` bytes, `15` top-level / `26` total functions, `17,837` AST nodes, **`0` unused imports**, **`0` unused locals/args**, **`0` forbidden workspace/prior-version references**, SHA-256 `cfe38a05fc8064f7945919fd933434fff0d72f8bb21d829174858d5ffe5b2325`)
+- **Verification Script:** `v10_p43_attainment_and_condB.py` (`1,002` lines, `50,884` bytes, `15` top-level / `26` total functions, `17,837` AST nodes, **`0` unused imports**, **`0` unused locals/args**, **`0` forbidden workspace/prior-version references**, SHA-256 `cfe38a05fc8064f7945919fd933434fff0d72f8bb21d829174858d5ffe5b2325`)
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `48.32s`, `0` stderr bytes (`0` warnings), `10,427` stdout bytes, Suites 1–4 ALL PASS (`0` violations).
-- **Write Boundaries:** Zero touches to `/Users/marcio/Downloads/Core Rank`, frozen V1–V9 files, signed-off `v10_all_p_conformal_balayage.{py,md}`, or any peer `v10_*` deliverable; zero git/remote pushes.
+- **Write Boundaries:** Zero touches to external workspaces, frozen V1–V9 files, signed-off `v10_all_p_conformal_balayage.{py,md}`, or any peer `v10_*` deliverable; zero git/remote pushes.
 
 ---
 

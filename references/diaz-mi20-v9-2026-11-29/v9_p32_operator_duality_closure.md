@@ -1,7 +1,7 @@
 # Open Problem MI-20 at $p = 3/2$: Complete Unconditional Operator-Duality, Complex-Residue, and Stein–Lyapunov Closure
 
 **Deliverable Ownership:** Perspective 5 (`@general-p-theory`) — Operator-Duality, Syzygy-Augmented Brouwer Degree, Effective Complex-Residue Uniform Bounds, and Self-Contained Stein–Lyapunov Large-$\Lambda$ Uniqueness  
-**Companion Verification Script:** [`v9_p32_operator_duality_closure.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_operator_duality_closure.py) (`1,138` lines, `55,389` bytes, `29` functions, `16,257` AST nodes, `0` AST unused locals, SHA-256 `d49f5b63a136689bbd686c219d09a316bada23d7b866924bdc0bcf9f49416a47`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `9.12s`**, `0` stderr bytes / `0` warnings)
+**Companion Verification Script:** [`v9_p32_operator_duality_closure.py`](v9_p32_operator_duality_closure.py) (`1,138` lines, `55,389` bytes, `29` functions, `16,257` AST nodes, `0` AST unused locals, SHA-256 `d49f5b63a136689bbd686c219d09a316bada23d7b866924bdc0bcf9f49416a47`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `9.12s`**, `0` stderr bytes / `0` warnings)
 
 ---
 

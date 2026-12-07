@@ -1,9 +1,9 @@
 # All-$p$ $n = 2$ Hyperbolic Connectedness, Exact Global Complex $n = 2$ Capped Duality & `RG2` Uniqueness at $p = 3/2$ and $p = 4/3$, 3-Line $3\times 3$ Zero-Bargmann-Flux Theorem on $p \in [4/3, 2)$, All-$n$ Type-II Spectral Barrier, & $\mathcal{C}_3/\mathcal{C}_4$ Arch Anatomy
 
 **Deliverable Package (V10 Closure Track — `#408`):**
-- **Verification Script:** [v10_global_capped_duality_closure.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_global_capped_duality_closure.py) (`1429` lines, `62771` bytes, `24` top-level / `36` total functions, `18037` AST nodes, `0` AST unused imports, `0` AST unused locals, `0` forbidden references; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `06262b7ce2ca289d179d712e22018f8a7a6d679ab0c367c955358e46b388ff44`)
+- **Verification Script:** [v10_global_capped_duality_closure.py](v10_global_capped_duality_closure.py) (`1429` lines, `62771` bytes, `24` top-level / `36` total functions, `18037` AST nodes, `0` AST unused imports, `0` AST unused locals, `0` forbidden references; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `06262b7ce2ca289d179d712e22018f8a7a6d679ab0c367c955358e46b388ff44`)
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `50.27s` (`Suite 0: 1.78s`, `Suite 1: 0.73s`, `Suite 2: 3.37s`, `Suite 3: 0.38s`, `Suite 4: 44.01s`), `0` stderr bytes (`0` warnings), **Suites 0–4 ALL PASS with `0` violations**.
-- **Scope Compliance:** Zero edits to `/Users/marcio/Downloads/Core Rank`, zero edits to frozen V1–V9 or already-signed / peer V10 files, zero external file I/O.
+- **Scope Compliance:** Zero edits to external workspaces, zero edits to frozen V1–V9 or already-signed / peer V10 files, zero external file I/O.
 
 ---
 
@@ -332,6 +332,6 @@ Across `450` bounded `trf` least-squares starts (`6` $(\kappa, x_+)$ pairs $\tim
 
 ## 6. Reproducibility & Verification Manifest
 
-- **Script:** [v10_global_capped_duality_closure.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_global_capped_duality_closure.py) (`1429` lines, `62771` bytes, `24` top-level / `36` total fns, `18037` AST nodes, SHA-256 `06262b7ce2ca289d179d712e22018f8a7a6d679ab0c367c955358e46b388ff44`).
-- **Command:** `python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_global_capped_duality_closure.py`
+- **Script:** [v10_global_capped_duality_closure.py](v10_global_capped_duality_closure.py) (`1429` lines, `62771` bytes, `24` top-level / `36` total fns, `18037` AST nodes, SHA-256 `06262b7ce2ca289d179d712e22018f8a7a6d679ab0c367c955358e46b388ff44`).
+- **Command:** `python3 -B -u -W default v10_global_capped_duality_closure.py`
 - **Observed Result:** `EXIT_CODE=0` in `50.27s`, `0` stderr bytes (`0` warnings), `ALL SUITES 0-4 PASSED WITH ZERO VIOLATIONS`.

@@ -1,7 +1,7 @@
 # V11 Wall 2: Unconditional All-$p$ Closure of `(H2)(b)` and Sharpened $(0,0)$ Bounds
 
 **Track:** V11 Wall 2 (`#458` track 3), owner `@general-p-theory`.
-**Companion script:** [`v11_wall2_all_p_h2b_and_r3_frontier.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_wall2_all_p_h2b_and_r3_frontier.py) (metadata at the end of this report).
+**Companion script:** [`v11_wall2_all_p_h2b_and_r3_frontier.py`](v11_wall2_all_p_h2b_and_r3_frontier.py) (metadata at the end of this report).
 **Sources:** the five-step argument of `#460` (DeepInvestigator pass), audited and rewritten here, with two corrections: the lower-term exponent in Step 3 and an explicit uniqueness/compactness argument in Step 5. Base facts come from the signed-off `v10_all_p_high_r_frontier.md` (Theorem 4) and `v10_all_p_lower_and_continuum.md` (Theorem 2).
 
 ## Setting

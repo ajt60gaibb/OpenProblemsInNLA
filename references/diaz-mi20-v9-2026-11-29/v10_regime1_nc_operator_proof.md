@@ -1,9 +1,9 @@
 # Step-2 Track 4 / Option-A: Regime I ($p \in [3/2, 2)$) Non-Commutative Operator Upper-Bound Proofs, Exact Polar-Square Factorizations, Unconditional Domain Positivity, & Sharp Structural Obstructions for Open Problem MI-20
 
 **Deliverable Package (V10 Track — Option-A Non-Commutative Operator Proof Architect):**
-- **Verification Script:** [v10_regime1_nc_operator_proof.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_regime1_nc_operator_proof.py) (`1498` lines, `73812` bytes, `27` top-level / `41` total functions, `21365` AST nodes, `0` unused locals/args, `0` unused/forbidden imports; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `51c75d33b37d8d0603fada1cbf61b8f8a182f526232290f1e3ed33c21909f706`)
+- **Verification Script:** [v10_regime1_nc_operator_proof.py](v10_regime1_nc_operator_proof.py) (`1498` lines, `73812` bytes, `27` top-level / `41` total functions, `21365` AST nodes, `0` unused locals/args, `0` unused/forbidden imports; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `51c75d33b37d8d0603fada1cbf61b8f8a182f526232290f1e3ed33c21909f706`)
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `12.13s`, `0` stderr bytes (`0` warnings), **Suites 0–6 ALL PASS with `0` violations** across `678` adversarial complex matrix pairs (`m = 2, 10, 50`), `60`-dps `mpmath` certifications (`<= 1.02e-54`), and `4/4` exact SymPy identities (`== 0`).
-- **Scope Compliance:** Zero edits to `/Users/marcio/Downloads/Core Rank`, zero edits to frozen V1–V9 files or any peer V10 file, zero external file I/O, zero git or remote operations.
+- **Scope Compliance:** Zero edits to external workspaces, zero edits to frozen V1–V9 files or any peer V10 file, zero external file I/O, zero git or remote operations.
 
 ---
 
@@ -395,7 +395,7 @@ To test Condition (A) ($\mathcal{Q}_\beta(Y, Z_{\mathrm{A1}}) \ge 0$ and $S_\bet
 
 Running the standalone script from any directory:
 ```bash
-python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_regime1_nc_operator_proof.py
+python3 -B -u -W default v10_regime1_nc_operator_proof.py
 ```
 - **Script:** `1498` lines, `73812` bytes, `27` top-level / `41` total functions, `21365` AST nodes, `0` unused locals/args, `0` unused/forbidden imports, SHA-256 `51c75d33b37d8d0603fada1cbf61b8f8a182f526232290f1e3ed33c21909f706`.
 - **Execution:** `EXIT CODE 0`, `0` stderr bytes (`0` warnings), elapsed `12.13s`, `ALL SUITES 0-6 PASSED WITH ZERO VIOLATIONS`.

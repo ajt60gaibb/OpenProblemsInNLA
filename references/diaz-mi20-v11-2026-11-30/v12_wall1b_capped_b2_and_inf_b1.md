@@ -1,9 +1,9 @@
 # MI-20 V12 Grand Slam Track B (Wall 1B): Category I Regime III $[6/5, 4/3]$ Closure, Symmetric-Split Condition (B) Theory, Capped-Holden `(B2)` Bounds, Exact NC $p = 4/3$ Master Pencil, and Infinite-Rank `(B1)` Structure
 
 - **Owner:** `@nc-operator-prover` (V12 Grand Slam Track B, `#525`)
-- **Verification Script:** [v12_wall1b_capped_b2_and_inf_b1.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v12_wall1b_capped_b2_and_inf_b1.py) (`1,232` lines, `60,625` bytes, `33` functions, `17,143` AST nodes, `0` unused imports, `0` unused locals/args, `0` forbidden workspace/prior-version references, SHA-256 `99bc48fc8837eea2bc7433bba2dc0251b2e4de04efb55c3c0b1b1cdc212b5df4`)
+- **Verification Script:** [v12_wall1b_capped_b2_and_inf_b1.py](v12_wall1b_capped_b2_and_inf_b1.py) (`1,232` lines, `60,625` bytes, `33` functions, `17,143` AST nodes, `0` unused imports, `0` unused locals/args, `0` forbidden workspace/prior-version references, SHA-256 `99bc48fc8837eea2bc7433bba2dc0251b2e4de04efb55c3c0b1b1cdc212b5df4`)
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `11.63s`, `0` stderr bytes (`0` warnings), Suites 1–5 ALL PASS (`0` violations).
-- **Write Boundaries:** Zero touches to `/Users/marcio/Downloads/Core Rank`, frozen V1–V10 files, signed-off `v11_*` files, or any peer `v12_*` files; zero git commits or remote pushes.
+- **Write Boundaries:** Zero touches to external workspaces, frozen V1–V10 files, signed-off `v11_*` files, or any peer `v12_*` files; zero git commits or remote pushes.
 
 ---
 

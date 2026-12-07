@@ -1,9 +1,9 @@
 # All-$p \in (1, 2)$ Variational Attainment, Exact Envelope Law, $O(r)$ Minimax Phase Transition, Exact Closed-Form Hyperbolic $n = 2$ Reduction, & All-$n$ Gibbs–Duhem 2-Level Classification
 
 **Deliverable Package (V10 Track — Variational Attainment & Global Capped Duality):**
-- **Verification Script:** [v10_all_p_variational_attainment.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_all_p_variational_attainment.py) (`1304` lines, `60113` bytes, `40` functions, `15977` AST nodes, `0` AST unused locals, `0` unused imports, `0` forbidden references; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` only; SHA-256 `5f62dbcf922428a9123333d69935d178d77276e918a8b1fb1c791215ce515975`)
+- **Verification Script:** [v10_all_p_variational_attainment.py](v10_all_p_variational_attainment.py) (`1304` lines, `60113` bytes, `40` functions, `15977` AST nodes, `0` AST unused locals, `0` unused imports, `0` forbidden references; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` only; SHA-256 `5f62dbcf922428a9123333d69935d178d77276e918a8b1fb1c791215ce515975`)
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `12.06s`, `0` stderr bytes (`0` warnings), **Suites 0–4 ALL PASS with `0` violations**.
-- **Scope Compliance:** Zero edits to `/Users/marcio/Downloads/Core Rank`, zero edits to frozen V1–V9 or peer V10 files, zero external file I/O.
+- **Scope Compliance:** Zero edits to external workspaces, zero edits to frozen V1–V9 or peer V10 files, zero external file I/O.
 
 ---
 
@@ -354,6 +354,6 @@ Let $(D, H) \in \mathcal{H}_p^{(n)}(\Lambda)$ be any $n\times n$ complex Hermiti
 
 Running
 ```bash
-python3 -B -u -W default "/Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_all_p_variational_attainment.py"
+python3 -B -u -W default "v10_all_p_variational_attainment.py"
 ```
 reproduces all five suites (`Suite 0` through `Suite 4B`) deterministically in `12.06s` with `EXIT=0`, `0` stderr bytes (`0` warnings), `AST audit PASS: lines=1304, bytes=60113, functions=40, ast_nodes=15977, unused_locals=0, unused_imports=0, forbidden_refs=0`, and `ALL SUITES 0-4 PASSED WITH 0 VIOLATIONS`.

@@ -1,7 +1,7 @@
 # V11 Wall 1A — Holden Polar Unitary, Exact $D$-Free Riccati Equivalence, Sharp $2\times 2$ Angle Rigidity, & Unconditional Complex $2\times 2$ Closure of Step 1B on All $p \in [4/3, 2)$
 
 **Deliverable Track:** MI-20 Version 11 — Track 1 (Wall 1A Matrix Attack: $\mathcal{Q}_\beta(A, B) \succeq 0$)  
-**Companion Certification Script:** [`v11_wall1a_qbeta_and_polar_proof.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_wall1a_qbeta_and_polar_proof.py)  
+**Companion Certification Script:** [`v11_wall1a_qbeta_and_polar_proof.py`](v11_wall1a_qbeta_and_polar_proof.py)  
 **Zero-Trust Execution Metadata (Fresh `python3 -B -u -W default` Run):**
 - **Script Size / AST:** `2219` lines | `110563` bytes | `25` top-level functions (`47` total) | `30098` AST nodes
 - **Script SHA-256:** `a51185e655db9bac05cdbb91f1727368d5b3923256c5a86897d603168145527c`

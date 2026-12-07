@@ -1,10 +1,10 @@
 # Version 8 Mission 3 — All-$(1 < p < 2)$ Master Operator Attack for Open Problem `MI-20`
 
 **Author:** `general-p-theory` (MI-20 Swarm)  
-**Companion Verification & Zero-Float Certification Script:** [`v8_all_p_master_attack.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_all_p_master_attack.py)  
+**Companion Verification & Zero-Float Certification Script:** [`v8_all_p_master_attack.py`](v8_all_p_master_attack.py)  
 - **Script Stats:** `1,358` lines, `60,506` bytes, SHA-256 `4f65650d1867b3d57055de5afdc1da54a611da218b105430a1d5a38f6cb0ef34`
 - **Verification Status:** `EXIT CODE 0` (`115.47s`), `0` warnings under `python3 -B -W default`, `0` AST unused local variables, `15/15` Module 0 functions (`2,758` AST nodes) passing strict AST Zero-Float Purity Audit (`0` float/complex/numpy/scipy/math).
-- **Standing Attribution:** All operator-equation upper bounds and Holden-manifold identities below take as their starting point **Sidney Holden's Theorem 3.1** (reduction of finite-dimensional maximizers with $C_{p,m}(n) > 1$ to strictly positive definite solutions $(D, H_1, \dots, H_m)$ of $M_j^{2\kappa - 1} = \Lambda D^{1/2} G_j^{\kappa - 1} D^{1/2}$, $\sum_{j=1}^m E_j = 0$, where $\kappa := \frac{p}{2(p-1)} \in (1, \infty)$, $M_j := D + H_j$, $G_j := D^{1/2} H_j D^{1/2}$, and $\Lambda E_j := M_j^{2\kappa} - \{D, M_j^{2\kappa - 1}\}$). All citations of Theorems 9–30 refer to the frozen Version 7 Flagship Monograph [`subquadratic_lee_infinite_hierarchy.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/subquadratic_lee_infinite_hierarchy.md).
+- **Standing Attribution:** All operator-equation upper bounds and Holden-manifold identities below take as their starting point **Sidney Holden's Theorem 3.1** (reduction of finite-dimensional maximizers with $C_{p,m}(n) > 1$ to strictly positive definite solutions $(D, H_1, \dots, H_m)$ of $M_j^{2\kappa - 1} = \Lambda D^{1/2} G_j^{\kappa - 1} D^{1/2}$, $\sum_{j=1}^m E_j = 0$, where $\kappa := \frac{p}{2(p-1)} \in (1, \infty)$, $M_j := D + H_j$, $G_j := D^{1/2} H_j D^{1/2}$, and $\Lambda E_j := M_j^{2\kappa} - \{D, M_j^{2\kappa - 1}\}$). All citations of Theorems 9–30 refer to the frozen Version 7 Flagship Monograph [`MI20_V7_Exact_p43_p32_Universal_Closure_Diaz_2026.md`](../diaz-mi20-v7-2026-11-28/MI20_V7_Exact_p43_p32_Universal_Closure_Diaz_2026.md).
 
 ---
 

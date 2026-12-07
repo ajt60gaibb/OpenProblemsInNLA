@@ -1,9 +1,9 @@
 # Global $4\times 4$ Zero-Bargmann-Flux, Exact All-$n$ Cycle-Cohomology Local Rigidity, & Unconditional $3\times 3$ Closed-Form Negative-Trace and Type-II Exclusion at $p = 3/2$ and $p = 4/3$
 
 **Deliverable Package (V11 Grand Slam — `#474` / `#490`):**
-- **Verification Script:** [v11_n3_type2_and_alln_flux_proof.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_n3_type2_and_alln_flux_proof.py) (`1476` lines, `73140` bytes, `16` top-level / `36` total functions, `23961` AST nodes, `unused_imports=0`, `unused_locals=0`, `unused_args=0`, `forbidden_hits=0`; 100% self-contained stdlib + `numpy` + `scipy` + `sympy` only; SHA-256 `705ec29d6cadb4ab8741dd091f1931a1db9e6eae2cac2eb450079fdf980c984b`).
+- **Verification Script:** [v11_n3_type2_and_alln_flux_proof.py](v11_n3_type2_and_alln_flux_proof.py) (`1476` lines, `73140` bytes, `16` top-level / `36` total functions, `23961` AST nodes, `unused_imports=0`, `unused_locals=0`, `unused_args=0`, `forbidden_hits=0`; 100% self-contained stdlib + `numpy` + `scipy` + `sympy` only; SHA-256 `705ec29d6cadb4ab8741dd091f1931a1db9e6eae2cac2eb450079fdf980c984b`).
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `30.41s` (`Suite 0: 5.75s`, `Suite 1: 1.33s`, `Suite 2: 4.54s`, `Suite 3: 1.00s`, `Suite 4: 4.75s`, `Suite 5: 13.04s`), **`0` stderr bytes (`0` warnings)**, **ALL SUITES 0–5 PASSED WITH ZERO VIOLATIONS**.
-- **Scope & Erratum Compliance:** Zero edits to `/Users/marcio/Downloads/Core Rank`, zero edits to frozen V1–V10 or peer V11 files, zero external file I/O (besides AST self-read), and zero dependence on `v10_p43` Thm 2(3) or Thm 4(3) (`#478` erratum strictly respected).
+- **Scope & Erratum Compliance:** Zero edits to external workspaces, zero edits to frozen V1–V10 or peer V11 files, zero external file I/O (besides AST self-read), and zero dependence on `v10_p43` Thm 2(3) or Thm 4(3) (`#478` erratum strictly respected).
 
 ---
 
@@ -310,6 +310,6 @@ Across all 6 anchors $p \in \{7/4, 5/3, 3/2, 4/3, 5/4, 6/5\}$ (`40` multi-start 
 
 ## 7. Reproducibility & Verification Manifest
 
-- **Script:** [v11_n3_type2_and_alln_flux_proof.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_n3_type2_and_alln_flux_proof.py) (`1476` lines, `73140` bytes, `16` top-level / `36` total fns, `23961` AST nodes, SHA-256 `705ec29d6cadb4ab8741dd091f1931a1db9e6eae2cac2eb450079fdf980c984b`).
-- **Command:** `python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_n3_type2_and_alln_flux_proof.py`
+- **Script:** [v11_n3_type2_and_alln_flux_proof.py](v11_n3_type2_and_alln_flux_proof.py) (`1476` lines, `73140` bytes, `16` top-level / `36` total fns, `23961` AST nodes, SHA-256 `705ec29d6cadb4ab8741dd091f1931a1db9e6eae2cac2eb450079fdf980c984b`).
+- **Command:** `python3 -B -u -W default v11_n3_type2_and_alln_flux_proof.py`
 - **Observed Result:** `EXIT=0` in `30.41s`, `0` stderr bytes (`0` warnings), `ALL SUITES 0-5 PASSED WITH ZERO VIOLATIONS`.

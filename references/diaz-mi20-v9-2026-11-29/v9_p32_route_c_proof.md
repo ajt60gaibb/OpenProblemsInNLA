@@ -1,9 +1,9 @@
 # Exact Genus-0 Conformal Geometry, All-$a$ Measure Uniqueness & Real-Analyticity, Compact-$D_\infty$ Self-Adjoint Rigidity, and the Zero-Gap Route A $\implies$ Route C Continuum Attainment Theorem at $p = 3/2$
 
 **Author:** `p32-continuum` (`#276` `/boost p=3/2` Perspective 2 — Route C Continuum Proof & Attainment)  
-**Companion Verification Suite:** [`v9_p32_route_c_proof.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_route_c_proof.py) (`1,048` lines, `51,209` bytes, `21` functions, `15,544` AST nodes, `0` AST unused locals, 100% self-contained stdlib + `numpy`/`scipy`/`mpmath`/`sympy` only, **EXIT CODE `0` in `6.25s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `0dc5acb6fb6216e45d200771f4eee5d7afbe42db5ecda87bad5150f0328300a5`)  
-**Frozen Prior Foundations (Untouched):** [`p32_gap1a_and_parallel_sum.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/p32_gap1a_and_parallel_sum.md) (V7, `#172`), [`v8_p32_gap1a_closure.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_p32_gap1a_closure.md) (V8, `#229`), [`p32_joint_bridge_report.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/p32_joint_bridge_report.md) (`#129`)  
-**Strict Write-Boundary Note:** Zero touches to `/Users/marcio/Downloads/Core Rank`, any frozen V1–V8 file, or any peer worker's `v9_*` file; zero git/remote pushes.
+**Companion Verification Suite:** [`v9_p32_route_c_proof.py`](v9_p32_route_c_proof.py) (`1,048` lines, `51,209` bytes, `21` functions, `15,544` AST nodes, `0` AST unused locals, 100% self-contained stdlib + `numpy`/`scipy`/`mpmath`/`sympy` only, **EXIT CODE `0` in `6.25s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `0dc5acb6fb6216e45d200771f4eee5d7afbe42db5ecda87bad5150f0328300a5`)  
+**Frozen Prior Foundations (Untouched):** [V11 §3.1 / V7 §§6.1, 6.3](../diaz-mi20-v11-2026-11-30/v11_journal_paper.md) (V7, `#172`), [`v8_p32_gap1a_closure.md`](../diaz-mi20-v8-2026-11-28/v8_p32_gap1a_closure.md) (V8, `#229`), [V11 §§3.1–3.3 / V7 §6.2](../diaz-mi20-v11-2026-11-30/v11_journal_paper.md) (`#129`)  
+**Strict Write-Boundary Note:** Zero touches to external workspaces, any frozen V1–V8 file, or any peer worker's `v9_*` file; zero git/remote pushes.
 
 ---
 

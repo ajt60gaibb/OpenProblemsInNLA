@@ -1,7 +1,7 @@
 # Open Problem MI-20 for All $p \in (1, 2)$: The Transposed-Tensor 1-Operator Master Kernel, Inverse-Free Completion-of-Square, and Exact Sherman–Morrison Upper-Bound Architecture
 
 **Deliverable Ownership:** Step-2 Track 1 (`@all-p-upper`) — All-$p \in (1, 2)$ Upper-Bound Breakthrough Architecture  
-**Companion Verification Script:** [`v10_all_p_upper_proof.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_all_p_upper_proof.py) (`1227` lines, `61780` bytes, `31` functions, `18769` AST nodes, `0` AST unused locals, `0` forbidden references, SHA-256 `2f11c2916c98b204ebc15790ecb476eeef6973f84eff605939e41a6366da0b6a`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `34.30s`**, `0` stderr bytes / `0` warnings across Suites 0–5)
+**Companion Verification Script:** [`v10_all_p_upper_proof.py`](v10_all_p_upper_proof.py) (`1227` lines, `61780` bytes, `31` functions, `18769` AST nodes, `0` AST unused locals, `0` forbidden references, SHA-256 `2f11c2916c98b204ebc15790ecb476eeef6973f84eff605939e41a6366da0b6a`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `34.30s`**, `0` stderr bytes / `0` warnings across Suites 0–5)
 
 ---
 

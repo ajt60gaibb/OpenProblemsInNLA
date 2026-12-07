@@ -1,7 +1,7 @@
 # Open Problem MI-20 — Version 9 Deep Mission V: Global Truth, 2-Piece Operator-Integral Audit, Single-Matrix Charge-Absorption Duality, & High-Rank RG Benchmarks
 
 **Author:** `loopy-hunter` (Native Swarm Worker — Mission V & $p = 3/2$ Adversarial Red-Team)
-**Companion Verification Script:** [v9_global_truth_and_two_piece_audit.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_global_truth_and_two_piece_audit.py)
+**Companion Verification Script:** [v9_global_truth_and_two_piece_audit.py](v9_global_truth_and_two_piece_audit.py)
 **Script Metrics:** `2078` lines, `92736` bytes, `49` functions, `29334` AST nodes, `0` AST unused locals
 **Script SHA-256:** `6e664544f65a52fce27c4c23feade541f8d61dc6647583b21f8938333bbf5719`
 **Execution Status:** `python3 -B -u -W default` EXIT CODE `0`, `0` warnings, `0` violations across all 6 suites (`Suites 0–5`), wall time `393.16s`.
@@ -294,7 +294,7 @@ Total runs: `66` unconstrained complex L-BFGS-B runs (loopy graphs $C_5$, Tree+L
 
 ## Section 8 — Reproducibility & Integrity Manifest
 
-- **Exact command executed:** `python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_global_truth_and_two_piece_audit.py`
+- **Exact command executed:** `python3 -B -u -W default v9_global_truth_and_two_piece_audit.py`
 - **Exit code & warnings:** `0` / `0` warnings (`0` violations across Suites 0–5, `393.16s`).
 - **Script:** `2078` lines, `92736` bytes, SHA-256 `6e664544f65a52fce27c4c23feade541f8d61dc6647583b21f8938333bbf5719`.
-- **Workspace & Frozen Deliverables:** Zero reads/writes in `/Users/marcio/Downloads/Core Rank`; all frozen V1–V8 deliverables and peer `v9_*` files strictly untouched.
+- **Workspace & Frozen Deliverables:** Zero reads/writes in external workspaces; all frozen V1–V8 deliverables and peer `v9_*` files strictly untouched.

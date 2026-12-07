@@ -3,7 +3,7 @@
 **Author:** `rational-p-certifier` (deliverable for Version 8 Mission 4, `#203` Item 4 / `#206` Item 3 / `#235`)  
 **Verification Script:** `scratch/v8_multi_p_breakthrough.py` (`2,645` lines, `113,926` bytes, SHA-256 `699b058566512eccb1ec115eaac807399cbabf6bb9a82c8d8fe15c47d343319a`)  
 **Execution Status:** `python3 -B -u -W default scratch/v8_multi_p_breakthrough.py` — **EXIT CODE 0 in `824.0s`**, **0 warnings**, **0 AST unused locals**, **38/38 Section-B functions (`13,981` AST nodes) 100% zero-float pure `mpmath.iv` (`mp.dps = 55`, `iv.dps = 50`)**.  
-**Write-Boundary Hygiene:** Strictly confined to `scratch/v8_multi_p_breakthrough.{py,md}`. Zero modifications to `/Users/marcio/Downloads/Core Rank` or any frozen V1–V7 artifact (e.g., `joint_ncsos_gns_attack.py` unchanged at SHA-256 `e07fcf62ef6605e5bb36ef027ef5bbded3584ece56b5f97ef9cbddd35b11ae37`; `rigorous_iv_global_interpolation_v7.py` unchanged at `e198da88c70d0e3b4dc2d4ea34abb4a74151c0f143600e96c1ae662b2337f019`).
+**Write-Boundary Hygiene:** Strictly confined to `scratch/v8_multi_p_breakthrough.{py,md}`. Zero modifications to external workspaces or any frozen V1–V7 artifact (e.g., `joint_ncsos_gns_attack.py` unchanged at SHA-256 `e07fcf62ef6605e5bb36ef027ef5bbded3584ece56b5f97ef9cbddd35b11ae37`; `rigorous_iv_global_interpolation_v7.py` unchanged at `e198da88c70d0e3b4dc2d4ea34abb4a74151c0f143600e96c1ae662b2337f019`).
 
 ---
 

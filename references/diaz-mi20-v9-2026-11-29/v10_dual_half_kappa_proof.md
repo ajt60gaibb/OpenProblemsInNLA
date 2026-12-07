@@ -1,7 +1,7 @@
 # The Dual Half $p \in (1, 3/2]$ ($\kappa \in [3/2, \infty)$) of Open Problem MI-20: Hadamard Three-Lines Log-Convexity, Universal Kubo–Ando Polar Domain Positivity, Furuta Cubic Barriers, $P_0$-Löwner Dual Core Decomposition, and Regime III Obstructions
 
 **Deliverable Ownership:** Step-2 Dual Half Track (`@general-p-theory`) — Covering the entire Dual Half $p \in (1, 3/2]$ ($\kappa := \frac{p}{2(p-1)} \in [3/2, \infty)$), spanning both Regime II ($p \in [4/3, 3/2]$, $\kappa \in [3/2, 2]$) and Regime III ($p \in (1, 4/3)$, $\kappa \in (2, \infty)$), with all-$p \in (1, 2)$ operator corollaries.  
-**Companion Verification Script:** [`v10_dual_half_kappa_proof.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_dual_half_kappa_proof.py) (`1,584` lines, `80,665` bytes, `45` functions, `23,701` AST nodes, `0` AST unused locals, `8` `_iv_*` functions with `0` Python float literals, SHA-256 `ed55e8473f10cedf8ec2d9c656b6e23a816f3dcb9eaae4a4999b3f4c6d3f8dd9`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `83.97s`**, `0` stderr bytes / `0` warnings across Suites 0–5).
+**Companion Verification Script:** [`v10_dual_half_kappa_proof.py`](v10_dual_half_kappa_proof.py) (`1,584` lines, `80,665` bytes, `45` functions, `23,701` AST nodes, `0` AST unused locals, `8` `_iv_*` functions with `0` Python float literals, SHA-256 `ed55e8473f10cedf8ec2d9c656b6e23a816f3dcb9eaae4a4999b3f4c6d3f8dd9`; fresh `python3 -B -u -W default` run: **EXIT CODE `0` in `83.97s`**, `0` stderr bytes / `0` warnings across Suites 0–5).
 
 ---
 

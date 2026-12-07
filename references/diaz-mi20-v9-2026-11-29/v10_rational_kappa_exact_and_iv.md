@@ -1,6 +1,6 @@
 # Step-2 Track 4: Exact Non-Collapse Rational-$\kappa$ Operator Algebra, Analytic Proof of Scalar $\mathcal{Q}_\beta \ge 0$, Universal All-$p$ Polar & Lagrange Parallel-Sum Identities, 38–42+ Digit Pure Zero-Float `mpmath.iv` `ONE-BLOCK-TAU` Lower Bounds, and Pure-Polynomial Rational-$\kappa$ Interval-Krawczyk Certificates Across All Six Anchors
 
-- **Verification script:** [v10_rational_kappa_exact_and_iv.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_rational_kappa_exact_and_iv.py) (`2,110` lines, `84,753` bytes, `47` top-level / `60` total functions, `25,843` AST nodes, `4` `iv_cert_*` entry points / `31` audited transitive pure-`iv` symbols, `0` float violations, `0` AST unused locals, `0` `numpy`/`scipy` references — 100% self-contained stdlib + `mpmath` + `sympy` only; SHA-256 `d55b2ee8edae3da2a85433bb9806db44f4e293f51b43302e7905a3721bc7d36f`).
+- **Verification script:** [v10_rational_kappa_exact_and_iv.py](v10_rational_kappa_exact_and_iv.py) (`2,110` lines, `84,753` bytes, `47` top-level / `60` total functions, `25,843` AST nodes, `4` `iv_cert_*` entry points / `31` audited transitive pure-`iv` symbols, `0` float violations, `0` AST unused locals, `0` `numpy`/`scipy` references — 100% self-contained stdlib + `mpmath` + `sympy` only; SHA-256 `d55b2ee8edae3da2a85433bb9806db44f4e293f51b43302e7905a3721bc7d36f`).
 - **Fresh clean execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `64.22s` (`Phase A: 62.20s`, `Suite 1: 0.79s`, `Suite 2: 0.19s`, `Suite 3: 0.40s`, `Suite 4: 0.56s`), `0` stderr bytes (`0` warnings), zero hardcoded high-precision RG witnesses (all 18 `(p, m)` pairs solved ab initio via birth-of-a-mode continuation + analytic Daleckii–Krein Fréchet Newton and certified strictly inside Section B's zero-float `mpmath.iv` kernel).
 - **Convention:** For $p \in (1, 2)$, set $\kappa := \frac{p}{2p - 2} \in (1, \infty)$ (so $p = \frac{2\kappa}{2\kappa - 1}$) and $s := \frac{\kappa}{\kappa - 1} = \frac{p}{2 - p} \in (1, \infty)$. The six non-collapse anchors span all three regimes: **Regime III** ($p \in (1, 4/3)$, $\kappa > 2$): $p = 6/5$ ($\kappa = 3$), $p = 5/4$ ($\kappa = 5/2$); **Regime II** ($p \in (4/3, 3/2)$, $\kappa \in (3/2, 2)$): $p = 7/5$ ($\kappa = 7/4$), $p = \sqrt{2}$ ($\kappa = \frac{\sqrt{2}}{2\sqrt{2}-2} \approx 1.7071$); **Regime I** ($p \in (3/2, 2)$, $\kappa \in (1, 3/2)$): $p = 5/3$ ($\kappa = 5/4$), $p = 7/4$ ($\kappa = 7/6$).
 
@@ -264,6 +264,6 @@ Every rational-$p$ non-collapse anchor admits a **100% pure multivariate polynom
 
 ## 5. Reproducibility & Verification Summary
 
-- Run command: `python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v10_rational_kappa_exact_and_iv.py`
+- Run command: `python3 -B -u -W default v10_rational_kappa_exact_and_iv.py`
 - Exit status: `0` (`64.22s`), `0` stderr bytes, `0` warnings, `0` float violations in all `31` audited Section B symbols, `0` AST unused locals, `0` `numpy`/`scipy` references.
-- Zero modifications to `/Users/marcio/Downloads/Core Rank`, frozen V1–V9 files, or peer V10 deliverables; zero git or remote pushes.
+- Zero modifications to external workspaces, frozen V1–V9 files, or peer V10 deliverables; zero git or remote pushes.

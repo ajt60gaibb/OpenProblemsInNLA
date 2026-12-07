@@ -1,10 +1,10 @@
 # Pure-Polynomial $Q$-Lanczos Palais Slice, Excised Brouwer-Degree Closure of $p = 3/2$ for All $m \ge 2$, Direct Symmetric Variational Attainment, & Exact 1-Square Schur Complement at Reducible Boundaries
 
 **Author:** `p32-variational` (`#275` `/boost p=3/2` Perspective 1 — Direct Symmetric Variational Attainment, Birth-of-a-Mode, & Blow-Up Route A)  
-**Companion Verification Suite:** [`v9_p32_variational_attainment.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_variational_attainment.py) (`984` lines, `48,065` bytes, `13` top-level / `26` total functions, `14,317` AST nodes, `0` unused imports, `0` AST unused locals, `0` `Core Rank` references, 100% self-contained stdlib + `numpy`/`scipy`/`mpmath`/`sympy` only, **EXIT CODE `0` in `10.93s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `40329bc5ffbc8b609efdc5330b1ddd1ece210b8e52bed378ded554c20a7c6403`)  
-**Frozen Prior Foundations (Untouched):** [`p32_gap1a_and_parallel_sum.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/p32_gap1a_and_parallel_sum.md) (V7, `#172`), [`v8_p32_gap1a_closure.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_p32_gap1a_closure.md) (V8, `#229`)  
-**Signed-Off Companion Route C Attainment Theorem:** [`v9_p32_route_c_proof.md`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_route_c_proof.md) (`@verifier` 100% signed off `#325`)  
-**Strict Write-Boundary Note:** Zero touches to `/Users/marcio/Downloads/Core Rank`, any frozen V1–V8 file, or any peer worker's `v9_*` file; zero git/remote pushes.
+**Companion Verification Suite:** [`v9_p32_variational_attainment.py`](v9_p32_variational_attainment.py) (`984` lines, `48,065` bytes, `13` top-level / `26` total functions, `14,317` AST nodes, `0` unused imports, `0` AST unused locals, `0` `Core Rank` references, 100% self-contained stdlib + `numpy`/`scipy`/`mpmath`/`sympy` only, **EXIT CODE `0` in `10.93s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `40329bc5ffbc8b609efdc5330b1ddd1ece210b8e52bed378ded554c20a7c6403`)  
+**Frozen Prior Foundations (Untouched):** [V11 §3.1 / V7 §§6.1, 6.3](../diaz-mi20-v11-2026-11-30/v11_journal_paper.md) (V7, `#172`), [`v8_p32_gap1a_closure.md`](../diaz-mi20-v8-2026-11-28/v8_p32_gap1a_closure.md) (V8, `#229`)  
+**Signed-Off Companion Route C Attainment Theorem:** [`v9_p32_route_c_proof.md`](v9_p32_route_c_proof.md) (`@verifier` 100% signed off `#325`)  
+**Strict Write-Boundary Note:** Zero touches to external workspaces, any frozen V1–V8 file, or any peer worker's `v9_*` file; zero git/remote pushes.
 
 ---
 
@@ -335,6 +335,6 @@ whose non-gauge simple bifurcation root is $d_*^{(r)} := \prod_{i=1}^r (q_i/a)^{
 
 Running
 ```bash
-python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_variational_attainment.py
+python3 -B -u -W default v9_p32_variational_attainment.py
 ```
 completes in `10.93s` with **EXIT CODE `0`**, **`0` stderr bytes (`0` warnings)**, and zero external file reads/writes. All backticked numeric values reported in Tables 1B, 1C, 2A, 2B, 3A, 3B, and 3C match fresh stdout verbatim (`0` mismatches).

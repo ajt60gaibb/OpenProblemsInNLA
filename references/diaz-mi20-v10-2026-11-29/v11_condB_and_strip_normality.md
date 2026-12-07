@@ -1,9 +1,9 @@
 # V11 Track 2 (Wall 1B): Condition (B) on $p \in [4/3, 2)$ — Kernel Majorization, Strip Normality, Derivative-Killer Certificates, First-Order Windows, Sherman–Morrison (B1) Reduction, and the Holden Obstruction
 
 **Author:** `nc-operator-prover` (`#458` Track 2, updated by `#477`, `#479`, `#481`, `#488`)
-**Companion script:** [v11_condB_and_strip_normality.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v11_condB_and_strip_normality.py). It has `1260` lines, `63098` bytes, `39` top-level defs, `58` total functions and `21042` AST nodes, with `0` unused locals/args, `0` unused imports and `0` forbidden imports. It uses only stdlib + `numpy`/`scipy`/`mpmath`/`sympy`. SHA-256 `15f2322681240db47a17fa07e3226f08ea762f3bca7558a921c63e853736bd23`.
+**Companion script:** [v11_condB_and_strip_normality.py](v11_condB_and_strip_normality.py). It has `1260` lines, `63098` bytes, `39` top-level defs, `58` total functions and `21042` AST nodes, with `0` unused locals/args, `0` unused imports and `0` forbidden imports. It uses only stdlib + `numpy`/`scipy`/`mpmath`/`sympy`. SHA-256 `15f2322681240db47a17fa07e3226f08ea762f3bca7558a921c63e853736bd23`.
 **Fresh run:** `python3 -B -u -W default` gives **EXIT CODE 0** with `0` stderr bytes. Output: `ALL SUITES 0-7 PASSED IN 67.86s.`
-**Scope:** No edits to `/Users/marcio/Downloads/Core Rank`, to any frozen V1–V9 file, to any published `v10_*` file, or to any peer `v11_*` file. No git or remote operations.
+**Scope:** No edits to external workspaces, to any frozen V1–V9 file, to any published `v10_*` file, or to any peer `v11_*` file. No git or remote operations.
 **`#478` erratum compliance:** No Category I claim here rests on `v10_p43_attainment_and_condB.md` Thm 2(3) ($\nu = \nu_*^{(4/3)}$) or Thm 4(3) (right-edge exponent, $M_0(a,\cdot) \in L^2(\nu_*)$). At $p = 4/3$, the right-edge continuum point $t = t_+$ is marked **conditional** (§4.3).
 
 ---

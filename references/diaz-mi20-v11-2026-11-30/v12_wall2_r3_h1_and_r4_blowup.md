@@ -1,10 +1,10 @@
 # MI-20 V12 Track C: Unconditional All-$p \in [4/3, 2)$ Closure of Wall 2 at Rank $r = 3$ (Finite-$\Lambda$ `(H1)` + Global Brouwer Degree $d_3 = -1$), All-$r \ge 2$ Macroscopic Blowup Machinery & Explicit $r = 4$ Obstruction, and All-$p \in [4/3, 2)$ Continuum Limit Identification
 
 **Deliverables (owned by `@all-p-lower`, V12 Track C — `#526`):**
-- **Verification Script:** [v12_wall2_r3_h1_and_r4_blowup.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v12_wall2_r3_h1_and_r4_blowup.py) (`1848` lines, `85448` bytes, `29` top-level / `65` total functions, `26437` AST nodes, `unused_imports=0`, `unused_locals=0`, `unused_args=0`, `forbidden_hits=0`; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `843c7d10dbd3240873db17955264b61a5a8e797ad5caef1f64effa409e7f52e7`).
+- **Verification Script:** [v12_wall2_r3_h1_and_r4_blowup.py](v12_wall2_r3_h1_and_r4_blowup.py) (`1848` lines, `85448` bytes, `29` top-level / `65` total functions, `26437` AST nodes, `unused_imports=0`, `unused_locals=0`, `unused_args=0`, `forbidden_hits=0`; 100% self-contained stdlib + `numpy` + `scipy` + `mpmath` + `sympy` only; SHA-256 `843c7d10dbd3240873db17955264b61a5a8e797ad5caef1f64effa409e7f52e7`).
 - **Fresh Execution (`python3 -B -u -W default`):** **EXIT CODE `0`** in `90.92s` (`Suite 0: 4.56s`, `Suite 1: 78.27s`, `Suite 2: 2.30s`, `Suite 3: 5.80s`), `STDERR_BYTES=0` (`0` warnings), **Suites 0–3 ALL PASS**.
-- **Manuscript:** [v12_wall2_r3_h1_and_r4_blowup.md](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v12_wall2_r3_h1_and_r4_blowup.md) (this document; 100% verbatim backtick float/sci token sync against fresh `.py` stdout).
-- **Scope & Erratum `#478` Compliance:** Zero touches to `/Users/marcio/Downloads/Core Rank`, frozen V1–V10 files, signed-off V11 deliverables, or peer V12 files; **zero reliance on `v10_p43_attainment_and_condB.md` Thm 2(3) or Thm 4(3)**. Every upstream citation is signed-off and strictly unconditional.
+- **Manuscript:** [v12_wall2_r3_h1_and_r4_blowup.md](v12_wall2_r3_h1_and_r4_blowup.md) (this document; 100% verbatim backtick float/sci token sync against fresh `.py` stdout).
+- **Scope & Erratum `#478` Compliance:** Zero touches to external workspaces, frozen V1–V10 files, signed-off V11 deliverables, or peer V12 files; **zero reliance on `v10_p43_attainment_and_condB.md` Thm 2(3) or Thm 4(3)**. Every upstream citation is signed-off and strictly unconditional.
 
 ---
 

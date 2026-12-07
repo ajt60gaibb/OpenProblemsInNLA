@@ -1,8 +1,8 @@
 # Constructive Attainment, Exact Non-Commutative Master Pencil & Birth-of-a-Mode Theory, Unconditional All-$r$ Uniform Spectral Bound, and Zero-Float `mpmath.iv` Infinite-Tree Certificates at $p = 3/2$
 
 **Author:** `rational-p-certifier` (Perspective 4 Deliverable — `/boost p = 3/2`, `#277` / `#310`)  
-**Companion Self-Contained Script:** [`v9_p32_constructive_attainment.py`](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_constructive_attainment.py) (`1,792` lines, `75,475` bytes, `39` functions, `19,427` AST nodes, `0` AST unused locals, `0` float violations across all `11` certified `mpmath.iv` functions, stdlib + `mpmath` + `sympy` ONLY — zero `numpy`/`scipy` anywhere!, **EXIT CODE `0` in `15.40s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `adf3a4b2948a62a01c7d3f3d27984fb2dc3a967cac3a6fe113795c4d0e0ed3f9`)  
-**Strict Write-Boundary Note:** Zero touches to `/Users/marcio/Downloads/Core Rank`, frozen V1–V8 files, or any peer V9/V10 file.
+**Companion Self-Contained Script:** [`v9_p32_constructive_attainment.py`](v9_p32_constructive_attainment.py) (`1,792` lines, `75,475` bytes, `39` functions, `19,427` AST nodes, `0` AST unused locals, `0` float violations across all `11` certified `mpmath.iv` functions, stdlib + `mpmath` + `sympy` ONLY — zero `numpy`/`scipy` anywhere!, **EXIT CODE `0` in `15.40s`** under `python3 -B -u -W default`, `0` stderr bytes / `0` warnings, SHA-256 `adf3a4b2948a62a01c7d3f3d27984fb2dc3a967cac3a6fe113795c4d0e0ed3f9`)  
+**Strict Write-Boundary Note:** Zero touches to external workspaces, frozen V1–V8 files, or any peer V9/V10 file.
 
 ---
 
@@ -261,7 +261,7 @@ Set $Z_n := D_n^{-1} Q_n D_n Q_n = D_n^{-1/2} X_n D_n^{1/2}$ (similar to $X_n \s
 
 ## 6. Reproducibility & Verification Checklist
 
-- **Command:** `python3 -B -u -W default /Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v9_p32_constructive_attainment.py`
+- **Command:** `python3 -B -u -W default v9_p32_constructive_attainment.py`
 - **Outcome:** `EXIT CODE 0`, `0` stderr bytes (`0` warnings), elapsed `15.40s`, `0` float violations across `11` certified `mpmath.iv` functions, `0` AST unused locals across `39` functions (`19,427` AST nodes).
 - **Script SHA-256:** `adf3a4b2948a62a01c7d3f3d27984fb2dc3a967cac3a6fe113795c4d0e0ed3f9` (`1,792` lines, `75,475` bytes).
 - **Exact Verbatim Token Sync:** All numeric table tokens in Sections 1.1, 2.1, 3.1, 4.1, and 5.1 match fresh stdout verbatim (`0` mismatches).

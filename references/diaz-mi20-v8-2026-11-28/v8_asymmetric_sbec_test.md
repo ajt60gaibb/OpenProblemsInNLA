@@ -4,9 +4,9 @@
 **Part II:** Asymmetric Non-Zero-Flux Multi-Color Tuples ($m \in \{3, 4, 5\}$) & Extreme Exponents ($p \in \{1.02, 1.05, 1.10, 1.85, 1.95\}$)
 
 - **Owner:** `loopy-hunter` (Swarm Mission 5: `#203`, `#206` Item 4, `#207`)
-- **Verification Script:** [v8_asymmetric_sbec_test.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_asymmetric_sbec_test.py) (`1,580` lines, `73,508` bytes, SHA-256 `b6d93abdfe7fdb03a8e7cbc4f81d244bc0c88b390a44d7bd80853ac0e9d1b990`)
+- **Verification Script:** [v8_asymmetric_sbec_test.py](v8_asymmetric_sbec_test.py) (`1,580` lines, `73,508` bytes, SHA-256 `b6d93abdfe7fdb03a8e7cbc4f81d244bc0c88b390a44d7bd80853ac0e9d1b990`)
 - **Execution Status:** `python3 -B -u -W default scratch/v8_asymmetric_sbec_test.py` $\to$ **EXIT CODE 0**, `~357s`, **0 warnings**, **0 AST unused locals**, **0 external scratch imports** (stdlib + `numpy`, `scipy`, `mpmath` only).
-- **Write Boundary:** Strictly confined to `scratch/v8_asymmetric_sbec_test.{py,md}`; zero reads/writes in `/Users/marcio/Downloads/Core Rank` and zero modifications to frozen V1–V7 deliverables.
+- **Write Boundary:** Strictly confined to `scratch/v8_asymmetric_sbec_test.{py,md}`; zero reads/writes in external workspaces and zero modifications to frozen V1–V7 deliverables.
 
 ---
 
@@ -344,5 +344,5 @@ Around the exact $S_m$-symmetric $m\times m$ $1\times 1$ extremizer $(Y_*, B_1^*
 
 - **Command:** `python3 -B -u -W default scratch/v8_asymmetric_sbec_test.py`
 - **Observed Result:** `EXIT CODE 0`, `~357s`, `0` warnings, `0` AST unused locals.
-- **Script:** [v8_asymmetric_sbec_test.py](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_asymmetric_sbec_test.py) — `1,580` lines, `73,508` bytes, SHA-256 `b6d93abdfe7fdb03a8e7cbc4f81d244bc0c88b390a44d7bd80853ac0e9d1b990`.
-- **Report:** [v8_asymmetric_sbec_test.md](file:///Users/marcio/.gemini/antigravity/brain/781a5eee-bcf1-4e87-8d3d-428ab56ab413/scratch/v8_asymmetric_sbec_test.md).
+- **Script:** [v8_asymmetric_sbec_test.py](v8_asymmetric_sbec_test.py) — `1,580` lines, `73,508` bytes, SHA-256 `b6d93abdfe7fdb03a8e7cbc4f81d244bc0c88b390a44d7bd80853ac0e9d1b990`.
+- **Report:** [v8_asymmetric_sbec_test.md](v8_asymmetric_sbec_test.md).
