@@ -78,7 +78,7 @@ def restore_pdf_layout(identifier, body):
     if identifier == "MF-23":
         # Keep the resolution notice and retained original target on separate pages.
         body = body.replace("## Context and notation\n", "\\newpage\n\n## Context and notation\n", 1)
-    if identifier in {"RA-12", "RA-13", "TR-26"}:
+    if identifier in {"RA-12", "RA-13", "SP-08", "TR-26"}:
         heading = "## Problem statement\n"
         body = body.replace(heading, "\\newpage\n\n" + heading, 1)
     if identifier == "IE-18":
