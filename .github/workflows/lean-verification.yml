@@ -31,8 +31,23 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            python3 tools/lean/projects.py --base-ref 17f36719b365099dc5335dd5c8ecc725280b8e39 --github-output "$GITHUB_OUTPUT"
-            echo "tools_changed=false" >> "$GITHUB_OUTPUT"
+            python3 - "$GITHUB_OUTPUT" <<'PYTHON'
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          inventory = json.loads(subprocess.check_output(
+              ["python3", "tools/lean/projects.py", "--all"], text=True
+          ))
+          requested = {"id": "TR-29", "project": "tensor-computations/TR-29/lean"}
+          selected = [project for project in inventory["include"] if project == requested]
+          if len(selected) != 1:
+              raise SystemExit("TR-29 project selection mismatch")
+          with Path(sys.argv[1]).open("a") as output:
+              matrix = json.dumps({"include": selected}, separators=(",", ":"))
+              output.write(f"matrix={matrix}\ncount=1\ntools_changed=false\n")
+          PYTHON
           elif [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ]; then
             python3 tools/lean/projects.py --all --github-output "$GITHUB_OUTPUT"
             echo "tools_changed=true" >> "$GITHUB_OUTPUT"
