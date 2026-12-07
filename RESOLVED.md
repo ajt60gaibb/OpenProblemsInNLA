@@ -969,13 +969,21 @@ The complete argument passed a separate [independent Codex AI-agent audit](refer
 
 The complete argument passed a separate [independent Codex-agent review](references/stepaniants-ra19-2026-09-11/verification/independent-review/review.md), with reviewer-written universal polynomial checks, and a distinct coordinating audit. Substantial AI assistance and automated-review limitations are documented in the [submission record](references/stepaniants-ra19-2026-09-11/README.md). No external human peer review or formal certification is asserted. Kubjas, Sodomaco and Tsigaridas retain attribution for their conjecture and finite evidence. The permanent ID, full original statement, historical ratings and dimension-two scope correction remain unchanged.
 
-### ✅ SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
+### 🏆 SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
 
 **Author:** George Stepaniants, Department of Computing and Mathematical Sciences, California Institute of Technology, Pasadena, California, USA.
 
 **Solved affirmatively, 11 September 2026.** The [Theorem in Section 1 and proof in Sections 2-5](eigenvalues-and-inverse-problems/SP-13/solution.md) establish the full Barbarino-Serra-Capizzano conjecture with arbitrary complex perturbations of trace norm $o(n)$. Neither matrix sequence requires a spectral-norm bound; the perturbed matrices need not be normal, and every original compactly supported continuous complex test function is covered. [Proof PDF](eigenvalues-and-inverse-problems/SP-13/solution.pdf) · [Original target](eigenvalues-and-inverse-problems/SP-13/README.md).
 
-The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. Substantial AI assistance and the limits of informal automated review are disclosed; no external human peer review or formal verification is asserted. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. The written proof and its informal automated review disclose substantial AI assistance. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+
+**Lean verified, 7 December 2026.** The pinned theorem
+`NLA.Proofs.SP13.target` uses the original nuclear norm and empirical root
+multiset. It proves convergence for every continuous compactly supported
+complex test under trace-norm-small perturbation of a Hermitian sequence.
+The local and isolated Linux checks report only the three standard Lean
+axioms. [Canonical verification and reproduction](eigenvalues-and-inverse-problems/SP-13/README.md#lean-proof-and-verification-evidence) ·
+[Independent source review](eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md).
 
 ### ✅ SP-15 - infinitely many unitary classes with identical shifted singular values - George Stepaniants
 

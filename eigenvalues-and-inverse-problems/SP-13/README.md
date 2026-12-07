@@ -7,7 +7,7 @@
 **Topic:** Non-Hermitian perturbations and spectral distributions  
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Solved
+**Status:** Lean verified
 **Last checked:** 2026-09-11
 
 **Historical ratings:** The difficulty and importance describe the original open question.
@@ -22,7 +22,30 @@
 
 The proof applies the published dimension-independent weak-type triangular-truncation estimate of Randrianantoanina, Theorem 4.8, printed page 23 ([DOI](https://doi.org/10.4064/cm91-1-2)), to a Schur decomposition. Elementary singular-value counting and Hermitian rank-perturbation estimates then prove convergence for every original compactly supported continuous test function. The published weak-type theorem and the Barbarino-Serra-Capizzano conjecture retain their original attribution.
 
-The full argument passed a separate [independent Codex-agent mathematical review](../../references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) and a [coordinating-agent audit](../../references/stepaniants-sp13-2026-09-11/verification/SP-13-root-math-review.md). It was developed with substantial ChatGPT/Codex assistance. This is informal automated-agent review, not external human peer review or Lean/formal verification. The [submission record](../../references/stepaniants-sp13-2026-09-11/README.md) preserves the exact source, primary-source checks and bounded public eligibility audit. The original statement and the preceding partial-results history are retained below.
+The full argument passed a separate [independent Codex-agent mathematical review](../../references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) and a [coordinating-agent audit](../../references/stepaniants-sp13-2026-09-11/verification/SP-13-root-math-review.md). It was developed with substantial ChatGPT/Codex assistance. These informal automated reviews assessed the written proof. The [submission record](../../references/stepaniants-sp13-2026-09-11/README.md) preserves the exact source, primary-source checks and bounded public eligibility audit. The original statement and the preceding partial-results history are retained below.
+
+## Lean proof and verification evidence
+
+**Lean verified, 7 December 2026.**
+[`NLA.Proofs.SP13.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/73523695ea177025f8ba0e820d104f22dc977a47/eigenvalues-and-inverse-problems/SP-13/lean/Solution.lean)
+proves the original perturbation theorem. It uses the true sum of complex
+Euclidean singular values, counts roots with algebraic multiplicity, and
+preserves the same symbol for every compactly supported continuous
+complex-valued test. The proof applies to arbitrary complex perturbations
+with trace norm $`o(n)`$. Its finite triangular estimate follows from
+accretive determinant monotonicity.
+
+Two independent statement-first reviews approved the frozen boundary, and
+independent proof reviews checked the exact proof and its reused polar
+decomposition. The pinned local replay and isolated Linux run checked the
+full theorem with the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`. The project uses Lean 4.33.1, Mathlib `0df444a3` and LeanCert
+`621a43d7`. [Statement review](lean/reviews/STATEMENT_BOUNDARY.md) ·
+[Full-source review](lean/reviews/FULL_SOURCE.md) ·
+[Linux verification receipt](lean/verification/linux-2026-12-07/README.md) ·
+[Project and reproduction](lean/README.md). For an isolated Linux rerun,
+execute `tools/lean/verify.sh eigenvalues-and-inverse-problems/SP-13/lean`
+from the repository root.
 
 ## Statement
 
