@@ -51,7 +51,7 @@ partially symmetric rank of products of generalized W tensors\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Solved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -61,6 +61,31 @@ decomposition arguments. The exact partially symmetric rank of this
 particular family chiefly interests specialists in tensor rank and
 multipartite entanglement. These ratings are historical and refer to the
 original question, which is resolved below.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\textbf{Lean verified, 7 December 2026.} The Lean theorem
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c4408b8bbcdf24494f8fa00330fb42159649274e/tensor-computations/TR-29/lean/Solution.lean}{\textit{NLA.TR29.target}}
+proves the exact fixed-block rank for every \(k\ge2\) and every tuple
+with \(d_i\ge3\). It constructs an exact complex decomposition with the
+claimed number of terms and proves the matching lower bound for every
+exact decomposition.
+
+OpenAI Codex formalized the proof using Zhu and Nie's written result and
+six modules from their Lean algebraic core. The independent statement
+reviews evaluated the frozen boundary after proof development. Two
+independent full-source reviews approved the corrected proof. The Linux
+run passed Comparator, raw-kernel replay and LeanCert kernel trust with
+\textit{propext}, \textit{Classical.choice} and \textit{Quot.sound}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-29/lean/reviews/STATEMENT_BOUNDARY.md}{Statement
+review} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-29/lean/reviews/FULL_SOURCE.md}{Full-source
+review} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/47903291200}{Linux
+run} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-29/lean/README.md}{Project
+and reproduction}.
 
 \subsection{Resolution --- 2 November
 2026}\label{resolution-2-november-2026}
@@ -113,9 +138,10 @@ every product of binary monomials \(\prod_i x_i^{a_i}y_i^{b_i}\) with
 \(b_i=1\) it gives the displayed formula for all \(k\ge1\) and
 \(d_i\ge2\) (Remark 8.1, p.~13).
 
-\textbf{Proof and verification scope.} Both rank formulas are proved in
-the written paper. A Lean formalization at the same revision proves only
-an algebraic core of seven universal targets, recorded in its
+\textbf{Formalization at the paper's November revision.} Both rank
+formulas are proved in the written paper. The Lean companion at the same
+revision covers an algebraic core of seven universal targets, recorded
+in its
 \href{https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/lean/SCOPE.md}{formal
 scope}: the one-coordinate moment lower bound, a geometric-series
 inverse, the formal Laurent leading term with a nonzero series
@@ -124,9 +150,8 @@ assembly, the Gram count under explicit hypotheses, and finite parameter
 avoidance. The reduction of an arbitrary decomposition to moment
 conditions, the test functions and their cross-block cancellations, the
 identification of each block with its formal expansion, the multivariate
-moment theorem and both rank formulas are proved in the text only. No
-Lean theorem states a rank formula, so this is not a Lean verification
-of the target. The
+moment theorem and both rank formulas appear in the text at that
+revision. The
 \href{https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/VERIFICATION.md}{verification
 record} also describes exact checks of finite instances.
 
@@ -138,7 +163,8 @@ Normal University), a specialist in tensor decompositions who was not
 involved in the work, reviewed the proof and found it correct. The
 \href{https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md}{review
 record} contains the audit reports. The paper discloses its use of AI
-tools. The catalogue did not rerun the Lean or exact checks.
+tools. The checks reported for that release were run by the authors and
+their reviewers.
 
 The retained partial-result and literature records below predate this
 resolution.
