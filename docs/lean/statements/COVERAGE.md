@@ -232,7 +232,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [TR-26](../../../tensor-computations/TR-26/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [TR-27](../../../tensor-computations/TR-27/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [TR-28](../../../tensor-computations/TR-28/README.md) | Solved | missing-statement | Not audited here. |
-| [TR-29](../../../tensor-computations/TR-29/README.md) | Solved | local-statement-source | Not audited here. |
+| [TR-29](../../../tensor-computations/TR-29/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [TR-30](../../../tensor-computations/TR-30/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [TR-31](../../../tensor-computations/TR-31/README.md) | Partially resolved | missing-statement | Not audited here. |
 

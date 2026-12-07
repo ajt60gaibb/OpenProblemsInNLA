@@ -52,8 +52,16 @@ the Challenge. The Solution theorem passes kernel trust and reports only
 elaborates and the consumer rejects its `sorryAx`.
 
 The [Comparator configuration](comparator.json) compares the sole theorem
-`NLA.TR29.target` against its exact Challenge type. The repository's
-`tools/lean/verify.sh tensor-computations/TR-29/lean` provides a separate
-Linux Comparator and raw-kernel check. Independent reviews approved the
+`NLA.TR29.target` against its exact Challenge type. Independent reviews approved the
 [frozen statement](reviews/STATEMENT_BOUNDARY.md) and [proof sources](reviews/FULL_SOURCE.md).
-The catalog retains `Solved` while isolated Linux verification is pending.
+The [isolated Linux receipt](verification/linux-2026-12-07/README.md)
+records Comparator, raw-kernel replay and LeanCert verification of the
+same proof files. The catalog records TR-29 as `Lean verified` on
+7 December 2026.
+
+From the repository root on a [supported Linux host](../../../tools/lean/HARNESS.md):
+
+```sh
+tools/lean/bootstrap.sh /absolute/path/to/new-tools
+tools/lean/verify.sh tensor-computations/TR-29/lean /absolute/path/to/new-tools
+```

@@ -506,7 +506,7 @@ and the default kernel with only the three standard axioms.
 [Scope, reviews and evidence](linear-systems-and-elimination/IE-03/README.md#lean-proof-and-verification-evidence)
 · [Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/42710286364).
 
-### ✅ TR-29 — exact partially symmetric rank of products of W-states
+### 🏆 TR-29 — exact partially symmetric rank of products of W-states
 
 **Solved affirmatively, 2 November 2026.** Wenqi Zhu (University of Oxford)
 and Ping Nie (University of Waterloo). Theorem 1.1 (p. 2) of
@@ -531,10 +531,17 @@ Haibin Chen (Qufu Normal University), a specialist in tensor decompositions
 who was not involved in the work, reviewed the proof and found it correct. The [review record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md) contains the audit reports. A
 Lean formalization at the same revision covers only seven algebraic core
 targets ([formal scope](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/lean/SCOPE.md)); the reduction to moment
-conditions, the test functions and the rank formula are proved in the written
-text, so the status is Solved, not Lean verified. The paper discloses its use of AI tools. The catalogue did not rerun
-the Lean or exact checks. The original ID, statement, historical ratings and Maximilian
-Behr's two-factor partial result are retained.
+conditions, the test functions and the rank formula appear in the written
+text at that revision. The paper discloses its use of AI tools. The original
+ID, statement, historical ratings and Maximilian Behr's two-factor partial
+result are retained.
+
+**Lean verified, 7 December 2026.** OpenAI Codex formalized the exact
+upper and lower bounds in [`NLA.TR29.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c4408b8bbcdf24494f8fa00330fb42159649274e/tensor-computations/TR-29/lean/Solution.lean).
+Independent statement and proof reviews approved the complete target. The
+[isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/47903291200) passed Comparator, raw-kernel replay and
+LeanCert kernel trust with the standard three axioms.
+[Scope and retained evidence](tensor-computations/TR-29/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 IV-01 — two-vertex certification of nonsingular sign regularity
 
