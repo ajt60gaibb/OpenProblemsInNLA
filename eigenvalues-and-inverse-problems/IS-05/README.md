@@ -7,7 +7,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-27  
+**Last checked:** 2026-12-07  
 
 **Rating rationale:** Extreme reflects a sharp asymptotic rate tied to longstanding gaps in Hadamard constructions; community impact is a quantitative limit on nearly orthogonal sign matrices.
 
@@ -80,6 +80,19 @@ order. For $`n\ge3`$ one example is $`\mathbf1\mathbf1^T-2I_n`$,
 and orders one and two admit Hadamard matrices. Thus the uniform
 definition in this entry gives $`1/4\le\alpha_*\le1/2`$, using
 Colbrook's upper bound. The exact exponent remains open.
+
+## Logarithmic loss at exponent one quarter — 2026-12-07
+
+Yuhui Zhang's [3 December preprint](https://github.com/Sun-setSilhouette/sign-matrix-asymptotics/blob/89d7a44193f9849866cd91700de4c04e1998fb82/Draft.pdf)
+gives $`h(n)-1=O(n^{-1/4}\log n)`$ for all sufficiently large orders.
+The structured Hadamard construction retains signed permutation blocks
+under Walsh conjugation. Aligned dyadic blocks then give a uniform
+variance bound for the independent rounding step. The manuscript's
+padding, orthogonal repair and variance estimates passed an independent
+informal review. [Author's detailed estimates](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/426#issuecomment-7430760453).
+
+This improves the factor in Mark's estimate recorded above. The bounds
+$`1/4\le\alpha_*\le1/2`$ still leave the exact exponent open.
 
 ## Earlier status check — 2026-09-08
 
