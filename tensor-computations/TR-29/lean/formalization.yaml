@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: 'TR-29: exact constructive upper bound and affine moment reduction'
+  description: Fixed-block tensor coordinates and partial universal rank results.
+  authors:
+  - OpenAI Codex AI
+  license: No licence grant is made by this metadata.
+repository:
+  role: substantive-development
+sources:
+- title: 'TR-29 — Exact partially symmetric rank of products of generalized W tensors'
+  id: ../README.md
+  type: web-post
+  location: Problem statement
+  relationship: formalizes
+  author_endorsement: n/a
+- title: The Exact Partially Symmetric Rank of Products of W-States
+  authors:
+  - Wenqi Zhu
+  - Ping Nie
+  id: https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f
+  type: manuscript
+  location: Sections 1–2 and 8
+  relationship: formalizes
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+status:
+  scope: Exact constructive upper bound, affine moment reduction, and basic-block lower bound.
+  whole_problem_verified: false
+  canonical_status: Solved
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &axioms [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: NLA.TR29.upper_checkpoint
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: Local pinned Lean kernel replay passed.
+  - declaration: NLA.TR29.affine_checkpoint
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: Local pinned Lean kernel replay passed.
+  - declaration: NLA.TR29.lower_checkpoint
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: Local pinned Lean kernel replay passed.
+fidelity:
+  divergences: >-
+    The fixed tensor basis uses ordinary binary labels for each ordered mode.
+    The verified upper bound and affine bridge support the original target.
+    The proved lower bound is 2^k, short of the original claimed rank.
+review:
+  status: pending
+  notes: Independent semantic and full-project verification are pending.
+acknowledgements: >-
+  Wenqi Zhu and Ping Nie retain mathematical credit for the rank theorem
+  and Section 8 character construction. Canino, Casarotti and Santarsiero
+  proved the matching upper bound by an earlier decomposition.
