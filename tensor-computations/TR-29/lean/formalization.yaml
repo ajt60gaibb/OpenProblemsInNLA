@@ -1,15 +1,15 @@
 version: v0.4
 project:
-  name: 'TR-29: exact constructive upper bound and affine moment reduction'
-  description: Fixed-block tensor coordinates and partial universal rank results.
+  name: 'TR-29: exact partially symmetric rank of products of W tensors'
+  description: Universal exact construction and matching lower bound in fixed-block tensor coordinates.
   authors:
-  - OpenAI Codex AI
-  license: No licence grant is made by this metadata.
+  - OpenAI Codex AI (formal implementation)
+  license: Six byte-identical upstream Lean files under TR29/ use the notice in TR29/LICENSE. No further license grant is made by this metadata.
 repository:
   role: substantive-development
 sources:
 - title: 'TR-29 — Exact partially symmetric rank of products of generalized W tensors'
-  id: ../README.md
+  id: ORIGINAL.md
   type: web-post
   location: Problem statement
   relationship: formalizes
@@ -20,49 +20,34 @@ sources:
   - Ping Nie
   id: https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f
   type: manuscript
-  location: Sections 1–2 and 8
+  location: Sections 1–8 and the separate Lean algebraic core
   relationship: formalizes
   author_endorsement: not-contacted
 automation:
   methods:
   - method: agent
     framework: OpenAI Codex
-    tool_setup: Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+    tool_setup: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, LeanCert 621a43d7cf21f87872392a01e874f2f1dbddc926.
 status:
-  scope: Exact constructive upper bound, affine moment reduction, and basic-block lower bound.
+  scope: Complete Target with an exact decomposition, a matching lower bound and all fixed-block tensor coefficients.
   whole_problem_verified: false
   canonical_status: Solved
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &axioms [propext, Classical.choice, Quot.sound]
   main_results:
-  - declaration: NLA.TR29.upper_checkpoint
+  - declaration: NLA.TR29.target
     file: Solution.lean
     sorry_count: 0
     axioms: *axioms
     comparator_config: comparator.json
-    verification_status: Local pinned Lean kernel replay passed.
-  - declaration: NLA.TR29.affine_checkpoint
-    file: Solution.lean
-    sorry_count: 0
-    axioms: *axioms
-    comparator_config: comparator.json
-    verification_status: Local pinned Lean kernel replay passed.
-  - declaration: NLA.TR29.lower_checkpoint
-    file: Solution.lean
-    sorry_count: 0
-    axioms: *axioms
-    comparator_config: comparator.json
-    verification_status: Local pinned Lean kernel replay passed.
+    verification_status: Local pinned Lean and LeanCert kernel replay passed. Independent full-source audit and isolated Linux Comparator replay pending.
 fidelity:
-  divergences: >-
-    The fixed tensor basis uses ordinary binary labels for each ordered mode.
-    The verified upper bound and affine bridge support the original target.
-    The proved lower bound is 2^k, short of the original claimed rank.
+  divergences: The tensor basis uses binary labels for each ordered mode. The full degree range, complex ground field, fixed blocks, equality and universal lower bound agree with the original.
 review:
-  status: pending
-  notes: Independent semantic and full-project verification are pending.
+  status: Independent statement reviews approved. Full-source and isolated Linux verification pending.
+  notes: 'The dated statement record and frozen hashes are in reviews/STATEMENT_BOUNDARY.md.'
 acknowledgements: >-
-  Wenqi Zhu and Ping Nie retain mathematical credit for the rank theorem
-  and Section 8 character construction. Canino, Casarotti and Santarsiero
+  Wenqi Zhu and Ping Nie retain mathematical credit for the exact rank theorem
+  and the lattice and character construction. Canino, Casarotti and Santarsiero
   proved the matching upper bound by an earlier decomposition.

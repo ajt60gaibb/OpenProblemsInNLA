@@ -1,43 +1,57 @@
-# TR-29 Lean proof checkpoint
+# TR-29 Lean proof
 
-[`Target.lean`](NLA/TR29/Target.lean) expresses the complete [original
-problem](../README.md#problem-statement). A coordinate indexes every ordered
-mode of every fixed block. A product of powers uses the same binary vector
-throughout each block. The product of W states has coefficient one exactly
-when each block contains one occurrence of the second basis vector. The
-rank proposition asks for a decomposition with the claimed term count and a
-matching lower bound for every decomposition.
+[`Target.lean`](NLA/TR29/Target.lean) expresses the full
+[original problem](ORIGINAL.md#problem-statement) in ordered tensor
+coordinates. A coordinate specifies one of the two basis vectors in every
+mode. Each summand uses one vector repeated throughout each fixed block.
+The product of W tensors has coefficient one exactly when each block
+contains one occurrence of the second basis vector.
 
-The [proof exports](Solution.lean) establish three universal statements.
+[`NLA.TR29.target`](Solution.lean) proves the original quantifiers
+`k ≥ 2` and `d i ≥ 3`, the existence of a complex decomposition with
+`2^(k-1) * (∑ i, d i - 2*k + 2)` terms, and the matching lower bound
+for every exact decomposition.
 
-- `NLA.TR29.upper_checkpoint` gives an exact unweighted decomposition with
-  the claimed number of terms. The proof formalizes Zhu and Nie's lattice
-  and character construction from Section 8. The exponent quotient has the
-  exact order required by the bound. Complex roots absorb the character
-  weights into one symmetric block.
-- `NLA.TR29.affine_checkpoint` takes any exact decomposition to moments for
-  every exponent tuple in the full degree box. The coordinate change is
-  proved directly on the ordered tensor coefficients. Weights may vanish,
-  and nodes may repeat or have zero coordinates.
-- `NLA.TR29.lower_checkpoint` obtains the lower bound $`2^k`$ from the
-  nonsingular basic Gram block. The remaining lower-bound work is to certify
-  the additional blocks and their simultaneous nondegeneracy, which add
-  $`2^{k-1}\sum_i(d_i-2)`$ terms in the written proof.
+- The [upper bound](NLA/TR29/Upper.lean) uses Zhu and Nie's lattice and
+  character construction. The quotient has the exact required order,
+  and complex roots absorb the weights into the first block.
+- [Affine moments](NLA/TR29/Moments.lean) follow from an explicit coordinate
+  change on the ordered coefficients. The moment rule holds on the whole
+  degree box for arbitrary exact decompositions, including repeated or
+  zero nodes and zero weights.
+- The [lower bound](NLA/TR29/Lower.lean) uses one rational chart for all
+  coordinates. The [chart construction](NLA/TR29/AntiPolynomial.lean)
+  clears denominators in each anti-diagonal matrix, specializes all but
+  one variable to establish a nonzero determinant, then chooses finite
+  parameters simultaneously avoiding poles and all determinant zeros.
+  Orthogonal nonsingular Gram blocks give the exact term count.
 
-The inputs and proof use complex numbers and all fixed blocks.
-[Zhu and Nie, pinned written proof and separate Lean core](https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f) · [Canino, Casarotti and Santarsiero, Theorem 1.1](https://arxiv.org/html/2512.05828v1).
+The six Lean files under [`TR29/`](TR29) are byte-identical to Zhu and
+Nie's pinned MIT-licensed formal algebraic core. The local
+[license notice](TR29/LICENSE) applies to those six files. The catalog
+proof completes the statement and the bridges from the written proof
+to the actual tensor rank.
+[Zhu and Nie, Sections 1–8 and upstream Lean core](https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f) · [Canino, Casarotti and Santarsiero, Theorem 1.1](https://arxiv.org/html/2512.05828v1).
 
 ## Reproduction
 
-From this directory, use Lean 4.33.1 and the pinned mathlib dependency.
+From this directory with the pinned Lean version and a populated Lake cache:
 
 ```sh
 lake exe cache get
-lake build Solution
+lake build Solution LeanCert.Tactic.Verification
+python3 reproduce.py --lean "$(elan which lean)" \
+  --packages .lake/packages --output /absolute/path/to/new-output
 ```
 
-A local serial replay on 7 December 2026 compiled the seven proof modules and
-`Solution.lean` with the pinned Lean compiler and mathlib cache. Each export
-passed a separate LeanCert kernel-trust assertion. The three theorem types report precisely `propext`, `Classical.choice` and
-`Quot.sound`. `Challenge.lean` declares these three checkpoints for a future
-isolated Comparator run. The original catalog entry retains `Solved` status.
+The local replay builds fresh project objects, checks each dependency
+revision, and runs a separate LeanCert consumer against the Solution and
+the Challenge. The Solution theorem passes kernel trust and reports only
+`propext`, `Classical.choice` and `Quot.sound`. The Challenge declaration
+elaborates and the consumer rejects its `sorryAx`.
+
+The [Comparator configuration](comparator.json) compares the sole theorem
+`NLA.TR29.target` against its exact Challenge type. The repository's
+`tools/lean/verify.sh tensor-computations/TR-29/lean` provides a separate
+Linux Comparator and raw-kernel check. The catalog retains `Solved` while
+the independent package review and Linux verification are pending.

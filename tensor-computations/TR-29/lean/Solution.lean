@@ -1,22 +1,15 @@
 import NLA.TR29.Upper
-import NLA.TR29.BilinearGram
+import NLA.TR29.Lower
 
 namespace NLA.TR29
 
-theorem upper_checkpoint {k : ℕ} (hk : 0 < k) (d : Fin k → ℕ)
-    (hd : ∀ i, 2 ≤ d i) : HasDecomposition d (termCount d) :=
-  rank_upper hk d hd
+/-- The exact fixed-block rank of every original product of W tensors. -/
+theorem target : Target := by
+  intro k hk d hd
+  have hk' : 0 < k := by omega
+  have hd' : ∀ i, 2 ≤ d i := fun i => by have := hd i; omega
+  exact ⟨rank_upper hk' d hd', fun _ h => rank_lower_exact hk' hd' h⟩
 
-theorem affine_checkpoint {k r : ℕ} {d : Fin k → ℕ}
-    (h : HasDecomposition d r) : HasAffineMoments d r :=
-  h.toAffineMoments
-
-theorem lower_checkpoint {k r : ℕ} {d : Fin k → ℕ} (hd : ∀ i, 2 ≤ d i)
-    (h : HasDecomposition d r) : 2 ^ k ≤ r :=
-  rank_lower_basic hd h
-
-#print axioms upper_checkpoint
-#print axioms affine_checkpoint
-#print axioms lower_checkpoint
+#print axioms target
 
 end NLA.TR29
