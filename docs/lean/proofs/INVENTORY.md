@@ -38,6 +38,7 @@ and RA-10 were subsequently merged into published main; SP-11 and SP-12 are prom
 | AC-05 | [`Solution.lean`](../../../arithmetic-and-complexity/AC-05/lean/Solution.lean) | Refutes the full universal complex concise tight tensor conjecture. The two-by-two multiplication tensor satisfies the hypotheses and has exact grouped-power rank limit $`2^{9/4}>4`$. [Independent statement and source review](../../../arithmetic-and-complexity/AC-05/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md) and [isolated Linux Comparator/kernel receipt](AC-05/LINUX_CI_RECEIPT.md). |
 | TR-04 | [`FullSolution.lean`](../../../tensor-computations/TR-04/lean/FullSolution.lean) | Proves the complete strict approximation and exact reconstruction target for the original finite arithmetic and full-SVD program. [Statement review and Linux verification](TR-04/README.md). |
 | TR-06 | [`Solution.lean`](../../../tensor-computations/TR-06/lean/Solution.lean) | Proves finiteness of the mean angular condition number under the original volume-Gaussian law for every generically complex-identifiable format and rank. [Integration and Linux verification](TR-06/INTEGRATION_2026-12-01.md). |
+| SP-13 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-13/lean/Solution.lean) | Proves the unchanged trace-norm-small spectral distribution target for every Hermitian input sequence and arbitrary complex perturbation. [Independent source review](../../../eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md) and [isolated Linux checks](../../../eigenvalues-and-inverse-problems/SP-13/lean/verification/linux-2026-12-07/README.md). |
 
 ## Local partial solution projects (8)
 
@@ -592,7 +593,7 @@ symmetric terms under actual nonzero least-apolar hypotheses. Its
 give one normalized-chart upper bound, including repeated roots. The
 original-coordinate projective root count, other width bounds, and full Target remain open.
 
-## Shared statement only; no live proof source (29)
+## Shared statement only; no live proof source (28)
 
 The following files define a `Target : Prop` and pass statement-boundary checks.
 They have no full live proof. The source-path pattern is
@@ -611,7 +612,6 @@ They have no full live proof. The source-path pattern is
 | | | RA-12 | [`RA12.lean`](../../../lean-statements/NLA/Statements/RA12.lean) |
 | RA-13 | [`RA13.lean`](../../../lean-statements/NLA/Statements/RA13.lean) | RA-19 | [`RA19.lean`](../../../lean-statements/NLA/Statements/RA19.lean) |
 | RE-05 | [`RE05.lean`](../../../lean-statements/NLA/Statements/RE05.lean) | RE-06 | [`RE06.lean`](../../../lean-statements/NLA/Statements/RE06.lean) |
-| SP-13 | [`SP13.lean`](../../../lean-statements/NLA/Statements/SP13.lean) | | |
 | TR-06 | [`TR06.lean`](../../../lean-statements/NLA/Statements/TR06.lean) | TR-08 | [`TR08.lean`](../../../lean-statements/NLA/Statements/TR08.lean) |
 | TR-17 | [`TR17.lean`](../../../lean-statements/NLA/Statements/TR17.lean) | TR-20 | [`TR20.lean`](../../../lean-statements/NLA/Statements/TR20.lean) |
 | TR-21 | [`TR21.lean`](../../../lean-statements/NLA/Statements/TR21.lean) | TR-26 | [`TR26.lean`](../../../lean-statements/NLA/Statements/TR26.lean) |

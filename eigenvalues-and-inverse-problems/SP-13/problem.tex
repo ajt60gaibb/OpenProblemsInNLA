@@ -51,7 +51,7 @@ perturbations preserve Hermitian spectral distributions\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Solved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -96,13 +96,41 @@ The full argument passed a separate
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md}{independent
 Codex-agent mathematical review} and a
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/stepaniants-sp13-2026-09-11/verification/SP-13-root-math-review.md}{coordinating-agent
-audit}. It was developed with substantial ChatGPT/Codex assistance. This
-is informal automated-agent review, not external human peer review or
-Lean/formal verification. The
+audit}. It was developed with substantial ChatGPT/Codex assistance.
+These informal automated reviews assessed the written proof. The
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/stepaniants-sp13-2026-09-11/README.md}{submission
 record} preserves the exact source, primary-source checks and bounded
 public eligibility audit. The original statement and the preceding
 partial-results history are retained below.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\textbf{Lean verified, 7 December 2026.}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/73523695ea177025f8ba0e820d104f22dc977a47/eigenvalues-and-inverse-problems/SP-13/lean/Solution.lean}{\textit{NLA.Proofs.SP13.target}}
+proves the original perturbation theorem. It uses the true sum of
+complex Euclidean singular values, counts roots with algebraic
+multiplicity, and preserves the same symbol for every compactly
+supported continuous complex-valued test. The proof applies to arbitrary
+complex perturbations with trace norm \(o(n)\). Its finite triangular
+estimate follows from accretive determinant monotonicity.
+
+Two independent statement-first reviews approved the frozen boundary,
+and independent proof reviews checked the exact proof and its reused
+polar decomposition. The pinned local replay and isolated Linux run
+checked the full theorem with the standard axioms \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound}. The project uses Lean
+4.33.1, Mathlib \textit{0df444a3} and LeanCert \textit{621a43d7}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-13/lean/reviews/STATEMENT_BOUNDARY.md}{Statement
+review} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md}{Full-source
+review} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-13/lean/verification/linux-2026-12-07/README.md}{Linux
+verification receipt} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-13/lean/README.md}{Project
+and reproduction}. For an isolated Linux rerun, execute
+\textit{tools/lean/verify.sh eigenvalues-and-inverse-problems/SP-13/lean}
+from the repository root.
 
 \newpage
 
@@ -111,11 +139,9 @@ partial-results history are retained below.
 For a sequence \(A_n\in\mathbb C^{n\times n}\) and a measurable function
 \(f:[0,1]\to\mathbb R\), write \(\{A_n\}\sim_\lambda f\) if
 
-\[
-\lim_{n\to\infty}\frac1n\sum_{j=1}^n F(\lambda_j(A_n))
+\[\lim_{n\to\infty}\frac1n\sum_{j=1}^n F(\lambda_j(A_n))
 =\int_0^1 F(f(t))\,dt
-\qquad\text{for every }F\in C_c(\mathbb C),
-\]
+\qquad\text{for every }F\in C_c(\mathbb C),\]
 
 where \(C_c(\mathbb C)\) denotes the continuous complex-valued functions
 of compact support, and eigenvalues are counted with algebraic
