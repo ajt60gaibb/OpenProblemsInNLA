@@ -1,16 +1,16 @@
 # Proof inventory for the 47 formerly Solved targets
 
 This source-level inventory records the 47 targets that had `Solved` status
-before the split proof campaign. The ten full-target proofs below now have
-canonical `Lean verified` status after independent scope review and recorded
-kernel verification. The remaining 37 retain `Solved` status. This inventory
-alone does not certify a proof; each promoted canonical README records its
+before the split proof campaign. The first table links eleven full-target
+proofs with canonical `Lean verified` status after independent scope review
+and recorded kernel verification. Later sections record earlier checkpoints.
+Each promoted canonical README records its
 statement comparison, pinned source, successful verification log, and axiom
 audit. Permanent IDs and mathematical targets are unchanged. Historical copies
 under `reviews/`, `verification/`, and archive directories are evidence, not
 live solution sources.
 
-## Full-target local proofs promoted to Lean verified (10)
+## Full-target local proofs promoted to Lean verified (11)
 
 | ID | Live proof source | Evidence and remaining gate |
 | --- | --- | --- |
@@ -24,23 +24,33 @@ live solution sources.
 | MD-04 | [`Proof.lean`](../../../matrix-discrepancy-and-optimization/MD-04/lean/NLA/MD04/Proof.lean) | Proves the complete square-root sparsity target with C=36 by rescaling 0–1 matrices into the pinned MD-03 Komlós theorem. The [independent source review](MD-04/INDEPENDENT_REVIEW.md) and [isolated Linux Comparator/kernel receipt](MD-04/LINUX_CI_RECEIPT.md) pass with only standard axioms. |
 | SP-11 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-11/lean/Solution.lean) | Proves the full frozen unrestricted real symmetric delta Target using actual shared-variable noncancellation and greedy relabeling. Independent [full source/package reviews](SP-11/README.md) and the [actual isolated Linux Comparator/LeanCert kernel receipt](SP-11/LINUX_CI_RECEIPT.md) pass with only standard axioms. The original page, TeX and PDF are archived byte for byte. |
 | SP-12 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-12/lean/Solution.lean) | Proves the full frozen real symmetric PSD/SAP target with nullity at least the actual chromatic number minus one. Independent [statement/source/package reviews](SP-12/README.md), fresh kernel audits and the [actual isolated Linux Comparator/LeanCert kernel receipt](SP-12/LINUX_CI_RECEIPT.md) pass with only standard axioms. The original page, TeX and PDF are archived byte for byte. |
+| IE-21 | [`FiniteSize.lean`](../../../linear-systems-and-elimination/IE-21/lean/NLA/IE21/FiniteSize.lean) | Proves the full spherical-row limit and quantitative bounds for the exact row count and Gaussian integral. The [historical Linux verification](../../../linear-systems-and-elimination/IE-21/lean/verification/linux/OPERATIONAL-REVIEW.md) checks all 23 declarations with Comparator, default kernel replay and LeanCert kernel trust. |
 
 The [17 October campaign inventory](../campaign-2026-10-17/inventory/README.md)
 retains the original immutable snapshots and candidate evidence. MD-03, MD-04,
 and RA-10 were subsequently merged into published main; SP-11 and SP-12 are promoted here.
 
-## Local partial solution projects (9)
+## Later full-target local proof promotions
+
+| ID | Live proof source | Evidence |
+| --- | --- | --- |
+| AC-04 | [`Solution.lean`](../../../arithmetic-and-complexity/AC-04/lean/Solution.lean) | Proves the rank-root limit of the original six-term complex tensor is strictly greater than three. Both [isolated Linux verifications](AC-04/linux/README.md) matched the reviewed 625 inputs. |
+| AC-05 | [`Solution.lean`](../../../arithmetic-and-complexity/AC-05/lean/Solution.lean) | Refutes the full universal complex concise tight tensor conjecture. The two-by-two multiplication tensor satisfies the hypotheses and has exact grouped-power rank limit $`2^{9/4}>4`$. [Independent statement and source review](../../../arithmetic-and-complexity/AC-05/lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md) and [isolated Linux Comparator/kernel receipt](AC-05/LINUX_CI_RECEIPT.md). |
+| TR-04 | [`FullSolution.lean`](../../../tensor-computations/TR-04/lean/FullSolution.lean) | Proves the complete strict approximation and exact reconstruction target for the original finite arithmetic and full-SVD program. [Statement review and Linux verification](TR-04/README.md). |
+| TR-06 | [`Solution.lean`](../../../tensor-computations/TR-06/lean/Solution.lean) | Proves finiteness of the mean angular condition number under the original volume-Gaussian law for every generically complex-identifiable format and rank. [Integration and Linux verification](TR-06/INTEGRATION_2026-12-01.md). |
+| SP-13 | [`Solution.lean`](../../../eigenvalues-and-inverse-problems/SP-13/lean/Solution.lean) | Proves the unchanged trace-norm-small spectral distribution target for every Hermitian input sequence and arbitrary complex perturbation. [Independent source review](../../../eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md) and [isolated Linux checks](../../../eigenvalues-and-inverse-problems/SP-13/lean/verification/linux-2026-12-07/README.md). |
+
+## Local partial solution projects (8)
 
 | ID | Live source | What is actually proved |
 | --- | --- | --- |
 | RA-05 | [`SupportMinimum.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/SupportMinimum.lean) and [`HyperplaneBridge.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/HyperplaneBridge.lean) | Eleven independently reviewed kernel-checked support results establish exact minimum attainment and the all-dimensional arbitrary-weight hyperplane reduction. Neither the full rate classification nor the negative additive answer is proved; [scope/evidence](RA-05/README.md). |
-| IE-21 | [`Solution.lean`](../../../linear-systems-and-elimination/IE-21/lean/Solution.lean) | Zero vector and empty row-energy lemmas. The full target is an axiom and the spherical-row law semantics remain unimplemented. |
 | IE-22 | [`Solution.lean`](../../../linear-systems-and-elimination/IE-22/lean/Solution.lean) | Zero vector and empty row-energy lemmas. The full target is an axiom; complete semantics and proof remain. |
 | IV-02 | [`Solution.lean`](../../../intervals-and-absolute-value-equations/IV-02/lean/Solution.lean) | Rotation identity and positive even layer count. The original complexity claim remains absent from the implemented semantics. |
 | IV-04 | [`Solution.lean`](../../../intervals-and-absolute-value-equations/IV-04/lean/Solution.lean) | A two-by-two corner algebra lemma. The original complexity target is absent and the current statement's interval semantics have a known scope gap. |
 | MD-06 | [`Solution.lean`](../../../matrix-discrepancy-and-optimization/MD-06/lean/Solution.lean) | Extracts a nonsynchronized critical point from an assumed stable event. Graph probability and local-minimum semantics are parameters of an abstract structure. |
 | SP-14 | [`SubsequenceGap.lean`](../../../lean-statements/NLA/Proofs/SP14/SubsequenceGap.lean) | [Independently reviewed](SP-14/SUBSEQUENCE_GAP_INDEPENDENT_FINAL_REVIEW.md) kernel proof that a supplied continuous counterexample with a positive eventual empirical gap refutes the exact frozen conjecture. Separate [base-coefficient convolution](SP-14/BASE_COEFFICIENT_INDEPENDENT_REVIEW.md), [unconditional coefficient-defined block product](SP-14/BASE_CB_INDEPENDENT_FINAL_REVIEW.md), [frozen-integral monomial Fourier orthogonality](SP-14/BASE_FOURIER_MODE_INDEPENDENT_REVIEW.md), [absolute summability of the exterior half-binomial coefficients](SP-14/BASE_COEFF_SUMMABLE_INDEPENDENT_REVIEW.md), [continuous exterior boundary series](SP-14/BASE_EXTERIOR_SERIES_INDEPENDENT_REVIEW.md), [termwise frozen Fourier integration](SP-14/BASE_EXTERIOR_FOURIER_INDEPENDENT_REVIEW.md), [the exterior base symbol's exact Fourier pattern and actual odd Toeplitz characteristic polynomial](SP-14/BASE_EXTERIOR_PATTERN_INDEPENDENT_REVIEW.md), [its boundary square and zero identities](SP-14/BASE_EXTERIOR_BOUNDARY_SQUARE_INDEPENDENT_REVIEW.md), [positive packet Fourier support and small-section invisibility](SP-14/POSITIVE_PACKET_INVISIBILITY_INDEPENDENT_FINAL_REVIEW.md), [finite negative-restoration algebra and earlier-section persistence](SP-14/NEGATIVE_RESTORATION_INVISIBILITY_INDEPENDENT_FINAL_REVIEW.md), [the conditional all-order odd-frequency Toeplitz characteristic polynomial in the jet coordinate](SP-14/ODD_FREQUENCY_TOEPLITZ_CHARPOLY_INDEPENDENT_FINAL_REVIEW.md), [continuous odd Fourier support and jet polynomial shape for every finite corrected symbol](SP-14/FINITE_CORRECTED_ODD_SUPPORT_INDEPENDENT_FINAL_REVIEW.md), [the exact conditional jet-to-algebraic-root-multiplicity bridge](SP-14/JET_VANISHING_MULTIPLICITY_INDEPENDENT_FINAL_REVIEW.md), [the real upper-triangular base-jet matrix with its unique inverse solve](SP-14/BASE_JET_TRIANGULAR_INDEPENDENT_PARTIAL_REVIEW.md), and [the generic selected-block cofactor identity](SP-14/BASE_JET_CORNER_INDEPENDENT_FINAL_REVIEW.md), and [the exact frozen Fourier-to-matrix bridge for a base plus restored packet](SP-14/BASE_JET_FOURIER_MATRIX_INDEPENDENT_FINAL_REVIEW.md), and [the actual corrected odd-jet polynomial’s finite pencil formula](SP-14/BASE_JET_PENCIL_FORMULA_INDEPENDENT_FINAL_REVIEW.md), and [the explicit real first-jet solve and bijective derivative of that actual base-model map](SP-14/BASE_JET_REAL_SOLVE_INDEPENDENT_FINAL_REVIEW.md) are kernel checked. The base symbol has an outer annular extension and is not the counterexample; selecting correction vectors for perturbed backgrounds, the final infinite symbol, two-sided nonextension, unconditional multiplicity estimates, and final subsequence gap remain unproved in Lean. |
-| TR-04 | [`Solution.lean`](../../../tensor-computations/TR-04/lean/Solution.lean) | Elementary candidate/window count inequalities. It explicitly does not prove the TT-SVD approximation target; the current statement has unconstrained rank and operation-count fields. |
+| MI-20 | [`Solution.lean`](../../../matrix-inequalities-and-norms/MI-20/lean/Solution.lean) | Fifteen verified finite-matrix results include the endpoint and interpolation bounds and the Hermitian inequality. The exact dimension-independent constants remain open. [Lean package and scope](../../../matrix-inequalities-and-norms/MI-20/README.md#lean-4-formalization--finite-matrix-hadamard-three-lines-bounds-and-self-adjoint-barrier). |
 | TR-14 | [`WidthBasics.lean`](../../../lean-statements/NLA/Proofs/TR14/WidthBasics.lean) | [Independently reviewed](TR-14/WIDTH_BASICS_INDEPENDENT_FINAL_REVIEW.md) kernel proofs of symmetric-width implies ordinary-width and both exact width-zero characterizations, [moment-index surjectivity and the Hankel-zero equivalence](TR-14/MOMENT_INDEX_INDEPENDENT_FINAL_REVIEW.md), [the exact apolar map and least nonzero degree](TR-14/APOLAR_MINIMAL_INDEPENDENT_FINAL_REVIEW.md), [conditional monic quotient all-moment matching](TR-14/NORMALIZED_QUOTIENT_INDEPENDENT_PARTIAL_REVIEW.md), [the normalized least-apolar quotient’s full Frobenius pairing](TR-14/FROBENIUS_MINIMAL_INDEPENDENT_FINAL_REVIEW.md), [the exact middle catalecticant rank in that monic chart](TR-14/MIDDLE_CATALECTICANT_INDEPENDENT_FINAL_REVIEW.md), and [the genuine homogeneous chart substitution, degreewise equivalence, multiplication, and inverse-dual pairing](TR-14/GL2_HOMOGENEOUS_INDEPENDENT_FINAL_REVIEW.md). The original-coordinate middle catalecticant rank and a conditional local CRT/Fourier symmetric upper width are now proved through independently reviewed GL₂ chart bridges below. The arbitrary ordinary-to-symmetric implication and full all-width target remain unproved. |
 
 The [independently reviewed MF-03 dense-set cosine product](MF-03/COSINE_DENSE_PRODUCT_INDEPENDENT_FINAL_REVIEW.md)
@@ -583,7 +593,7 @@ symmetric terms under actual nonzero least-apolar hypotheses. Its
 give one normalized-chart upper bound, including repeated roots. The
 original-coordinate projective root count, other width bounds, and full Target remain open.
 
-## Shared statement only; no live proof source (29)
+## Shared statement only; no live proof source (28)
 
 The following files define a `Target : Prop` and pass statement-boundary checks.
 They have no full live proof. The source-path pattern is
@@ -602,7 +612,6 @@ They have no full live proof. The source-path pattern is
 | | | RA-12 | [`RA12.lean`](../../../lean-statements/NLA/Statements/RA12.lean) |
 | RA-13 | [`RA13.lean`](../../../lean-statements/NLA/Statements/RA13.lean) | RA-19 | [`RA19.lean`](../../../lean-statements/NLA/Statements/RA19.lean) |
 | RE-05 | [`RE05.lean`](../../../lean-statements/NLA/Statements/RE05.lean) | RE-06 | [`RE06.lean`](../../../lean-statements/NLA/Statements/RE06.lean) |
-| SP-13 | [`SP13.lean`](../../../lean-statements/NLA/Statements/SP13.lean) | | |
 | TR-06 | [`TR06.lean`](../../../lean-statements/NLA/Statements/TR06.lean) | TR-08 | [`TR08.lean`](../../../lean-statements/NLA/Statements/TR08.lean) |
 | TR-17 | [`TR17.lean`](../../../lean-statements/NLA/Statements/TR17.lean) | TR-20 | [`TR20.lean`](../../../lean-statements/NLA/Statements/TR20.lean) |
 | TR-21 | [`TR21.lean`](../../../lean-statements/NLA/Statements/TR21.lean) | TR-26 | [`TR26.lean`](../../../lean-statements/NLA/Statements/TR26.lean) |

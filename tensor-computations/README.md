@@ -23,8 +23,8 @@
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [TR-04](TR-04/README.md) | Improve the worst-case approximation factor for prescribed tensor-train ranks | **✅ SOLVED** | extreme | interesting to the community | [PDF](TR-04/problem.pdf) · [TeX](TR-04/problem.tex) |
-| [TR-06](TR-06/README.md) | Finite mean angular condition number for identifiable tensor decomposition | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-06/problem.pdf) · [TeX](TR-06/problem.tex) |
+| [TR-04](TR-04/README.md) | Improve the worst-case approximation factor for prescribed tensor-train ranks | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](TR-04/problem.pdf) · [TeX](TR-04/problem.tex) |
+| [TR-06](TR-06/README.md) | Finite mean angular condition number for identifiable tensor decomposition | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-06/problem.pdf) · [TeX](TR-06/problem.tex) |
 | [TR-13](TR-13/README.md) | Equality of ranks for generic odd-order Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-13/problem.pdf) · [TeX](TR-13/problem.tex) |
 | [TR-14](TR-14/README.md) | Comon's exact-rank conjecture for Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-14/problem.pdf) · [TeX](TR-14/problem.tex) |
 | [TR-15](TR-15/README.md) | Nonnegative H-eigenvalue inheritance from odd-order Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-15/problem.pdf) · [TeX](TR-15/problem.tex) |
@@ -36,6 +36,6 @@
 | [TR-26](TR-26/README.md) | Degrees of the two Rayleigh–Ritz discriminant parts for rational normal curves | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-26/problem.pdf) · [TeX](TR-26/problem.tex) |
 | [TR-27](TR-27/README.md) | Border-rank deficiency forcing strict submultiplicativity at the tensor square | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](TR-27/problem.pdf) · [TeX](TR-27/problem.tex) |
 | [TR-28](TR-28/README.md) | Entropy formula for the asymptotic subrank of Dicke tensors | **✅ SOLVED** | challenging | interesting to the community | [PDF](TR-28/problem.pdf) · [TeX](TR-28/problem.tex) |
-| [TR-29](TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-29/problem.pdf) · [TeX](TR-29/problem.tex) |
+| [TR-29](TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-29/problem.pdf) · [TeX](TR-29/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

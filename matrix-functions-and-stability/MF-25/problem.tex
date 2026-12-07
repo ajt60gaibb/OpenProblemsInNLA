@@ -34,7 +34,7 @@ budget},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-25}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-01}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-07}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -173,12 +173,24 @@ Computing 2(1), 60--66 (1973).
 \textbf{Rigorous results.} Theorem 4.2 of Jarlebring and Lorentzon
 proves the dimension formula \(\dim(\Pi_{2^m}^*)=m^2\) for \(m>2\).
 Section 5.1 gives an exact four-product construction with real
-coefficients for every real polynomial of degree 12 and identifies 12 as
-the optimal degree for coverage in the ambient complex model. Together
-these imply \(d(4)=12\) in the formulation above.
+coefficients for every real polynomial of degree 12. If a four-product
+output has degree above 12, both factors in its last product must use
+the third product, whose degree is either eight or at most six. Thus
+both factors must have degree eight, giving degree 16. The dimension
+bound excludes density in degree 16 and gives \(d(4)=12\) here. The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-14/README.md\#related-result--other-multiplication-budgets-7-december-2026}{MF-14
+follow-up} gives degree 14 for the different complex full-coefficient
+closure.
 
 \subsubsection{Five products cover degree 20
 exactly}\label{five-products-cover-degree-20-exactly}
+
+Sastre, Ibáñez, Alonso, and Defez gave an earlier five-product
+construction for degree 20 and demonstrated a real evaluation scheme.
+\href{https://wseas.com/journals/mathematics/2025/b385106-036\%282025\%29.pdf}{Published
+construction, §4} ·
+\href{https://personales.upv.es/jorsasma/Software/coeffspol_m20.txt}{Coefficient
+file}.
 
 \textbf{Partial result (AI-derived).} Every real degree-20 polynomial
 has an exact five-product evaluation, and no higher degree has real
@@ -298,8 +310,8 @@ dimension \(m^2\) and lies in the hyperplane since \(m^2-1<2^m\).
 \subsubsection{Six-product bounds}\label{six-product-bounds}
 
 \textbf{Partial result (AI-derived).} In the real, same-degree model
-above, \(24\le d(6)\le 32\). The conjectured value \(d(6)=30\) remains
-open.
+above, \(24\le d(6)\le 32\). Xu's result below narrows this to
+\(d(6)\in\{30,32\}\).
 
 \textbf{Exact degree-24 coverage.} Start with a centered monic degree-24
 polynomial \(p\) near \(x^{24}\). Let \(q_*\) be its polynomial quotient
@@ -388,15 +400,39 @@ every degree \(r\ge 36\), the ambient dimension bound of 36 from
 Jarlebring and Lorentzon's Theorem 4.2 is strictly less than \(r+1\).
 Together these give \(d(6)\le 32\).
 
+\subsubsection{Exact costs in degrees 30 and 31 --- 7 December
+2026}\label{exact-costs-in-degrees-30-and-31-7-december-2026}
+
+Minrui Xu's \href{https://doi.org/10.5281/zenodo.24690891}{version 2
+preprint} proves that every real polynomial of degree exactly 30 needs
+six products and every real polynomial of degree exactly 31 needs seven.
+Together with the exclusion of same-degree density above degree 32, the
+pinned Lean theorem gives \(d(6)\in\{30,32\}\). The remaining
+alternative is decided by real same-degree Euclidean density at degree
+32, which is open.
+
+The exact arithmetic for the degree-30 chart was independently replayed.
+The
+\href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46467245569/job/142038477100}{external
+Lean build and axiom log} cover both cost theorems and the dichotomy at
+the pinned revision. The separate
+\href{https://github.com/nuodeng33/polynomial-cost-independent-verification/actions/runs/47177329753/artifacts/15766065678}{Palomar
+verification receipt} compares the degree-30 cost theorem. Xu's ambient
+Euclidean and real Zariski closure results address different sets.
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/c02acdeff5b1dcde59788b02de752d340f4bae10/MF25-V2-REVIEW.md}{Statement
+and verification index} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406}{Issue
+\#406}.
+
 \subsubsection{Numerical evidence at six
 products}\label{numerical-evidence-at-six-products}
 
 Jarlebring and Lorentzon obtained a real evaluation scheme for a
 degree-30 polynomial using an iteratively regularized Newton method,
 with a combinatorial analysis of zero patterns in the evaluation schemes
-(§5, Conjecture 5.2). This supports the conjectured degree but leaves
-Euclidean density and optimality unresolved. The experiments and
-evaluation schemes are in the
+(§5, Conjecture 5.2). This earlier numerical study supported the
+conjectured degree and left Euclidean density and optimality unresolved.
+The experiments and evaluation schemes are in the
 \href{https://github.com/GustafLorentzon/polynomial-set-paper}{accompanying
 software repository}.
 

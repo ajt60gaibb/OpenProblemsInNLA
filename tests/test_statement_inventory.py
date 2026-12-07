@@ -57,6 +57,21 @@ class StatementInventoryTests(unittest.TestCase):
         self.assertFalse(entry["solution_source_present"])
         self.assertEqual(entry["proof_verification"], "not-run-by-inventory")
 
+    def test_tr04_inventory_follows_full_comparator_entry_points(self):
+        path = "tensor-computations/TR-04/README.md"
+        self.write(path, "# TR-04 — Tensor approximation\n\n**Status:** Lean verified\n")
+        self.write("problem_ids.json", json.dumps({"RA-01": self.canonical, "TR-04": path}))
+        prefix = "tensor-computations/TR-04/lean"
+        self.write(f"{prefix}/Challenge.lean", "def OldTarget : Prop := True\n")
+        self.write(f"{prefix}/FullChallenge.lean", "import NLA.Statements.TR04\n")
+        self.write(f"{prefix}/FullSolution.lean", "import NLA.Statements.TR04\n")
+        self.write(f"{prefix}/NLA/Statements/TR04.lean", "def Target : Prop := True\n")
+        entry = next(e for e in self.inventory()["entries"] if e["id"] == "TR-04")
+        self.assertEqual(entry["local_statement_path"], f"{prefix}/FullChallenge.lean")
+        self.assertEqual(len(entry["local_sources"]), 3)
+        self.assertTrue(entry["solution_source_present"])
+        self.assertFalse(entry["exactness_concerns"])
+
     def test_published_source_hash_detects_changes_without_moving_base(self):
         old = self.inventory()["entries"][0]
         self.write(self.canonical, "# RA-01 — Altered target\n\n**Status:** Solved\n")

@@ -230,19 +230,23 @@ square exponent, including the model with division. [Canonical entry and
 verification evidence](arithmetic-and-complexity/AC-01/README.md#lean-proof-and-verification-evidence) ·
 [Archived audit](https://doi.org/10.5281/zenodo.24537370).
 
-### ✅ AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
+### 🏆 AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
 
 **Negative resolution, 24 November 2026.** Equality to three would force
 $`\omega(\mathbb C)=2`$ by [Alman and Li, Theorem 1.2](https://arxiv.org/html/2605.21738v1).
 The flattening lower bound and the verified AC-01 exponent therefore imply
 strict inequality. [Canonical entry and deduction](arithmetic-and-complexity/AC-04/README.md#negative-resolution--24-november-2026).
 
-### ✅ AC-05 — a counterexample to Strassen's tight-tensor conjecture
+**Lean verified, 4 December 2026.** The checked proof gives a rank-root limit strictly greater than three for the exact six-term complex tensor. Both isolated Linux runs checked the same 625 inputs with only the three foundational Lean axioms. [Statement correspondence, proof and retained verification](arithmetic-and-complexity/AC-04/README.md#lean-proof-and-verification-evidence).
+
+### 🏆 AC-05 — a counterexample to Strassen's tight-tensor conjecture
 
 **Negative resolution, 24 November 2026.** The two-by-two matrix multiplication
 tensor is concise and tight in format $`4\times4\times4`$. Its asymptotic
 rank is $`2^{9/4}>4`$ by Corollary 1.2 of the [November preprint](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
 [Canonical entry and counterexample](arithmetic-and-complexity/AC-05/README.md#negative-resolution--24-november-2026).
+
+**Lean verified, 4 December 2026.** The proof refutes the original universal conjecture for concise tight tensors over $`\mathbb C`$. It checks that the two-by-two multiplication tensor has three flattening ranks equal to four and admits injective tight integer labels. Its exact grouped-power rank-root limit is $`2^{9/4}>4`$. [Verification evidence](arithmetic-and-complexity/AC-05/README.md#lean-proof-and-verification-evidence) · [Isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46780321385/job/143150200194).
 
 ### 🟠 FR-06 — no complete set of mutually unbiased bases in dimension six
 
@@ -502,7 +506,7 @@ and the default kernel with only the three standard axioms.
 [Scope, reviews and evidence](linear-systems-and-elimination/IE-03/README.md#lean-proof-and-verification-evidence)
 · [Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/42710286364).
 
-### ✅ TR-29 — exact partially symmetric rank of products of W-states
+### 🏆 TR-29 — exact partially symmetric rank of products of W-states
 
 **Solved affirmatively, 2 November 2026.** Wenqi Zhu (University of Oxford)
 and Ping Nie (University of Waterloo). Theorem 1.1 (p. 2) of
@@ -527,10 +531,17 @@ Haibin Chen (Qufu Normal University), a specialist in tensor decompositions
 who was not involved in the work, reviewed the proof and found it correct. The [review record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md) contains the audit reports. A
 Lean formalization at the same revision covers only seven algebraic core
 targets ([formal scope](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/lean/SCOPE.md)); the reduction to moment
-conditions, the test functions and the rank formula are proved in the written
-text, so the status is Solved, not Lean verified. The paper discloses its use of AI tools. The catalogue did not rerun
-the Lean or exact checks. The original ID, statement, historical ratings and Maximilian
-Behr's two-factor partial result are retained.
+conditions, the test functions and the rank formula appear in the written
+text at that revision. The paper discloses its use of AI tools. The original
+ID, statement, historical ratings and Maximilian Behr's two-factor partial
+result are retained.
+
+**Lean verified, 7 December 2026.** OpenAI Codex formalized the exact
+upper and lower bounds in [`NLA.TR29.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c4408b8bbcdf24494f8fa00330fb42159649274e/tensor-computations/TR-29/lean/Solution.lean).
+Independent statement and proof reviews approved the complete target. The
+[isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/47903291200) passed Comparator, raw-kernel replay and
+LeanCert kernel trust with the standard three axioms.
+[Scope and retained evidence](tensor-computations/TR-29/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 IV-01 — two-vertex certification of nonsingular sign regularity
 
@@ -958,13 +969,21 @@ The complete argument passed a separate [independent Codex AI-agent audit](refer
 
 The complete argument passed a separate [independent Codex-agent review](references/stepaniants-ra19-2026-09-11/verification/independent-review/review.md), with reviewer-written universal polynomial checks, and a distinct coordinating audit. Substantial AI assistance and automated-review limitations are documented in the [submission record](references/stepaniants-ra19-2026-09-11/README.md). No external human peer review or formal certification is asserted. Kubjas, Sodomaco and Tsigaridas retain attribution for their conjecture and finite evidence. The permanent ID, full original statement, historical ratings and dimension-two scope correction remain unchanged.
 
-### ✅ SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
+### 🏆 SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
 
 **Author:** George Stepaniants, Department of Computing and Mathematical Sciences, California Institute of Technology, Pasadena, California, USA.
 
 **Solved affirmatively, 11 September 2026.** The [Theorem in Section 1 and proof in Sections 2-5](eigenvalues-and-inverse-problems/SP-13/solution.md) establish the full Barbarino-Serra-Capizzano conjecture with arbitrary complex perturbations of trace norm $o(n)$. Neither matrix sequence requires a spectral-norm bound; the perturbed matrices need not be normal, and every original compactly supported continuous complex test function is covered. [Proof PDF](eigenvalues-and-inverse-problems/SP-13/solution.pdf) · [Original target](eigenvalues-and-inverse-problems/SP-13/README.md).
 
-The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. Substantial AI assistance and the limits of informal automated review are disclosed; no external human peer review or formal verification is asserted. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. The written proof and its informal automated review disclose substantial AI assistance. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+
+**Lean verified, 7 December 2026.** The pinned theorem
+`NLA.Proofs.SP13.target` uses the original nuclear norm and empirical root
+multiset. It proves convergence for every continuous compactly supported
+complex test under trace-norm-small perturbation of a Hermitian sequence.
+The local and isolated Linux checks report only the three standard Lean
+axioms. [Canonical verification and reproduction](eigenvalues-and-inverse-problems/SP-13/README.md#lean-proof-and-verification-evidence) ·
+[Independent source review](eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md).
 
 ### ✅ SP-15 - infinitely many unitary classes with identical shifted singular values - George Stepaniants
 
@@ -1232,6 +1251,8 @@ The original statements, permanent IDs and historical ratings remain retained. T
 
 [Canonical target](tensor-computations/TR-06/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-review.md) · [Second review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-second-review.md). **Theorem and Sections 2–4.** The mean angular condition number is finite for every generically complex-identifiable format and rank in the original volume-Gaussian model. A bounded semialgebraic graph gives finite first-derivative integral on the unit link; conical scaling gives a finite Gaussian radial factor. This does not assert finite regular-condition means or higher moments.
 
+**Lean verified — 1 December 2026.** The exact intrinsic target and ten model and correspondence theorems passed the authoritative [24 October Linux verification](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/40050555644/job/120742137176) at `ba78bccb76fe219b7686cab9bca61b845636ad7a`. All selected declarations use only the three standard Lean axioms. The integration independently replayed the exact-source receipt and retained the formalization and original problem. [Statement correspondence, verification and reproduction](tensor-computations/TR-06/README.md#lean-proof-and-verification-evidence).
+
 #### TR-15 — negative resolution; Lean formalization by George Stepaniants
 
 [Canonical target](tensor-computations/TR-15/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-15-review.md). **“Counterexample” and “The premise is not vacuous”.** The common generating vector $(2,0,1,0,2,0,-1)$ gives an order-three, dimension-three Hankel tensor whose real H-eigenvalues are all positive, and an order-six, dimension-two tensor with H-eigenvalue $-1$. This exactly refutes the odd-order inheritance conjecture; it does not contradict results requiring a positive-semidefinite associated Hankel matrix. The included standard-library checker verifies the contractions and positivity identity in exact integer arithmetic.
@@ -1263,6 +1284,8 @@ controls were verified. No external human peer review is claimed.
 #### TR-04 — affirmative resolution
 
 [Canonical target](tensor-computations/TR-04/README.md) · [Complete proof](references/colbrook-recovered-tensors-2026-09-11/manuscripts/TR-04.pdf) · [Independent review](references/colbrook-recovered-tensors-2026-09-11/verification/reviews/TR-04-review.md). **Theorem 3 and Sections 2–4.** A deterministic algorithm tests at most $n_1$ first-cut singular-subspace choices and TT-SVD completions. It returns a tensor within the prescribed ranks with squared error strictly less than $(d-1)E_*$ whenever $E_*>0$, and exactly reconstructs when $E_*=0$, in the canonical idealized arithmetic/SVD model. This settles the displayed pointwise target. It does not give a smaller uniform factor $c<d-1$ or a finite-precision bit-complexity guarantee; the fixed-format limiting example in Section 5 makes this distinction explicit.
+
+**Lean verified.** The formalization proves the unchanged strict approximation and exact reconstruction target using a fixed finite arithmetic and full-SVD program. The proof package matches all 205 inputs in the isolated Linux Comparator and kernel receipt. [Lean theorem](tensor-computations/TR-04/lean/FullSolution.lean) · [Independent reviews and evidence](docs/lean/proofs/TR-04/README.md).
 
 #### TR-13 — affirmative resolution
 
@@ -1691,9 +1714,11 @@ to the existing mathematical resolution. See the
 
 ### IE-21 - Affirmative resolution
 
-[Original statement](linear-systems-and-elimination/IE-21/README.md). **Solved.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
+[Original statement](linear-systems-and-elimination/IE-21/README.md). **Lean verified.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
 
 [Complete manuscript](references/colbrook-recovered-2026-09-11/manuscripts/IE-21-22.pdf); [independent review](references/colbrook-recovered-2026-09-11/verification/reviews/IE-21-22-review.md).
+
+The full target and explicit finite-size bounds passed independent source review and Linux Comparator and kernel checks. [Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/1eb284b84ecc0d3c958d022b3e020be7fa111391/linear-systems-and-elimination/IE-21/lean) · [Verification evidence](linear-systems-and-elimination/IE-21/README.md#lean-proof-and-verification-evidence--1-december-2026) · [Linux CI](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/35790039208/job/106956180848).
 
 ### IE-22 - Affirmative sharp-constant resolution
 

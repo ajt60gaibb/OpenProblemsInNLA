@@ -1,0 +1,12 @@
+import Solution
+import LeanCert.Tactic.Verification
+
+set_option leancert.trust "kernel"
+
+#assert_trust kernel NLA.TR29.target
+#print axioms NLA.TR29.target
+
+example : NLA.TR29.HasDecomposition (fun _ : Fin 3 => 3) 20 ∧
+    ∀ r, NLA.TR29.HasDecomposition (fun _ : Fin 3 => 3) r → 20 ≤ r := by
+  simpa [NLA.TR29.termCount] using
+    NLA.TR29.target 3 (by decide) (fun _ => 3) (fun _ => by decide)

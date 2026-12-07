@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Real coefficient-space density and sharp degree exclusions must both be established for arbitrary budgets. The result would give a benchmark for designing low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-01
+**Last checked:** 2026-12-07
 
 ## Problem statement
 
@@ -129,11 +129,20 @@ Computing 2(1), 60–66 (1973).
 **Rigorous results.** Theorem 4.2 of Jarlebring and Lorentzon proves
 the dimension formula $`\dim(\Pi_{2^m}^*)=m^2`$ for $`m>2`$.
 Section 5.1 gives an exact four-product construction with real
-coefficients for every real polynomial of degree 12 and identifies
-12 as the optimal degree for coverage in the ambient complex model.
-Together these imply $`d(4)=12`$ in the formulation above.
+coefficients for every real polynomial of degree 12. If a four-product
+output has degree above 12, both factors in its last product must use
+the third product, whose degree is either eight or at most six. Thus
+both factors must have degree eight, giving degree 16. The dimension
+bound excludes density in degree 16 and gives $`d(4)=12`$ here.
+The [MF-14 follow-up](../MF-14/README.md#related-result--other-multiplication-budgets-7-december-2026)
+gives degree 14 for the different complex full-coefficient closure.
 
 ### Five products cover degree 20 exactly
+
+Sastre, Ibáñez, Alonso, and Defez gave an earlier five-product
+construction for degree 20 and demonstrated a real evaluation scheme.
+[Published construction, §4](https://wseas.com/journals/mathematics/2025/b385106-036%282025%29.pdf) ·
+[Coefficient file](https://personales.upv.es/jorsasma/Software/coeffspol_m20.txt).
 
 **Partial result (AI-derived).** Every real degree-20 polynomial has an
 exact five-product evaluation, and no higher degree has real same-degree
@@ -259,7 +268,7 @@ dimension $`m^2`$ and lies in the hyperplane since $`m^2-1<2^m`$.
 ### Six-product bounds
 
 **Partial result (AI-derived).** In the real, same-degree model above,
-$`24\le d(6)\le 32`$. The conjectured value $`d(6)=30`$ remains open.
+$`24\le d(6)\le 32`$. Xu's result below narrows this to $`d(6)\in\{30,32\}`$.
 
 **Exact degree-24 coverage.** Start with a centered monic degree-24
 polynomial $`p`$ near $`x^{24}`$. Let $`q_*`$ be its polynomial quotient
@@ -343,13 +352,31 @@ $`r\ge 36`$, the ambient dimension bound of 36 from Jarlebring and
 Lorentzon's Theorem 4.2 is strictly less than $`r+1`$. Together
 these give $`d(6)\le 32`$.
 
+### Exact costs in degrees 30 and 31 — 7 December 2026
+
+Minrui Xu's [version 2 preprint](https://doi.org/10.5281/zenodo.24690891)
+proves that every real polynomial of degree exactly 30 needs six
+products and every real polynomial of degree exactly 31 needs seven.
+Together with the exclusion of same-degree density above degree 32,
+the pinned Lean theorem gives $`d(6)\in\{30,32\}`$. The remaining
+alternative is decided by real same-degree Euclidean density at degree
+32, which is open.
+
+The exact arithmetic for the degree-30 chart was independently replayed.
+The [external Lean build and axiom log](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46467245569/job/142038477100)
+cover both cost theorems and the dichotomy at the pinned revision.
+The separate [Palomar verification receipt](https://github.com/nuodeng33/polynomial-cost-independent-verification/actions/runs/47177329753/artifacts/15766065678)
+compares the degree-30 cost theorem. Xu's ambient Euclidean and real
+Zariski closure results address different sets. [Statement and verification index](https://github.com/nuodeng33/open-math-lean-studies/blob/c02acdeff5b1dcde59788b02de752d340f4bae10/MF25-V2-REVIEW.md) ·
+[Issue #406](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406).
+
 ### Numerical evidence at six products
 
 Jarlebring and Lorentzon obtained a real evaluation scheme for a degree-30
 polynomial using an iteratively regularized Newton method, with a
 combinatorial analysis of zero patterns in the evaluation schemes (§5,
-Conjecture 5.2). This supports the conjectured degree but leaves Euclidean
-density and optimality unresolved. The experiments and evaluation schemes
+Conjecture 5.2). This earlier numerical study supported the conjectured
+degree and left Euclidean density and optimality unresolved. The experiments and evaluation schemes
 are in the [accompanying software repository](https://github.com/GustafLorentzon/polynomial-set-paper).
 
 Earlier five-product work includes the numerical schemes in Jarlebring and

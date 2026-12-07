@@ -6,8 +6,8 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Solved
-**Last checked:** 2026-09-11
+**Status:** Lean verified  
+**Last checked:** 2026-12-01
 
 <!-- colbrook-recovered -->
 ## Independently reviewed resolution - 2026-09-11
@@ -21,9 +21,13 @@ The difficulty, importance and rating rationale below are historical assessments
 
 **Rating rationale:** Challenging reflects a sharp limit for the least singular value after adversarial row deletion; community impact includes random matrix theory and robust iterative solvers.
 
-## Lean formalization scaffold
+## Lean proof and verification evidence — 1 December 2026
 
-The repository retains the approved statement boundary and current supporting Lean work in [`lean/`](lean/), including [`Challenge.lean`](lean/Challenge.lean) and [`Solution.lean`](lean/Solution.lean). This is an **unverified, incomplete formalization**; the existing mathematical status and resolution above are unchanged. See [`lean/README.md`](lean/README.md) for scope, blockers, pinned metadata, and review records.
+The Lean theorem `NLA.IE21.original_random_row_limit` proves the original convergence in probability for every retention fraction, every sequence with diverging dimension and aspect ratio, and independent uniform sphere rows. The definitions use the attained minimum over exactly `floor(θm)` rows, the Euclidean operator norm, and the Gaussian quantile and trimmed integral from the statement. The strict tail event in Lean gives the equivalent non-strict tail formulation by applying the theorem at half the tolerance. The same package proves explicit finite-size bounds in `NLA.IE21.finite_size_bound` and `NLA.IE21.finite_size_independent_rows`. [Pinned proof at `1eb284b8`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/1eb284b84ecc0d3c958d022b3e020be7fa111391/linear-systems-and-elimination/IE-21/lean/NLA/IE21/FiniteSize.lean) · [All checked declarations](lean/Solution.lean).
+
+The 22 September 2026 run used Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and LeanCert `621a43d7cf21f87872392a01e874f2f1dbddc926`. All 23 declarations passed Comparator, default kernel replay and LeanCert kernel-trust assertions on non-root Linux. Their transitive axioms are `propext`, `Classical.choice` and `Quot.sound` only. The December integration replayed the archived evidence audit with `python3 linear-systems-and-elimination/IE-21/lean/verification/linux/audit_evidence.py`. The original log records the Linux kernel run. The project guide gives commands to reproduce it. [Pinned dependency manifest](lean/lake-manifest.json) · [Linux log](lean/verification/linux/successful-verification/comparator.log) · [Reproduction guide](lean/verification/linux/OPERATIONAL-REVIEW.md) · [Project guide](lean/README.md).
+
+Matthew J. Colbrook wrote the original mathematical proof. George Stepaniants, Department of Computing and Mathematical Sciences, California Institute of Technology, led the Lean formalization with AI assistance. Two independent AI reviewers checked statement fidelity, proof correctness and the Linux evidence. The verification first landed on a feature branch and is integrated here with the original statement preserved. [Fidelity review](lean/reviews/ie21-final-fidelity-evidence/review.md) · [Correctness review](lean/reviews/ie21-final-correctness-evidence/source-review.md) · [Original verification PR](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/314).
 
 ## Problem statement
 
