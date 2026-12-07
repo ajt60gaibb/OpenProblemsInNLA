@@ -26,9 +26,26 @@ jobs:
         run: python3 -m unittest discover -s tools/lean -p 'test_*.py' -v
       - name: Select changed projects
         id: projects
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          python3 tools/lean/projects.py --base-ref 17f36719b365099dc5335dd5c8ecc725280b8e39 --github-output "$GITHUB_OUTPUT"
-          echo "tools_changed=false" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            python3 tools/lean/projects.py --base-ref 17f36719b365099dc5335dd5c8ecc725280b8e39 --github-output "$GITHUB_OUTPUT"
+            echo "tools_changed=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ]; then
+            python3 tools/lean/projects.py --all --github-output "$GITHUB_OUTPUT"
+            echo "tools_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 tools/lean/projects.py --base-ref "$BASE_REF" --github-output "$GITHUB_OUTPUT"
+            python3 - "$BASE_REF" "$GITHUB_OUTPUT" <<'PY'
+          import pathlib, subprocess, sys
+          changed = subprocess.check_output(['git','diff','--name-only','--no-renames','-z',sys.argv[1],'HEAD','--'], text=True).split('\0')
+          needs_tools = any(p.startswith(('tools/lean/', 'docs/lean/ci-toolchain/')) or p == '.github/workflows/lean-verification.yml' for p in changed)
+          with pathlib.Path(sys.argv[2]).open('a') as stream:
+              stream.write('tools_changed=' + str(needs_tools).lower() + '\n')
+          PY
+          fi
 
   checker-controls:
     needs: select
