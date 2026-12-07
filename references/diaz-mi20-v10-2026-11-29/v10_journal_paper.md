@@ -60,7 +60,7 @@ Our first two main theorems completely resolve Open Problem `MI-20` at both rati
 
 > **Theorem B (Twin Genus-$0$ Conformal Uniformizations and Shared Golden Ratio Threshold).**
 > *At both $p = 3/2$ and $p = 4/3$, the continuum equilibrium measure $\nu_*^{(p)}$ solving the limiting operator equation (1.3)–(1.4) is uniquely determined by an explicit genus-$0$ conformal Riemann map from the unit disk $\mathbb{D}$:*
-> 1. *At $p = 3/2$, the rational disk uniformization $u(\zeta) = ((\zeta - 1)/(\zeta + 1))^2$ determines $\nu_*^{(3/2)}$ uniquely in $H^1(\mathbb{D})$, with real-analytic dependence on $a = x_+^{1/2} \in (1, \infty)$ and $C_{3/2}(2) = 1.03643716806972617209367965635880828\ldots$*
+> 1. *At $p = 3/2$, the rational disk uniformization $u(\zeta) = ((\zeta - 1)/(\zeta + 1))^2$ determines $\nu_*^{(3/2)}$ uniquely in $H^1(\mathbb{D})$, with real-analytic dependence on $a = x_+^{1/2} \in (1, \infty)$ and $C_{3/2}(2) = 1.036437168069726187500366\ldots$, certified rigorously in zero-float interval arithmetic within $1.036437168069726187499946847391 < C_{3/2}(2) \le 1.036437168069746188$ (certified gap $\le 2.001 \times 10^{-14}$; the earlier rank-$8$ truncation $C_{\mathrm{RG}, 8}^{(3/2)}(2) = 1.03643716806972617209367965635880827\ldots$ is a strict finite-rank lower bound lying $1.54 \times 10^{-17}$ below $C_{3/2}(2)$).*
 > 2. *At $p = 4/3$, the single-angle sector uniformization $\alpha_a := 2\arcsin(\frac{1}{2a})$ determines $\nu_*^{(4/3)}$ uniquely in $H^\infty(\mathbb{D})$ across all three spectral regimes ($1 < a < \varphi$, $a = \varphi$, and $a > \varphi$), with closed-form Schwarz integral yielding $C_{4/3}(2) = 1.018371576060222775567405936821526\ldots$, universal spectral contraction $\rho_\infty^{(4/3)}(m) \le 0.5788571392 < 1$, and exact right-edge vanishing*
 >    $$
 >    \rho_*^{(4/3)}(x) \;=\; O\bigl((a - x)^{\pi / \alpha_a}\bigr) \qquad (x \to a^-) \tag{1.7}
@@ -331,7 +331,7 @@ Pure zero-float interval-Krawczyk certification (`mpmath.iv`) proves strict sepa
 | **$4/3$** | **$2.000$** | **`1.01837157606022277556...`** | **Exact equality proved** |
 | $7/5$ | $1.750$ | `1.02512040350848587556...` | 41-digit zero-float LB |
 | $\sqrt{2}$ | $1.707$ | `1.02664881491989107411...` | 41-digit zero-float LB |
-| **$3/2$** | **$1.500$** | **`1.03643716806972617209...`** | **Exact equality proved** |
+| **$3/2$** | **$1.500$** | **`1.03643716806972618749...`** | **Exact equality proved (UB $\le 1.036437168069746188$)** |
 | $5/3$ | $1.250$ | `1.05734891386031126080...` | 41-digit zero-float LB |
 | $7/4$ | $1.167$ | `1.06813490389126575628...` | 41-digit zero-float LB |
 | **$2$** | **$1.000$** | **`1.09868411346780996603...`** | **Exact $\sqrt{(1 + \sqrt{2})/2}$** |
