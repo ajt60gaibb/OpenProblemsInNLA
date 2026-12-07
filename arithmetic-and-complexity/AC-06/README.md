@@ -66,7 +66,7 @@ $`\widetilde R(M_{q,q,q})=q^{9/4}`$, where $`\widetilde R`$ is asymptotic
 rank over $`\mathbb C`$. The rank-at-most-$`r`$ locus is the image of the
 polynomial map that sums $`r`$ pure tensors. It is constructible, so its
 Zariski and Euclidean closures over $`\mathbb C`$ coincide.
-[Preprint, Corollary 1.2](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/ac06-segre-initial-degree.pdf) ·
+[Preprint, Corollary 1.2](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) ·
 [Carlos Toledo's formal audit, G3c and G3d](https://carlostoledo.co/omega/).
 
 ### Construction
