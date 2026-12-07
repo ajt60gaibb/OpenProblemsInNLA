@@ -20,9 +20,15 @@ The current proofs establish the following results.
   standard rational permutation action on zero-sum coordinates is
   irreducible. The integer support labeling is tight, and its one-mode marginal sizes are exact.
 
-The universal lower bound for three or more modes still requires the
-Dicke collision-fiber identification, the finite-field hashing and
-average-free constructions, and their asymptotic assembly. The catalog
+The shared-mode collision estimate is proved for every rational
+difference subspace. The project also proves the finite average-free
+sphere construction and its quantitative finite-field version, exact
+single-edge and shared-mode pair survival counts, and modular rank
+transfer for columns drawn from any fixed finite integer alphabet.
+
+The universal lower bound for three or more modes still requires
+assembling the finite-field collision and isolation estimates into
+actual Dicke restrictions and proving their asymptotic rate. The catalog
 status is `Solved` on the strength of the written proof.
 
 The six files under [`TR28/`](TR28) are byte-identical upstream Lean
@@ -35,7 +41,8 @@ manifest. From this directory:
 
 ```sh
 lake exe cache get
-lake build NLA.TR28.TwoMode NLA.TR28.BalancedType NLA.TR28.FiberEntropy NLA.TR28.DickeSupport
+lake build NLA.TR28.TwoMode NLA.TR28.BalancedType NLA.TR28.DickeEntropy
+lake build NLA.TR28.AverageFreeMod NLA.TR28.RankTransfer
 ```
 
 A fresh local replay compiled 19 project modules and ran a separate
@@ -43,3 +50,8 @@ A fresh local replay compiled 19 project modules and ran a separate
 Its [kernel log](verification/local-checkpoint-2026-12-07/kernel.log)
 reports only the three standard foundational axioms for the stated
 partial results.
+
+The second [local kernel replay](verification/local-collision-2026-12-07/kernel.log)
+checks the collision entropy, sphere and finite-field average-free
+constructions, both hash counts, and the modular-rank transfer lemma. The modular-rank transfer was
+implemented independently by the Codex reviewer `/root/spectral`.
