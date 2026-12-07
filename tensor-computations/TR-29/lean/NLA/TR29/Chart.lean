@@ -47,9 +47,7 @@ theorem chartPoly_natDegree (t : ℂ) (a b : ℕ) : (chartPoly t a b).natDegree 
     _ ≤ (X ^ a : ℂ[X]).natDegree + ((X + C t) ^ b).natDegree := Polynomial.natDegree_mul_le
     _ ≤ a + b := by
       rw [Polynomial.natDegree_X_pow]
-      have h := Polynomial.natDegree_pow_le (p := X + C t) (n := b)
-      simp at h
-      exact h
+      simp
 
 theorem chartPoly_eval (t z : ℂ) (a b : ℕ) :
     (chartPoly t a b).eval z = z ^ a * (t + z) ^ b := by
