@@ -8,8 +8,8 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because reaching the minimal asymptotic rank for this tensor would force the foundational exponent-two breakthrough; broad importance therefore extends well beyond its fixed small format.  
 **Topic:** asymptotic tensor algorithms  
-**Last checked:** 2026-11-26  
-**Status:** Solved  
+**Last checked:** 2026-12-04  
+**Status:** Lean verified  
 
 ## Negative resolution — 24 November 2026
 
@@ -25,6 +25,14 @@ the original target and reviewed the verification record for the exponent.
 The deduction settles the equality question and leaves the exact value
 of the asymptotic rank undetermined.
 [Exponent result and verification](../AC-01/README.md#lean-proof-and-verification-evidence).
+
+## Lean proof and verification evidence
+
+The grouped tensor-power rank roots of the displayed six-term complex tensor converge to a real limit greater than three. The Lean exports are `canonicalSmallCW_limit_gt_three` and `canonicalSmallCW_no_limit_three` in `AlgebraicComplexity.Examples`. [Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/9775f82523a6ef3ca70e90615a375457a6a86a96/arithmetic-and-complexity/AC-04/lean/Solution.lean) · [Independent statement and source reviews](lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
+
+Two isolated Linux jobs on 2 December 2026 passed Comparator, default-kernel replay and the rejection and sandbox controls. Both receipts match all 625 inputs at the pinned proof revision. LeanCert reports only `propext`, `Classical.choice` and `Quot.sound`. [Linux jobs, artifacts and 4 December receipt review](../../docs/lean/proofs/AC-04/linux/README.md).
+
+With Lean 4.34.1, Mathlib `d13f23b7` and LeanCert `7f91b6eb`, run `lake exe cache get` and `lake build Solution` from the proof directory. [Full dependency pins](lean/lake-manifest.json) · [Reproduction and attribution](lean/README.md).
 
 ## Context and notation
 

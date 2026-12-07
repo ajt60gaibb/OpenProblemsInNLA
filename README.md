@@ -15,7 +15,7 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 <!-- catalog-summary -->
 **78 problems with open targets:** 0 open and 78 partially resolved. **140 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 43 solved (published or independently audited); 90 solved with Lean verification.
+**Resolution evidence:** 38 solved (published or independently audited); 95 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -136,6 +136,10 @@ Every pair of ratings has a short rationale.
 ## Contributing
 
 Suggestions, references and corrections are welcome through [GitHub issues](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues) and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for admission criteria, editing and PDF generation, and the [correction or resolution template](.github/ISSUE_TEMPLATE/correction_or_resolution.md) for reporting a solution. A closed issue is not a mathematical status label; the canonical entry and indexes show whether a problem is solved.
+
+## Licensing
+
+See the [licensing guide](docs/licensing/README.md) for Apache 2.0 coverage of specified Lean sources and project tooling, and for existing component license notices.
 
 ## Citing this collection
 

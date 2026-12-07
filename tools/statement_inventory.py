@@ -25,11 +25,15 @@ REPOSITORY = "https://github.com/ajt60gaibb/OpenProblemsInNLA"
 # verdict on Lean syntax.  Adding a new reviewed campaign statement can address
 # a gap; retaining the old project must not silently erase the historical issue.
 SCOPE_GAPS = {
-    "IE-21": "The full target is an axiom and the SphericalRowLaw semantic boundary is unimplemented.",
     "IV-02": "ComplexityContract contains unconstrained propositions, without computational semantics.",
     "IV-04": "The complexity target is absent, and raw coordinate sets are required to be intervals instead of defining their hulls.",
     "MD-06": "Graph probability and local-minimum semantics remain parameters of an abstract Semantics structure.",
-    "TR-04": "Unfolding rank is an arbitrary function and the operation count is an unconstrained natural-number output.",
+}
+
+# TR-04 preserves the historical scaffold alongside the full project. Follow
+# the entry points selected by its Comparator configuration.
+LOCAL_PROJECT_ENTRY_POINTS = {
+    "TR-04": ("FullChallenge.lean", "FullSolution.lean"),
 }
 EXTERNAL_PROJECTS = {
     "AC-01": {
@@ -98,14 +102,14 @@ def metadata(text, name, default=None):
     return match[1].strip() if match else default
 
 
-def local_imports(project):
-    """Follow only source imports from the live Challenge/Solution entry points.
+def local_imports(project, entry_points):
+    """Follow only source imports from the live project entry points.
 
     Recursive globbing would count thousands of copied review trees.  An import
     that does not resolve inside this project belongs to a dependency and is not
     traversed.  No `.lake` source is discovered by this function.
     """
-    pending = [project / name for name in ("Challenge.lean", "Solution.lean")]
+    pending = list(entry_points)
     visited = set()
     while pending:
         source = pending.pop()
@@ -207,8 +211,8 @@ def build_inventory(root, base_ref):
         source_hash = sha256(data)
         base_hash = sha256(git(root, "show", f"{base}:{path}")) if identifier in published else None
         project = (root / path).parent / "lean"
-        challenge = project / "Challenge.lean"
-        solution = project / "Solution.lean"
+        entry_names = LOCAL_PROJECT_ENTRY_POINTS.get(identifier, ("Challenge.lean", "Solution.lean"))
+        challenge, solution = (project / name for name in entry_names)
         external = EXTERNAL_PROJECTS.get(identifier)
         if external and external["revision"] not in text:
             raise ValueError(f"{identifier}: pinned external source changed; review inventory metadata")
@@ -242,7 +246,7 @@ def build_inventory(root, base_ref):
             "local_project": project.relative_to(root).as_posix() if challenge.is_file() else None,
             "local_statement_path": challenge.relative_to(root).as_posix() if challenge.is_file() else None,
             "solution_source_present": solution.is_file(),
-            "local_sources": {p.relative_to(root).as_posix(): sha256(p.read_bytes()) for p in local_imports(project)},
+            "local_sources": {p.relative_to(root).as_posix(): sha256(p.read_bytes()) for p in local_imports(project, (challenge, solution))},
             "external_project": external,
             "campaign": campaign,
             "exactness_concerns": concerns,

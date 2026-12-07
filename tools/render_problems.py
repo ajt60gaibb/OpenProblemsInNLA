@@ -145,7 +145,7 @@ def render(source):
         if identifier in {
             'AA-01', 'AC-13', 'AV-01', 'AV-02', 'AV-03', 'FR-01', 'FR-02', 'FR-04',
             'FR-10', 'FR-11', 'FR-12', 'IE-01', 'IE-08', 'IE-10', 'IE-11', 'IE-13',
-            'IE-14', 'IE-15', 'IE-17', 'IE-19', 'IE-21',
+            'IE-14', 'IE-15', 'IE-17', 'IE-19',
             'IE-24', 'IE-25', 'IE-26', 'IS-02', 'IS-03', 'IS-05', 'IV-02', 'IV-03', 'IV-04',
             'IV-05', 'IV-06', 'KE-03', 'KE-04', 'MD-06', 'MF-15',
             'MF-16', 'MF-17', 'MF-19', 'MI-03', 'MI-04', 'MI-06', 'MI-07', 'MI-08',
@@ -158,7 +158,7 @@ def render(source):
         }:
             tex = re.sub(r"\\subsection\{References?(?:\s+and\s+status\s+check)?\}",
                          lambda m: "\\newpage\n" + m[0], tex, count=1)
-        if identifier in {"SP-11", "SP-12"}:
+        if identifier in {"IE-21", "SP-11", "SP-12"}:
             # Keep the retained target after the literature-resolution notice.
             tex = tex.replace(r"\subsection{Problem statement}", "\\newpage\n" + r"\subsection{Problem statement}", 1)
         if identifier in {"AC-04", "SF-01", "IE-12"}:
