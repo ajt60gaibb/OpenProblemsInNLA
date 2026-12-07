@@ -44,7 +44,8 @@ python3 reproduce.py --lean "$(elan which lean)" \
   --packages .lake/packages --output /absolute/path/to/new-output
 ```
 
-The local replay builds fresh project objects, checks each dependency
+The [local replay](verification/local-2026-12-07/README.md) builds fresh
+project objects, checks each dependency
 revision, and runs a separate LeanCert consumer against the Solution and
 the Challenge. The Solution theorem passes kernel trust and reports only
 `propext`, `Classical.choice` and `Quot.sound`. The Challenge declaration
@@ -53,5 +54,6 @@ elaborates and the consumer rejects its `sorryAx`.
 The [Comparator configuration](comparator.json) compares the sole theorem
 `NLA.TR29.target` against its exact Challenge type. The repository's
 `tools/lean/verify.sh tensor-computations/TR-29/lean` provides a separate
-Linux Comparator and raw-kernel check. The catalog retains `Solved` while
-the independent package review and Linux verification are pending.
+Linux Comparator and raw-kernel check. Independent reviews approved the
+[frozen statement](reviews/STATEMENT_BOUNDARY.md) and [proof sources](reviews/FULL_SOURCE.md).
+The catalog retains `Solved` while isolated Linux verification is pending.
