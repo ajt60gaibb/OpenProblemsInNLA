@@ -1,0 +1,51 @@
+version: v0.4
+project:
+  name: 'TR-23: reducible asymptotic tensor-rank sublevel'
+  description: Exact counterexample over the complex numbers in ordered format (3,3,3,2).
+  authors:
+  - OpenAI Codex AI (formal implementation)
+  license: The pinned upstream sources retain the notices in TR23/LICENSE and TR28/LICENSE.
+repository:
+  role: substantive-development
+sources:
+- title: 'TR-23 — Irreducibility of asymptotic tensor-rank sublevel varieties'
+  id: ORIGINAL.md
+  type: web-post
+  location: Problem statement
+  relationship: formalizes
+  author_endorsement: n/a
+- title: Asymptotic Tensor-Rank Sublevels Need Not Be Irreducible
+  authors: [Wenqi Zhu, Qiyuan Chen, Ping Nie]
+  id: https://github.com/erenup/asymptotic-rank-sublevels/tree/5e35de12ef4addb8ea26486e365de00146efdfce
+  type: manuscript
+  location: Theorem 1.1 and Sections 3–5
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: The finite certificate is used with its exact original equations. Four tactic-name compatibility replacements in ExchangePermutation.lean allow the pinned catalog compiler to run it.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, LeanCert 621a43d7cf21f87872392a01e874f2f1dbddc926.
+status:
+  scope: Full actual complex asymptotic tensor-rank sublevel at the source cutoff, with a proper relatively Zariski-closed cover.
+  whole_problem_verified: false
+  canonical_status: Solved
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &axioms [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: NLA.TR23.counterexample
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: The exact pinned local Solution and LeanCert positive and negative controls passed. Isolated Linux Comparator and independent final source review pending.
+fidelity:
+  divergences: The four finite bases are written as coordinate functions. The witness uses the original complex format and exact real cutoff and concerns the full sublevel.
+review:
+  status: Two independent reviews approved the frozen boundary before proof implementation.
+  notes: The statement reviews are retained in reviews/STATEMENT_BOUNDARY.md. Full-source review and isolated Linux verification pending.
+acknowledgements: >-
+  Wenqi Zhu, Qiyuan Chen, and Ping Nie retain mathematical credit for the
+  counterexample and finite exchange construction.
