@@ -7,7 +7,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Rating rationale:** Historical rating of the original target. Additivity across arbitrary polytopes posed a general structural barrier for extension complexity, linking optimal factorizations with compositional linear optimization models.  
-**Status:** Solved  
+**Status:** Lean verified
 **Area:** nonnegative rank and polyhedral optimization  
 **Last checked:** 2026-11-27
 
@@ -36,6 +36,17 @@ retained coordinate rows are facets. The review is informal and
 AI-assisted. Lluis Eriksson's
 [companion verification](https://airr.science/papers/ARR-2026-0WKHQBJJDA8C4VPT/versions/v1/)
 checks selected finite steps using exact arithmetic and Lean.
+
+## Lean proof and verification evidence
+
+`NLA.NR02.counterexample_exists` proves the strict real nonnegative-rank
+gap for a Cartesian square. The proof constructs the full-dimensional
+polytope, verifies all its facets and vertices, and transfers the graph
+rank bounds to its full slack matrices. It uses only `propext`,
+`Classical.choice`, and `Quot.sound`.
+[Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5cd55879b4f69036d652e0f323d9c16386723b13/nonnegative-and-positive-factorizations/NR-02/lean/Solution.lean) ·
+[Independent reviews](lean/reviews/FULL_SOURCE.md) ·
+[Isolated Linux checks](lean/verification/linux-2026-12-07/README.md).
 
 ## Context and notation
 

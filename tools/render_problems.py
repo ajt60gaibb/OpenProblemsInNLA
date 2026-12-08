@@ -32,6 +32,9 @@ def restore_pdf_layout(identifier, body):
     if identifier == "IE-08":
         # Keep the short reproduction instructions and command block together.
         body = body.replace("**Reproduction.**", "\\Needspace{14\\baselineskip}\n\n**Reproduction.**", 1)
+    if identifier == "NR-02":
+        # Keep the question heading, displayed equality, and prompt together.
+        body = body.replace("### Question\n", "\\Needspace{8\\baselineskip}\n\n### Question\n", 1)
     if identifier == "MD-01":
         # Keep the original expectation target together after the resolution notice.
         body = body.replace("## Original problem statement\n", "\\newpage\n\n## Original problem statement\n", 1)
