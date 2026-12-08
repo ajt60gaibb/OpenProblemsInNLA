@@ -156,7 +156,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [NM-03](../../../nonnegative-and-positive-factorizations/NM-03/README.md) | Solved | shared-statement-source | Not audited here. |
 | [NM-04](../../../nonnegative-and-positive-factorizations/NM-04/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [NR-01](../../../nonnegative-and-positive-factorizations/NR-01/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [NR-02](../../../nonnegative-and-positive-factorizations/NR-02/README.md) | Solved | local-statement-source | Not audited here. |
+| [NR-02](../../../nonnegative-and-positive-factorizations/NR-02/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [NR-03](../../../nonnegative-and-positive-factorizations/NR-03/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [NR-04](../../../nonnegative-and-positive-factorizations/NR-04/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [PF-01](../../../nonnegative-and-positive-factorizations/PF-01/README.md) | Partially resolved | missing-statement | Not audited here. |

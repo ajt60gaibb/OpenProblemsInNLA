@@ -206,7 +206,7 @@ The passing scopes include AC-01's small-CW upper bound (also relevant to AC-04)
 
 ## Resolved catalog entries
 
-### ✅ NR-02 — Cartesian-product additivity fails for slack matrices
+### 🏆 NR-02 — Cartesian-product additivity fails for slack matrices
 
 **Negative resolution, recorded 27 November 2026.** Minhao Liu,
 [*Extension complexity is not additive under Cartesian products*](https://arxiv.org/html/2611.33631v1),
@@ -218,6 +218,12 @@ NR-02 question. The [independent Codex proof note](nonnegative-and-positive-fact
 checks a counterexample by a compactness argument for Liu's construction
 and verifies the passage to full facet–vertex slack matrices.
 [Canonical entry](nonnegative-and-positive-factorizations/NR-02/README.md#negative-resolution--27-november-2026).
+
+**Lean verified, 7 December 2026.**
+[`NLA.NR02.counterexample_exists`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5cd55879b4f69036d652e0f323d9c16386723b13/nonnegative-and-positive-factorizations/NR-02/lean/Solution.lean)
+proves the strict real nonnegative-rank gap with every facet and vertex.
+The isolated Linux Comparator and default kernel accepted the theorem.
+[Scope and retained evidence](nonnegative-and-positive-factorizations/NR-02/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 AC-01 — the square matrix multiplication exponent is nine fourths
 

@@ -52,6 +52,11 @@ The local replay rebuilt all 27 modules from source with pinned dependency
 objects. The positive audit accepted the solution theorem. The negative
 audit rejected the intentional placeholder. [Receipt and input hashes](verification/local-2026-12-07/result.json) · [Solution audit](verification/local-2026-12-07/solution-kernel.log) · [Negative control](verification/local-2026-12-07/challenge-negative.log).
 
+The isolated Linux Comparator and default kernel accepted the complete
+theorem with only `propext`, `Classical.choice`, and `Quot.sound`.
+[Independent source reviews](reviews/FULL_SOURCE.md) ·
+[Isolated Linux receipt](verification/linux-2026-12-07/README.md).
+
 ## Source and credit
 
 Minhao Liu gives the graph construction, its rank bounds, and the facet
