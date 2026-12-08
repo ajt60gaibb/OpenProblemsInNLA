@@ -6,7 +6,7 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Solved  
+**Status:** Lean verified
 **Last checked:** 2026-11-02
 
 **Rating rationale:** Matching the entropy upper bound for this structured tensor family requires substantial progress beyond its known binary and multilinear cases. Tensor restriction rates and entanglement conversion give the question community importance. These ratings are historical and refer to the original question, which is resolved below.
@@ -84,8 +84,8 @@ supermodularity of quotient entropy and its application to the permutation
 action, the multinomial and average-free estimates, the transfer
 of ranks to prime fields, the hashing probabilities, the tensor interpretation
 of isolation, the existence of the limits, the asymptotic lower bound and the
-slice-rank upper bound are proved in the text only. No Lean theorem states the
-entropy formula, so this is not a Lean verification of the target. The
+slice-rank upper bound are proved in the upstream text. Its Lean project
+covers the finite results above. The
 [verification record](https://github.com/erenup/dicke-tensor-subrank/blob/e344c05618a8a76941fc6dc166b22ed54384f6cf/VERIFICATION.md)
 also describes exact checks of finite instances, which do not establish the
 theorem.
@@ -98,9 +98,19 @@ coauthor Wenqi Zhu (University of Oxford). Chunlin Liu (University of Science
 and Technology of China), a coauthor working on entropy, reviewed the proof.
 The [review record](https://github.com/erenup/dicke-tensor-subrank/blob/e344c05618a8a76941fc6dc166b22ed54384f6cf/verification/reviews/README.md)
 contains the audit reports. The paper discloses its use of AI tools. The
-catalogue did not rerun the Lean or exact checks.
+original catalogue audit reviewed upstream records of the Lean and exact checks.
 
 The retained status check below predates this resolution.
+
+## Lean proof and verification evidence
+
+`NLA.TR28.target` proves the full asymptotic subrank formula for every
+positive Dicke multiplicity tuple. It verifies the greatest finite subrank
+for each power with arbitrary independent complex restriction maps and
+proves the base-two entropy limit, including the two-mode case. The proof
+uses only `propext`, `Classical.choice`, and `Quot.sound`.
+[Pinned Lean solution](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5381208da4453e1de8ae6f49c71f5fa7cd49e05d/tensor-computations/TR-28/lean/Solution.lean) · [Independent reviews](lean/reviews/FULL_SOURCE.md) ·
+[Isolated Linux verification](lean/verification/linux-2026-12-07/README.md).
 
 ## Problem statement
 

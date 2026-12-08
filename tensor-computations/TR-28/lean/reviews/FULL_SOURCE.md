@@ -1,9 +1,22 @@
 # TR-28 independent full-source reviews
 
-Three Codex reviewers checked the assembled proof against the exact frozen
-statement package. The statement-first records are in
-[STATEMENT_BOUNDARY.md](STATEMENT_BOUNDARY.md). These are independent
-AI-assisted source reviews.
+The statement-first records are in [STATEMENT_BOUNDARY.md](STATEMENT_BOUNDARY.md).
+Two independent Codex AI agents approved the final proof source at revision
+`5381208da4453e1de8ae6f49c71f5fa7cd49e05d`.
+
+- `/root/tr28_referee` checked fidelity, proof correctness and corpus
+  attribution across the full closure. All 42 inputs in the fresh local
+  replay matched the reviewed Git blobs. The reviewer read the positive
+  LeanCert log and the negative placeholder control.
+- `/root/frames` checked modular-rank transfer, the analytic lower bound
+  and its integration with the final target, and confirmed the reused MIT
+  files and notice. This reviewer recompiled the selected integration
+  modules against the exact proof objects in a separate environment and
+  checked the exported target with LeanCert.
+
+`/root/spectral` independently reviewed the finite collision and isolation
+modules that this agent did not implement. The agent had authored or
+contributed to the modular-rank bridge and the analytic limit modules.
 
 The reviewers checked that `Solution.lean` proves `NLA.TR28.target` with
 arbitrary independent complex maps, every positive multiplicity tuple, the

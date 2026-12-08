@@ -15,7 +15,7 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 <!-- catalog-summary -->
 **78 problems with open targets:** 0 open and 78 partially resolved. **140 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 36 solved (published or independently audited); 97 solved with Lean verification.
+**Resolution evidence:** 35 solved (published or independently audited); 98 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 

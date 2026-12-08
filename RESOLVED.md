@@ -440,7 +440,7 @@ not Lean verified. The paper discloses its use of AI tools. The catalogue did
 not rerun the Lean or exact checks. The original ID, statement, status check
 and historical ratings are retained.
 
-### ✅ TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
+### 🏆 TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
 
 **Solved affirmatively, 2 November 2026.** Wenqi Zhu (University of Oxford),
 Chunlin Liu (University of Science and Technology of China), Kai Zou (King's
@@ -471,10 +471,15 @@ Lean formalization at the same revision covers only ten finite algebraic and
 combinatorial targets ([formal scope](https://github.com/erenup/dicke-tensor-subrank/blob/e344c05618a8a76941fc6dc166b22ed54384f6cf/lean/SCOPE.md)); the entropy
 inequality, the average-free sets, the hashing probabilities, the tensor form
 of the isolation step, the asymptotic statements and the slice-rank upper
-bound are proved in the written text, so the status is Solved, not Lean
-verified. The paper discloses its use of AI tools. The catalogue did not rerun
-the Lean or exact checks. The original ID, statement and historical ratings
-are retained.
+bound are proved in the written text at that revision. The paper discloses
+its use of AI tools.
+
+**Lean verified, 7 December 2026.** The full theorem in
+[`NLA.TR28.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5381208da4453e1de8ae6f49c71f5fa7cd49e05d/tensor-computations/TR-28/lean/Solution.lean)
+checks the greatest finite subrank for every positive power and the exact
+entropy limit using arbitrary independent complex maps. The isolated Linux
+Comparator and default kernel accepted it with only the three standard axioms.
+[Scope and retained evidence](tensor-computations/TR-28/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 IE-03 — Cryer's Hadamard complete-pivoting conjecture — Matias Andia
 

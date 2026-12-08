@@ -40,5 +40,9 @@ python3 reproduce.py --lean "$(lean --print-prefix)/bin/lean" \
   --packages .lake/packages --output /tmp/tr28-replay
 ```
 
-The catalog status is `Solved`. The independent full-source review and
-isolated Linux Comparator run are pending.
+The catalog status is `Lean verified`. A fresh pinned source build and
+separate LeanCert check passed. The isolated Linux Comparator and default
+kernel accepted `NLA.TR28.target` with only `propext`, `Classical.choice`, and
+`Quot.sound`. [Independent source reviews](reviews/FULL_SOURCE.md) ·
+[Local replay receipt](verification/local-full-2026-12-07/result.json) ·
+[Isolated Linux receipt](verification/linux-2026-12-07/README.md).
