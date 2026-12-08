@@ -2,28 +2,48 @@
 
 The [original statement](ORIGINAL.md#problem-statement), [coordinate
 specification](NUMERICAL_TARGETS.md), and [Challenge](Challenge.lean)
-describe the exact complex counterexample and its complete asymptotic
-rank sublevel. The mathematical source is the pinned paper of Wenqi Zhu,
-Qiyuan Chen and Ping Nie.
+state the exact counterexample to irreducibility. Two independent
+[statement reviews](reviews/STATEMENT_BOUNDARY.md) approved the frozen
+statement before the proof development.
+
+[Solution.lean](Solution.lean) proves that the full complex sublevel in
+ordered format `(3,3,3,2)` at threshold `62^(1/3)` has two proper
+relatively Zariski-closed pieces that cover it. The proof establishes
+the actual finite tensor rank and convergence of the root sequence.
+A nonzero appended minor would force rank at least `4^N` in the N-th
+power, so the minor equations vanish on the sublevel. A polynomial
+Gram determinant of the augmented minor matrix then imposes
+proportional slices wherever it is nonzero.
+
+The first witness's rank bound uses the finite Fourier exchange,
+three-mode coordinate matchings, polynomial interpolation, and a
+finite rank batching argument. The second witness has an explicit
+two-term decomposition. The mathematical counterexample and Fourier
+exchange are due to Wenqi Zhu, Qiyuan Chen and Ping Nie.
 [Written proof and finite certificate](https://github.com/erenup/asymptotic-rank-sublevels/tree/5e35de12ef4addb8ea26486e365de00146efdfce).
 
-The [geometry checkpoint](NLA/TR23/PowerMinor.lean) proves that all
-tensors of the actual sublevel satisfy the appended determinant
-constraints. A nonzero four-by-four minor would give a
-`4^N`-rank matrix minor in every grouped power, above the cutoff. The
-[algebraic cover](NLA/TR23/AlgebraicCover.lean) uses a polynomial
-Gram determinant of the augmented minor matrix to impose proportional
-slices wherever that polynomial is nonzero. This gives the full
-relative Zariski cover once the two explicit witnesses are in the
-sublevel. The least rank of every power is proved as well.
+The companion Lean sources in [TR23/](TR23) retain their MIT notice.
+Four equivalent tactic-name replacements in `ExchangePermutation.lean`
+allow the pinned catalog compiler to run the original proof. The
+[hashing dependencies](reviews/SOURCE_PROVENANCE.md) are copied from
+the catalog's checked TR-28 project and retain their upstream notice.
+[TR-23 upstream license](TR23/LICENSE) · [TR-28 upstream license](TR28/LICENSE).
 
-Two independent [statement reviews](reviews/STATEMENT_BOUNDARY.md)
-approved the frozen boundary. A local [LeanCert kernel
-check](verification/local-geometry-2026-12-07/kernel.log) accepted
-the three geometry exports using only the standard axioms. The
-remaining proof concerns the limit and the asymptotic bounds for the
-two witnesses. The catalog status is `Solved`.
+From this directory, build with the pinned toolchain and manifest.
 
-The seven geometry files under [TR23/](TR23) come byte for byte from
-the authors' pinned companion project and retain its MIT notice.
-[Upstream license](TR23/LICENSE).
+```sh
+lake exe cache get
+lake build Solution
+```
+
+[The replay script](reproduce.py) checks the exact dependency pins,
+builds all local source modules into a fresh directory, and runs
+separate positive and negative LeanCert kernel controls.
+
+```sh
+python3 reproduce.py --lean "$(lean --print-prefix)/bin/lean" \
+  --packages .lake/packages --output /tmp/tr23-replay
+```
+
+The catalog status is `Solved`. Final source review and isolated
+Linux Comparator verification are pending.
