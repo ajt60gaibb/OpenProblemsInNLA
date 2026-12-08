@@ -75,12 +75,12 @@ private theorem matrix_nonneg (L : ℝ) (hL : 0 ≤ L) : ∀ e c, 0 ≤ matrix L
   intro e c
   exact add_nonneg (Nat.cast_nonneg _) (mul_nonneg hL (Nat.cast_nonneg _))
 
-/-- The two fixed finite lower bounds at the limit imply a common positive parameter
-with exact original ranks 14 and 27. -/
+/-- The two fixed finite lower bounds at the limit imply exact original ranks 14 and 27
+at a common positive parameter exceeding any prescribed bound. -/
 theorem exists_exact_ranks_of_limit
     (hsolo : ¬ HasNonnegativeFactorization (soloLimitFamily 0) 13)
-    (hpair : ¬ HasNonnegativeFactorization (pairLimitFamily 0) 26) :
-    ∃ L : ℝ, 0 < L ∧ nonnegativeRank (matrix L) = 14 ∧
+    (hpair : ¬ HasNonnegativeFactorization (pairLimitFamily 0) 26) (bound : ℝ) :
+    ∃ L : ℝ, bound < L ∧ 0 < L ∧ nonnegativeRank (matrix L) = 14 ∧
       nonnegativeRank (stack (matrix L) (matrix L)) = 27 := by
   have hsoloOpen : IsOpen {ε | ¬ HasNonnegativeFactorization (soloLimitFamily ε) 13} :=
     (isClosed_hasNonnegativeFactorization 13).isOpen_compl.preimage continuous_soloLimitFamily
@@ -92,10 +92,17 @@ theorem exists_exact_ranks_of_limit
   have he : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       ¬ HasNonnegativeFactorization (soloLimitFamily ε) 13 ∧
         ¬ HasNonnegativeFactorization (pairLimitFamily ε) 26 := nhdsWithin_le_nhds hn
-  obtain ⟨ε, hε, ha, hb⟩ := (eventually_mem_nhdsWithin.and he).exists
+  let C := max bound 0 + 1
+  have hC : 0 < C := by have := le_max_right bound 0; dsimp [C]; linarith
+  have hneighborhood : ∀ᶠ ε : ℝ in 𝓝[>] 0, ε < C⁻¹ :=
+    nhdsWithin_le_nhds (Iio_mem_nhds (inv_pos.mpr hC))
+  obtain ⟨ε, hε, hsmall, ha, hb⟩ := (eventually_mem_nhdsWithin.and (hneighborhood.and he)).exists
   have hpos : 0 < ε := hε
   have hL := inv_pos.mpr hpos
-  refine ⟨ε⁻¹, hL, ?_, ?_⟩
+  have hbig : C < ε⁻¹ := by
+    simpa using (inv_lt_inv₀ (inv_pos.mpr hC) hpos).mpr hsmall
+  have hbound : bound < C := by have := le_max_left bound 0; dsimp [C]; linarith
+  refine ⟨ε⁻¹, hbound.trans hbig, hL, ?_, ?_⟩
   · apply le_antisymm (nonnegativeRank_matrix_le _ hL.le)
     by_contra! h
     have hfac := (nonnegativeRank_le_iff (matrix_nonneg _ hL.le)).mp (by omega : _ ≤ 13)

@@ -87,6 +87,32 @@ theorem HasNonnegativeFactorization.submatrix_mul_columns {ι' κ' : Type*}
   rw [heq, Finset.sum_mul]
   exact Finset.sum_congr rfl (fun _ _ ↦ mul_assoc ..)
 
+theorem nonnegativeRank_submatrix_le [Fintype κ] {ι' κ' : Type*} {X : Matrix ι κ ℝ}
+    (hX : ∀ i c, 0 ≤ X i c) (row : ι' → ι) (col : κ' → κ) :
+    nonnegativeRank (X.submatrix row col) ≤ nonnegativeRank X := by
+  apply nonnegativeRank_le
+  have h := (hasNonnegativeFactorization_rank hX).submatrix_mul_columns row col
+    (fun _ ↦ 1) (fun _ ↦ zero_le_one)
+  change HasNonnegativeFactorization (fun i j ↦ X (row i) (col j)) (nonnegativeRank X)
+  simpa only [mul_one] using h
+
+/-- Surjective row and column indexing only permutes or repeats existing entries. -/
+theorem nonnegativeRank_submatrix_of_surjective [Fintype κ] {ι' κ' : Type*} [Fintype κ']
+    {X : Matrix ι κ ℝ} (hX : ∀ i c, 0 ≤ X i c) {row : ι' → ι} {col : κ' → κ}
+    (hrow : Function.Surjective row) (hcol : Function.Surjective col) :
+    nonnegativeRank (X.submatrix row col) = nonnegativeRank X := by
+  classical
+  apply le_antisymm (nonnegativeRank_submatrix_le hX row col)
+  choose i hi using hrow
+  choose j hj using hcol
+  have heq : (X.submatrix row col).submatrix i j = X := by
+    ext a b
+    simp [Matrix.submatrix_apply, hi, hj]
+  have h := nonnegativeRank_submatrix_le (X := X.submatrix row col)
+    (fun a b ↦ hX (row a) (col b)) i j
+  rw [heq] at h
+  exact h
+
 /-- Generators whose products vanish can be removed from a factorization. -/
 theorem nonnegativeRank_le_card_of_support [Fintype ρ] {X : Matrix ι κ ℝ}
     (W : Matrix ι ρ ℝ) (H : Matrix ρ κ ℝ) (s : Finset ρ)
