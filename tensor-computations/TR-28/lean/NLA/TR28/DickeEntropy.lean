@@ -148,4 +148,20 @@ theorem dicke_fiberLogSum_le {n : ℕ} {d : Fin n → ℕ} (hk : 3 ≤ modeCount
     (fun x => Real.log ((cosetFiber tightVector V x).card : ℝ))
   exact hsum ▸ h
 
+/-- The entropy of one marginal is at most the uniform full-support entropy. -/
+theorem entropy_le_log_support {n : ℕ} {d : Fin n → ℕ} (hk : 3 ≤ modeCount d)
+    (hd : ∀ a, 0 < d a) :
+    entropy d ≤ Real.log (Fintype.card (DickeSupport d) : ℝ) := by
+  let j : Fin (modeCount d) := ⟨0, by omega⟩
+  have h := sum_marginal_logs hk hd j
+  have hnonneg : 0 ≤ ∑ a, ((supportFiber (d := d) j a).card : ℝ) *
+      Real.log ((supportFiber (d := d) j a).card : ℝ) := by
+    apply Finset.sum_nonneg
+    intro a _
+    have hapos := supportFiber_card_pos j a (hd a)
+    have ha : (1 : ℝ) ≤ (supportFiber j a).card := by exact_mod_cast hapos
+    exact mul_nonneg (by positivity) (Real.log_nonneg ha)
+  have hM : 0 < (Fintype.card (DickeSupport d) : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
+  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right (h ▸ hnonneg) hM)
+
 end NLA.TR28
