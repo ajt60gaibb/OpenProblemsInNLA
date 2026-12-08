@@ -21,8 +21,20 @@ The current proof files establish these steps of the [informal argument](../solu
   positive somewhere and each old row has a zero at such a column. This
   is the case of Liu's Lemma 5 used for distinct facets. The same matrix
   theorem covers either block when stacking factors.
+- `NLA/NR02/GraphUpper.lean` constructs Liu's six-cluster graph matrices.
+  It proves the column decomposition and builds real nonnegative
+  factorizations with widths 14 for the matrix and 27 for the stacked
+  square, for every nonnegative parameter.
+- `NLA/NR02/GraphLimit.lean` constructs both limit matrices and proves that
+  excluding widths 13 and 26 at the limits implies exact ranks 14 and 27
+  for the finite matrices at a common positive parameter. The lower
+  bounds at those limits are hypotheses of this transfer theorem.
+- `NLA/NR02/GraphIncidence.lean` verifies the star degree and overlap and
+  proves the incidence count used to force a private generator at each
+  vertex. For any nonempty vertex subset in the disjoint blocks, its
+  incident-edge union exceeds the number of vertices by more than two.
 
-The graph factorization bounds, the base polytope's facet properties, and
+The graph rank lower bounds, the base polytope's facet properties, and
 the transfer to the full slack matrix remain to be formalized. The catalog
 entry remains **Solved**. This checkpoint has a local Lean build and axiom
 audit. A standalone Comparator run belongs to the completed target.
@@ -30,15 +42,21 @@ audit. A standalone Comparator run belongs to the completed target.
 ## Reproduce the proof-module check
 
 With the recorded toolchain and Mathlib revision, run `lake build NLA`.
-The following Lean input prints the three principal axiom sets.
+The following Lean input prints the principal axiom sets.
 
 ```lean
 import NLA.NR02.WedgeRank
 import NLA.NR02.RankClosed
+import NLA.NR02.GraphLimit
+import NLA.NR02.GraphIncidence
 
 #print axioms NLA.NR02.nonnegativeRank_le_iff
 #print axioms NLA.NR02.nonnegativeRank_wedgeMatrix
 #print axioms NLA.NR02.isClosed_hasNonnegativeFactorization
+#print axioms NLA.NR02.LiuGraph.nonnegativeRank_matrix_le
+#print axioms NLA.NR02.LiuGraph.nonnegativeRank_stack_matrix_le
+#print axioms NLA.NR02.LiuGraph.exists_exact_ranks_of_limit
+#print axioms NLA.NR02.LiuGraph.card_add_two_lt_incidence_union
 ```
 
 `lake build Challenge` checks the independent statement boundary and
