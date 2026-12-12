@@ -1,0 +1,64 @@
+\clearpage
+\appendix
+\setlength{\parskip}{2pt}
+\fontsize{10.45}{12.55}\selectfont
+\section{Formal statements and reproducibility}\label{p:review}
+Begin with \code{lean/StatementCheck.lean}. It writes the ratio, the set of admissible values, the rational coordinates and the proposed series directly using the original matrix modulus and Schatten norm. Its final theorem accepts \code{Lee.solution} at that type. This checks that the two formal statements agree. A reader can compare those definitions with the mathematical question \citeref{1}.
+
+\subsection{Correspondence with Theorem~\ref{thm:main}}
+\noindent{\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.325\linewidth} p{.635\linewidth}@{}}
+\toprule
+\strong{Declaration} & \strong{Conclusion}\\\midrule
+\code{Lee.solution} & Equality with the supremum, least-coefficient property, absolute convergence and one-sided error.\\
+\code{Lee.logarithmic} & The finite-order estimate (1) for every integer $N\ge2$.\\
+\code{Lee.truncation} & The partial sum with $j$ differences bounds $C$ from below with the error in (2).\\
+\code{Lee.refutation} & Every smaller real coefficient fails on a nonzero finite rational tuple.\\
+\code{Lee.exact\_series} & A separate series indexed by consecutive orders converges absolutely to the same constant.\\
+\bottomrule
+\end{tabular}}\par
+\noindent The four ingredients for the extension are assembled in \code{Lee/Unrestricted.lean}. The geometric error bound concerns the order schedule on page~\pageref{p:formula}. The consecutive-order series and auxiliary conditional results in \code{Lee/Paper.lean} have distinct statements.
+
+\sub{Proof dependencies} The main result depends on the positive-pair reduction, the two block transfers, the common pencil construction and the window estimates. The source files below are relative to \code{lean/Lee/}. The accompanying proof guides give a finer correspondence.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\strong{Argument}&\strong{Entry points}\\ \midrule
+\S\S2--3 & \code{PairResult.lean}, \code{Taper.lean}, \code{Direction.lean}\\
+\S4 & \code{ForeOrbit.lean}, \code{BackOrbit.lean}\\
+\S\S5--6 & \code{WtProof.lean}, \code{WaResult.lean}, \code{HV.lean}, \code{PhasePencil.lean}\\
+\S\S7--9 & \code{TailResult.lean}, \code{BandProof.lean}, \code{FinalRate.lean}\\
+\S10 & \code{Direct.lean}, \code{DirectSeries.lean}, \code{Unrestricted.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Reproducing the verification}
+Start in the directory containing the \code{lean/} project. Elan selects Lean 4.36.0, with Mathlib pinned to v4.36.0. The first run requires network access and several gigabytes of free space.
+\begin{verbatim}
+cd lean
+lake exe cache get
+bash verify.sh --extended
+lake env lean StatementCheck.lean
+\end{verbatim}
+The script builds the project, audits axioms and replays a fresh export. The final command checks the transcription. The catalog's isolated Linux Comparator check remains separate.
+\par\noindent \strong{Recorded results.} Each of the 100 audited declarations uses only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The default and paranoid checkers accepted the export. Lean4Lean reported 64,693 checked declarations, including dependencies. Rebuilding the source and checking the separate statement also succeeded.
+\clearpage
+\section*{References}
+\phantomsection\addcontentsline{toc}{section}{References}
+{\small\setlength{\parskip}{7pt}
+\entry{1}{Open Problems in Numerical Linear Algebra.}{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-20/README.md\#problem-statement}{MI-20, problem statement and bibliography.} The question concerns the exact dimension-independent coefficient over finite complex square matrices.}
+\entry{2}{OpenProblemsInNLA.}{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/401}{Pull request 401, MI-20 discussion, proposed special cases and global estimates.} This discussion motivated the present investigation.}
+\entry{3}{Quanyu Tang and Shu Zhang.}{\href{https://arxiv.org/abs/2510.16846}{Generalizing Lee's conjecture on the sum of absolute values of matrices.} \emph{Linear Algebra and its Applications} 731 (2026), 196--204.}
+\entry{4}{Hongsen Qiu.}{\href{https://arxiv.org/abs/2608.17565}{Sharp Quasi-Reverse Minkowski Inequality for Schatten Norms.} arXiv 2608.17565 (2026).}
+\entry{5}{Xing Li.}{\href{https://arxiv.org/abs/2608.25989}{Sharp Concave-Function Transfer for Lee-Type Schatten Norm Inequalities.} arXiv 2608.25989 (2026), especially Problem 4.2.}
+\entry{6}{Christoph Hanselka.}{\href{https://arxiv.org/abs/1411.1661}{Definite Determinantal Representations of Ternary Hyperbolic Forms.} arXiv 1411.1661 (2014).}
+\entry{7}{Koenraad M.\,R. Audenaert.}{\href{https://arxiv.org/abs/math/0701129}{On the Araki--Lieb--Thirring inequality.} arXiv math/0701129 (2007).}
+\entry{8}{Marcio Diaz (Space AI).}{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/a62b22e737f9f9311c5766fef4663641d2babdff/matrix-inequalities-and-norms/MI-20/lean}{MI-20 Lean source, definitions, endpoint results and interpolation.} OpenProblemsInNLA, revision \code{a62b22e737f9}. The upstream attribution and Apache 2.0 license are preserved in the project.}
+\entry{9}{Anonymous.}{\href{https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex}{Sharp constants for sums of matrix moduli when $1<p<2$.} Evidence Press, version 0.1.0-candidate, 15 November 2026. Theorem 2.3 and Corollary 2.4. \href{https://doi.org/10.5281/zenodo.24237738}{doi:10.5281/zenodo.24237738}.}
+\entry{10}{Marcio Díaz.}{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/397}{MI-20, structural non-attainment and the two-dimensional case.} OpenProblemsInNLA, 27 November 2026. Theorems 1 and 3. \href{https://doi.org/10.5281/zenodo.24591861}{doi:10.5281/zenodo.24591861}.}
+}
+\section*{Source and review disclosures}
+\noindent The project retains the upstream \code{Solution.lean} and \code{NLA/MI20/Definitions.lean}. The proof scripts in \code{NLA/MI20/Proof.lean} were adapted for Lean 4.36.0. The all-orders development is in \code{Lee.lean} and the \code{Lee/} directory. The two Markdown guides in the Lean folder link individual arguments to source files.
+
+\noindent The submitted proof is available at \href{https://github.com/spaceresearchai/OpenProblemsInNLA/tree/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean}{source revision \code{d35024e4b65b}}. The proof scripts, mathematical exposition and verification materials were developed with OpenAI Codex assistance. The kernel checks apply to the stated formal results. Their correspondence with the original problem, the written argument and the illustrative example are open to independent assessment. This preprint makes no claim of external peer review or repository endorsement.

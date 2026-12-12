@@ -1,0 +1,548 @@
+\section{Reduction to positive pairs}\label{p:pairs}
+A single nonzero summand gives $c_N\ge1$. The interpolation estimate of \citeref{9}, formalized in \citeref{8}, gives a convenient uniform upper bound
+\[
+ 1\le c_N^p\le C^p\le\big((1+\sqrt m)/2\big)^{p-1}\le\sqrt m .
+\]
+
+For Hermitian $Q$ put $Q_\pm=(|Q|\pm Q)/2$. For positive semidefinite $X,Y$, set $b=m-1$ and define
+\[
+ F(X,Y)=\operatorname{tr}\big[(Y^{1/2}XY^{1/2})^{p/2}\big],\qquad
+ g(Q)=b^{1-p}\operatorname{tr}Q_+^p-\operatorname{tr}Q_-^p.
+\]
+A pair is feasible if $g(X-Y)\le0$.
+\begin{prop}[Positive pairs]\label{prop:pair}
+Over all finite orders one has
+\[
+ C^p=\sup_{\substack{X,Y\ge0,\ Y\ne0\\g(X-Y)\le0}}
+       \frac{F(X,Y)}{\operatorname{tr}Y^p}.
+ \tag{3}
+\]
+\end{prop}
+Here $F$ measures the numerator to the power $p$. The function $g$ compares the two spectral parts, with a factor $b^{1-p}$ accounting for the number of summands. The forward inequality follows from a zero-diagonal block condition. The reverse requires changing the order.
+
+\subsection{The spectral inequality for a tuple}
+
+Write $A_i=U_iB_i$ with $U_i$ unitary and $B_i=|A_i|$. The block rows $V=[U_iB_i^{1/2}]_i$, $W=[B_i^{1/2}]_i$ give $X=V^*V$, $Y=W^*W$ of order $mN$. By the row product identities,
+\[
+ F(X,Y)=\|VW^*\|_p^p=\|\textstyle\sum_i A_i\|_p^p,\qquad
+ \operatorname{tr}Y^p=\|WW^*\|_p^p=\|\textstyle\sum_i B_i\|_p^p.
+\]
+The difference $Q=X-Y$ is \emph{neutral}. There are mutually orthogonal projections $E_i$ with sum $I$ and $E_iQE_i=0$. Conversely, for any pair with neutral difference, take $A_i=X^{1/2}E_iY^{1/2}$. Its modulus is $Y^{1/2}E_iY^{1/2}$, as is seen by squaring. This recovers the two traces since $\sum_i A_i=X^{1/2}Y^{1/2}$ and $\sum_i|A_i|=Y$.
+
+To derive feasibility, take the spectral projection $P$ of $Q$ above $bt$ for $t\ge0$. Project onto the span of $E_i\operatorname{ran}P$ for all $i$, and call that projection $R$. It contains $P$, has rank at most $m\operatorname{rank}P$, and commutes with the $E_i$. Hence $\operatorname{tr}QR=0$. Testing $-Q-tI$ against $R-P$ in the variational formula for the positive trace yields
+\[
+ \operatorname{tr}(-Q-tI)_+\ge\operatorname{tr}(QP)-t(\operatorname{rank}R-\operatorname{rank}P)\ge\operatorname{tr}(Q-btI)_+ .
+\]
+Integration against $t^{p-2}$ gives $g(Q)\le0$ by the scalar identity $\int_0^\infty t^{p-2}(x-t)_+\,dt=x_+^p/(p(p-1))$.
+
+\subsection{Matching unequal lists of eigenvalues}\label{p:layers}
+Write $u=F(X,Y)$ and $v=\operatorname{tr}Y^p$. We can balance a feasible pair by adjoining $(x,0)$ where $x^p=-b^{p-1}g(Q)$. This leaves $u,v$ unchanged and makes $g=0$.
+
+Let $\mathcal A$ contain $b$ copies of $\lambda/b$ for each positive eigenvalue $\lambda$ of $Q$, and let $\mathcal B$ contain the absolute values of its negative eigenvalues. Each list now has the same sum of $p$th powers. If the lists agree, each group $(ba,-a,\ldots,-a)$ is the spectrum of the zero-diagonal matrix $a(\mathbf1\mathbf1^*-I)$, where $\mathbf1$ is the all-ones vector of length $m$. Direct sums, zero eigenvalues and unitary conjugation then give neutrality. If the lists are empty, $Q=0$ and the original pair already has a neutral difference.
+
+For nonempty lists, use $\otimes$ for the list of all pairwise products. The key layer identity is
+\[
+ R_i=\mathcal A^{\otimes i}\otimes\mathcal B^{\otimes(L-1-i)},\qquad
+ \mathcal A\otimes R_i=\mathcal B\otimes R_{i+1}\quad(0\le i<L-1).
+\]
+
+\sub{Removing both end losses} Take $L\ge2$, $a_i=i(L-i)$ and $w_i=a_i^{2/p}$ for $0\le i\le L$. Let $P$ be the projection onto the positive spectral subspace of the balanced difference. For $0\le i<L$, conjugate both matrices by
+\[
+ D_i=\sqrt{w_{i+1}}P+\sqrt{w_i}(I-P)
+\]
+and tensor the two resulting congruences with $\operatorname{diag}R_i$. The spectral split scales the positive list by $w_{i+1}$ and the negative list by $w_i$. The layer identity matches these lists in adjacent summands of the direct sum, and $w_0=w_L=0$ removes the two ends. If the common power sum of the two lists is $w>0$, every tensor factor multiplies both traces by $w^{L-1}$. Cancel that scalar. This bounds the order by $Lq(bq)^{L-1}$ if the balanced pair has order at most $q$.
+
+Reversing the layers exchanges adjacent weights. For $a=w_{i+1},c=w_i$, the numerator is $\|X^{1/2}(aP+c(I-P))Y^{1/2}\|_p^p$ by the Gram identity. For these weights and their reversal, the sum of the two numerators is at least $2((a+c)/2)^p u$ by the Schatten triangle inequality and convexity. The sum of the two denominators is at most $(a^p+c^p)v$. To see the latter, split $Y$ into $Y^{1/2}PY^{1/2}$ and $Y^{1/2}(I-P)Y^{1/2}$ and call these two terms $A,B$. For $a\ge c$, the derivative in $x$ of $\operatorname{tr}[(xA+yB)^p]$ is $p\operatorname{tr}(A(xA+yB)^{p-1})$. It is increasing in $y$ by operator monotonicity. Integrate over $c\le x\le a$ and compare $y=c,a$. This bounds the mixed sum by the sum at $(a,a)$ and $(c,c)$. Convexity of $x^{2/p}$ gives the summed bounds with numerator factor $\sum_{i<L}((a_i+a_{i+1})/2)^2$ and denominator factor $\sum_{i<L}a_i^2$.
+
+The polynomial sums give the denominator factor $(L^5-L)/30$ and the difference between the two factors $(L^3-L)/12$. The relative loss is $5/(2(L^2+1))\le4/L^2$. Thus a feasible pair of order at most $q-1$ with $v>0$ satisfies
+\[
+ (1-4/L^2)\frac uv\le c_M^p
+ \qquad\text{for every } M\ge Lq(bq)^{L-1}.
+ \tag{4}
+\]
+
+As $L\to\infty$ the right side is bounded by $C^p$. This proves the reverse inequality in (3).\hfill$\square$
+
+\section{A single scalar test at bounded order}\label{p:test}
+Fix $0<e<1$. The order calculation uses the parameters
+\[
+ \begin{aligned}
+ K&=9m,& \nu&=\frac{e}{K(1+2K)},&
+ h&=\left\lceil\frac{200}{\sqrt\nu}\right\rceil,\\
+ \tau&=2^{-4h}\nu/2,& H_0&=\left\lceil(10^8/\tau)^2\right\rceil,&
+ s_{\ast}&=2(10^6H_0)^{1000000}.
+ \end{aligned}
+\]
+The sample size $s_{\ast}$ leaves space to combine two samples at order $2s_{\ast}$. Set
+\[
+ L=\left\lceil 2\sqrt{K/e}\right\rceil,\qquad
+ q=2s_{\ast}+2,\qquad M=(L+1)q(bq)^L,\qquad t=c_M^p+e.
+\]
+Then $M$ suffices for (4) and $4K/L^2\le e$. The interpolation bound gives $1\le c_M^p\le C^p\le\sqrt m$, so $1\le t\le K$.
+
+For any pair of order at most $2s_{\ast}$ put $c=g(X-Y)$. Appending the scalar pair $(0,d^{1/p})$, where $d>0$ and $d\ge c$, gives a feasible pair with traces $u,v+d$. Its quotient $u/(v+d)$ is at most $K$ by (3). Apply (4) and absorb its loss into $e$ to obtain $u\le t(v+d)$. Since this holds for every $d>\max(c,0)$, we obtain $u\le t(v+\max(c,0))$. This argument includes $v=0$.
+
+\begin{lemma}[Scalar separation]\label{lem:scalar}
+
+For pairs of order at most $s_{\ast}$ there is a single $r\in[0,t]$ such that
+\[
+ F(X,Y)\le t\operatorname{tr}Y^p+r\,g(X-Y).
+ \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Indeed $c>0$ imposes a lower bound $(u-tv)/c$ on $r$ and $c<0$ imposes an upper bound. Combine two samples with $c_1>0>c_2$ by multiplying their three traces by $-c_2$ and $c_1$, respectively, then adding. Scale each pair of matrices by the $1/p$ power of its multiplier and take the direct sum. The combined sample has order at most $2s_{\ast}$ and its total $c$ is zero. Applying the preceding bound gives
+\[
+ -c_2(u_1-tv_1)+c_1(u_2-tv_2)\le0,\qquad
+ \frac{u_1-tv_1}{c_1}\le\frac{u_2-tv_2}{c_2}.
+\]
+Thus every lower endpoint is at most every upper endpoint. The single-sample bounds place all lower endpoints below or at $t$ and all upper endpoints above or at zero. Take the supremum of zero and the lower endpoints. This handles both empty endpoint sets and also the samples with $c=0$.
+\end{proof}
+
+\begin{prop}[Extension of the scalar test]\label{prop:extend}
+Fix $1\le t\le K$ and $0\le r\le t$. If (5) holds through order $s_{\ast}$, then the following inequality holds in every order.
+\[
+ F(X,Y)\le t\operatorname{tr}Y^p+r\,g(Q)
+ +\frac{e}{m+1}\left(\operatorname{tr}Y^p+\operatorname{tr}|Q|^p\right),
+ \qquad Q=X-Y .
+ \tag{6}
+\]
+\end{prop}
+Keeping $t,r$ fixed is crucial. A linear combination of traces can be added across many bands even if the signs of $g$ differ. The proof occupies \S\S4--9.
+
+\section{Transfer at fixed difference}\label{p:forward}
+For $Q=Q^*$ and $Z\ge0$ of order $N$ put
+\[
+ \begin{gathered} H(Q,Z)=\begin{pmatrix}Q&Z\\ Z&0\end{pmatrix},\qquad
+ V(Q,Z)=\bigl(\operatorname{tr}Z^p,\operatorname{tr}H(Q,Z)_-^p,g(Q)\bigr),\\
+ S(Q,Z)=\operatorname{tr}\big[(|Q|+Z)^p\big] .\end{gathered}
+\]
+\begin{prop}[Two transfers]\label{prop:transfer}
+For every pair $X,Y\ge0$ of order $N$ there exists $Z\ge0$ of that order such that, with $Q=X-Y$,
+\[
+ \operatorname{tr}Z^p=F(X,Y),\qquad \operatorname{tr}H(Q,Z)_-^p\le\operatorname{tr}Y^p.
+\]
+Conversely, given $Q=Q^*$ and $Z\ge0$, there exist $X,Y\ge0$ of the same order with $X-Y=Q$, the same equality and the opposite inequality.
+\end{prop}
+Only $H$ has order $2N$. Each transfer preserves the first and third entries of the trace triple while allowing its second entry to decrease.
+
+\subsection{From pairs to blocks by penalized minimization}
+
+Start with $X,Y>0$ and $Q=X-Y$. For $\alpha>0$ minimize
+\[
+ \operatorname{tr}S_0^p+\alpha\|R-S_0-Q\|_2^2
+\]
+over $R,S_0\ge0$ subject to equality of the characteristic polynomials of $RS_0$ and $XY$. The cost bounds $S_0$ and $R-S_0-Q$, so the closed sublevels are compact. The fixed nonzero determinant gives invertibility. Comparison with the input yields
+\[
+ \operatorname{tr}S_0^p\le\operatorname{tr}Y^p,\qquad
+ \|R-S_0-Q\|_{\mathrm{op}}\le\sqrt{\operatorname{tr}Y^p/\alpha}.
+\]
+With $G=I+sJ$ for real $s$ near zero and arbitrary complex $J$, the variation $(G^{-1}RG^{-*},G^*S_0G)$ conjugates the product. Write $D=(2\alpha/p)(R-S_0-Q)$. The one-sided variation uses a supporting tangent at the displaced positive matrix and continuity of the $(p-1)$st power to give
+\[
+ \operatorname{Re}\operatorname{tr}((RD+DS_0-S_0^p)J)\le0 .
+\]
+The first variations are $\dot R=-JR-RJ^*$ and $\dot S_0=J^*S_0+S_0J$. Substitution and cyclicity give the displayed inequality after division by $2p$. Take $J$ to be the adjoint of the residual. Then $RD+DS_0=S_0^p$. Subtract its adjoint to obtain $[D,R-S_0]=0$. Multiplying the equation on the left by $S_0$ and its adjoint on the right by $S_0$ gives $DRS_0=S_0RD$. At any unit eigenvector $v$ of $D$ its eigenvalue is $v^*S_0^pv/(v^*(R+S_0)v)>0$. Thus $B=D^{1/2}RS_0D^{-1/2}$ is Hermitian with positive spectrum. Set $Z=B^{1/2}$. Because $D$ commutes with $R-S_0$, conjugating by its square root reduces the quadratic determinant to the product $(zI-R)(zI+S_0)$. Thus
+\[
+ \begin{aligned}\det(zI-H(R-S_0,Z))&=\det(z^2I-z(R-S_0)-B)\\
+ &=\det(zI-R)\det(zI+S_0).\end{aligned}
+\]
+The spectrum of $B$ gives $\operatorname{tr}Z^p=F(X,Y)$ and the negative block spectrum gives second trace $\operatorname{tr}S_0^p$. Let $\alpha\to\infty$. The difference tends to $Q$, and the fixed numerator bounds $Z$. A subsequence argument gives a block for $Q$. For semidefinite inputs apply the result to $X+\epsilon I,Y+\epsilon I$ and use the same closure argument as $\epsilon\downarrow0$.
+
+\subsection{Recovering a pair from a block}\label{p:reverse}
+First assume $Z>0$. Minimize $\operatorname{tr}H(Q,Z)_-^p$ by moving $Q$ on its compact unitary orbit. Use $Q$ for the minimizer and write $H=H(Q,Z)$, $P=H_+$, $N_-=H_-$, $M_0=N_-^{p-1}$, $Eu=(u,0)$ and $D=E^*M_0E$. Varying $Q$ by conjugation with $\exp(sJ)$ gives $\operatorname{tr}D[J,Q]=0$ for every skew-Hermitian $J$. Taking $J=DQ-QD$ gives $[D,Q]=0$. Orbit stationarity uses scalar tangents in two eigenbases to justify the variation.
+
+The stationarity equation uses the derivative of the negative trace. Indeed $x\mapsto x_-^p$ has continuous derivative $-p x_-^{p-1}$, including at zero. The trace derivative can also be obtained by uniformly approximating this derivative by polynomials on a common spectral interval, integrating, and using cyclicity for each polynomial.
+
+\sub{An invariant subspace} We need $D$ to be invertible. If $Du=0$, positivity gives $M_0Eu=0$. For $v=(0,Z^{-1}u)$ we have $Hv=Eu$, so $N_-Hv=N_-^{2-p}M_0Hv=0$. Since $N_-P=0$, this implies $N_-^2v=0$, hence $N_-v=0$. Now $v^*Pv=v^*Hv=0$, thus $Pv=0$ and $Eu=Hv=0$. This proves $D>0$.
+
+Set $S_0=D^{1/2}$, $T=ES_0^{-1}$, $W=M_0T$, $Y=-T^*HM_0T\ge0$. The top block of $W$ is $S_0$, and $E^*(HW+WY)=0$ because $E^*=S_0T^*$. Also $P(HW+WY)=0$. Any column $w$ with zero top block and $Pw=0$ obeys $w^*N_-w=-w^*Hw=0$. Hence $Hw=0$, and $w=(0,y)$ gives $Zy=0$. Invertibility forces $w=0$. We conclude $HW=-WY$.
+
+Writing $W=\binom{S_0}{-R}$ gives $ZS_0=RY$ and $QS_0-ZR=-S_0Y$. Since $S_0$ commutes with $Q$, these imply
+\[
+ Z^2S_0=S_0(Q+Y)Y .
+\]
+Thus $Y$ is invertible and $X=Q+Y$ is positive definite because $Y^{1/2}XY^{1/2}$ is Hermitian with the positive spectrum of $Z^2$. The same similarity identifies the block determinant with $\det(zI-X)\det(zI+Y)$. Therefore $F(X,Y)=\operatorname{tr}Z^p$ and $\operatorname{tr}Y^p$ is the minimized second trace. Conjugate both matrices back to restore the prescribed difference. For singular $Z$, replace it by $Z+\epsilon I$. The denominator bound controls $Y$ and then $X=Q+Y$, so a subsequential limit gives the claim.\hfill$\square$
+
+\sub{Consequence for the scalar test} Write $\ell(u,v,c)=u-tv-rc$. In each direction the first and third entries are unchanged, and the second can decrease. Since $t\ge0$, the output score is at least the input score. Thus (5) in a given order is equivalent to $\ell(V(Q,Z))\le0$ for every block of that base order.
+
+\section{Simultaneous approximation of Hermitian pencils}\label{p:pencil}
+We now approximate the spectra of all linear combinations of two Hermitian matrices at once. Write $F_A(t)$ for the fraction of eigenvalues strictly greater than $t$ in a Hermitian matrix $A$. For any integer $H\ge4$, let
+\[
+ s=\frac1{256H^2},\qquad r=1-4s,\qquad
+ k=(100H)^4,\qquad n=Hk=10^8H^5,\qquad l=n-k.
+\]
+\begin{theorem}[Uniform approximation of a two-matrix pencil]\label{thm:pencil}
+Given Hermitian contractions $A,B$ of any common positive order $N$, there exists one pair of Hermitian matrices $C,D$ of order at most $n$, with norms at most four, satisfying for all real $a,b,t$
+\[
+ F_{aA+bB}(t+\Delta)-2/H
+ \le F_{aC+bD}(t)
+ \le F_{aA+bB}(t-\Delta)+2/H,\qquad
+ \Delta=(|a|+|b|)/H .
+ \tag{7}
+\]
+\end{theorem}
+The output matrices in the construction have order exactly $n$. The bound is independent of $N$. The same output must work for all directions because \S7 chooses the direction as a function of the threshold. Here and in \S6 the letters $r,k,n,C,D$ denote quantities local to the proof of Theorem~\ref{thm:pencil}.
+
+\sub{The determinant and its root} Set $T=-(A-iB)/4$ and
+\[
+ D_0(x,y)=\det\big((1+r^2xy)I+rxT+ryT^*\big).
+\]
+The determinant expansion gives degree at most $N$ in each variable and $D_0(x,y)=\overline{D_0(\bar y,\bar x)}$. For $|x|,|y|\le1+2s$, write $u=rx,v=ry$. Both have modulus less than one. At any unit vector the numerical value is $(1+cu)+v(u+\bar c)$ with $|c|\le1/2$. The identity
+\[
+ |1+cu|^2-|u+\bar c|^2=(1-|c|^2)(1-|u|^2)>0
+\]
+rules out a kernel vector. A single finite partition of the radial segments from the origin makes the ratios of consecutive determinant values lie in the slit plane, by compactness. Summing their principal logarithms gives a holomorphic logarithm near the closed bidisk. Exponentiating $l/N$ times this logarithm gives $f(0,0)=1$ and $f^N=D_0^l$.
+
+\begin{lemma}[Relative polynomial approximation]\label{lem:relative}
+There exists a polynomial $G$ of degree at most $n$ in each variable with the same coefficient symmetry as $D_0$ and
+\[
+ |G(x,y)-f(x,y)|<|f(x,y)|\qquad(|x|=|y|=1).
+ \tag{8}
+\]
+\end{lemma}
+The polynomial degree exceeds the target exponent $l$ by $k$. We use this difference to suppress the error from a smooth cutoff just outside the unit bidisk. The size of $f$ can vary sharply. Estimate (8) fixes the sign at each required phase even where $|f|$ is very small.
+
+\subsection{A weighted estimate on two spheres}\label{p:energy}
+Let $U=S^3\times S^3\subset\mathbb C^2\times\mathbb C^2$, with coordinates $z=(z_0,z_1)$ and $w=(w_0,w_1)$. Write $Jz=(\bar z_1,-\bar z_0)$. Take any probability $\mu$ supported on $U$ and invariant under the rotations $z\mapsto z\cos t+aJz\sin t$ for every $|a|=1$, and the corresponding rotations of $w$.
+
+Say $u$ has weight $n$ when $u(az,bw)=a^n b^n u(z,w)$ on $U$ for unit scalars $a,b$. Define
+\[
+L_1=z_1\partial_{\bar z_0}-z_0\partial_{\bar z_1},
+\quad L_2=w_1\partial_{\bar w_0}-w_0\partial_{\bar w_1},
+\quad B_i u=\overline{L_i\bar u}.
+\]
+These are tangential operators. Their action on smooth functions depends only on the restrictions to $U$. Assume a smooth real function $\psi$ of weight zero satisfies
+\[
+\operatorname{Re}\sum_{i,j=1}^2\big(L_jB_i\psi+n\delta_{ij}\big)v_i\bar v_j\ge0
+\qquad(v\in\mathbb C^2)
+\]
+on $U$. Use the real part of the weighted inner product with density $\exp(-t\psi)$ and write
+\[
+Q_t(u)=\int_U |u|^2 e^{-t\psi}\,d\mu,\qquad E_t(u)=Q_t(L_1u)+Q_t(L_2u).
+\]
+\begin{lemma}[Weighted estimate]\label{lem:weighted}
+Under the preceding curvature assumption, for any smooth $u$ of weight $n$ and any $\epsilon>0$, there is a holomorphic polynomial $P$ homogeneous of degree $n$ in each pair with
+\[
+Q_1(u-P)\le E_1(u)+\epsilon.\tag{9}
+\]
+\end{lemma}
+\sub{The differential estimate} The derivative of the integral under each rotation vanishes. This gives $\int L_i h\,d\mu=0$ by combining $a=1$ and $a=\mathrm i$. By the product rule the adjoint of $L_i$ at parameter $t$ is $L_{i,t}^*=-B_i+t(B_i\psi)$ with the last term acting by multiplication.
+
+Let $A_t=\sum_i L_{i,t}^*L_i$. If $u$ has weight $n$, $v_i=L_i u$ has circle weight $n+2$ on the $i$th factor. The commutator calculation gives
+\[
+[L_j,L_{i,t}^*]v_i=((n+2)\delta_{ij}+tL_jB_i\psi)v_i .
+\]
+Here $[L_i,-B_i]$ is the holomorphic Euler derivative minus its conjugate, so its value is obtained by differentiating the circle character. For $i\ne j$ one has $[L_j,-B_i]=0$ and $[L_i,L_j]=0$. The weighted commutator retains the multiplication term $t(L_j B_i\psi)$. Integrating by parts and commuting the two $L_i$ gives
+\[
+Q_t(A_t u)=\sum_{i,j} Q_t(L_jv_i)
++\sum_{i,j}\langle[L_j,L_{i,t}^*]v_i,v_j\rangle_t
+\ge 2E_t(u)\qquad(0\le t\le1).
+\]
+In the last inequality, the curvature hypothesis leaves the scalar coefficient $n+2-tn\ge2$.
+
+\subsection{Continuing the estimate to full weight}\label{p:density}
+We will approximate arbitrary smooth $u$ of weight $n$ by $A_t v+P$, where $v$ is smooth of the same weight and $P$ is as above. At $t=0$ this follows from a polynomial identity. By Stone--Weierstrass one can approximate $u$ uniformly by polynomials in the coordinates and their conjugates. Average against the character $a^{-n}b^{-n}$ over two groups of roots of unity of sufficiently large orders. This preserves the approximation and retains precisely the weight-$n$ monomials.
+
+For such a monomial $h$ let $m_i$ denote the antiholomorphic degree in factor $i$. Its holomorphic degree there is $n+m_i$. On $U$ one has
+\[
+A_0 h=\sum_i m_i(n+m_i+1)h-
+\sum_{j=0}^1(\partial_{z_j}\partial_{\bar z_j}+
+\partial_{w_j}\partial_{\bar w_j})h .
+\]
+All monomials in the last sum have smaller total antiholomorphic degree. If $m_1+m_2>0$ the displayed coefficient of $h$ is positive, so induction gives the desired decomposition. At degree zero $h$ itself is an allowed $P$.
+
+\sub{Finite continuation} Pick $M>0$ bounding both $|B_i\psi|$ on $U$. If $|s'-t|M\le1/8$, then Cauchy--Schwarz applied to $(s'-t)\sum_i(B_i\psi)L_i v$ gives
+\[
+Q_{s'}((A_{s'}-A_t)v)\le E_{s'}(v)/32.
+\]
+Suppose the range plus polynomials is dense at $s'\in[0,1]$. Choose $A_{s'}v+P$ with squared residual at most $Q_{s'}(u)/16$, taking both zero if $Q_{s'}(u)=0$. Since $L_iP=0$, the two terms are orthogonal. Thus
+\[
+2E_{s'}(v)\le Q_{s'}(A_{s'}v)
+\le Q_{s'}(A_{s'}v+P)\le 2(1+1/16)Q_{s'}(u).
+\]
+The squared residual after replacing $A_{s'}$ by $A_t$ is at most $Q_{s'}(u)/2$, by the preceding two estimates and $|x+y|^2\le2(|x|^2+|y|^2)$. The new residual is smooth of weight $n$. After $j$ corrections its squared norm is at most $2^{-j}Q_{s'}(u)$. The ratio of the two weights is bounded on $U$, so this proves density at $t$. Subdivide $[0,1]$ into more than $8M$ equal pieces and repeat to reach $1$.
+
+At $t=1$ write $r=u-P-A_1v$ with $Q_1(r)<\epsilon$. Orthogonality, integration by parts and the differential estimate give
+\[
+\begin{aligned}
+Q_1(u-P)&=Q_1(r)+2\langle u,A_1 v\rangle_1-Q_1(A_1v)\\
+&\le Q_1(r)+E_1(u)+E_1(v)-Q_1(A_1v)\\
+&\le E_1(u)+\epsilon.
+\end{aligned}
+\]
+This proves (9) with an arbitrary positive error allowance. A finite number of corrections suffices at each step. No inverse of the differential operator is required.\hfill$\square$
+
+\subsection{Choosing the weight and the cutoff}\label{p:relative}
+Choose $\mu$ now, before constructing $P$. Use the product of the radial projections of normalized four-ball measures. This is invariant under real orthogonal transformations on each sphere, including the rotations above and unitary changes of coordinates.
+
+Write $x=z_1/z_0$, $y=w_1/w_0$ in the affine chart. The expression $D_h=(z_0w_0)^N D_0(x,y)$ extends polynomially across the missing hyperplanes by the degree bound. Put
+\[
+e_j=(|z_0|^{2j}+|z_1|^{2j})(|w_0|^{2j}+|w_1|^{2j}).
+\]
+Choose a small $\eta>0$. Use the weight
+\[
+\psi=\frac lN\log(|D_h|^2+\eta e_N)+\log e_k .
+\]
+Each logarithm is of a strictly positive sum of squared moduli of holomorphic homogeneous polynomials of common degree $d$ in each pair. The identity $L_jB_i h=-d\delta_{ij} h$ for each such polynomial and Cauchy--Schwarz give the curvature condition at $d$ for its logarithmic sum. Adding with the prescribed weights uses $l+k=n$.
+
+For clarity, if $A=\sum_\alpha |h_\alpha|^2$ is one of these sums, the nonnegative part of the logarithmic derivative, after restoring $d\delta_{ij}$, has entries
+\[
+  \frac{\sum_\alpha (B_i h_\alpha)\overline{(B_jh_\alpha)}}{A}
+  -\frac{(B_i A)(L_j A)}{A^2}.
+\]
+This is the Gram matrix of the derivative vectors projected off the span of $(h_\alpha)_\alpha$, divided by $A$.
+
+\sub{Concentrating the derivative away from the torus} Over the bidisk where $f$ is defined put $F=(z_0 w_0)^n f(x,y)$. Multiply $F$ by smooth radial cutoffs in $x,y$ that are one up to radius $1+s$ and zero beyond $1+2s$. Extend this cutoff product by zero to obtain a smooth function $u$ of weight $n$. Its nonzero $L_i$ derivatives have modulus at most $(10/s)|F|$ and occur only where at least one of $|x|,|y|$ exceeds $1+s$. On this region $e^\psi\ge |F|^2(1+s)^{2k}$. Also $e^\psi\le1000 |F|^2$ where $|x|,|y|\le1+1/k$, choosing $\eta$ sufficiently small by nonvanishing and compactness.
+
+Indeed the term $|D_h|^{2l/N}e_k$ in the lower bound for $e^\psi$ equals
+\[
+ |F|^2(1+|x|^{2k})(1+|y|^{2k}).
+\]
+On the smaller bidisk these last two factors have product at most $(1+\exp(2))^2$. The positive regularization can be made uniformly small there because $D_0$ has no zeros. Only the choice of $\eta$ depends on how small $D_0$ becomes.
+
+Apply the estimate with $\epsilon=(1+s)^{-2k}$ to obtain $P$ with
+\[
+1000\,Q_1(u-P)\le
+1000\frac{2(10/s)^2+1}{(1+s)^{2k}}<(1/(64k))^8 .
+\]
+The last inequality follows by taking logarithms and using $2k\log(1+s)\ge ks=390625H^2$.
+
+\subsection{From mean square to pointwise error}\label{p:cap}
+Let $\rho=1/k\le s$, $G(x,y)=P(1,x,1,y)$ and $g=1000|u-P|^2e^{-\psi}$. At any $|a|=|b|=1$, on the polydisk of radii $\rho$ about $(a,b)$ the weight bound gives $|1-G/f|^2\le g$. We claim that
+\[
+(\rho/64)^8 |1-G(a,b)/f(a,b)|^2\le\int g\,d\mu <(\rho/64)^8 .
+\]
+
+To interpret the middle comparison, pull the quotient back to the spheres by the affine coordinates. Here $u=F$ and $P=(z_0w_0)^nG(x,y)$. Hence the bound $e^\psi\le1000|F|^2$ controls the relative error, including at points where $f$ is small.
+
+\sub{Two caps and the submean inequality} The cap $|z_1|\le(\rho/4)|z_0|$ has measure at least $(\rho/64)^4$ because its inverse image in the four-ball contains the product of disks of radii $\rho/64$ centered at $(1/2,0)$. The four-ball is contained in the product of two unit disks, which gives the stated lower bound after normalizing.
+
+For a point in the cap, rotate $z_1$ by a unit scalar $\alpha$ and then apply the unitary map $(z_0,z_1)\mapsto(z_0-z_1,a(z_0+z_1))/\sqrt2$. The new chart coordinate is $a(1+t)/(1-t)$ with $t=\alpha z_1/z_0$. This stays within distance $\rho$ of $a$. Use the corresponding map with $b$ in the second factor.
+
+Averaging over the two circles dominates the squared error at the center by the holomorphic submean inequality. Integrate over the two caps, enlarge to the entire product using nonnegativity, and use rotation invariance to obtain the displayed estimate.
+
+\sub{Imposing the coefficient symmetry} Finally the normalized branch is invariant under reflection and interchange of the coordinates. Average $G$ with $\overline{G(\bar y,\bar x)}$ to impose the coefficient symmetry while preserving strict relative error below one.
+
+To see the branch symmetry, the reflected function is another normalized $N$th root of $D_0^l$. Its quotient with $f$ takes values among the $N$th roots of unity and is one at the origin. Connectedness makes the quotient identically one. Both relative errors therefore have modulus below one on the torus, and so does their average. This proves (8).\hfill$\square$
+
+\section{From a polynomial to a Hermitian pencil}\label{p:angle}
+Take $a^2+b^2=1$, let $\lambda_1,\ldots,\lambda_N$ be the eigenvalues of $aA+bB$, and put $q=e^{i\theta}$ for $0\le\theta\le\pi$. Evaluate $G$ and $f$ at $x=(a+ib)/q$, $y=(a-ib)/q$. Define
+\[
+ \begin{aligned}
+ \beta_j(\theta)&=\arg\big((1+r^2)\cos\theta-r\lambda_j/2
+                          +i(1-r^2)\sin\theta\big),\\
+ \Phi(\theta)&=k\theta+\frac lN\sum_j\beta_j(\theta),&
+ f_{a,b}(\theta)&=\operatorname{Re}(q^nG(x,y)).
+ \end{aligned}
+\]
+By spectral factorization the $N$th powers of $q^nf(x,y)$ and $|f(x,y)|e^{i\Phi(\theta)}$ agree. At $\theta=0$ the determinant is positive along the radius from the origin, because its factors there are $1+(ru)^2-ru\lambda_j/2>0$ for $0\le u\le1$. The normalized root is positive there. Uniqueness along an interval now identifies the two bases, since their quotient takes values in a finite set. Thus (8) gives
+\[
+ (-1)^j f_{a,b}(\theta)>0\quad\text{whenever}\quad \Phi(\theta)=j\pi .
+\]
+Each $\beta_j$ is continuous and increases from zero to $\pi$. Indeed its derivative in the interior has the sign of
+$(1-r^2)(1+r^2-(r\lambda_j/2)\cos\theta)$, which is positive since $|\lambda_j|\le2$. Consequently $\Phi$ increases strictly from $0$ to $n\pi$. Between consecutive levels $j\pi$ and $(j+1)\pi$, choose a zero $\theta_j$ of $f_{a,b}$. These $n$ angles are distinct, so the count satisfies
+\[
+ \left|\#\{j:\theta_j<\theta\}-\Phi(\theta)/\pi\right|\le1 .
+\]
+
+\sub{A single affine chart} For $b\ne0$ use the chart $(t,1)=L(a,b)$, allowing $L$ of either sign. We construct one polynomial $P(z,t)$ of degree at most $n$ in $z$ with
+\[
+ P(4L\cos\theta,t)=2(2L)^n f_{a,b}(\theta).
+\]
+For the two roots $x,y$ of $u^2-zu+4(1+t^2)=0$, symmetrize $x^nG(2(t+i)/x,2(t-i)/x)$ by adding the corresponding expression in $y$. For a monomial of bidegree $(c,d)$ with $c+d\le n$, use the power sum of degree $n-c-d$. If $h'=c+d-n>0$, the denominator $(xy)^{h'}$ cancels since $h'\le\min(c,d)$. Here the power sums $p_d=x^d+y^d$ satisfy $p_0=2$, $p_1=z$, $p_d=zp_{d-1}-4(1+t^2)p_{d-2}$. The $z^n$ terms can only come from bidegrees $(0,0)$ and $(n,n)$, with coefficients independent of $t$. At $t=0$ the initial sign gives a nonzero polynomial with $n$ distinct roots, so that coefficient is nonzero. Normalization yields a monic polynomial with simple real roots bounded by $4\sqrt{1+t^2}$ for each real $t$.
+
+\subsection{Constructing an affine Hermitian matrix}\label{p:gram}
+The goal is a single Hermitian pencil $tC+D$ whose characteristic polynomial is the normalized $P(z,t)$. We give the polynomial Gram argument here. For background on definite determinantal representations see \citeref{6}.
+
+Start with the companion matrix $J(t)$ of the monic polynomial. If $V$ is the Vandermonde matrix at the roots, $VJ=\operatorname{diag}(\lambda_i)V$. The polynomial matrix $M_{ij}=\operatorname{tr}(J^{i+j})$ with indices starting at zero thus satisfies $M=V^*V>0$ and $MJ=J^*M$ on the real axis.
+
+Gram factorization gives a polynomial matrix $S$ and scalar polynomial $g>0$ on the real axis with $S^*S=gM$ there. For $M=\left(\begin{smallmatrix}d&b\\b^*&D\end{smallmatrix}\right)$, factor $dD-b^*b$ inductively as $T^*T=h(dD-b^*b)$. Write $h=f^*f$ by pairing conjugate roots. Use $f(d,b)$ as the first row of $S$ and $(0,T)$ as the remaining rows, so $g=hd$.
+
+The Schur complement is positive definite for real $t$, and $d>0$, so induction applies. The scalar case follows by pairing roots of a strictly positive real polynomial. Multiplying out the first row and the remaining rows gives the identity
+\[
+ S^*S=h\begin{pmatrix}d^2&db\\db^*&b^*b\end{pmatrix}
+       +\begin{pmatrix}0&0\\0&h(dD-b^*b)\end{pmatrix}
+       =hdM .
+\]
+
+\sub{Eliminating denominators} Choose such a factor with the fewest determinant zeros in the upper half-plane, counted with multiplicity. A zero $w$ there would allow a constant unitary row change making one row vanish at $w$. Multiplying this row by $(t-\bar w)/(t-w)$ preserves polynomial entries and the real-axis Gram matrix while removing one upper-half-plane zero. Hence $\det S$ has no such zeros and no real zeros by positivity.
+
+Put $d_0=\det S$ and $L_0=SJ\operatorname{adj}(S)$. The quotient $L_0/d_0$ is Hermitian for real $t$, whence $d_0^*L_0=d_0L_0^*$ identically under coefficient conjugation and transpose. Coprimality of $d_0,d_0^*$ gives entrywise divisibility. The resulting polynomial matrix $K=SJS^{-1}$ has the specified characteristic polynomial. Its entry moduli on the real axis are bounded by $4\sqrt{1+t^2}$, so every entry is affine. Take $D=K(0)$ and $C=K(1)-K(0)$.
+
+More explicitly, $S^*S=gM$ and $MJ=J^*M$ imply that $SJS^{-1}$ equals its adjoint for real $t$. All zeros of $d_0$ are in the lower half-plane, so none can be zeros of $d_0^*$. Hence $d_0$ divides each entry of $L_0$. The linear growth bound rules out every degree above one. Evaluating at two real arguments also makes both coefficients Hermitian.
+
+\subsection{Recovering strict spectral tails}\label{p:strict}
+Return to a unit direction $(a,b)$. The $n$ zeros selected by the sign argument exhaust the monic polynomial. This matters because the estimate compares fractions of eigenvalues over the entire output spectrum.
+
+For $b\ne0$ use the chart variable $t=a/b$. Divide the eigenvalues of $tC+D$ by $L=1/b$ to recover the complete list $4\cos\theta_j$ for $aC+bD$. The strict tail at $4\cos\theta$ thus differs from $\Phi(\theta)/(n\pi)$ by at most $1/n$. When $|4\cos\theta-\lambda_j|\ge1/H$, the real part inside the argument defining $\beta_j$ is
+\[
+ \frac r2(4\cos\theta-\lambda_j)+(1-r)^2\cos\theta .
+\]
+It has the sign of the difference and modulus at least $1/(4H)$, while the imaginary part is at most $1/(32H^2)$. Hence $\beta_j/\pi$ differs from $\mathbf{1}_{\lambda_j>4\cos\theta}$ by at most $1/(8H)$. For the other eigenvalues use $0\le\beta_j/\pi\le1$ and shift the threshold by $1/H$. The total vertical error is at most $1/n+k/n+1/(8H)\le2/H$.
+
+The term $1/n$ comes from counting the selected zeros. The term $k/n$ accounts for the linear part $k\theta$ of the phase and the replacement of $l/n$ by one. The final term bounds the angles away from the threshold. For thresholds outside $[-4,4]$ the comparison follows from the spectral bounds.
+
+Rescale using $\sqrt{a^2+b^2}\le|a|+|b|$. The bound $\|tC+D\|_{\mathrm{op}}\le4\sqrt{1+t^2}$ gives $\|D\|_{\mathrm{op}}\le4$ at zero and $\|C\|_{\mathrm{op}}\le4$ by considering large positive $t$.
+
+\sub{The missing direction} A strict count can jump at an eigenvalue. To handle $b=0$, consider first the inequality
+\[
+ F_{aA}(t+|a|/H)\le F_{aC}(t)+2/H .
+\]
+Perturb $b$ to a nonzero $u$ and use the threshold $t+|u|\|D\|_{\mathrm{op}}$ in (7). By the min--max principle the resulting right tail is at most $F_{aC}(t)$. On the left the threshold has moved by $|u|(\|D\|_{\mathrm{op}}+1/H)$ and the eigenvalues by at most $|u|\|B\|_{\mathrm{op}}$. The finite set of eigenvalues strictly above $t+|a|/H$ has a positive gap from it whenever the set is nonempty. For sufficiently small $|u|$ all those eigenvalues are still counted. The empty case is immediate.
+
+Interchanging the two pairs gives the reverse shifted inequality, which is equivalent to the upper bound in (7). The zero direction is automatic. This finishes the simultaneous approximation.\hfill$\square$
+
+\section{From four spectral tails to three traces}\label{p:tails}
+Return to the parameters of \S3 and the block notation of \S4. A pair $Q=Q^*$, $Z\ge0$ has radius $d>0$ if $\|Q\|_{\mathrm{op}},\|Z\|_{\mathrm{op}}\le d$.
+\begin{prop}[Local trace approximation]\label{prop:tails}
+For each such pair of positive order $N$, there is a pair $Q',Z'$ of positive order $N'\le s_{\ast}$ and radius $4d$ whose triple approximates $V(Q,Z)$ to within $\tau Nd^p$ in maximum norm after multiplication by $N/N'$.
+\end{prop}
+Put $\sigma=\tau/10^8$. Thus $0<\sigma\le1/2$ and $H_0=\lceil\sigma^{-2}\rceil$. Apply (7) to $Q/d,Z^2/d^2$ and scale the output by $d,d^2$ to obtain $Q',B'$ of order $N'\le10^8 H_0^5\le s_{\ast}$. For $aQ+bZ^2$ and $aQ'+bB'$, the horizontal and vertical errors are at most $(|a|d+|b|d^2)\sigma^2$ and $2\sigma^2$, respectively.
+
+The direction $(0,-1)$ shows that at most $2\sigma^2N'$ eigenvalues of $B'$ are below $-2d^2\sigma^2$. Set $Z'=(B'_+)^{1/2}$. The tail bound for sums applied to the correction $B'_-$ for both signs of $b$ gives the new errors
+\[
+ (|a|d+3|b|d^2)\sigma^2,\qquad 4\sigma^2 .
+\]
+The output pair has radius at most $4d$.
+
+\sub{The doubled block} For $M=Q,-Q,Z,-H(Q,Z)$ and the corresponding $M'$, denote by $T_M(t)$ the strict eigenvalue count divided by $N$ on the original side and $N'$ on the approximating side. \strong{The divisor stays the same for the doubled block.} In both directions,
+\[
+ T_M(t+12\sigma d)\le T_{M'}(t)+12\sigma\qquad(t\ge0).
+\]
+For $\pm Q$ use the two axial directions, and for $Z$ square the thresholds. For the block use the Schur complement identity
+\[
+ T_{-H(Q,Z)}(v)=T_{Z^2/v-Q}(v)\qquad(v>0).
+\]
+Indeed $-H-vI$ has lower diagonal block $-vI<0$. Eliminating it by congruence leaves $Z^2/v-Q-vI$ in the first block, with the same positive count.
+
+Choose the intermediate threshold $r_0=t+6\sigma d>0$, so $r_0+(d+3d^2/r_0)\sigma^2\le t+12\sigma d$. The pencil $Z^2/v-Q$ decreases with $v$. Using direction $(-1,1/r_0)$ transfers the bound through the intermediate threshold even at $t=0$.
+
+All four tails vanish at $8d$ on both sides. Take $\theta=12\sigma$ and integrate tail counts of the powered values $(\lambda-\theta d)_+^p$ and $(\lambda')_+^p$ over $[0,(8d)^p]$. The vertical error costs at most $64\theta d^p$. Undoing the horizontal shift costs at most $16\theta d^p$ per eigenvalue, hence $32\theta d^p$ after normalization. The resulting bound is at most $100\theta d^p=1200\sigma d^p$ in either direction. Since $g$ combines two power sums with coefficients of modulus at most one, we obtain
+\[
+ \left\|V(Q,Z)-\frac{N}{N'}V(Q',Z')\right\|_\infty
+ \le 2400\sigma Nd^p\le \tau Nd^p .
+ \tag{10}
+\]
+The multiplier $N/N'$ is nonnegative. At order zero take the same input and multiplier one.\hfill$\square$
+
+\section{Overlapping spectral windows}\label{p:bands}
+Let $T=|Q|+Z$ and $S=\operatorname{tr}T^p$.
+\begin{prop}[Spectral localization]\label{prop:bands}
+There exist finitely many compressed pairs $(Q_i,Z_i)$ of orders $n_i$ and radii $d_i$ with
+\[
+ \left\|V(Q,Z)-\sum_i V(Q_i,Z_i)\right\|_\infty\le\frac{\nu}{2}S,
+ \qquad
+ \sum_i n_i d_i^p\le2^{4h} S .
+ \tag{11}
+\]
+\end{prop}
+The first bound controls the cost of separating the spectral scales. The second pays for (10) on the resulting pairs. Diagonalize $T=\operatorname{diag}(t_b)$, conjugating $Q,Z$ by the same unitary.
+
+\sub{Overlapping weights} Here $h\ge1000$ by \S3. Assign a level $j$ to each $t_b>0$ by $2^j\le t_b<2^{j+1}$. Let $M_0=\lfloor h/2\rfloor$ and write $j=kM_0+r$ with $0\le r<M_0$. At coordinate $b$, put the two weights $\cos(\pi r/(2M_0))$ and $\sin(\pi r/(2M_0))$ at indices $k,k+1$, respectively, with other weights zero. Denote these weights by $\phi_i(b)$. Zero eigenvalues can be assigned arbitrary levels. Then $\sum_i\phi_i(b)^2=1$. Put
+\[
+ E_{bc}=1-\sum_i\phi_i(b)\phi_i(c),\qquad
+ \delta=400/h^2,\qquad W_i=\operatorname{diag}\big(\phi_i(b)^{1/p}\big)_b .
+\]
+The vector of weights follows a unit quarter circle in each successive coordinate plane. Its speed per level is $\pi/(2M_0)$. At level distance $d$ the chord is no longer than the traversed arc, including across windows. Hence
+\[
+ E_{bc}=\tfrac12\|\phi(b)-\phi(c)\|_2^2\le\frac{\pi^2d^2}{8M_0^2}\le\frac{10d^2}{h^2}.
+\]
+For $0<t_c\le t_b$, the dyadic definition gives $t_c/t_b\le2^{1-d}$. Using $d^4\le512\cdot2^d$ gives the weighted inequality
+\[
+ E_{bc}^2t_c\le\delta^2 t_b\qquad(0<t_c\le t_b).
+ \tag{12}
+\]
+\sub{A trace inequality for the windows} For $W,D\ge0$ and $s>1$, we use the Araki--Lieb--Thirring inequality \citeref{7} $\operatorname{tr}[(WDW)^s]\le\operatorname{tr}(W^{2s}D^s)$. More explicitly, set $C=WDW$ and $D^{1/2}W=UC^{1/2}$ with $U$ unitary. Apply the three-lines theorem on $0\le\operatorname{Re}z\le1$ to
+\[
+ \operatorname{tr}\big(C^{s-sz/2}U^*D^{sz/2}W^{sz}\big).
+\]
+Zero eigenvalues contribute zero throughout the strip. The value at $1/s$ is $\operatorname{tr}C^s$. The bounds on the two edges are $\operatorname{tr}C^s$ and $(\operatorname{tr}C^s+\operatorname{tr}(W^{2s}D^s))/2$ by Hilbert--Schmidt estimates. This yields the stated inequality, including singular matrices.
+
+\subsection{Bounding the total loss of trace}\label{p:loss}
+For Hermitian $B$ put $U=B_+^{p-1}$. The window inequalities are
+\[
+ 0\le\operatorname{tr}B_+^p-\sum_i\operatorname{tr}(W_iBW_i)_+^p
+ \le p\operatorname{tr}\big(U(E\circ B)\big),
+ \tag{13}
+\]
+where $\circ$ denotes entrywise multiplication. For the left inequality replace $B$ by $B_+$ and apply the trace inequality at $s=p$, using $\sum_iW_i^{2p}=I$. For the right inequality use trace duality,
+\[
+ \operatorname{tr}C_+^p\ge p\operatorname{tr}(CV)-(p-1)\operatorname{tr}V^{p/(p-1)}
+ \qquad(V\ge0),
+\]
+with $C=W_iBW_i$, $V=W_i^{p-1}UW_i^{p-1}$. Apply the trace inequality at $s=p/(p-1)$ to the last terms. The remaining matrix is $B-\sum_i W_i^p B W_i^p=E\circ B$.
+
+Suppose $-T\le B\le T$. For the diagonal matrix $R$ equal to $1/t_b$ at positive entries and one at zero entries, add the congruences of $T\mp B$ by $I\pm RB$. This gives $B(2R-RTR)B\le T$, so rows with $t_b=0$ vanish and $\sum_{c:t_c>0}|B_{bc}|^2/t_c\le t_b$. For $0<t_c\le t_b$, (12) gives
+\[
+ 2|E_{bc}B_{bc}U_{cb}|\le\delta\left(
+ t_b^{p-1}|B_{bc}|^2/t_c+t_b^{2-p}|U_{cb}|^2\right).
+\]
+Summing in both orientations bounds the trace on the right of (13), before its factor $p$, by $\delta(S+\operatorname{tr}(U^2T^{2-p}))$. The second trace is at most $S$ by Hölder with exponents $p/(2p-2)$ and $p/(2-p)$ and $\operatorname{tr}B_+^p\le S$. Thus the single-matrix loss is at most $4\delta S$.
+
+Apply this to $Z,Q,-Q$, and to $-H(Q,Z)$ with doubled scale $2(T\oplus T)$ and the same weights on both copies. Its scale trace is $2^{p+1}S\le8S$. Each coordinate loss is thus bounded by $32\delta S\le(\nu/2)S$.
+
+\sub{Counting the retained coordinates} Compress $W_iQW_i,W_iZW_i$ to the coordinates with $t_b>0$ and $\phi_i(b)\ne0$. All other rows and columns of the two weighted matrices vanish. Each support lies in at most $h$ consecutive levels, so its upper dyadic edge $d_i$ gives a radius with $t_b\le d_i\le2^h t_b$ there. A nonzero weight is at least $1/h$. Since $h^2\le2^{2h}$ and $p<2$,
+\[
+ d_i^p\le 2^{4h}\phi_i(b)^2 t_b^p .
+\]
+Sum over retained coordinates and then over $i$. The square partition of unity gives the second part of (11). When $S=0$, both matrices vanish.\hfill$\square$
+
+\section{The uniform bound on matrix order}\label{p:rate}
+\sub{Proof of Proposition~\ref{prop:extend}} For $t,r$ as in (5), write $\ell(a,b,c)=a-tb-rc$. By the reverse transfer in \S4 and $t\ge0$, (5) gives $\ell(V)\le0$ in every order up to $s_{\ast}$. Its coefficients have absolute sum at most $1+2K$. Apply (10) to each band from (11). The multiplier is nonnegative, so each approximating triple contributes a nonpositive value of $\ell$. Adding the two errors gives
+\[
+ \ell(V(Q,Z))
+ \le(1+2K)(\nu/2+2^{4h}\tau)S(Q,Z)
+ =\frac eK S(Q,Z).
+\]
+The common multiplier $r$ in (5) lets us add these estimates without assembling all the approximants into one matrix.
+
+Now start from $X,Y$ and use the forward transfer. It preserves the numerator and can only reduce the second trace. For the resulting $Z$, use polar decomposition and the matrix arithmetic mean inequality to get
+\[
+ 2\|Z\|_p=2\|X^{1/2}Y^{1/2}\|_p\le\|X\|_p+\|Y\|_p .
+\]
+Hence $\||Q|+Z\|_p\le\|Y\|_p+\tfrac32\|Q\|_p$. Scalar convexity yields $S(Q,Z)\le5(\operatorname{tr}Y^p+\operatorname{tr}|Q|^p)$. Since $5(m+1)\le K$, we obtain (6).
+
+\sub{Proof of (1)} For a feasible pair, $-Q\le Y$ gives $\operatorname{tr}Q_-^p\le\operatorname{tr}Y^p$. Feasibility gives $\operatorname{tr}Q_+^p\le b^{p-1}\operatorname{tr}Q_-^p\le b\operatorname{tr}Q_-^p$. Consequently $\operatorname{tr}|Q|^p\le m\operatorname{tr}Y^p$ and $rg(Q)\le0$. Applying (6) with $t=c_M^p+e$ from \S3 proves
+\[
+ C^p\le c_M^p+2e .
+\]
+Taking the supremum is justified by (3).
+
+\sub{Solving for the required size} The key to the rate is that a large power in $s_{\ast}$ contributes a constant multiplier to its logarithm. In detail, $-\log\nu=2\log(1/\sqrt\nu)\le h/100$, so
+\[
+ \log H_0\le\log 2+16\log 10+2(4h+1)\log 2 -2\log\nu .
+\]
+Since $h\ge1000$ and $q\le 6(10^6H_0)^{1000000}$, this gives $\log q\le 9\cdot10^6h$. The other ceilings give $h\le3601m/\sqrt e$ and $L+1\le12\sqrt m/\sqrt e$. Thus
+\[
+ \log M\le (L+1)(1+b+\log q)\le5\cdot10^{11}m^{3/2}/e .
+\]
+For $\log N\le10^{12}m^{3/2}$, (1) follows from $C^p\le\sqrt m$. Otherwise take $e=5\cdot10^{11}m^{3/2}/\log N\in(0,1)$, giving $M\le N$. Zero padding gives $c_M\le c_N$ and $m^{3/2}\le m^2$ gives (1).\hfill$\square$
+
+\clearpage\section{Finite sums and optimality}\label{p:mean}
+Use the grid $\mathcal G=\mathcal G_{n,j}$ and parameters of \S\ref{p:formula}. The remaining task is to bound the difference between the finite power mean and the maximum at this order.
+
+Fixed-order attainment and normalization give a maximizing tuple with denominator one. Every summand has Hilbert--Schmidt norm at most one by $0\le|A_i|\le\sum_l|A_l|$ and $\|\cdot\|_2\le\|\cdot\|_p$. Rounding its real and imaginary coordinates to multiples of $1/k$ gives a tuple $B\in\mathcal G$ with $\|A_i-B_i\|_2\le2n/k$. Use $\|M\|_p\le n\|M\|_2$ and the modulus estimate $\||A_i|-|B_i|\|_2\le2\|A_i-B_i\|_2$. With $\alpha=2mn^2/k$, the numerator changes by at most $\alpha$ and the denominator by at most $2\alpha$. Consequently
+\[
+ c_n\le R_p(B)(1+2\alpha)+\alpha\le R_p(B)+\varepsilon_j
+\]
+since $R_p(B)\le C\le m$. The first inequality remains valid if the rounded denominator vanishes, because its numerator then vanishes too.
+
+Take $n=N_j$. Since $1\le c_n\le C$, (1) gives $C-c_n\le C^p-c_n^p\le\varepsilon_j$. Thus the preceding witness has $C-R_p(B)\le2\varepsilon_j$. The grid cardinality is at most $(k+1)^{6mn^2}$ by counting its codes. The power mean bound uses
+\[
+ |\mathcal G|^{-1/D}R_p(B)\le V_{n,j}\le C,\qquad
+ R_p(B)-V_{n,j}\le \frac{m\log|\mathcal G|}{D}\le\varepsilon_j,
+\]
+where $1-\exp(-x)\le x$ for $x\ge0$. This accounts for all three errors in (2).
+
+\sub{Absolute convergence and optimality} Both $T_j$ and $T_{j+1}$ lie in the interval $[C-3\varepsilon_j,C]$. In particular
+\[
+ \sum_{j\ge0}|T_{j+1}-T_j|\le 3\sum_{j\ge0}\varepsilon_j=3/2.
+\]
+The sum with $j$ differences telescopes exactly. Thus
+\[
+ S_j=T_0+\sum_{i=0}^{j-1}(T_{i+1}-T_i)=T_j,\qquad
+ S_j\le C\le S_j+3\cdot2^{-j-2}.
+\]
+Passing to the limit proves (2). For any $c<C$, choose $j$ so that $2\varepsilon_j<C-c$. The rounded witness then has $R_p(B)>c$ and is nonzero since $C-2\varepsilon_j>0$. This gives a finite rational counterexample to every smaller coefficient. The inequality at $C$ follows from the supremum definition on the nonzero domain and is automatic at zero.\hfill$\square$
+
+\sub{Scope and further questions} The error in (2) depends only on the index, although the order used to achieve it grows quickly with $m$. The estimate leaves two quantitative questions. How fast does $C^p-c_N^p$ actually decay for a fixed pair $(p,m)$? Can one replace the exhaustive power mean by a substantially smaller family with a comparable error certificate? Both would bear directly on numerical evaluation.

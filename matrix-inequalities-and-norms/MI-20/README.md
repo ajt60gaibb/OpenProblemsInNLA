@@ -7,9 +7,29 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-12
 
 **Rating rationale:** Determining a sharp two-parameter function after the proposed formula failed is challenging; matrix-sum bounds affect norm estimates used across NLA.
+
+## Effective series submitted for review — 12 December 2026
+
+In a [preprint](../../references/mi20-effective-series-2026-12-12/MI20-Whitepaper.pdf),
+Marcio Díaz (Space Research AI) proposes an exact series for every $`m\ge 2`$ and $`1< p<2`$.
+Let $`c_N`$ be the optimum at order $`N`$. The key estimate in §9, for $`N\ge2`$, is
+
+```math
+0\le C_p(m)^p-c_N^p\le \frac{10^{12}m^2}{\log N}.
+```
+
+Section 1.1 uses finite power means over matrices with rational real and imaginary parts.
+After $`j`$ differences the partial sum is a lower bound with error at most
+$`3/2^{j+2}`$. The prescribed orders are too large for practical evaluation.
+
+The [separate Lean 4.36.0 project](../../references/mi20-effective-series-2026-12-12/README.md)
+includes [the statement](../../references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean),
+[the pinned proof](https://github.com/spaceresearchai/OpenProblemsInNLA/tree/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean)
+and [local verification records](../../references/mi20-effective-series-2026-12-12/verification/README.md).
+The catalog status is unchanged pending review. The earlier Linux verification below covers only the existing finite-matrix project.
 
 ## Lean 4 formalization — finite-matrix Hadamard Three-Lines bounds and self-adjoint barrier
 
@@ -29,7 +49,7 @@ The pinned project [`matrix-inequalities-and-norms/MI-20/lean`](lean/) mechanize
 
 4. **Finite-matrix self-adjoint barrier ($`p \ge 1`$):** Every Hermitian tuple $`A_1, \dots, A_m \in \mathbb{C}^{n\times n}`$ satisfies $`\|\sum_k A_k\|_p \le \|\sum_k |A_k|\|_p`$.
 
-**Attribution and scope:** The finite-matrix complex-interpolation convexity in $`1/p`$ and the resulting bounds above were proved earlier in the [Evidence Press candidate (Version 0.1.0-candidate, 15 November 2026, DOI 10.5281/zenodo.24237738, Theorem 2.3, Corollary 2.4, and Section 7)](https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex), citing Lin–Zhang, Tang–Zhang, and Zhang (Theorem 6.2) for the $`p = 2`$ endpoint constants. All 15 declarations are finite-matrix bounds; determining the exact constants $`C_p(m)`$ on $`1 < p < 2`$ remains open, so status remains **Partially resolved**.
+**Attribution and scope:** The finite-matrix complex-interpolation convexity in $`1/p`$ and the resulting bounds above were proved earlier in the [Evidence Press candidate (Version 0.1.0-candidate, 15 November 2026, DOI 10.5281/zenodo.24237738, Theorem 2.3, Corollary 2.4, and Section 7)](https://github.com/ipitchford/schatten-sum-of-moduli-constants/blob/v0.1.0-candidate/manuscript.tex), citing Lin–Zhang, Tang–Zhang, and Zhang (Theorem 6.2) for the $`p = 2`$ endpoint constants. These 15 declarations give finite-matrix bounds and leave the exact dimension-independent constant open in that work.
 
 ## Partial resolution — a prescribed sum of moduli
 
@@ -173,7 +193,7 @@ Proposition 5 gives a rank obstruction for a finite tuple attaining the
 dimension-independent constant at $`p \ge 2`$.
 
 The dimension-independent constant $`C_p(m) = C_{p,m}(\infty)`$
-remains undetermined across the requested range. The
+is left undetermined by that paper for the full range. The
 [audit and reproduction notes](../../references/diaz-mi20-2026-11-27/README.md#audit-notes)
 record the scope of the informal review.
 
@@ -181,7 +201,7 @@ record the scope of the informal review.
 
 Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) supplies the uniform bound $`C_{4/3}(2)\le(861/800)^{1/4}`$ and interpolated two-summand bounds in the [corrected fourth-round report](../../references/holden-continuations-2026-09-13/MI-20/report.pdf), interval certificate and interpolation sections. Exact rational certificates cover a full parameter interval in every matrix order; numerical optimizers are not the proof. The independent review identified and corrected the conjugation in the cyclic-reduction construction before accepting the publication version.
 
-The September report gives different upper and lower bounds. The exact function for every $`m\ge2`$ and $`1< p<2`$ remains undetermined. The report characterizes the constant by a positive power system.
+The September report gives different upper and lower bounds. It leaves the exact function for every $`m\ge2`$ and $`1< p<2`$ undetermined. It characterizes the constant by a positive power system.
 
 The [independent informal Codex AI-agent review](../../references/holden-continuations-2026-09-13/verification/MI-20/review.md) records its accepted scope and checks. [Submission, original package, reproduction and verified affiliation](../../references/holden-continuations-2026-09-13/README.md). This is not external human peer review or formal verification; no Lean verification was performed.
 
