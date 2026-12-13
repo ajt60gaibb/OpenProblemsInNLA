@@ -19,6 +19,23 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## ✅ RA-01 — A universal pivot count for randomly pivoted Cholesky
+
+**Solved, affirmative, 13 December 2026.** Ezzeri Esa,
+[*A linear pivot bound for randomly pivoted Cholesky*](references/esa-ra01-2026-12-13/paper.pdf),
+Theorem 1.2 (p. 1), proves the original expected relative trace-error guarantee with
+$`k=\min\{n,\lceil19r/\varepsilon\rceil\}`$ pivots. It covers every complex Hermitian
+positive-semidefinite input, every $`1\le r\le n`$ and every $`0<\varepsilon<1`$ under the
+specified adaptive diagonal sampling rule in exact arithmetic. The zero-tail case
+terminates exactly. No spectral envelope or rank-dependent overhead remains. The least
+constant is a separate question.
+
+The argument passed independent informal reviews by two AI agents,
+[Codex](references/esa-ra01-2026-12-13/review-codex.md) and
+[Claude](references/esa-ra01-2026-12-13/review-claude.md). Lean formalization is in progress.
+[Original target and resolution](randomized-and-low-rank-approximation/RA-01/README.md) ·
+[Paper, source and disclosure](references/esa-ra01-2026-12-13/README.md).
+
 ## Three partial resolutions by Danilo Hernandez — 1 December 2026
 
 - **MI-09** gives the sharp constant for every unitarily invariant norm
@@ -757,7 +774,7 @@ The [independent informal Codex AI-agent review](references/holden-ra18-2026-09-
 
 ### RA-01 - tail-envelope pivot-count guarantees - Sidney Holden
 
-**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remains open.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
+**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remained open at that date.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
 
 The partial results passed a separate [independent informal Codex AI-agent audit](references/holden-ra01-2026-09-13/independent-review.md). Exact and floating checks passed. No Lean verification, external human peer review or historical novelty claim is asserted. [Retained original target](randomized-and-low-rank-approximation/RA-01/README.md) · [Source, authorship, affiliation and provenance](references/holden-ra01-2026-09-13/README.md). Permanent IDs and the open count are unchanged.
 
