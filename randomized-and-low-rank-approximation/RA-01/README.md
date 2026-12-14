@@ -9,7 +9,32 @@
 **Rating rationale:** Challenging because a uniform near-optimal pivot count must exploit adaptive residual structure; community impact is efficient kernel and PSD matrix approximation.  
 **Topic:** randomized low-rank approximation; kernel matrices  
 **Last checked:** 2026-09-13  
-**Status:** Partially resolved  
+**Status:** Solved
+
+## Resolution — 13 December 2026
+
+**Solved, affirmative.** Ezzeri Esa, [*A linear pivot bound for randomly
+pivoted Cholesky*](../../references/esa-ra01-2026-12-13/paper.pdf),
+Theorem 1.2 (p. 1), gives the universal constant $`C=19`$. For every
+complex Hermitian positive-semidefinite input, every $`1\le r\le n`$ and
+every $`0<\varepsilon<1`$, the original exact-arithmetic pivot rule satisfies
+
+```math
+\mathbb E\mathop{\mathrm{tr}}\nolimits(R_k)\le (1+\varepsilon)\tau_r(A),
+\qquad k=\min\{n,\lceil 19r/\varepsilon\rceil\}.
+```
+
+The expectation is over the adaptive pivots. No restrictions on spectral
+decay or eigenvectors are needed. A zero tail gives exact termination.
+This settles the full question. Optimality of 19 is not claimed.
+
+Two independent informal AI-agent reviews
+([Codex](../../references/esa-ra01-2026-12-13/review-codex.md) and
+[Claude](../../references/esa-ra01-2026-12-13/review-claude.md))
+found no gap in the argument. Lean formalization is in progress, so the
+**Lean verified** designation does not apply. There has been no external
+human peer review. The ratings shown are historical.
+[Source, review history and AI disclosure](../../references/esa-ra01-2026-12-13/README.md).
 
 ## Further partial result - 29 September 2026
 
@@ -44,8 +69,8 @@ $`O(r/\varepsilon+r\log\log\log\log r)`$ in large-rank notation.
 
 Proposition 8.1 (pp. 19-21) also gives explicit robustness bounds for two-sided
 multiplicative approximations to the pivot probabilities, with exact Schur
-updates. **The unrestricted $`O(r/\varepsilon)`$ target remains open:** the
-fourfold iterated-logarithmic rank term is still unbounded. The prior
+updates. This result left the unrestricted $`O(r/\varepsilon)`$ target open because the
+fourfold iterated-logarithmic rank term is unbounded. The prior
 tail-envelope result below addresses a different, restricted spectral scope.
 
 The manuscript discloses assistance from OpenAI Codex/ChatGPT and Claude in
@@ -70,8 +95,8 @@ $`a=\lambda_{r+1}(A)>0`$, for every tail index $`1\le j\le n-r`$:
 Leading eigenvalues and complex eigenvectors are unrestricted; zero tails and
 the dimension cap are handled by exact termination. These are tail-normalized
 hypotheses after rank $`r`$, not automatic consequences of global spectral decay.
-**The unrestricted RA-01 target remains open:** no universal constant for all
-PSD inputs, or counterexample to all such constants, is established.
+This result left the unrestricted target open. It established neither a universal
+constant for all PSD inputs nor a counterexample to every such constant.
 Theorem 7.1 rules out an auxiliary continuous-time count bound with unit
 tail-rate coefficient; Proposition 8.1 shows a limitation of the determinant
 upper comparison. Neither is a counterexample to RA-01.
