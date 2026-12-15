@@ -79,8 +79,8 @@ Reproduction, from the repository root:
 - `lake exe cache get && lake build`
 - `python3 scripts/check_boundary.py comparator.json`
 - `bash scripts/run_comparator.sh` (Comparator with the NanoDa and Lean kernels)
-- `python3 scripts/operator_negative_control.py check` (must reject $`\|V\|<d`$ in place of
-  $`\|V\|<d/2`$, and an existential in place of the universal quantifier over representing pairs)
+- `python3 scripts/operator_negative_control.py check` (must reject $`\|V\|< d`$ in place of
+  $`\|V\|< d/2`$, and an existential in place of the universal quantifier over representing pairs)
 
 The public verification record is GitHub Actions run
 [49585866958](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/actions/runs/49585866958) on revision `a793523`, 15 December 2026,
