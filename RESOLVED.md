@@ -19,9 +19,9 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
-## ✅ RA-01 — A universal pivot count for randomly pivoted Cholesky
+## 🏆 RA-01 — A universal pivot count for randomly pivoted Cholesky
 
-**Solved, affirmative, 13 December 2026.** Ezzeri Esa,
+**Lean verified, 15 December 2026** (solved, affirmative, 13 December 2026). Ezzeri Esa,
 [*A linear pivot bound for randomly pivoted Cholesky*](references/esa-ra01-2026-12-13/paper.pdf),
 Theorem 1.2 (p. 1), proves the original expected relative trace-error guarantee with
 $`k=\min\{n,\lceil19r/\varepsilon\rceil\}`$ pivots. It covers every complex Hermitian
@@ -32,7 +32,11 @@ constant is a separate question.
 
 The argument passed independent informal reviews by two AI agents,
 [Codex](references/esa-ra01-2026-12-13/review-codex.md) and
-[Claude](references/esa-ra01-2026-12-13/review-claude.md). Lean formalization is in progress.
+[Claude](references/esa-ra01-2026-12-13/review-claude.md). The public Lean repository at
+revision [`c4dbdff`](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/tree/c4dbdff1d150b9fba1d2dee1e5541b83b7475078)
+proves this bound as `NLA.RA01.rpcholesky_universal_pivot_count` with only `propext`,
+`Classical.choice` and `Quot.sound`; its statement correspondence and public verification
+record are on the RA-01 page.
 [Original target and resolution](randomized-and-low-rank-approximation/RA-01/README.md) ·
 [Paper, source and disclosure](references/esa-ra01-2026-12-13/README.md).
 

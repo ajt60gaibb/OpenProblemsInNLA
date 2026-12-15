@@ -9,7 +9,7 @@
 **Rating rationale:** Challenging because a uniform near-optimal pivot count must exploit adaptive residual structure; community impact is efficient kernel and PSD matrix approximation.  
 **Topic:** randomized low-rank approximation; kernel matrices  
 **Last checked:** 2026-09-13  
-**Status:** Solved
+**Status:** Lean verified
 
 ## Resolution — 13 December 2026
 
@@ -31,10 +31,60 @@ This settles the full question. Optimality of 19 is not claimed.
 Two independent informal AI-agent reviews
 ([Codex](../../references/esa-ra01-2026-12-13/review-codex.md) and
 [Claude](../../references/esa-ra01-2026-12-13/review-claude.md))
-found no gap in the argument. Lean formalization is in progress, so the
-**Lean verified** designation does not apply. There has been no external
-human peer review. The ratings shown are historical.
+found no gap in the argument. A complete Lean proof of the displayed bound
+is public; see [Lean proof and verification evidence](#lean-proof-and-verification-evidence).
+There has been no external human peer review. The ratings shown are historical.
 [Source, review history and AI disclosure](../../references/esa-ra01-2026-12-13/README.md).
+
+## Lean proof and verification evidence
+
+Added 15 December 2026. The public Lean repository is
+[NLA-RA-01-rpcholesky-pivot-count@c4dbdff](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/tree/c4dbdff1d150b9fba1d2dee1e5541b83b7475078),
+with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean-toolchain)) and
+mathlib commit `31ce06ea`, pinned in full in
+([lake-manifest.json](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lake-manifest.json)).
+
+The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean/Challenge.lean): it
+defines one exact-arithmetic pivot update, the expected residual trace and the
+eigenvalue tail, then states the theorem. The result declaration is
+
+- `NLA.RA01.rpcholesky_universal_pivot_count`
+
+proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean/Solution.lean). For every $`n`$, every
+complex positive-semidefinite $`A\in\mathbb C^{n\times n}`$, every $`1\le r\le n`$ and every
+$`0<\varepsilon<1`$, it states the bound displayed in the resolution above, with
+$`k=\min\{n,\lceil 19r/\varepsilon\rceil\}`$. Its correspondence with the original target:
+
+- **Constant.** The theorem names $`C=19`$. The existential form, some universal
+  $`C`$, is also proved in the same repository:
+  `Proof.exists_universal_pivot_count`.
+- **Expectation.** The expectation over the adaptive pivots is a finite recursion
+  over pivot choices: while the residual is nonzero, pivot $`j`$ has probability
+  $`(R_t)_{jj}/\mathop{\mathrm{tr}}R_t`$, computed from real parts (both are real for a
+  Hermitian residual), and a zero residual stays zero, which is the exact-termination
+  convention.
+- **Tail.** $`\tau_r(A)`$ sums mathlib's decreasingly ordered eigenvalues after
+  the $`r`$ largest.
+- **Steps.** The ceiling is the natural-number ceiling, which equals the real
+  ceiling of the positive number $`19r/\varepsilon`$.
+
+No assumption beyond the original target's is added.
+
+Reproduction, from the repository root:
+
+- `lake exe cache get && lake build`
+- `python3 scripts/check_boundary.py`
+- `bash scripts/negative_control.sh` (must reject $`\lceil 19r\rceil`$ steps in place of $`\lceil 19r/\varepsilon\rceil`$)
+
+The public verification record is GitHub Actions run
+[49464279983](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/actions/runs/49464279983) on revision `c4dbdff`, 15 December 2026,
+04:35–04:37 UTC: the build completed (6,295 jobs), the package preflight passed all
+five checks, and the transitive axiom check reports only `propext`,
+`Classical.choice` and `Quot.sound` for `NLA.RA01.rpcholesky_universal_pivot_count`.
+No `sorry`, custom axiom or native execution supports the theorem. This update
+relies on that public record; the catalog did not rerun the checks. The repository
+has been submitted to the Palomar registry, where its review is in progress.
+[AI disclosure](../../references/esa-ra01-2026-12-13/README.md).
 
 ## Further partial result - 29 September 2026
 
