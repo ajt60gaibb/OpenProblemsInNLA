@@ -1,0 +1,778 @@
+% SP-01. The half-gap theorem for spectral subspaces.
+\documentclass[11pt]{amsart}
+\usepackage{style}
+
+\title{The half-gap theorem for spectral subspaces}
+\subjclass[2020]{47A55, 15A42}
+\keywords{spectral subspace, perturbation, subspace rotation, Davis--Kahan}
+
+\begin{document}
+
+\begin{abstract}
+Suppose the spectrum of a self-adjoint operator splits into two closed pieces at distance $d$.
+We show that a self-adjoint perturbation of norm less than $d/2$ cannot turn the spectral
+subspace of either piece by a right angle. The constant $1/2$ is optimal.
+The proof computes one integral in two ways.
+\end{abstract}
+
+\maketitle
+
+% Page one: the theorem, the idea of its proof in one paragraph with a picture, and one example
+% worked by hand.
+\section{The question}
+
+Let $A$ be a self-adjoint operator on a complex Hilbert space, possibly unbounded, whose spectrum
+is the union of two nonempty closed sets $\sigma$ and $\Sigma$ at distance $d>0$. Add a bounded
+self-adjoint operator $V$ with $v=\|V\|$, set $B=A+V$ on $\operatorname{dom}A$, and let
+\[
+P=E_A(\sigma),\qquad Q=E_B\bigl(O_{d/2}(\sigma)\bigr),\qquad
+O_r(S)=\{x\in\R:\operatorname{dist}(x,S)<r\},
+\]
+with $E_T$ the spectral measure of $T$. Then $\|P-Q\|<1$ says that the two ranges stay uniformly
+less than a right angle apart.
+
+\begin{question}[\cite{kmm-2003}]\label{q:main}
+Does $\|V\|<d/2$ always imply $\|P-Q\|<1$?
+\end{question}
+
+\begin{theorem}\label{thm:main}
+Yes: if $\|V\|<d/2$, then $\|P-Q\|<1$. The constant $1/2$ cannot be improved.
+\lean{Solution.lean}
+\end{theorem}
+
+\subsection*{The idea}
+% One paragraph and one picture, before any machinery.
+Suppose $v<d/2$. For a unit vector $x$ in the range of $P$ set $a=d-v$ and
+$U(t)=e^{-itA/a}e^{itB/a}$. We compute the \emph{score}
+$R=\int_\R K(t)\,\Re\langle x,U(t)x\rangle\,dt$
+with $K(t)=2(\sin t-t\cos t)/t^3$ and $K(0)=2/3$.
+\emph{Slow motion} gives a lower bound. The difference $B-A=V$ controls the speed, so
+$U(t)x$ moves at speed at most $c=v/a$. This forces $R\ge\frac{\pi}{2}(1-c^2)$.
+\emph{Separation} gives an upper bound. The $B$-spectrum supporting $(I-Q)x$
+lies at least $a$ away from $\sigma$. The Fourier transform of $K$ vanishes at the
+corresponding frequencies, leaving $R\le\|K\|_1\|Qx\|$. We repeat the argument for
+$\Sigma$. The lower bound is positive precisely when $v<d-v$, or $v<d/2$.
+
+\input{figures/score.tex}
+
+% An example with numbers the reader can check by hand.
+\begin{example}[The boundary]\label{ex:boundary}
+Take $A=\operatorname{diag}(0,d)$, so $\sigma=\{0\}$ and $\Sigma=\{d\}$, and
+$V=\operatorname{diag}(d/2,-d/2)$. Then $v=d/2$ and $B=\frac d2I$. The open window
+$(-d/2,d/2)$ excludes $d/2$, so $Q=0$ and $\|P-Q\|=1$. In fact every spectral projection
+of $B$ is $0$ or $I$. Here $a=d/2$, $c=1$ and $U(t)e_1=e^{it}e_1$.
+The score $\int K(t)\cos t\,dt$ is zero by Lemma~\ref{lem:blind}.
+\end{example}
+
+\newpage
+\subsection*{Context}
+Kostrykin, Makarov and Motovilov posed Question~\ref{q:main}~\cite{kmm-2003}.
+When $\sigma$ lies in an interval that $\Sigma$ avoids, the Davis--Kahan
+theorem~\cite{davis-kahan-1970} answers the question. The two sets can also interlace
+(Figure~\ref{fig:interlace}). In this general setting an earlier bound is
+$0.4548$~\cite{seelmann-2018}, against the conjectured $1/2$~\cite{nla-catalog}.
+
+\begin{figure}[ht]
+\input{figures/interlace.tex}
+\caption{Two interlacing spectral sets. For $v<d/2$, the closed $v$-neighborhoods
+of the two sets are disjoint and together contain the spectrum of $B$.}
+\label{fig:interlace}
+\end{figure}
+
+The Lean proof covers Hermitian matrices, the finite-dimensional setting of the question.
+% Name the reader, and what they need.
+This note assumes the spectral theorem and Fourier inversion. No knowledge of Lean is needed.
+Section~\ref{sec:proof} gives the argument for matrices and points out which steps need care on a
+general Hilbert space. Section~\ref{sec:unbounded} supplies those steps for a possibly unbounded
+$A$. Section~\ref{sec:open} lists what remains open.
+
+\section{The proof}\label{sec:proof}
+
+Throughout, $v=\|V\|<d/2$, $a=d-v$ and $c=v/a$, so $0\le c<1$. For a set $S\subset\R$ write
+$S_v=\{s:\operatorname{dist}(s,S)\le v\}$. Inner products are conjugate-linear in the first argument.
+Spectral projections are taken on Borel sets. Here we give the proof for matrices.
+The inverse and derivative calculations work for bounded operators as well.
+Lemma~\ref{lem:blind} uses an eigenbasis, which even a bounded operator may lack.
+Section~\ref{sec:unbounded} covers all three steps for general self-adjoint $A$.
+
+The first lemma locates the two parts of the perturbed spectrum.
+
+\begin{lemma}[Small moves]\label{lem:small}
+The spectrum of $B$ lies in $\sigma_v\cup\Sigma_v$. Consequently $Q=E_B(\sigma_v)$, $I-Q=E_B(\Sigma_v)$, and
+\[
+\operatorname{dist}(\sigma,\Sigma_v)\ge a,\qquad\operatorname{dist}(\Sigma,\sigma_v)\ge a.
+\]
+\lean{Proof/SmallMoves.lean}
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\in\R$ with $\delta=\operatorname{dist}(\lambda,\sigma\cup\Sigma)>v$. Since $A$ is
+self-adjoint, $\|(A-\lambda)^{-1}\|=1/\delta$, so $\|(A-\lambda)^{-1}V\|\le v/\delta<1$. Then
+\[
+B-\lambda=(A-\lambda)\bigl(I+(A-\lambda)^{-1}V\bigr)
+\]
+is a product of two invertible operators, the second by the Neumann series, so $\lambda$ is not in
+the spectrum of $B$. (For unbounded $A$, Step~2 of Section~\ref{sec:unbounded} redoes this with
+domains.) As $v<d/2$, we have $\sigma_v\subset O_{d/2}(\sigma)$. A
+point within $v$ of $\Sigma$ is at distance at least $d-v>d/2$ from $\sigma$, so
+$\Sigma_v\cap O_{d/2}(\sigma)=\emptyset$. The two distance bounds follow from the triangle
+inequality.
+\end{proof}
+
+Next we watch a vector drift. Fix a unit vector $x$, let $U(t)=e^{-itA/a}e^{itB/a}$, and put
+$f(t)=\Re\langle x,U(t)x\rangle$. Then $f(0)=1$ and $|f|\le1$. The second lemma says $f$ cannot
+fall fast.
+
+\begin{lemma}[Speed limit]\label{lem:speed}
+The drift is slow: $\|U'(t)x\|\le c$. Consequently, for every real $t$,
+\[
+|f'(t)|\le c\sqrt{1-f(t)^2}\qquad\text{and}\qquad 1-f(t)\le\tfrac12c^2t^2.
+\]
+\lean{Proof/SpeedLimit.lean}
+\end{lemma}
+
+\begin{proof}
+% Show every computation: if a step takes four lines, write four lines.
+For bounded $A$ the product rule gives
+\begin{align*}
+ U'(t)
+ &=-\frac{i}{a}e^{-itA/a}A e^{itB/a}
+   +\frac{i}{a}e^{-itA/a}B e^{itB/a}\\
+ &=\frac{i}{a}e^{-itA/a}(B-A)e^{itB/a}
+  =\frac{i}{a}e^{-itA/a}Ve^{itB/a}.
+\end{align*}
+The two exponentials are unitary, so $\|U'(t)x\|\le v/a=c$. For unbounded $A$,
+Lemma~\ref{lem:velocity} proves the same derivative formula on each vector.
+
+Put $w=U(t)x$. Since $\|w\|=1$, differentiating gives $2\Re\langle w,w'\rangle=0$.
+Thus only the component of $x$ perpendicular to $w$ in the real inner product contributes
+to $f'$. Subtracting $fw$ from $x$ therefore gives
+\begin{align*}
+ f'&=\Re\langle x,w'\rangle=\Re\langle x-fw,\,w'\rangle,\\
+ \|x-fw\|^2&=1-2f\,\Re\langle x,w\rangle+f^2=1-f^2 .
+\end{align*}
+Cauchy--Schwarz gives $|f'|\le c\sqrt{1-f^2}$, including when $|f|=1$.
+
+We will also need the behavior near $t=0$. Integrating the speed bound between $0$ and $t$
+gives $\|U(t)x-x\|\le c|t|$. Both vectors are unit vectors, so
+\[
+  2-2f(t)=\|U(t)x-x\|^2\le c^2t^2,\qquad 1-f(t)\le\tfrac12 c^2t^2.\qedhere
+\]
+\end{proof}
+
+The kernel changes sign. For instance, $K(0)=2/3$ but $K(2\pi)=-1/(2\pi^2)$,
+so a lower bound on $f$ alone does not control the score. We will pair the bound
+on $f'$ with $\sin t$ and integrate by parts.
+
+\begin{lemma}[Positive score]\label{lem:score}
+Let $K(t)=2(\sin t-t\cos t)/t^3$, with $K(0)=2/3$. Then, for every unit vector $x$,
+\[
+\int_\R K(t)f(t)\,dt\ \ge\ \frac{\pi}{2}\,(1-c^2).
+\]
+\lean{Proof/Score.lean}
+\end{lemma}
+
+\begin{proof}
+\emph{A pointwise bound.} Fix $t$ and write $f(t)=\cos\theta$ with $\theta\in[0,\pi]$.
+Then $\sqrt{1-f(t)^2}=\sin\theta$, so Lemma~\ref{lem:speed} gives $|f'(t)|\le c\sin\theta$.
+Writing the upper bound as a dot product in $\R^2$ gives
+\begin{align*}
+ f(t)\cos t-f'(t)\sin t
+ &\le\cos\theta\cos t+c\sin\theta\,|\sin t|\\
+ &\le\sqrt{\cos^2t+c^2\sin^2t}
+  =\sqrt{1-(1-c^2)\sin^2t}.
+\end{align*}
+The second line is Cauchy--Schwarz for the unit vector $(\cos\theta,\sin\theta)$ and
+$(\cos t,c|\sin t|)$. Now $u=(1-c^2)\sin^2t$ is in $[0,1]$, where
+$\sqrt{1-u}\le1-u/2$ by squaring. Subtract the bound from one to get
+\begin{equation}\label{eq:pointwise}
+1-f(t)\cos t+f'(t)\sin t\ \ge\ \tfrac12(1-c^2)\sin^2t.
+\end{equation}
+
+\emph{Why integrate by parts?} Divide \eqref{eq:pointwise} by $t^2$ to get a multiple of
+$(\sin t/t)^2$ on the right. On the left, moving the derivative off $f$ will produce
+exactly the kernel in the score. We claim
+\begin{equation}\label{eq:parts}
+\int_\R K(t)f(t)\,dt=\int_\R\frac{1-f(t)\cos t+f'(t)\sin t}{t^2}\,dt.
+\end{equation}
+\newpage
+\noindent\emph{Convergence at both ends.} Near zero $\sin t-t\cos t=t^3/3+O(t^5)$.
+For $|t|\ge1$, $|K(t)|\le4/t^2$ and $|1-f\cos t+f'\sin t|\le2+c$.
+Near zero we use both conclusions of Lemma~\ref{lem:speed},
+\[
+ |f'|\le c\sqrt{(1-f)(1+f)}\le c\sqrt{2(1-f)}\le c^2|t| .
+\]
+Apply this estimate after separating the three contributions to the numerator.
+\begin{align*}
+ |1-f\cos t+f'\sin t|
+ &\le(1-f)+|f|(1-\cos t)+|f'|\,|\sin t|\\
+ &\le\tfrac12c^2t^2+\tfrac12t^2+c^2t^2 .
+\end{align*}
+Thus both integrals converge absolutely.
+
+\emph{The boundary terms.} Fix $\varepsilon>0$. Integrate separately on the two half-lines
+$|t|\ge\varepsilon$. At the infinite ends $f(t)\sin t/t^2$ tends to zero. The two finite
+ends enter with the same sign because $\sin t$ is odd. Using
+$\frac{d}{dt}\frac{\sin t}{t^2}=\frac{\cos t}{t^2}-\frac{2\sin t}{t^3}$ gives
+\[
+\int_{|t|\ge\varepsilon}\frac{f'(t)\sin t}{t^2}\,dt
+=-\bigl(f(\varepsilon)+f(-\varepsilon)\bigr)\frac{\sin\varepsilon}{\varepsilon^2}
+-\int_{|t|\ge\varepsilon}f(t)\Bigl(\frac{\cos t}{t^2}-\frac{2\sin t}{t^3}\Bigr)dt.
+\]
+Now add $\int_{|t|\ge\varepsilon}(1-f\cos t)\,t^{-2}\,dt$ on each side.
+The constant term contributes $\int_{|t|\ge\varepsilon}t^{-2}\,dt=2/\varepsilon$.
+The coefficient of $f$ on the right becomes
+\[
+ -\frac{\cos t}{t^2}-\left(\frac{\cos t}{t^2}-\frac{2\sin t}{t^3}\right)
+ =\frac{2(\sin t-t\cos t)}{t^3}=K(t).
+\]
+Collecting the two boundary terms with $2/\varepsilon$ gives
+\[
+\int_{|t|\ge\varepsilon}\frac{1-f\cos t+f'\sin t}{t^2}\,dt
+=\int_{|t|\ge\varepsilon}Kf\,dt
++\frac{2\varepsilon-\bigl(f(\varepsilon)+f(-\varepsilon)\bigr)\sin\varepsilon}{\varepsilon^2}.
+\]
+The last term tends to $0$. Indeed, for $0<\varepsilon\le1$ its numerator is
+\[
+2(\varepsilon-\sin\varepsilon)+\bigl(2-f(\varepsilon)-f(-\varepsilon)\bigr)\sin\varepsilon,
+\]
+where $0\le\varepsilon-\sin\varepsilon=\int_0^\varepsilon(1-\cos t)\,dt\le\varepsilon^3/6$,
+$0\le\sin\varepsilon\le\varepsilon$,
+and $0\le2-f(\varepsilon)-f(-\varepsilon)\le c^2\varepsilon^2$ by Lemma~\ref{lem:speed}. So the
+numerator lies between $0$ and $(\frac13+c^2)\varepsilon^3$, and the term between $0$ and
+$(\frac13+c^2)\varepsilon$. Letting $\varepsilon\to0$ proves \eqref{eq:parts}.
+
+\emph{The constant.} To integrate the right side of \eqref{eq:pointwise} after division
+by $t^2$, take $q(s)=\frac14\max(2-|s|,0)$. It is even, so the sine term of its
+transform vanishes. For $t\ne0$, integration by parts gives
+\begin{align*}
+ \int_\R q(s)e^{its}\,ds
+ &=\frac12\int_0^2(2-s)\cos(ts)\,ds\\
+ &=\left[\frac{(2-s)\sin(ts)}{2t}\right]_0^2
+    +\frac{1}{2t}\int_0^2\sin(ts)\,ds\\
+ &=0+\frac{1-\cos(2t)}{2t^2}=\left(\frac{\sin t}{t}\right)^2 .
+\end{align*}
+At $t=0$ the integral is the area of a triangle of base $4$ and height $1/2$,
+namely $\frac12\cdot4\cdot\frac12=1$. The transform is bounded by $1$ everywhere
+and by $1/t^2$ for $t\ne0$, so it is integrable. Fourier inversion at zero gives
+$\int_\R(\sin t/t)^2\,dt=2\pi q(0)=\pi$. Now \eqref{eq:parts} and
+\eqref{eq:pointwise} give
+\[
+\int_\R Kf\,dt\ \ge\ \tfrac12(1-c^2)\int_\R\frac{\sin^2t}{t^2}\,dt=\tfrac{\pi}{2}(1-c^2).
+\qedhere
+\]
+\end{proof}
+
+So far $x$ was any unit vector. We now use the spectral separation to show that only one
+part of the vector contributes to the score.
+
+\begin{lemma}[Blind spot]\label{lem:blind}
+The Fourier transform of $K$ vanishes outside $(-1,1)$. Precisely, for every real $\xi$,
+\[
+\int_\R K(t)\,e^{it\xi}\,dt=
+\begin{cases}\pi(1-\xi^2),&|\xi|\le1,\\0,&|\xi|\ge1.\end{cases}
+\]
+Consequently, if $x$ lies in the range of $E_A(S)$ and $y$ in the range of $E_B(T)$, with
+$\operatorname{dist}(S,T)\ge a$, then
+$\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}y\rangle\,dt=0$.
+\lean{Proof/BlindSpot.lean}
+\end{lemma}
+
+\begin{proof}
+Set $g(s)=\tfrac12(1-s^2)$ on $[-1,1]$ and extend by zero. The sine part of its
+transform vanishes by symmetry. For $t\ne0$, integration by parts with $u=1-s^2$ and
+then $u=s$ gives
+\begin{align*}
+ \int_{-1}^{1}(1-s^2)\cos(ts)\,ds
+ &=\frac4t\int_0^1s\sin(ts)\,ds\\
+ &=\frac4t\left(-\frac{\cos t}t+\frac{\sin t}{t^2}\right)
+   =\frac{4(\sin t-t\cos t)}{t^3}.
+\end{align*}
+Thus $K(t)=\frac12\int_{-1}^1(1-s^2)e^{its}\,ds$, including $t=0$ where both sides equal
+$2/3$. As $K$ is integrable and $g$ continuous, Fourier inversion gives
+$\int K(t)e^{it\xi}\,dt=2\pi g(-\xi)$, zero also at $\xi=\pm1$.
+
+For matrices, expand $x=\sum_jx_j$ and $y=\sum_ky_k$ in eigenvectors, with $Ax_j=\lambda_jx_j$,
+$\lambda_j\in S$, and $By_k=\mu_ky_k$, $\mu_k\in T$. Then
+\[
+\langle e^{itA/a}x,e^{itB/a}y\rangle=\sum_{j,k}e^{it(\mu_k-\lambda_j)/a}\langle x_j,y_k\rangle,
+\]
+and every term integrates to zero against $K$, because $|\mu_k-\lambda_j|/a\ge1$. A general
+self-adjoint operator may have no eigenvectors. Step~6 of Section~\ref{sec:unbounded}
+replaces them by spectral pieces of width $1/n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for matrices]
+The transform at $\xi=0$ gives $\int K=\pi$, hence $\|K\|_1\ge\pi$.
+Thus the number in the opening diagram satisfies
+$0<\gamma=\pi(1-c^2)/(2\|K\|_1)\le1/2$, since $0\le c<1$.
+
+\emph{Vectors in $\operatorname{ran}P$.} Let $x$ be a unit vector in the range of $P$. Since
+$e^{-itA/a}$ is the adjoint of $e^{itA/a}$,
+\[
+\langle x,U(t)x\rangle=\langle e^{itA/a}x,\,e^{itB/a}x\rangle,
+\]
+so splitting $x=Qx+(I-Q)x$ in the second slot of the score gives, by
+Lemma~\ref{lem:score},
+\begin{align*}
+ \frac{\pi}{2}(1-c^2)
+ &\le \Re\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}Qx\rangle\,dt\\
+ &\quad+\Re\int_\R K(t)\,\langle e^{itA/a}x,\,e^{itB/a}(I-Q)x\rangle\,dt.
+\end{align*}
+By Lemma~\ref{lem:small}, $(I-Q)x$ lies in the range of $E_B(\Sigma_v)$, and
+$\operatorname{dist}(\sigma,\Sigma_v)\ge a$. Lemma~\ref{lem:blind} makes the second
+integral zero. For the first, Cauchy--Schwarz and unitarity give
+\[
+ |\langle e^{itA/a}x,e^{itB/a}Qx\rangle|
+ \le\|e^{itA/a}x\|\,\|e^{itB/a}Qx\|=\|Qx\|.
+\]
+Thus $\frac{\pi}{2}(1-c^2)\le\|K\|_1\|Qx\|$, so $\|Qx\|\ge\gamma$ uniformly on unit
+vectors in $\operatorname{ran}P$. By orthogonality,
+$\|(I-Q)x\|^2=1-\|Qx\|^2\le1-\gamma^2$.
+For any $z$ with $Pz\ne0$, take $x=Pz/\|Pz\|$ and multiply back to get
+\[
+ \|(I-Q)Pz\|\le\sqrt{1-\gamma^2}\,\|Pz\|\le\sqrt{1-\gamma^2}\,\|z\|.
+\]
+This also holds when $Pz=0$. Hence $\|(I-Q)P\|\le\sqrt{1-\gamma^2}$.
+
+\smallskip\noindent\emph{Vectors in $\operatorname{ran}(I-P)$.} Let $x$ now be a unit vector in
+the range of $I-P=E_A(\Sigma)$. Split $x$ as before. This time $Qx$ lies in
+$\operatorname{ran}E_B(\sigma_v)$ and $\operatorname{dist}(\Sigma,\sigma_v)\ge a$
+by Lemma~\ref{lem:small}. Hence the integral containing $Qx$ vanishes. The other gives
+\[
+ \frac{\pi}{2}(1-c^2)\le \|K\|_1\|(I-Q)x\|,\qquad \|(I-Q)x\|\ge\gamma.
+\]
+As before, $\|Qx\|^2=1-\|(I-Q)x\|^2\le1-\gamma^2$. Scaling on $\operatorname{ran}(I-P)$ gives
+\[
+ \|Q(I-P)z\|\le\sqrt{1-\gamma^2}\,\|(I-P)z\|,\qquad
+ \|Q(I-P)\|\le\sqrt{1-\gamma^2}.
+\]
+
+\emph{Both together.} The cancellation of the two $QP$ terms gives
+\[
+ P-Q=(I-Q)P-Q(I-P).
+\]
+The two outputs are orthogonal because they lie in $\operatorname{ran}(I-Q)$ and
+$\operatorname{ran}Q$. Apply the two bounds to $Pz$ and $(I-P)z$, respectively.
+These inputs are orthogonal too. Pythagoras applied first to the outputs and then to
+the inputs gives
+\begin{align*}
+ \|(P-Q)z\|^2
+ &=\|(I-Q)Pz\|^2+\|Q(I-P)z\|^2\\
+ &\le(1-\gamma^2)\|Pz\|^2+(1-\gamma^2)\|(I-P)z\|^2\\
+ &=(1-\gamma^2)\|z\|^2,
+\end{align*}
+and $\|P-Q\|\le\sqrt{1-\gamma^2}<1$. Example~\ref{ex:boundary} shows that $1/2$ cannot be
+replaced by anything larger.
+\end{proof}
+
+% Say why the punchline works, then what the proof does not give.
+\begin{remark}[Why $1/2$]
+The inequality $v<d/2$ keeps the spectral neighborhoods disjoint and makes
+$c=v/(d-v)<1$. At $c=1$ the right side of \eqref{eq:pointwise} vanishes.
+Example~\ref{ex:boundary} attains a score of zero.
+\end{remark}
+
+\begin{remark}[What the proof does not give]
+Even at $v=0$, when $P=Q$, the upper bound $\sqrt{1-\gamma^2}$ is at least
+$\sqrt3/2$ because $\gamma\le1/2$. For example, when $v=d/4$,
+\[
+ a=3d/4,\qquad c=1/3,\qquad \gamma=\frac{4\pi}{9\|K\|_1},\qquad
+ \|P-Q\|\le\sqrt{1-\left(\frac{4\pi}{9\|K\|_1}\right)^2}.
+\]
+For scale, numerical quadrature with \texttt{scripts/kernel\_l1\_norm.py} gives
+$\|K\|_1\approx3.8721$. The upper bound is then approximately $0.914$ at $v=0$ and
+$0.933$ at $v=d/4$ (where $\gamma\approx0.361$). The proof uses no numerical estimate.
+For spectral projections $E$ of $A$ and $F$ of $B$ on sets at distance $\delta>0$,
+estimates of the form $\delta\|EF\|\le C\|EVF\|$~\cite{bdm-1983} give finer control.
+For $(E,F)=(P,I-Q)$ and $(I-P,Q)$ we have $\delta\ge d-v$ and $\|EVF\|\le v$.
+Taking adjoints in the two products and using the triangle inequality gives
+\[
+ \|P-Q\|\le\|P(I-Q)\|+\|(I-P)Q\|\le\frac{2Cv}{d-v}
+ =\frac{2C}{1-v/d}\,\frac vd=O(v/d)\quad\text{as }v/d\to0 .
+\]
+\end{remark}
+
+\newpage
+\section{Unbounded operators}\label{sec:unbounded}
+
+% The domain arguments for unbounded A, in named steps. The Lean proof covers matrices only, where
+% every step below is automatic, so this section has no Lean file.
+Let $D=\operatorname{dom}A$. We may have $x\in\operatorname{ran}P$ but $x\notin D$.
+For example, let $e_k,f_k$ for $k\ge1$ form an orthonormal basis. Take
+\[
+ Ae_k=2kd\,e_k,\qquad Af_k=(2k+1)d\,f_k .
+\]
+Use the maximal domain. For $h=\sum_{k\ge1}(\alpha_k e_k+\beta_k f_k)$ the proposed
+image has coefficients $2kd\,\alpha_k$ and $(2k+1)d\,\beta_k$. It is a Hilbert space
+vector precisely when these coefficients are square summable. Thus
+\[
+ h\in D\quad\Longleftrightarrow\quad
+ \sum_{k\ge1}\bigl(|2kd\,\alpha_k|^2+|(2k+1)d\,\beta_k|^2\bigr)<\infty .
+\]
+The sets $\sigma=\{2d,4d,\ldots\}$ and $\Sigma=\{3d,5d,\ldots\}$ interlace at
+distance $d$. For $x=\sum_{k\ge1}e_k/k$, only the $\sigma$ coordinates occur, so $Px=x$.
+But the two summability tests give different answers.
+\[
+ \|x\|^2=\sum_{k\ge1}\frac1{k^2}<\infty,\qquad
+ \sum_{k\ge1}\left|\frac{2kd}{k}\right|^2=\sum_{k\ge1}4d^2=\infty .
+\]
+Thus $x\notin D$. We need the derivative of $U(t)x$ even in this case.
+
+Steps~1--2 check the inverse on its domain. Steps~3--4 give the derivative on every
+vector. Step~6 replaces eigenvectors by spectral pieces. Steps~5 and~7 carry over the
+scalar and projection estimates. The Lean formalization covers matrices only.
+
+\medskip\noindent\textbf{Step 1. The common domain of $A$ and $B$.}
+Define $B=A+V$ on the dense domain $D$. By definition,
+$y\in\operatorname{dom}T^*$ exactly when the functional
+$x\mapsto\langle y,Tx\rangle$ on $\operatorname{dom}T$ is bounded in the Hilbert norm.
+On $D$ we have
+\[
+ \langle y,Bx\rangle=\langle y,Ax\rangle+\langle y,Vx\rangle,\qquad
+ |\langle y,Vx\rangle|\le v\|y\|\,\|x\| .
+\]
+Thus the functional for $B$ is bounded exactly when the one for $A$ is. It follows that
+\[
+ \operatorname{dom}B^*=\operatorname{dom}A^*=D,\qquad
+ B^*y=A^*y+V^*y=By\quad(y\in D).
+\]
+Hence $B$ is self-adjoint on $D$.
+
+For $T=A,B$, the measure $\mu_{T,h}(S)=\|E_T(S)h\|^2$ on Borel sets has mass
+$\|h\|^2$. The spectral theorem gives
+\begin{equation}\label{eq:calculus}
+ \|g(T)h\|^2=\int_\R|g(s)|^2\,d\mu_{T,h}(s)
+\end{equation}
+for every Borel $g$ with finite right side. Taking $g(s)=s$ gives the domain test
+\[
+ h\in D\quad\Longleftrightarrow\quad\int_\R s^2\,d\mu_{T,h}(s)<\infty .
+\]
+
+\medskip\noindent\textbf{Step 2. The inverse maps into $D$.}
+Take $\lambda\in\R$ with $\delta=\operatorname{dist}(\lambda,\sigma\cup\Sigma)>v$.
+Write $R_{\lambda}=(A-\lambda)^{-1}$. Spectral calculus gives
+$\|R_{\lambda}\|\le1/\delta$. To check the range, observe that on the spectrum of $A$,
+\[
+ \left|\frac{s}{s-\lambda}\right|
+ =\left|1+\frac{\lambda}{s-\lambda}\right|\le1+\frac{|\lambda|}{\delta}.
+\]
+For a Borel set $S$, $E_A(S)R_\lambda$ has multiplier $\mathbf{1}_S(s)/(s-\lambda)$ on the
+spectrum, extended by zero elsewhere. Taking squared norms by \eqref{eq:calculus} gives
+\[
+ \mu_{A,R_\lambda h}(S)=\|E_A(S)R_\lambda h\|^2
+ =\int_S |s-\lambda|^{-2}\,d\mu_{A,h}(s).
+\]
+Since this holds for every $S$, integration of $s^2$ against the two measures gives
+\[
+ \int_\R s^2\,d\mu_{A,R_\lambda h}(s)
+ =\int_\R\left|\frac{s}{s-\lambda}\right|^2 d\mu_{A,h}(s)
+ \le (1+|\lambda|/\delta)^2\|h\|^2 .
+\]
+The domain test in Step~1 now gives $R_\lambda h\in D$.
+
+For unbounded $A$, write the product so that $A-\lambda$ acts first.
+For $h\in D$, $VR_{\lambda}(A-\lambda)h=Vh$, so on this domain
+\[
+ B-\lambda=(I+VR_{\lambda})(A-\lambda).
+\]
+The bounded factor has inverse $\sum_{j\ge0}(-VR_{\lambda})^j$, converging in norm because
+$\|VR_{\lambda}\|\le v/\delta<1$. Therefore $R_{\lambda}(I+VR_{\lambda})^{-1}$ is bounded and takes every vector
+into $D$. We check the two orders of multiplication on their respective domains.
+\begin{align*}
+ (B-\lambda)R_{\lambda}(I+VR_{\lambda})^{-1}h&=(I+VR_{\lambda})(I+VR_{\lambda})^{-1}h=h
+   &&\text{for every }h,\\
+ R_{\lambda}(I+VR_{\lambda})^{-1}(B-\lambda)h&=R_{\lambda}(A-\lambda)h=h
+   &&\text{for }h\in D .
+\end{align*}
+Hence $\lambda$ is in the resolvent set of $B$. Since $B$ is self-adjoint,
+$\operatorname{spec}B\subset\sigma_v\cup\Sigma_v$. For any $s\in\sigma$ and $r\in\Sigma_v$,
+$d\le |s-r|+\operatorname{dist}(r,\Sigma)$, by taking the infimum over $\Sigma$ in the
+triangle inequality. Thus $|s-r|\ge d-v=a$, and likewise for $s\in\Sigma$ and $r\in\sigma_v$.
+As $v<d/2<a$, the window $O_{d/2}(\sigma)$ includes $\sigma_v$ and misses $\Sigma_v$.
+The spectral measure of $B$ is supported on its spectrum, so
+$Q=E_B(\sigma_v)$ and $I-Q=E_B(\Sigma_v)$.
+
+\medskip\noindent\textbf{Step 3. What can we differentiate?}
+For $T=A,B$ write $W_T(t)=e^{itT/a}$. The groups are unitary since $|e^{its/a}|=1$.
+Steps~3 and~4 work for any $a>v$ with $c=v/a$. We use $a=d-v$.
+
+\smallskip\noindent\emph{(a) Preservation of $D$.}
+We will apply $A$ after moving a vector by $W_B(t)$. As $W_T(t)$ is unitary and commutes
+with every $E_T(S)$, we have
+\[
+ \mu_{T,W_T(t)h}(S)=\|W_T(t)E_T(S)h\|^2=\mu_{T,h}(S).
+\]
+The second moment is unchanged. Thus both groups preserve the common domain $D$.
+
+\smallskip\noindent\emph{(b) Continuity on every vector.}
+For every $h$, the spectral formula \eqref{eq:calculus} gives
+\[
+ \|(W_T(t+b)-W_T(t))h\|^2=\int_\R|e^{ibs/a}-1|^2\,d\mu_{T,h}(s).
+\]
+The integrand tends to zero as $b\to0$ and is at most $4$. Since $\mu_{T,h}$ is finite,
+dominated convergence gives strong continuity.
+
+\smallskip\noindent\emph{(c) Differentiability on $D$.}
+For $h\in D$ we claim
+\begin{equation}\label{eq:groupderiv}
+ \frac{d}{dt}W_T(t)h=\frac{i}{a}TW_T(t)h=\frac{i}{a}W_T(t)Th.
+\end{equation}
+The last equality holds because the two spectral multipliers commute. Subtract this
+candidate derivative from the difference quotient. The common phase $e^{its/a}$
+disappears from the squared norm, leaving
+\[
+ \Bigl\|\frac{W_T(t+b)h-W_T(t)h}{b}-\frac{i}{a}W_T(t)Th\Bigr\|^2
+ =\int_\R\Bigl|\frac{e^{ibs/a}-1}{b}-\frac{is}{a}\Bigr|^2\,d\mu_{T,h}(s).
+\]
+At each $s$ the integrand tends to zero. Here $|e^{iu}-1|\le|u|$ gives the bound
+$(|s|/a+|s|/a)^2=4s^2/a^2$. This time dominated convergence uses precisely $h\in D$.
+
+\medskip\noindent\textbf{Step 4. Differentiate the product on every vector.}
+For the vector $x$ at the start of this section, $Ax$ is undefined.
+We first differentiate the two factors on $D$, where both generators act on the same
+vector. Their difference contributes the bounded factor $(i/a)V$.
+
+\begin{lemma}[Velocity]\label{lem:velocity}
+For each vector $h$, the map $t\mapsto U(t)h$, where $U(t)=W_A(-t)W_B(t)$, is continuously
+differentiable in Hilbert norm. Its derivative is $G(t)h$, where
+\[
+G(t)=\frac{i}{a}W_A(-t)VW_B(t),\qquad\|G(t)\|\le c.
+\]
+\end{lemma}
+
+We extend an integral identity by density. In the diagram $U'(t)h$ denotes the
+derivative of the vector $U(t)h$ in Hilbert norm.
+\[
+\begin{array}{rccc}
+ h\in D & U'(t)h=G(t)h &\xrightarrow{\ \text{integrate}\ }&
+ U(t)h-h=\displaystyle\int_0^tG(s)h\,ds\\
+ &&&\big\downarrow\ \text{density}\\
+ \text{all }h & U'(t)h=G(t)h &\xleftarrow{\ \text{differentiate}\ }&
+ U(t)h-h=\displaystyle\int_0^tG(s)h\,ds .
+\end{array}
+\]
+
+\begin{proof}
+\emph{Differentiate on $D$.} Let $h\in D$. Add and subtract $W_A(-t-b)W_B(t)h$
+in the numerator. The vector in the second quotient then stays fixed as $b$ varies.
+\begin{align*}
+ \frac{U(t+b)h-U(t)h}{b}
+ &=W_A(-t-b)\,\frac{W_B(t+b)h-W_B(t)h}{b}\\
+ &\quad+\frac{W_A(-t-b)-W_A(-t)}{b}\,W_B(t)h .
+\end{align*}
+For the $W_B$ term write $z_b=(W_B(t+b)h-W_B(t)h)/b$. By \eqref{eq:groupderiv},
+$z_b\to z=\frac iaBW_B(t)h$ in norm. The unitary multiplying this quotient,
+$R_b=W_A(-t-b)$, converges strongly to $R=W_A(-t)$. To handle both limits together,
+add and subtract $R_bz$. This gives
+\begin{equation}\label{eq:productlimit}
+ \|R_bz_b-Rz\|
+ \le\|R_b(z_b-z)\|+\|(R_b-R)z\|
+ \le\|z_b-z\|+\|(R_b-R)z\|\longrightarrow0 .
+\end{equation}
+The last term tends to zero by strong continuity on the fixed vector $z$. This argument
+works for any strongly convergent family of contractions and any $z_b\to z$ in norm.
+
+For the $W_A$ term, $W_B(t)h$ belongs to $\operatorname{dom}B=D=\operatorname{dom}A$
+by Step~3(a). In \eqref{eq:groupderiv} the time variable is now $-t$, giving a minus sign.
+Adding the two limits now gives
+\begin{align*}
+ \frac{d}{dt}U(t)h
+ &=\frac ia W_A(-t)BW_B(t)h-\frac ia W_A(-t)AW_B(t)h\\
+ &=\frac ia W_A(-t)VW_B(t)h=G(t)h .
+\end{align*}
+The subtraction $B-A=V$ occurred on the common domain.
+
+\emph{$G$ is bounded and strongly continuous.} Unitarity gives $\|G(t)\|\le\|V\|/a=c$.
+Now fix any $h$, including $h\notin D$. In \eqref{eq:productlimit} use the same
+$R_b=W_A(-t-b)$ and $R=W_A(-t)$, with new vectors
+\[
+ z_b=VW_B(t+b)h,\qquad z=VW_B(t)h .
+\]
+Step~3(b) gives $\|z_b-z\|\le v\|(W_B(t+b)-W_B(t))h\|\to0$. Thus
+\[
+ \|G(t+b)h-G(t)h\|
+ =\frac1a\|R_bz_b-Rz\|
+ \le\frac1a\bigl(\|z_b-z\|+\|(R_b-R)z\|\bigr)\longrightarrow0 .
+\]
+
+\emph{Integrate on $D$.} For $h\in D$ the fundamental theorem of calculus gives
+\begin{equation}\label{eq:duhamel}
+ U(t)h-h=\int_0^tG(s)h\,ds .
+\end{equation}
+These are norm integrals of continuous vector-valued functions over finite intervals,
+with reversed limits for $t<0$.
+
+\emph{Extend the integral identity by density.} Fix an arbitrary $h$ and choose $h_n\in D$
+with $h_n\to h$. For $h=x$ in the opening example, use the partial sums of $\sum e_k/k$.
+Since $U(t)$ and $I$ are contractions and $\|G(s)\|\le c$, the errors satisfy
+\begin{align*}
+ \|(U(t)-I)(h_n-h)\|&\le 2\|h_n-h\|,\\
+ \left\|\int_0^tG(s)(h_n-h)\,ds\right\|
+ &\le |t|\,c\,\|h_n-h\|.
+\end{align*}
+Both tend to zero, so \eqref{eq:duhamel} holds for every $h$.
+
+\emph{Differentiate on every vector.} Subtract the identities at $t+b$ and $t$.
+The error in replacing the average of $G(s)h$ by its value at $t$ satisfies
+\begin{align*}
+ \Bigl\|\frac{U(t+b)h-U(t)h}{b}-G(t)h\Bigr\|
+ &=\Bigl\|\frac1b\int_t^{t+b}\bigl(G(s)-G(t)\bigr)h\,ds\Bigr\|\\
+ &\le\sup_{|s-t|\le|b|}\|(G(s)-G(t))h\|.
+\end{align*}
+Strong continuity makes the supremum tend to zero as $b\to0$. This proves differentiability
+with continuous derivative $G(t)h$.
+\end{proof}
+
+\medskip\noindent\textbf{Step 5. Return to the scalar score.}
+For every unit vector $x$, Lemma~\ref{lem:velocity} lets us differentiate
+$\|U(t)x\|^2=1$ and gives $\|\frac{d}{dt}U(t)x\|\le c$. Equation~\eqref{eq:duhamel}
+gives $\|U(t)x-x\|\le c|t|$. This justifies Lemma~\ref{lem:speed} even for the vector
+at the start of this section after normalization.
+
+Lemma~\ref{lem:score} uses only the resulting scalar facts. The function
+$f(t)=\Re\langle x,U(t)x\rangle$ is continuously differentiable, $|f|\le1$,
+and the two estimates in Lemma~\ref{lem:speed} hold. These give \eqref{eq:pointwise},
+absolute convergence in \eqref{eq:parts}, integration by parts on $|t|\ge\varepsilon$
+and the limit $\varepsilon\to0$ exactly as in Lemma~\ref{lem:score}.
+
+\medskip\noindent\textbf{Step 6. Replace eigenvectors by spectral pieces.}
+Since $W_A(-t)=W_A(t)^*$, we have $\langle x,U(t)x\rangle=\langle W_A(t)x,W_B(t)x\rangle$.
+For any $y$, $K(t)\langle W_A(t)x,W_B(t)y\rangle$ is continuous by Step~3(b) and bounded
+in modulus by $|K(t)|\,\|x\|\,\|y\|$, which is integrable.
+
+Suppose $x=E_A(S)x$ and $y=E_B(T)y$ for Borel sets with $\operatorname{dist}(S,T)\ge a$.
+We will replace the phase on each interval by one value from the same spectral set.
+This keeps the separation and costs at most $|t|/(an)$ per unit vector on the interval.
+
+\smallskip\noindent\emph{Construct the finite sums.}
+Fix an integer $n\ge1$ and partition $[-n,n]$ into the $2n^2$ intervals with endpoints $-n+j/n$,
+$0\le j\le2n^2$, each left-closed and right-open except the last, which contains $n$. Omit empty
+intersections. Choose representatives and define
+\[
+ \begin{array}{lll}
+ s_I\in S\cap I, & x_I=E_A(S\cap I)x, & X_n(t)=\displaystyle\sum_I e^{its_I/a}x_I,\\[4pt]
+ r_J\in T\cap J, & y_J=E_B(T\cap J)y, & Y_n(t)=\displaystyle\sum_J e^{itr_J/a}y_J.
+ \end{array}
+\]
+Within each sum, disjoint intervals give orthogonal pieces. The phases have modulus one.
+Thus
+\[
+ \|X_n(t)\|^2=\sum_I\|x_I\|^2\le\|x\|^2,\qquad
+ \|Y_n(t)\|^2=\sum_J\|y_J\|^2\le\|y\|^2 .
+\]
+
+\emph{The integral of each approximation vanishes.} Every pair satisfies $|r_J-s_I|\ge a$, so by
+the formula of Lemma~\ref{lem:blind} at $\xi=(r_J-s_I)/a$,
+\[
+\int_\R K(t)\langle X_n(t),Y_n(t)\rangle\,dt
+=\sum_{I,J}\langle x_I,y_J\rangle\int_\R K(t)e^{it(r_J-s_I)/a}\,dt=0.
+\]
+This is where the endpoint values matter. For $\sigma=\{0\}$ and $\Sigma=\{d\}$ the
+distance from $\sigma$ to $\Sigma_v$ is exactly $d-v=a$. A frequency of modulus one
+must therefore give zero too.
+
+\emph{Estimate the error for fixed $t$.} There are two sources of error.
+Inside $[-n,n]$ we replaced the phase on each interval by a constant. Outside it we
+discarded the tail. Since $x=E_A(S)x$,
+\[
+ W_A(t)x-X_n(t)
+ =\sum_I \bigl(W_A(t)x_I-e^{its_I/a}x_I\bigr)
+    +W_A(t)E_A(S\setminus[-n,n])x .
+\]
+Each summand stays in its own spectral subspace, so the pieces are orthogonal.
+To estimate one piece, first compute its measure. For every Borel set $H$,
+multiplication of spectral projections gives
+\begin{align*}
+ \mu_{A,x_I}(H)
+ &=\|E_A(H)E_A(S\cap I)x\|^2\\
+ &=\|E_A(H\cap S\cap I)x\|^2=\mu_{A,x}(H\cap S\cap I).
+\end{align*}
+Thus applying \eqref{eq:calculus} to $x_I$ amounts to integrating over $S\cap I$
+with the original measure. For $s$ in this set,
+\[
+ |e^{its/a}-e^{its_I/a}|
+ =|e^{it(s-s_I)/a}-1|\le |t|\,|s-s_I|/a\le |t|/(an).
+\]
+Consequently
+\begin{align*}
+ \|W_A(t)x_I-e^{its_I/a}x_I\|^2
+ &=\int_{S\cap I}|e^{its/a}-e^{its_I/a}|^2\,d\mu_{A,x}(s)\\
+ &\le\frac{t^2}{a^2n^2}\mu_{A,x}(S\cap I).
+\end{align*}
+Sum the squared errors and use unitarity on the tail. This gives
+\begin{align*}
+ \|W_A(t)x-X_n(t)\|^2
+ &\le\frac{t^2}{a^2n^2}\sum_I\mu_{A,x}(S\cap I)+\mu_{A,x}(S\setminus[-n,n])\\
+ &\le\frac{t^2}{a^2n^2}\|x\|^2+\mu_{A,x}(\R\setminus[-n,n]).
+\end{align*}
+The first term tends to zero for each fixed $t$. The second tends to zero by continuity
+from above of the finite measure $\mu_{A,x}$. The same estimate with $\mu_{B,y}$ gives
+$Y_n(t)\to W_B(t)y$. Thus $\langle X_n(t),Y_n(t)\rangle\to\langle W_A(t)x,W_B(t)y\rangle$.
+
+\emph{The limit.} The bound $|K(t)|\,\|x\|\,\|y\|$ also holds for every finite sum by the
+norm bounds above. Dominated convergence now gives
+\[
+\int_\R K(t)\langle W_A(t)x,W_B(t)y\rangle\,dt
+=\lim_{n\to\infty}\int_\R K(t)\langle X_n(t),Y_n(t)\rangle\,dt=0.
+\]
+The construction used only the separate spectral measures of $A$ and $B$.
+
+\newpage
+\medskip\noindent\textbf{Step 7. The uniform angle bound.}
+For unit $x$, write $R(x)$ for its score. Step~5 gives
+$R(x)\ge\frac{\pi}{2}(1-c^2)$. Split the second slot into $Qx$ and $(I-Q)x$.
+If $x\in\operatorname{ran}P$, Step~2 separates $\sigma$ from $\Sigma_v$, and
+Step~6 removes $(I-Q)x$. If $x\in\operatorname{ran}(I-P)$, separation of
+$\Sigma$ from $\sigma_v$ removes $Qx$. Denote the surviving vector by $y$.
+By Cauchy--Schwarz and unitarity,
+\begin{align*}
+ \frac{\pi}{2}(1-c^2)
+ &\le R(x)=\Re\int_\R K(t)\langle W_A(t)x,W_B(t)y\rangle\,dt\\
+ &\le\int_\R |K(t)|\,\|W_A(t)x\|\,\|W_B(t)y\|\,dt
+ =\|K\|_1\|y\|.
+\end{align*}
+Since $\|K\|_1\ge|\int_\R K|=\pi$, division gives
+$\|y\|\ge\gamma=\pi(1-c^2)/(2\|K\|_1)>0$. Use $x=Ph/\|Ph\|$ in the first case and
+$x=(I-P)h/\|(I-P)h\|$ in the second. Multiplying back gives
+\[
+ \|QPh\|\ge\gamma\|Ph\|,\qquad
+ \|(I-Q)(I-P)h\|\ge\gamma\|(I-P)h\|.
+\]
+When either input is zero its inequality holds directly. The two terms in
+$(P-Q)h=(I-Q)Ph-Q(I-P)h$ are orthogonal. Applying Pythagoras also to each input gives
+\begin{align*}
+ \|(P-Q)h\|^2
+ &=\|(I-Q)Ph\|^2+\|Q(I-P)h\|^2\\
+ &=\|Ph\|^2-\|QPh\|^2+\|(I-P)h\|^2-\|(I-Q)(I-P)h\|^2\\
+ &\le(1-\gamma^2)\bigl(\|Ph\|^2+\|(I-P)h\|^2\bigr)=(1-\gamma^2)\|h\|^2 .
+\end{align*}
+The same $\gamma$ works for every $h$, so $\|P-Q\|\le\sqrt{1-\gamma^2}<1$.
+Even if the norm is not attained, this rules out a sequence of unit vectors $h_n$ for which
+$\|(P-Q)h_n\|\to1$. The proof imposes no restriction on the rank of $V$ or on the
+interlacing of the two spectral sets.
+
+\section{Open questions}\label{sec:open}
+
+% What remains open, stated as precisely as Question~\ref{q:main}.
+\begin{question}
+Find the smallest function $\psi$ on $[0,\frac12)$ with $\|P-Q\|\le\psi(\|V\|/d)$ for all $A$ and
+$V$. The theorem says $\psi<1$; the proof above gives no useful bound for small $\|V\|/d$.
+\end{question}
+
+\begin{question}[Off-diagonal perturbations]
+If $V$ is off-diagonal with respect to $\operatorname{ran}P\oplus\operatorname{ran}(I-P)$, is
+$\|V\|<\frac{\sqrt3}{2}\,d$ enough for $\|P-Q\|<1$? This is problem SP-02 of the
+catalog~\cite{nla-catalog}.
+\end{question}
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. Claude Opus~5.5 formalizes it in Lean. The author directs the research,
+verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas
+has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

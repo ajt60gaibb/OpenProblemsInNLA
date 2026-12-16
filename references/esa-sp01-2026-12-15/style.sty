@@ -1,0 +1,37 @@
+% style.sty: the shared look of every paper made from this template.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style}[2026/12/12 shared paper style]
+
+\RequirePackage[margin=1.15in]{geometry}
+\RequirePackage{amssymb,amsthm,mathtools}
+\RequirePackage{microtype}
+\RequirePackage{tikz}
+\RequirePackage[colorlinks=true,linkcolor=magenta!70!black,citecolor=magenta!70!black,
+  urlcolor=magenta!70!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+% \lean{Proof/ExampleLemma.lean}: names the Lean file that proves a statement. Put it last in the
+% statement: it sets a small right-aligned line of its own.
+\newcommand{\lean}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}}\par}
+% While the Lean is open: \leanpending for a statement with no Lean file yet, \leanpartial{...} for
+% one whose file still has open steps. Replace each with \lean{...} when its proof is done.
+\newcommand{\leanpending}{\par\nobreak\hfill{\footnotesize\upshape Lean: no file yet}\par}
+\newcommand{\leanpartial}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1} (partial)}\par}
