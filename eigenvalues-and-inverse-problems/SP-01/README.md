@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Lean verified  
-**Last checked:** 2026-11-28  
+**Last checked:** 2026-12-16
 
 **Rating rationale:** Challenging reflects a sharp perturbation threshold without geometric separation assumptions beyond a spectral gap; community impact is the stability of spectral subspaces.
 
@@ -39,6 +39,15 @@ The written argument passed informal AI audits: a referee read the first draft, 
 merged revision checked every derivation, and two independent reader tests of the final text passed with
 zero marks. There has been no external human peer review. The ratings shown are historical.
 [Paper, audit table, source files and AI disclosure](../../references/esa-sp01-2026-12-15/README.md).
+
+## Related work
+
+On 12 December 2026, Cinna Davis publicly posted a separate proposed proof of
+the same unrestricted half-gap theorem using weighted estimates on spectral
+intervals and a continuation argument. The write-up also proposes the sharp
+$`\sqrt{3}/2`$ off-diagonal threshold for [SP-02](../SP-02/README.md).
+[Davis's write-up](https://itsdavis.com/solved-conjectures/results/kmm-subspace-perturbation/) ·
+[Dated proof snapshot](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/kmm-subspace-perturbation/proof.md).
 
 ## Lean proof and verification evidence
 
@@ -106,7 +115,7 @@ it holds whenever
 
 where $`\|\cdot\|_{\mathrm{HS}}`$ is the Hilbert–Schmidt norm. No
 placement condition on the spectral sets is required. The unrestricted
-threshold remains open. The earlier rank-one result for bounded $`A`$
+threshold was open at the time. The earlier rank-one result for bounded $`A`$
 uses a determinant identity. [Gebert, Theorem 2.10](https://arxiv.org/abs/1705.02796).
 
 **Hilbert–Schmidt projection estimate.** Suppose self-adjoint $`S,T`$
