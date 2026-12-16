@@ -1,0 +1,1498 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsthm,mathtools,microtype,booktabs,tikz}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=magenta!70!black,citecolor=magenta!70!black,
+  urlcolor=magenta!70!black]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\al}{\alpha}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ka}{\mathcal A}
+\newcommand{\kb}{\mathcal B}
+\newcommand{\kf}{\mathcal F}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\lean}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}}\par}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{A uniform angle bound at the off-diagonal perturbation threshold}
+\subjclass[2020]{47A55, 15A42}
+\keywords{spectral subspace, off-diagonal perturbation, subspace rotation}
+\begin{document}
+\begin{abstract}
+Let the spectrum of a self-adjoint operator split into two closed sets at distance $d>0$.
+For bounded self-adjoint perturbations off-diagonal for this split, we prove an absolute bound
+$\norm{P-Q}\le\theta<1$ whenever $\norm V<\sqrt3 d/2$. This answers the off-diagonal
+subspace-rotation question, including unbounded operators and interlacing spectral sets.
+The proof combines a positive kernel for each spectral group with a strict bound on cancellation
+between groups. At equality the prescribed open spectral window can fail; a limiting projection
+still satisfies the uniform bound.
+\end{abstract}
+\maketitle
+\section{The question and the answer}
+Let $A$ be self-adjoint on a complex Hilbert space, with
+$\spec A=\sigma\cup\Sigma$, where the nonempty closed sets have distance $d>0$.
+For $O_r(S)=\{s\in\R:\dist(s,S)<r\}$ put
+\[
+ P=E_A(\sigma),\qquad B=A+V,\qquad Q=E_B(O_{d/2}(\sigma)).
+\]
+Here $V$ is bounded self-adjoint, $B$ has domain $\dom A$, and $E_T$ denotes the spectral measure.
+Assume $PVP=(I-P)V(I-P)=0$: $V$ only couples the two old subspaces.
+For example, $A=\diag(0,1)$ and $V=\left(\begin{smallmatrix}0&v\\v&0\end{smallmatrix}\right)$
+have this form, with $O_{1/2}(\{0\})=(-1/2,1/2)$.
+
+\begin{theorem}\label{main}
+There is an absolute $0\le\theta<1$, independent of $A,V,d$ and the Hilbert space, such that
+\[
+ \norm V<\frac{\sqrt3}{2}d\quad\Longrightarrow\quad\norm{P-Q}\le\theta.
+\]
+The threshold $\sqrt3/2$ cannot be increased. \lean{Solution.lean}
+\end{theorem}
+
+\noindent\emph{The idea.}
+Normalize $d=1$ and first work with matrices. Group the points of $\Sigma$ between successive points of $\sigma$.
+A vector in one perturbed group has a controlled old spectral distribution around its own interval.
+A positive kernel makes this statement quantitative, with a small strict gain outside that interval.
+Integrating $1/(x-s)^2$ over the disjoint intervals then bounds how much different groups can cancel.
+Tail estimates keep a fixed amount of mass where the gain is uniform, forcing the angle below $\pi/2$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.67cm,y=0.55cm]
+\draw[->] (-0.5,0)--(13,0);
+\foreach \x in {0,6,12}{\fill (\x,0) circle (2pt);}
+\foreach \x in {2,4,8,10}{\draw[fill=white] (\x,0) circle (2.5pt);}
+\draw[thick,magenta!70!black] (1,-0.65)--(5,-0.65);
+\draw[thick,magenta!70!black] (7,-0.65)--(11,-0.65);
+\node at (3,-1.25) {one group window};
+\node at (9,-1.25) {next group window};
+\node[anchor=east] at (0,0.75) {$\sigma:\ \bullet$};
+\node[anchor=west] at (6,0.75) {$\Sigma:\ \circ$};
+\end{tikzpicture}
+\end{center}
+
+\noindent\emph{A hand calculation.}
+In the two-by-two example, $\det(B-\lambda I)=\lambda^2-\lambda-v^2$.
+At $v=\sqrt3/2$ its roots are $-1/2$ and $3/2$.
+Both miss $(-1/2,1/2)$, so $Q=0$ and $\norm{P-Q}=1$.
+
+\subsection{Why the question arises}
+For projections, $\norm{P-Q}<1$ means that neither subspace has unit vectors arbitrarily close
+to being perpendicular to the other. More precisely,
+\[
+ \norm{P-Q}=\max\{\norm{P(I-Q)},\norm{(I-P)Q}\}.
+\]
+We prove this identity when we use it in Section~\ref{sec:uniform}.
+In the example above, for $0\le v<\sqrt3/2$ the lower eigenvalue is selected, and
+\[
+ \norm{P-Q}^2=\frac12\left(1-\frac1{\sqrt{1+4v^2}}\right).
+\]
+To see the distance directly, put $\lambda_\pm=(1\pm\sqrt{1+4v^2})/2$ and $\Delta=\lambda_+-\lambda_-$.
+The lower-eigenvalue projection is
+\[
+ Q=\frac{\lambda_+I-B}{\Delta},\qquad
+ Q_{11}=\frac12(1+1/\Delta),\qquad
+ (P-Q)^2=(1-Q_{11})I.
+\]
+For the last identity, use $Q_{22}=1-Q_{11}$ and $|Q_{12}|^2=Q_{11}(1-Q_{11})$, consequences of $Q^2=Q$.
+The distance tends to $1/2$ from below, then jumps to one when the open window loses its eigenvalue.
+Thus separation of eigenvalues and continuity of the prescribed projection at the boundary are different issues.
+
+\begin{question}[The off-diagonal subspace problem; see \cite{seelmann2016,catalog}]\label{question}
+For arbitrary separated spectral sets, does $\norm V<\sqrt3 d/2$ always imply $\norm{P-Q}<1$?
+\end{question}
+
+Seelmann's formulation~\cite[Section 1]{seelmann2016} conjectures the optimal off-diagonal
+constant $\sqrt3/2$ and reports a sufficient constant greater than $0.6940725$.
+The catalog records the question as SP-02~\cite{catalog}.
+The spectral components are already known to remain separated throughout the conjectured range;
+the question concerns their subspaces. A later extension~\cite{seelmann2021} concerns indefinite
+and semidefinite perturbations. These are historical context from the catalog and its references;
+no claim about the current literature is needed here. We give the spectral inclusion we use in full.
+The interval integration in Lemma~\ref{tel} adapts the supplied SP-01 argument~\cite{sp01}.
+
+Theorem~\ref{main} gives one $\theta$ for the entire open range.
+Its proof is intended for graduate students who know the spectral theorem and elementary real analysis.
+The only Fourier ingredient is a smooth averaging kernel, explained in Section~\ref{sec:uniform}.
+The approximation for unbounded operators is given in Section~\ref{sec:operators}.
+
+\subsection{Formal statements and proofs}
+The formal statements are in \texttt{lean/Challenge.lean}; \texttt{lean/Solution.lean} proves
+six results: the catalog implication, one universal $\theta$, and the sharpness example for every $d>0$,
+both for Hermitian matrices and for self-adjoint operators on arbitrary complex Hilbert spaces.
+Only the endpoint limit $Q_*$ remains a paper result. Lean permits any positive lower bound for the gap.
+A Lean line names the file proving the corresponding statement.
+The uniform matrix proof follows this paper, using finite coefficient and real-Gram representations.
+The catalog matrix theorem uses a shorter finite defect argument based on strict uncovered tails
+of finitely many windows. The operator proof uses the finite-set approximation and selector argument below.
+It chooses $\theta$ before the Hilbert space and tests every pair of spectral measures representing the operators;
+existence of those measures is a separate conclusion, and their Borel projections are unique.
+The spectral and Stone library is ported from \texttt{savarin/lean-spectral-theory}, revision \texttt{d19e279},
+through the SP-01 repository, revision \texttt{a793523}, under its Apache-2.0 license.
+
+\subsection{The finite-dimensional plan}
+After dividing $A$ and $V$ by $d$, it suffices to work with gap one and window radius $1/2$.
+In the finite argument we allow distance \emph{at least} one, which is useful for approximation.
+Write
+\[
+ A=A_0\oplus A_1,\quad
+ V=\begin{pmatrix}0&C\\ C^*&0\end{pmatrix},\quad
+ B=A+V,\quad F=I-Q,\quad \al=3/4,
+\]
+relative to $P\Hh\oplus(I-P)\Hh$. Inner products are conjugate-linear in their first argument.
+The block norm is $\norm C=\norm{C^*}=\norm V$:
+$V^2=\diag(CC^*,C^*C)$ and the spectral theorem gives
+$\norm V^2=\norm{V^2}=\max(\norm{CC^*},\norm{C^*C})=\norm C^2$.
+For nonzero blocks, the adjoint norm identity follows directly from the Hilbert dual norm:
+\[
+ \norm C=\sup_{\norm x=\norm y=1}|\ip{x}{Cy}|
+       =\sup_{\norm x=\norm y=1}|\ip{C^*x}{y}|=\norm{C^*}.
+\]
+Also $\norm C^2=\sup_{\norm y=1}\ip{y}{C^*Cy}=\norm{C^*C}$,
+since $C^*C$ is positive; applying this to $C^*$ gives $\norm{CC^*}=\norm C^2$.
+If either block is zero, $C=V=0$ and the identities hold directly.
+For $A=\diag(0,1)$ these blocks are $A_0=0,A_1=1,C=v$.
+Fix $\norm V\le v<\sqrt3/2$ and set
+\[
+ \delta=\frac{\sqrt{1+4v^2}-1}{2}<\frac12,
+ \qquad \delta(1+\delta)=v^2.
+\]
+For example $v=1/2$ gives $\delta=(\sqrt2-1)/2$.
+We first localize the new eigenvalues, then estimate each group, then sum over groups.
+
+\section{Locating the new eigenvalues}\label{sec:loc}
+The off-diagonal block structure gives a sharper localization than the general bound $\norm V$.
+For a closed set $S$ write $S^{[b]}=\{s:\dist(s,S)\le b\}$;
+thus $\{0\}^{[b]}=[-b,b]$.
+
+\begin{lemma}[Spectral groups]\label{loc}
+For matrices, $\spec B\subset\sigma^{[\delta]}\cup\Sigma^{[\delta]}$.
+Group the points of $\Sigma$ by the components of $\R\setminus\sigma$, omitting empty groups.
+For a group with hull $[c-h,c+h]$, set
+\begin{equation}\label{par}
+ H=h+1,\quad L=2h+1,\quad b>0,\quad b(L+b)=\al,\quad a=h+b.
+\end{equation}
+Every eigenvalue within $\delta$ of that group satisfies $|\lambda-c|<a$.
+Successive group hulls are at distance at least two.
+\lean{Proof/GroupLocalization.lean}
+\end{lemma}
+The spectral inclusion is proved in \texttt{Proof/SpectralLocalization.lean},
+and the canonical group construction and spacing in \texttt{Proof/SpectralGroups.lean}.
+For a singleton group $\{c\}$, $h=0,H=L=1,b=a=1/2$.
+For example $\sigma=\{0,4,8\}$ and $\Sigma=\{1,3,5,7\}$ give two groups,
+with hulls $[1,3]$ and $[5,7]$. The associated windows $[c-H,c+H]$ are $[0,4]$ and $[4,8]$.
+
+\begin{proof}
+We first prove a resolvent test. For real $t\notin\spec A$, let the distances to the nearest
+points of $\sigma,\Sigma$ above $t$ be $a_+,e_+$, when those points exist, and use $a_-,e_-$ below.
+If $a_+e_+>v^2$ and $a_-e_->v^2$, ignoring sides with a missing set, then $t\notin\spec B$.
+Eliminate the second block in $(B-t)(x,y)=0$. It gives
+\[
+ y=-(A_1-t)^{-1}C^*x,\qquad Sx=0,\quad
+ S=A_0-t-C(A_1-t)^{-1}C^*.
+\]
+On the upper spectral subspace of $A_0-t$,
+\[
+ \ip{x}{Sx}\ge(a_+-v^2/e_+)\norm x^2>0
+\]
+for $x\ne0$: the lower part of $(A_1-t)^{-1}$ only helps.
+If the upper part of $A_1-t$ is absent, the subtracted inverse is nonpositive and the same conclusion holds.
+On the lower subspace the upper part of the inverse helps, giving
+\[
+ \ip{x}{Sx}\le(-a_-+v^2/e_-)\norm x^2<0\quad(x\ne0).
+\]
+If there is no lower $A_1-t$ subspace, omit the last positive term.
+Write $x=x_++x_-$ and $Jx=x_+-x_-$.
+Since $S=S^*$, the cross terms in
+$\Re\ip{Jx}{Sx}=\ip{x_+}{Sx_+}-\ip{x_-}{Sx_-}$ cancel.
+Thus $Sx=0$ forces $x=0$, then $y=0$. In finite dimensions injectivity gives invertibility.
+
+If $t$ lies outside both closed $\delta$-neighborhoods, each present distance exceeds $\delta$.
+On either side the nearest points of opposite sets are at least one apart, so the larger distance
+exceeds $1+\delta$. Their product exceeds $\delta(1+\delta)=v^2$.
+This proves the inclusion and identifies $F$ with the perturbed $\Sigma$ component.
+A point within $\delta$ of $\sigma$ lies in its open $1/2$-window;
+a point within $\delta$ of $\Sigma$ has distance at least $1-\delta>1/2$ from $\sigma$.
+These neighborhoods are disjoint since $2\delta<1$.
+Also distinct $\Sigma$ hulls are at least two apart, so their $\delta$-neighborhoods are disjoint.
+Thus every $F$ eigenvalue has exactly one group label, with no spectral remainder.
+
+A point of $\sigma$ between consecutive groups is at least one from each, proving the spacing.
+Translate $c$ to zero. The old $\sigma$ points lie outside $(-H,H)$,
+and the other $\Sigma$ points outside $(-h-2,h+2)$.
+For $a\le t\le h+\delta$, the lower-side product in the test is at least
+\[
+ (t+H)(t-h)\ge(a+H)b=b(L+b)=\al>v^2.
+\]
+The upper-side product is at least $(H-t)(h+2-t)>\al$:
+both factors exceed respectively $1/2$ and $3/2$ since $t<h+1/2$.
+These $t$ miss the old spectrum. They therefore miss the new spectrum too.
+For the other end reflect the entire labelled configuration:
+replace $A,V,\sigma,\Sigma,c$ by $-A,-V,-\sigma,-\Sigma,-c$.
+The reflected hull has the same $h,H,L,b,a$, and the perturbation norm is unchanged.
+The right exclusion just proved then excludes original eigenvalues with $\lambda-c\le-a$.
+This reflection assumes no symmetry of the original spectral sets.
+If $a>h+\delta$ there is nothing to exclude. This covers all cases.
+\end{proof}
+
+\section{Positive kernels for one group}\label{sec:kernel}
+We next construct weights for combining all the eigenvectors in one new group at once.
+Scalar bounds on individual eigenvectors would lose their cross terms.
+
+\subsection{Parameters and the meaning of positivity}
+A real symmetric kernel $K(u,w)$, $u,w\in(-1,1)$, is positive, written $K\succeq0$,
+if $[K(u_i,u_j)]$ is positive semidefinite for every finite list $u_i$.
+For example $uw$ is positive because
+$\sum_{ij}\overline{z_i}u_i u_jz_j=|\sum_i u_i z_i|^2$.
+The constant kernel $\one(u,w)=1$ is another example.
+Each positive finite matrix is a Gram matrix: for $K\succeq0$, take $f_i=K^{1/2}e_i$ in finite coordinate space.
+If $K(u_i,u_j)=\ip{f_i}{f_j}$ and $G(u_i,u_j)=\ip{g_i}{g_j}$,
+form the vector $h_i$ with coordinates $h_i(a,b)=f_i(a)g_i(b)$.
+Direct summation gives
+\[
+ \ip{h_i}{h_j}=\sum_{a,b}\overline{f_i(a)}f_j(a)\overline{g_i(b)}g_j(b)
+             =\ip{f_i}{f_j}\ip{g_i}{g_j}.
+\]
+Thus the pointwise product is another Gram matrix, without requiring tensor-product notation.
+Thus products of positive kernels are positive. Pointwise limits are positive too:
+on a fixed finite list, take the limit in the finite sum
+$\sum_{ij}\overline{z_i}K(u_i,u_j)z_j\ge0$.
+Kernel inequalities below refer to this matrix order, rather than pointwise inequalities.
+
+The parameters from \eqref{par} give
+\begin{equation}\label{param2}
+ \beta=\frac{ab}{L},\quad p=b+\beta,\quad t=\frac{a^2b}{2\al},\qquad
+ \phi=p-\beta uw,\quad
+ g=\frac{\al}{H^2+\al-a^2(u^2+w^2)/2}.
+\end{equation}
+Here $t$ is a scalar parameter, unrelated to the path parameter used at the endpoint.
+For the singleton group, $(\beta,p,t)=(1/4,3/4,1/12)$ and
+$g(0,0)=3/7$.
+
+Before using these expressions we record their bounds and positivity.
+\begin{samepage}
+\begin{lemma}[Group parameters and kernels]\label{parameters}
+We have $0<b\le1/2$, $a\le L/2$, $p\le3b/2\le3/4$ and $Hp\le9/8$.
+The kernels
+\begin{equation}\label{F}
+ \kf=(\phi-g)^{-1},\qquad \ka=g\kf,\qquad \kb=(1-g)\kf
+\end{equation}
+are well-defined and positive. Moreover
+\begin{equation}\label{ids}
+ \kf\succeq p^{-1}\one,\quad
+ \ka+\kb=\kf,\quad \kb=\one+(1-p+\beta uw)\kf,\quad
+ \al\kb=\bigl(H^2-a^2(u^2+w^2)/2\bigr)\ka.
+\end{equation}
+\lean{Proof/KernelPositivity.lean}
+\end{lemma}
+\end{samepage}
+The scalar identities are in \texttt{Proof/GroupParameters.lean} and \texttt{Proof/GroupKernel.lean};
+the named file supplies the positive-kernel ingredients.
+\begin{proof}
+Since $L\ge1$ and $b(L+b)=3/4$, $b>1/2$ would make the product greater than $3/4$.
+Then $a=h+b\le h+1/2=L/2$, so $\beta\le b/2$ and $p\le3b/2$.
+Also $b=\al/(L+b)\le\al/H$, giving $Hp\le9/8$.
+The identity
+\[
+ H^2+\al-a^2=L+\al-2hb-b^2=L+b=\al/b
+\]
+uses $\al=bL+b^2$ and $L-2h=1$.
+It rewrites $g$ as
+\begin{equation}\label{g}
+ g=\frac b{1+t(1-u^2)+t(1-w^2)}
+   =b\int_0^\infty e^{-s}e^{-st(1-u^2)}e^{-st(1-w^2)}\,\dd s.
+\end{equation}
+The last formula is a Gram representation with feature
+$\sqrt b\,e^{-s/2-st(1-u^2)}$ in $L^2(0,\infty)$, so $g\succeq0$.
+Its denominator is strictly larger than one because $t>0$ and $|u|,|w|<1$, giving $0<g<b$.
+As $|\beta uw+g|<\beta+b=p$, the geometric series gives
+\[
+ \kf=p^{-1}\sum_{n=0}^\infty\left(\frac{\beta uw+g}{p}\right)^n\succeq p^{-1}\one.
+\]
+Each summand is positive by the product rule above.
+Hence $\ka\succeq0$. Since
+$\kb=\one+(1-p+\beta uw)\kf$ and $1-p\ge0$, $\kb\succeq0$ too.
+The remaining identities are obtained by multiplying by $\phi-g$ and by the denominator of $g$.
+For the last one, $\al(1-g)=(H^2-a^2(u^2+w^2)/2)g$.
+\end{proof}
+
+\subsection{The quadratic part of the estimate}
+The following residual is the kernel that will remain after pairing the two block norm bounds.
+\begin{lemma}[Kernel inequality]\label{kernel}
+If $|r|\le h$ or $|r|\ge h+2$, then
+\begin{equation}\label{target}
+ [(r+au)(r+aw)-\al]\kf+(H^2-r^2)\ka\succeq(r^2-H^2)\one.
+\end{equation}
+For $|r|\ge h+2$ the right side can be increased by $\kf/100$ whenever
+$L\ge\sqrt6$ or $|r|\ge h+3$.
+\lean{Proof/FullKernelInequality.lean}
+\end{lemma}
+The named file assembles every interior and exterior case, including the strict gains.
+Lean expresses the multiplier bounds directly on finite Gram coefficients, implementing the same estimates
+without choosing a Gram realization; the relevant file is \texttt{Proof/GramEnergy.lean}.
+The residual matrices here are real symmetric. For such a matrix $R$, real coefficient vectors $x,y$, and $z=x+iy$,
+\[
+ z^*Rz=x^{\mathsf T}Rx+y^{\mathsf T}Ry,
+\]
+since the imaginary cross term is $i(x^{\mathsf T}Ry-y^{\mathsf T}Rx)=0$.
+Thus positivity on real coefficients gives positivity on complex coefficients as well;
+the Gram norm expressions in the multiplier bounds split in exactly the same way.
+\begin{proof}
+Replacing $u,w$ by $-u,-w$ reduces to $r\ge0$.
+Put $m=r^2-h^2$. Since $\ka+\one=\phi\kf$, subtracting the right side of \eqref{target} leaves
+\begin{equation}\label{M}
+ [M_{00}+ar(u+w)+M_{11}uw]\kf,
+ \quad M_{00}=ah+(1-p)m,\quad M_{11}=ah+\beta m.
+\end{equation}
+Here $r^2-H^2=m-L$. The coefficient identities are
+\[
+ h^2-\al+Lp=h^2-b(L+b)+Lb+ab=h^2+b(a-b)=ah,
+ \qquad a^2-L\beta=a(a-b)=ah.
+\]
+They give the constant coefficient $ah+(1-p)m$ and the $uw$ coefficient $ah+\beta m$ in \eqref{M}.
+In the determinant the constant terms cancel, the $m^2$ coefficient is $(1-p)\beta$, and the $m$ coefficient is
+\[
+ ah(\beta+1-p)-a^2=ah(1-b)-a^2=-abH.
+\]
+Thus the determinant is
+\begin{equation}\label{det}
+ M_{00}M_{11}-a^2r^2=m((1-p)\beta m-abH).
+\end{equation}
+For $r\le h$, $m\le0$, so this determinant is nonnegative. The diagonal entries satisfy
+\[
+ M_{00}\ge h(a-h+ph)\ge0,\qquad M_{11}\ge h(a-\beta h)\ge0.
+\]
+For the second inequality, $\beta h=abh/L\le a/4$, since $b\le1/2$ and $h/L\le1/2$.
+A two-by-two symmetric matrix with these diagonal and determinant bounds is positive semidefinite.
+Here is the elementary criterion, including its degenerate case.
+For real $A,B,D$ with $A,D\ge0$ and $AD-B^2\ge0$, if $D>0$ then
+\[
+ A|x|^2+2B\Re(\overline xy)+D|y|^2
+ =D\left|y+\frac BDx\right|^2+\left(A-\frac{B^2}D\right)|x|^2\ge0.
+\]
+If $D=0$, the determinant bound forces $B=0$ and the form is $A|x|^2\ge0$.
+Apply this with $A=M_{00}$, $B=ar$, $D=M_{11}$.
+Its quadratic kernel on $(1,u)$ is therefore positive. Multiplication by $\kf$ proves the interior case.
+
+For $r\ge h+2$, $m\ge4H$ and $M_{11}>0$.
+Complete the square in the coefficient matrix:
+\[
+ M_{00}+ar(u+w)+M_{11}uw
+ =M_{11}\left(u+\frac{ar}{M_{11}}\right)
+             \left(w+\frac{ar}{M_{11}}\right)+\lambda,
+\]
+where \eqref{det}, divided by $M_{11}=ab(m+hL/b)/L$, gives
+\begin{equation}\label{diag}
+ \lambda=\frac{(1-p)m-LH}{1+hL/(bm)}.
+\end{equation}
+Thus \eqref{M} dominates $\lambda\kf$.
+
+If $L\le\sqrt6$, then $a\le1$ by $L^2=4a(a+1)-2$.
+For this identity substitute $a=(L-1)/2+b$; the difference
+$4a(a+1)-2-L^2$ becomes $4[b(L+b)-3/4]=0$.
+The identity $L[4(1-p)-L]=4h(1-a)$ follows because subtracting its right side gives
+$3-4b(L+b)=0$.
+Thus
+$(1-p)m-LH\ge H[4(1-p)-L]\ge0$ when $a\le1$.
+If also $r\ge h+3$, then $m\ge6h+9=4H+2h+5$.
+Thus the numerator is at least $5(1-p)\ge5/4$.
+Here $b\ge1/4$ because $b(L+b)=3/4$ and $L+b\le\sqrt6+1/2<3$.
+Also $4H-2hL=-L^2+3L+2>0$ for $1\le L\le\sqrt6$:
+its concave quadratic has positive values $4$ and $3\sqrt6-4$ at the endpoints.
+Since $m\ge4H\ge2hL$, the denominator is at most
+$1+1/(2b)\le3$. This proves a gain larger than $1/100$.
+
+Suppose next $L\ge\sqrt6$. Then $b<3/10$, as
+$(3/10)(\sqrt6+3/10)>3/4$ (equivalently $\sqrt6>11/5$, whose square is $6>121/25$), and $p\le9/20$.
+If $m\ge L(L+1)=2LH$, then
+\[
+ (1-p)m-LH\ge m/20,\qquad
+ 1+hL/(bm)\le1+1/(2b)\le1+L.
+\]
+The last inequality uses $1/(2b)=2(L+b)/3\le L$, since $2b\le L$.
+Consequently $\lambda\ge m/[20(1+L)]\ge L/20>1/100$.
+The remaining range is
+\begin{equation}\label{hard}
+ L\ge\sqrt6,\qquad 2(L+1)\le m\le L(L+1).
+\end{equation}
+Here a positive coefficient matrix alone is insufficient; we use more of $\kf$.
+
+\subsection*{A multiplier bound for the remaining range}
+Fix a finite list $u_i$, and choose vectors $f_i$ with Gram matrix $\kf(u_i,u_j)$.
+Such vectors exist even for a singular Gram matrix: if $G=[\kf(u_i,u_j)]\succeq0$,
+take $f_i=G^{1/2}e_i$ in coordinate space, where $e_i$ are its standard basis vectors.
+The identity $p\kf=\one+\beta uw\kf+g\kf$ implies
+\[
+ \beta\norm{\sum_i z_i u_i f_i}^2\le p\norm{\sum_i z_i f_i}^2.
+\]
+It follows that $Uf_i=u_i f_i$ defines an operator on their span: every linear dependence
+among the $f_i$ is preserved. It also gives $\norm U^2\le p/\beta$.
+This operator need not be self-adjoint. Choose a basis from its spanning eigenvectors.
+In that basis $c+U$ and $c^2-U^2$ are diagonal with nonzero entries for $c>1$,
+so both are invertible. In particular $J_cf_i=f_i/(c^2-u_i^2)$ for $J_c=(c^2-U^2)^{-1}$.
+
+For $2t(c^2-1)>1$, the feature in \eqref{g} is
+$e^{-s(1/2+t(1-u^2))}$. Pair it in $L^2(0,\infty)$ with
+$q(s)=e^{-s(t(c^2-1)-1/2)}$. Their inner product is $1/[t(c^2-u^2)]$,
+and the latter feature has squared norm $1/[2t(c^2-1)-1]$.
+Projection onto this one vector gives the kernel bound
+\[
+ g(u,w)\succeq\frac{\nu}{(c^2-u^2)(c^2-w^2)},\qquad
+ \nu=\frac{b[2t(c^2-1)-1]}{t^2}.
+\]
+Indeed, using the features $\varphi_u(s)=\sqrt b\,e^{-s(1/2+t(1-u^2))}$ and the displayed test vector $q(s)$,
+the difference of these two kernels is the Gram kernel of $(I-P_q)\varphi_u$,
+where $P_q$ is orthogonal projection onto the span of $q$.
+This establishes the inequality in positive-kernel order for every finite list.
+Multiplying by $\kf$ and using this formula for $J_cf_i$ gives, for $f=\sum_i z_i f_i$,
+\[
+ \nu\norm{J_cf}^2\le p\norm f^2-\left|\sum_i z_i\right|^2-\beta\norm{Uf}^2.
+\]
+Discard the squared scalar sum; then apply the same inequality to $Uf$ and discard its
+nonnegative scalar sum and $\beta\norm{U^2f}^2$. We obtain
+\[
+ \nu\norm{J_cf}^2\le p\norm f^2-\beta\norm{Uf}^2,\qquad
+ \nu\norm{J_cUf}^2\le p\norm{Uf}^2.
+\]
+Add $\beta/p$ times the second bound to the first. The identity
+$(c+U)^{-1}=(c-U)J_c$ holds because $U$ commutes with its rational functions.
+Cauchy--Schwarz in the weighted direct sum gives
+$\norm{cx-y}^2\le(c^2+p/\beta)(\norm x^2+(\beta/p)\norm y^2)$; hence
+\begin{align*}
+ \norm{(c+U)^{-1}f}^2
+ &=\norm{cJ_cf-J_cUf}^2\\
+ &\le(c^2+p/\beta)(\norm{J_cf}^2+(\beta/p)\norm{J_cUf}^2)
+ \le(c^2+p/\beta)(p/\nu)\norm f^2.
+\end{align*}
+In particular the weighted sum of the two bounds above is at most $p\norm f^2/\nu$,
+since the terms $-\beta\norm{Uf}^2$ and $+(\beta/p)p\norm{Uf}^2$ cancel.
+Hence
+\begin{equation}\label{mult}
+ \norm{(c+U)^{-1}}^2\le
+ \frac{t^2(p/b)(c^2+p/\beta)}{2t(c^2-1)-1}.
+\end{equation}
+
+\subsection*{Finishing the remaining range}
+In \eqref{hard} put
+\[
+ c=r/a,\quad W=L+b,\quad j=1+a/L,\quad
+ K=h^2+a^2+aL=W^2-3L/2+1/2-b.
+\]
+These are temporary scalar abbreviations; $K$ here is a number, not a kernel.
+For example $p=bj$ and $t=a^2/(2W)$. Substitution gives
+\[
+ r^2-a^2=m-\al+b,\quad
+ 2t(c^2-1)-1=(m-L-\al)/W>0,\quad
+ c^2+p/\beta=(m+K)/a^2.
+\]
+For the substitutions, $a^2-h^2=b(2h+b)=b(L+b)-b=3/4-b$,
+$a^2p/\beta=a^2+aL$, and $W^2=L^2+2Lb+b^2=L^2+3/2-b^2$.
+These also give $K=L^2-3L/2+2-b-b^2$ and the stated second expression for $K$.
+Thus $c>1$ and \eqref{mult} applies.
+The Gram form of \eqref{M} on a vector $f=\sum_i z_i f_i$ equals
+\[
+ a^2\norm{(c+U)f}^2+(hb-pm)\norm f^2
+       +(M_{11}-a^2)\norm{Uf}^2.
+\]
+Here $M_{11}-a^2=ab(m/L-1)\ge0$.
+In the expansion the scalar coefficient of $a^2\norm{(c+U)f}^2$ is $r^2$,
+and $M_{00}-r^2=hb-pm$.
+For an invertible operator $T$, $\norm f=\norm{T^{-1}Tf}\le\norm{T^{-1}}\norm{Tf}$,
+so an upper bound for $\norm{T^{-1}}^2$ gives the corresponding lower bound for $\norm{Tf}^2$.
+For the coefficient supplied by \eqref{mult}, the full substitution is
+\begin{align*}
+ \frac{a^2[2t(c^2-1)-1]}{t^2(p/b)(c^2+p/\beta)}
+ &=\frac{a^2(m-L-\al)/W}{a^2j(m+K)/(4W^2)}\\
+ &=\frac{4W(m-L-\al)}{j(m+K)}.
+\end{align*}
+The inverse bound \eqref{mult} therefore bounds this form below by
+\begin{align*}
+ \left[\frac{4W(m-L-\al)}{j(m+K)}-b(jm-h)\right]\norm f^2
+ &=\frac{WD(m)}{4j(m+K)}\norm f^2,\\
+ D(m)&=16(m-L-\al)-\frac{3j(jm-h)(m+K)}{W^2}.
+\end{align*}
+Indeed $hb-pm=-b(jm-h)$, and taking the common factor $W/[4j(m+K)]$ leaves
+\[
+ 16(m-L-\al)-\frac{4b}{W}j(jm-h)(m+K)=D(m),
+\]
+because $bW=3/4$ makes $4b/W=3/W^2$. All these denominators are positive in \eqref{hard}.
+We will show $D(m)\ge4L/25$.
+Since $W\ge L$, $j\le3/2$, $K\le L^2$ and
+$m+K\le2L^2+L\le5L^2/2$, this gives a coefficient at least $4/375>1/100$.
+The bound $K\le L^2$ follows also from
+$K=L^2-3L/2+2-b-b^2$ and $L\ge\sqrt6>12/5$.
+
+For completeness, the scalar estimate has just two endpoint calculations.
+Since $b<3/10$,
+$j=3/2+(b-1/2)/L\le J=3/2-1/(5L)$ and
+$W^2=L^2+3/2-b^2\ge L^2+7/5$.
+Also $m-3L/2+1/2>0$ in \eqref{hard}.
+To compare the subtracted products, put $T=m-3L/2+1/2>0$. Then
+\[
+ \frac{m+K}{W^2}=1+\frac{T-b}{W^2}
+ \le1+\frac{T}{L^2+7/5}.
+\]
+Here $T-b>0$, and $jm-h>0$ because $j\ge1$, $m\ge2L+2$ and $h=(L-1)/2$.
+Thus replacing $j$ by $J$ in both positive factors and enlarging the last ratio gives
+\[
+ D(m)\ge D_0(m)=16(m-L-3/4)
+ -3J(Jm-h)\left(1+\frac{m-3L/2+1/2}{L^2+7/5}\right).
+\]
+This quadratic is concave, since its $m^2$ coefficient is $-3J^2/(L^2+7/5)<0$.
+It is enough to bound its values at the two ends of \eqref{hard}.
+Expansion, using $h=(L-1)/2$, gives
+\begin{align*}
+ 1000L^2(L^2+7/5)D_0(2L+2)
+ &=4750L^5+1925L^4-24040L^3\\
+ &\quad-18965L^2+14154L-936,\\
+ 1000L(L^2+7/5)D_0(L^2+L)
+ &=2500L^5-2025L^4-2815L^3\\
+ &\quad-4335L^2-18543L+342.
+\end{align*}
+Each polynomial exceeds $200L^5$. Indeed, after division by $L^5$,
+the first is bounded below by
+\[
+ 4750-24040/6+(1925-18965/6)\,5/12=16445/72>200.
+\]
+Here $14154/L^4-936/L^5>0$ is dropped, $L^2\ge6$ is used first, and the
+negative coefficient of $1/L$ is then bounded using $1/L<5/12$.
+For the second a lower bound is
+\[
+ 2500-2025(5/12)-2815/6-4335(5/72)-18543/36=8903/24>200.
+\]
+Use $1/L^3<(5/12)/6=5/72$ and $1/L^4\le1/36$, and drop $342/L^5$.
+Finally $L^2+7/5\le5L^2/4$.
+The first endpoint is at least $4L/25$ after division by its prefactor;
+the second is at least $4L^2/25\ge4L/25$.
+The two divisions are respectively
+$200L^5/(1250L^4)=4L/25$ and $200L^5/(1250L^3)=4L^2/25$.
+For a concave function, its value at $(1-\lambda)x+\lambda y$ is at least
+$(1-\lambda)D_0(x)+\lambda D_0(y)\ge\min(D_0(x),D_0(y))$ for $0\le\lambda\le1$.
+Thus the endpoint bounds prove the estimate throughout \eqref{hard}, and hence the lemma.
+\end{proof}
+
+\section{The old spectral distribution of one new group}\label{sec:one}
+We now turn the kernel inequality into a statement about vectors.
+Its role is to bound the mass outside the old group, retaining a strict gain where possible.
+
+\begin{proposition}[One-group bound]\label{one}
+Let $z$ be supported for $B$ within $\delta$ of a group with hull $[c-h,c+h]$,
+and put $y=(I-P)z$. For $s\in\Sigma$, let $E_s=E_A(\{s\})$ and set
+\[
+ w(s)=\frac{(s-c)^2-H^2}{2H},\qquad
+ e(s)=\begin{cases}
+ 1/225,&|s-c|\ge h+2\text{ and }(L\ge\sqrt6\text{ or }|s-c|\ge h+3),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{single}
+ \sum_{s\in\Sigma}(w(s)+e(s))\norm{E_sy}^2\le0,
+ \qquad \norm y\ge\tfrac12\norm z.
+\end{equation}
+\lean{Proof/SingleGroupGain.lean; Proof/SingleGroupNorm.lean}
+\end{proposition}
+For a singleton at $c=0$, $w(0)=-1/2$, $w(2)=3/2$ and $e(3)=1/225$.
+Thus the negative weight in the group's own interval pays for positive weights elsewhere.
+The named files prove both conclusions from the actual spectral rows.
+The Lean proof takes real parts of the complex Gram matrices before applying the same real kernels,
+preserving the norm identities and pairings used below.
+For $G_{ij}=\ip{v_i}{v_j}$ and real coefficients $x_i$,
+\[
+ x^{\mathsf T}(\Re G)x=\norm{\sum_i x_i v_i}^2\ge0.
+\]
+Also, for real symmetric $K$,
+$\sum_{ij}K_{ij}G_{ij}=\sum_{ij}K_{ij}\Re G_{ij}$: imaginary parts cancel in transposed pairs.
+Real parts commute with finite sums and multiplication on either side by real diagonal matrices,
+so the two inequalities and signed identity below retain the same kernel pairings.
+For an orthonormal eigenbasis $Ae_j=s_je_j$,
+$\norm{E_s y}^2=\sum_{j:s_j=s}|\ip{e_j}{y}|^2$;
+thus the coefficient rows also recover masses at repeated eigenvalues.
+
+\begin{proof}
+Write the orthogonal spectral decomposition $z=\sum_i z_i$, with
+$Bz_i=(c+au_i)z_i$ and $|u_i|<1$ by Lemma~\ref{loc}.
+For each old spectral point define a Gram matrix and a diagonal matrix,
+\[
+ G_s=[\ip{E_sz_i}{E_sz_j}]_{ij},\qquad D_s=\diag(c+au_i-s).
+\]
+For example $[\one,G_s]:=\sum_{ij}(G_s)_{ij}=\norm{E_sz}^2$.
+The equation $E_sVz_i=(c+au_i-s)E_sz_i$ gives
+\begin{align}
+ \sum_{s\in\sigma}D_sG_sD_s&\preceq\al\sum_{s\in\Sigma}G_s,\label{first}\\
+ \sum_{s\in\Sigma}D_sG_sD_s&\preceq\al\sum_{s\in\sigma}G_s.\label{second}
+\end{align}
+Indeed, on any combination $x=\sum_i a_i z_i$, the corresponding quadratic forms are
+$\norm{PVx}^2\le v^2\norm{(I-P)x}^2$ and
+$\norm{(I-P)Vx}^2\le v^2\norm{Px}^2$, and $v^2<\al$.
+There is also an equality of matrices. With $\chi_s=1$ on $\sigma$ and $-1$ on $\Sigma$,
+\begin{equation}\label{third}
+ \sum_s\chi_s(D_sG_s+G_sD_s)=0.
+\end{equation}
+Its $(i,j)$ entry is
+$\ip{Vz_i}{(2P-I)z_j}+\ip{(2P-I)z_i}{Vz_j}$, which is zero because
+$V(2P-I)+(2P-I)V=0$.
+
+For real symmetric $K$, set $[K,G]=\sum_{ij}K(u_i,u_j)G_{ij}$.
+If $K,G\succeq0$, this is nonnegative: it is $\operatorname{tr}(KG)$,
+which equals the trace of the positive matrix $K^{1/2}GK^{1/2}$.
+Indeed $\operatorname{tr}(KG)=\sum_{ij}K_{ij}G_{ji}=\sum_{ij}K_{ij}G_{ij}$
+after interchanging indices and using $K_{ij}=K_{ji}$. This also covers complex Hermitian $G$.
+Pair the left side minus right side of \eqref{first} with $\ka$, and of \eqref{second} with $\kb$.
+Both pairings are nonpositive. Add the zero pairing of \eqref{third} with
+$-a(u+w)\ka/2$. That last kernel need not be positive, since it multiplies an equality.
+
+Put $r=c-s$. For $s\in\sigma$ the resulting coefficient kernel is
+\begin{align*}
+ &[(r+au)(r+aw)-a(u+w)(2r+a(u+w))/2]\ka-\al\kb\\
+ &= [r^2-a^2(u^2+w^2)/2]\ka-\al\kb=(r^2-H^2)\ka\succeq0,
+\end{align*}
+because $|r|\ge H$ and \eqref{ids} holds.
+For $s\in\Sigma$ it is
+\begin{align*}
+ &(r+au)(r+aw)\kb+[a(u+w)(2r+a(u+w))/2-\al]\ka\\
+ &= [(r+au)(r+aw)-\al]\kf+(H^2-r^2)\ka.
+\end{align*}
+Here $|r|\le h$ in the group's own hull, and $|r|\ge h+2$ in every other group.
+Lemma~\ref{kernel} bounds this from below by $(r^2-H^2)\one$,
+with $\kf/100$ added wherever $e(s)>0$.
+Discard the nonnegative $\sigma$ terms and divide by $2H$.
+The added kernel satisfies
+\[
+ \frac{\kf}{200H}\succeq\frac{\one}{200Hp}\succeq\frac{\one}{225}
+\]
+by $Hp\le9/8$. Pairing with $G_s$ proves the first assertion.
+
+For the second let $q$ be the norm of $P$ restricted to this new group subspace.
+If the subspace is zero the assertion is empty; if $q=0$ it is immediate.
+Otherwise take a unit $z$ attaining $\norm{Pz}=q$, which exists in finite dimensions.
+The group subspace reduces $B$ and $\norm{B-c}$ on it is at most $a$.
+On the old $\sigma$ subspace the spectral theorem gives
+$\norm{(A_0-c)x}^2=\int|s-c|^2\,\ip{x}{E_A(\dd s)x}\ge H^2\norm x^2$.
+Consequently
+\[
+ Hq\le\norm{(A_0-c)Pz}
+ \le\norm{P(B-c)z}+\norm{PVz}
+ \le aq+v\sqrt{1-q^2}.
+\]
+In the last step $P$ has norm $q$ on the group, including on $(B-c)z$.
+Since $H-a=1-b\ge1/2$, squaring gives
+$q^2/4\le v^2(1-q^2)\le(3/4)(1-q^2)$, hence $q^2\le3/4$.
+Thus every vector in the group has $(I-P)$ component of norm at least half its norm.
+\end{proof}
+
+\section{How much can different groups cancel?}\label{sec:sum}
+Take a unit vector $z\in\ran F$ and split it orthogonally as $z=\sum_i z_i$ by new groups.
+From now on $i$ indexes groups, rather than individual eigenvalues.
+Put $y_i=(I-P)z_i$, $y=\sum_i y_i$, and attach the subscript $i$ to each group's parameters.
+The windows $[l_i,r_i]=[c_i-H_i,c_i+H_i]$ have disjoint interiors by Lemma~\ref{loc}.
+Indeed, if successive hulls are $[a,b]$ and $[a',b']$, then $a'-b\ge2$;
+their enlarged windows end and begin at $b+1\le a'-1$.
+No $\sigma$ point enters an enlarged open window: none lies inside the group's component,
+and each is at least one from any hull endpoint on its side.
+The vectors $z_i$ are orthogonal; the vectors $y_i$ need not be, and that is the cancellation we must control.
+
+Fix $s\in\Sigma$, and let $k=k(s)$ be its old group. Define
+\begin{equation}\label{distance}
+ \tau_s=-w_k(s)=\frac{(s-l_k)(r_k-s)}{r_k-l_k},\qquad d_s=\dist(s,\sigma).
+\end{equation}
+For example, in the window $[0,4]$ at $s=1$, $\tau_s=3/4$ and $d_s=1$
+if the adjacent $\sigma$ points are $0,4$.
+Write $a_s=s-l_k\ge1$ and $b_s=r_k-s\ge1$. Then
+\[
+ \frac12\le\tau_s=\frac1{1/a_s+1/b_s}
+ \le\min(a_s,b_s)\le d_s,\qquad w_i(s)\ge1\quad(i\ne k).
+\]
+For the last inequality, $s$ is at least one from the other window, so
+$|s-c_i|\ge H_i+1$, giving $w_i(s)\ge1+1/(2H_i)$.
+The inequality $\min(a_s,b_s)\le d_s$ holds because no point of $\sigma$ is inside the open own window.
+
+The next lemma says that cancellation has a cost slightly larger than the negative own-group weight.
+\begin{lemma}[Reciprocal gain]\label{tel}
+For every $M\ge1$ there is $\eta_M>0$, depending only on $M$, such that for any vectors $\xi_i$
+in a common Hilbert space,
+\begin{equation}\label{telineq}
+ \sum_{i\ne k}(w_i(s)+e_i(s))\norm{\xi_i}^2
+ \ge(\tau_s+\eta_M\one_{\{d_s\le M\}})\norm{\sum_{i\ne k}\xi_i}^2.
+\end{equation}
+Here $\one_{\{d_s\le M\}}$ is one if $d_s\le M$ and zero otherwise.
+\lean{Proof/CanonicalQuantCancellation.lean}
+\end{lemma}
+The scalar reciprocal loss is in \texttt{Proof/UniformWindowBudget.lean};
+the named file applies it to the canonical spectral groups and proves the displayed vector inequality.
+\begin{proof}
+For $i\ne k$, direct integration gives
+\[
+ \int_{l_i}^{r_i}\frac{\dd x}{(x-s)^2}
+ =\frac{r_i-l_i}{(s-l_i)(s-r_i)}=\frac1{w_i(s)}.
+\]
+For instance, the window $[4,8]$ and $s=1$ give $1/3-1/7=4/21=1/w_i(s)$.
+Since the windows have disjoint interiors and avoid $(l_k,r_k)$,
+\begin{equation}\label{recip}
+ S_s:=\sum_{i\ne k}\frac1{w_i(s)+e_i(s)}
+ \le\sum_{i\ne k}\frac1{w_i(s)}
+ \le\frac1{s-l_k}+\frac1{r_k-s}=\frac1{\tau_s}.
+\end{equation}
+Weighted Cauchy--Schwarz gives
+$\norm{\sum_{i\ne k}\xi_i}^2\le S_s\sum_{i\ne k}(w_i+e_i)\norm{\xi_i}^2$.
+For completeness, with $v_i=w_i+e_i>0$,
+\[
+ \norm{\sum_{i\ne k}\xi_i}\le\sum_{i\ne k}\norm{\xi_i}
+ \le\left(\sum_{i\ne k}1/v_i\right)^{1/2}
+      \left(\sum_{i\ne k}v_i\norm{\xi_i}^2\right)^{1/2}.
+\]
+This proves the assertion without the gain, including the empty-sum case.
+
+Suppose now $d_s\le M$. Use the nearer end of the own window, reflecting the line if needed
+so that it is the right end. Set $t=r_k-s\in[1,M]$.
+We find a fixed positive loss from the right-hand integral in \eqref{recip}.
+If the first window on the right is absent or starts at distance at least $t+1$ from $s$,
+the missing interval contributes a loss at least
+$1/t-1/(t+1)\ge1/M-1/(M+1)$.
+
+Otherwise its near end is at distance less than $M+1$.
+If that window has $e_i(s)=1/225$, keep this improved term.
+If $e_i(s)=0$, its length $2H_i=L_i+1$ is less than $\sqrt6+1<4$,
+because $s$ is external to it and the definition of $e_i$ then forces $L_i<\sqrt6$.
+Its length is also at least two, and its far end is at distance less than $M+5$.
+If no next window follows within one unit, the ensuing missing interval costs at least
+$1/(M+5)-1/(M+6)$.
+Otherwise the next window begins at distance $u\le M+6$ from $s$.
+It also has $u\ge3$: the first near end is at least one away and the first window has length at least two.
+For this next window, $|s-c_i|=H_i+u\ge h_i+4$, so $e_i(s)=1/225$.
+
+In either improved-term case the near end has distance $u\le M+6$ and $H_i\ge1$, so
+\[
+ w_i(s)=u+u^2/(2H_i)\le D:=M+6+(M+6)^2/2.
+\]
+Its reciprocal drops by
+\[
+ \frac1{w_i}-\frac1{w_i+1/225}
+ =\frac1{225w_i(w_i+1/225)}\ge\frac1{225D(D+1)}.
+\]
+The first missing-interval loss also exceeds $1/[(M+5)(M+6)]$, since
+$1/[M(M+1)]\ge1/[(M+5)(M+6)]$.
+More generally, a unit gap beginning at distance $u$ contributes
+$1/u-1/(u+1)=1/[u(u+1)]$, a decreasing function of $u>0$.
+This justifies using the farthest allowed gap in each lower bound above.
+All cases therefore give $S_s\le1/\tau_s-\kappa_M$, where
+\[
+ \kappa_M=\min\left\{\frac1{M+5}-\frac1{M+6},\frac1{225D(D+1)}\right\}>0.
+\]
+If $S_s>0$, its reciprocal is at least
+\[
+ \frac{\tau_s}{1-\kappa_M\tau_s}
+ \ge\tau_s+\kappa_M\tau_s^2\ge\tau_s+\kappa_M/4.
+\]
+The denominator is positive because $S_s>0$; the middle inequality is $1/(1-x)\ge1+x$ for $0\le x<1$.
+If $S_s=0$ there are no other windows and the conclusion is immediate.
+Thus $\eta_M=\kappa_M/4$ works.
+\end{proof}
+
+We apply this cost at each old spectral point and collect the budget supplied by the one-group bound.
+\begin{samepage}
+\begin{lemma}[Cancellation budget]\label{budget}
+Set $\xi_s=E_s y_{k(s)}$ and
+\[
+ Z=\sum_{s\in\Sigma}\tau_s\norm{\xi_s}^2,\qquad
+ Y=\sum_{s\in\Sigma}\tau_s\norm{E_sy}^2.
+\]
+Then $Z\ge1/12$ and, for every $M\ge1$,
+\begin{equation}\label{penalty}
+ \eta_M\sum_{d_s\le M}\norm{E_sy-\xi_s}^2\le2\sqrt{ZY}.
+\end{equation}
+\lean{Proof/CanonicalDistribution.lean}
+\end{lemma}
+\end{samepage}
+For example, $y=0$ would give $Y=0$. Taking $M$ larger than all the finitely many $d_s$
+would then force every $\xi_s=0$, contradicting $Z\ge1/12$.
+This already excludes complete cancellation in each fixed dimension; the next section makes the exclusion uniform.
+The named file derives both the positive mass and the full quantitative penalty from the matrix hypotheses.
+\begin{proof}
+Sum \eqref{single} over groups. Own-group terms have $e_k(s)=0$ and $w_k(s)=-\tau_s$, so
+\[
+ Z\ge\sum_s\sum_{i\ne k(s)}(w_i(s)+e_i(s))\norm{E_sy_i}^2.
+\]
+Since $w_i(s)\ge1$ for $i\ne k$ and $\tau_s\ge1/2$, the total squared mass of
+the other-group terms is at most $Z$, and the own-group mass is at most $2Z$.
+By orthogonality of the old spectral projections and of the $z_i$,
+\begin{equation}\label{nonzero}
+ 3Z\ge\sum_i\norm{y_i}^2\ge\tfrac14\sum_i\norm{z_i}^2=\tfrac14.
+\end{equation}
+Apply Lemma~\ref{tel} to $E_sy_i$, whose sum over $i\ne k$ is $E_sy-\xi_s$.
+It follows that the left side of \eqref{penalty} is at most
+\begin{align*}
+ Z-\sum_s\tau_s\norm{E_sy-\xi_s}^2
+ &=2\Re\sum_s\tau_s\ip{\xi_s}{E_sy}-Y\\
+ &\le2\sqrt{ZY}-Y\le2\sqrt{ZY}.
+\end{align*}
+The first inequality is Cauchy--Schwarz in the direct sum with weights $\tau_s$.
+\end{proof}
+
+\section{A uniform bound for matrices}\label{sec:uniform}
+Excluding exact cancellation is not enough: the dimension may grow while the angle tends to $\pi/2$.
+We choose a worst vector and show that its mass cannot escape to spectral points far from the other old set.
+
+Assume both old spectral sets are nonempty and $\ran F\ne0$.
+Choose a unit $z\in\ran F$ minimizing $\rho=\norm{(I-P)z}$, and put
+$y=(I-P)z$, $q=\norm{Pz}=\sqrt{1-\rho^2}$.
+For instance in the two-by-two example $\rho$ is the overlap of the upper new eigenvector with the old second coordinate.
+It suffices to handle $\rho\le1/2$; then $q\ge\sqrt3/2$.
+The Rayleigh quotient of $F(I-P)F$ on $\ran F$ is
+$\ip{z}{F(I-P)Fz}=\norm{(I-P)z}^2$ for unit $z$.
+The finite-dimensional spectral theorem therefore makes a minimizer a lowest eigenvector, giving
+\begin{equation}\label{sing}
+ F(I-P)z=\rho^2z,\quad FPz=q^2z,\quad
+ (I-P)Qy=q^2y,\quad\norm{Qy}=q\rho.
+\end{equation}
+For the third identity use $Qy=y-\rho^2z$; then apply $I-P$.
+Also $\norm{Qy}^2=\ip{y}{Qy}=q^2\rho^2$.
+All these formulas hold when $\rho=0$. \lean{Proof/ProjectionSingular.lean}
+
+The next estimate controls overlaps of spectral sets separated on the real line, even when they interlace.
+\begin{lemma}[Separated spectral supports]\label{separation}
+There is an absolute $C_0\ge1$ such that for matrices $A,B=A+V$ and sets $I,J$ at distance at least $l>0$,
+\begin{equation}\label{arb}
+ \norm{E_A(I)E_B(J)}\le C_0\norm V/l.
+\end{equation}
+The same bound holds for the product in the reversed order. \lean{Proof/FourierSeparation.lean}
+\end{lemma}
+Lean uses the Fourier convention $e^{-2\pi it\xi}$ and rescales the unitary flows by $2\pi$,
+absorbing this factor into the absolute constant $C_0$.
+\begin{proof}
+Choose once and for all a smooth function $\psi$ vanishing for $|u|\ge1$, with $\psi(0)=1$.
+For example, use $\psi(u)=\exp(1-1/(1-u^2))$ for $|u|<1$, and zero elsewhere.
+Let
+\[
+ k(t)=\frac1{2\pi}\int_\R\psi(u)e^{itu}\,\dd u.
+\]
+The bump is smooth at $\pm1$: each derivative is a polynomial in $u$ and $(1-u^2)^{-1}$
+times the exponential. In fact, with $z=(1-u^2)^{-1}$, differentiating $P(u,z)\psi(u)$ gives
+\[
+ [\partial_uP+2uz^2\partial_zP-2uz^2P]\psi(u),
+\]
+another expression of the same form. Since $|u|\le1$ and $x^{-m}e^{-1/x}\to0$ as $x\downarrow0$,
+every derivative tends to zero at both ends, as required for the extension by zero.
+Three integrations by parts, with zero boundary terms, give
+\[
+ |k(t)|\le\frac{\norm{\psi'''}_{L^1}}{2\pi|t|^3}\quad(|t|\ge1),\qquad
+ |k(t)|\le\frac{\norm\psi_{L^1}}{2\pi}\quad(|t|\le1).
+\]
+Thus both $k$ and $tk$ are integrable. We verify the required Fourier identity directly.
+For $\varepsilon>0$, Fubini's theorem and the Gaussian integral give
+\[
+ \int_\R k(t)e^{-it\xi}e^{-\varepsilon t^2}\,\dd t
+ =\int_\R\psi(u)\frac{e^{-(u-\xi)^2/(4\varepsilon)}}{\sqrt{4\pi\varepsilon}}\,\dd u.
+\]
+For completeness, $G(a)=\int e^{-\varepsilon t^2}e^{iat}\,\dd t$ satisfies
+$G'(a)=-aG(a)/(2\varepsilon)$:
+differentiation is dominated by $|t|e^{-\varepsilon t^2}$, and integration by parts gives
+$\int t e^{-\varepsilon t^2}e^{iat}\,\dd t=iaG(a)/(2\varepsilon)$.
+The base value follows by squaring the positive Gaussian integral and using polar coordinates,
+\[
+ G(0)^2=\int_{\R^2}e^{-\varepsilon(x^2+y^2)}\,\dd x\,\dd y
+ =2\pi\int_0^\infty r e^{-\varepsilon r^2}\,\dd r=\pi/\varepsilon.
+\]
+Therefore
+$G(a)=\sqrt{\pi/\varepsilon}e^{-a^2/(4\varepsilon)}$, the identity used above.
+The Gaussian density on the right has integral one and its mass outside any fixed neighborhood of $\xi$
+tends to zero, by rescaling $u-\xi=2\sqrt\varepsilon\,r$.
+Explicitly its mass outside $|u-\xi|<\eta$ is
+$\pi^{-1/2}\int_{|r|\ge\eta/(2\sqrt\varepsilon)}e^{-r^2}\,\dd r\to0$.
+Uniform continuity of $\psi$ therefore makes the right side tend to $\psi(\xi)$.
+Dominated convergence by $|k|$ on the left proves
+$\int k(t)e^{-it\xi}\,\dd t=\psi(\xi)$; at $\xi=0$ this also gives $\int k=1$.
+
+Put $X=E_A(I)E_B(J)$ and $T(t)=e^{-itA/l}Xe^{itB/l}$.
+In the finite spectral expansion, every term of $T$ has frequency $(a-b)/l$ with $|a-b|/l\ge1$.
+Explicitly,
+\[
+ T(t)=\sum_{a\in\spec A\cap I}\sum_{b\in\spec B\cap J}
+ e^{-it(a-b)/l}E_A(\{a\})E_B(\{b\}).
+\]
+Thus $\int k(t)T(t)\,\dd t=0$, because $\psi$ vanishes at all these frequencies.
+Moreover
+\[
+ AX-XB=-E_A(I)VE_B(J),\quad
+ T'(t)=(-i/l)e^{-itA/l}(AX-XB)e^{itB/l},
+\]
+so $\norm{T(t)-X}\le|t|\norm V/l$.
+Subtracting the zero average from $X$ gives
+\[
+ \norm X=\norm{\int k(t)(X-T(t))\,\dd t}
+ \le\left(\int|tk(t)|\,\dd t\right)\norm V/l.
+\]
+Take $C_0=1+\int|tk(t)|\,\dd t$. Adjointing gives the reversed product.
+\end{proof}
+
+We now apply separation twice: to the minimizing vector and to its individual group pieces.
+\begin{lemma}[Uniform tails and moments]\label{tails}
+With $d_s=\dist(s,\sigma)$ and $\xi_s$ as above, for $t\ge1$,
+\begin{equation}\label{tailbounds}
+ \left(\sum_{d_s\ge t}\norm{E_sy}^2\right)^{1/2}\le4C_0\rho/t,
+ \qquad
+ \left(\sum_{d_s\ge t}\norm{\xi_s}^2\right)^{1/2}\le6C_0/t.
+\end{equation}
+Consequently, for $M\ge1$,
+\begin{equation}\label{moments}
+ Y\le(1+16C_0^2)\rho^2,\quad Z\le1+36C_0^2,\quad
+ \sum_{d_s>M}\tau_s\norm{\xi_s}^2\le72C_0^2/M.
+\end{equation}
+\lean{Proof/SpectralTailMoments.lean}
+\end{lemma}
+The two tail estimates are proved in \texttt{Proof/UniformTails.lean}; the named file supplies their
+own-row interpretation and all three moment bounds.
+\begin{proof}
+Let $T_t=\{s:\dist(s,\sigma)\ge t\}$. The distance function is $1$-Lipschitz:
+$|\dist(s,\sigma)-\dist(r,\sigma)|\le|s-r|$ by the triangle inequality.
+Since $E_A(T_t)$ commutes with $I-P$, \eqref{sing} gives
+$E_A(T_t)y=q^{-2}(I-P)E_A(T_t)Qy$.
+The support of $Q$ is within $\delta$ of $\sigma$, so Lemma~\ref{separation} gives
+\[
+ \norm{E_A(T_t)y}
+ \le q^{-2}\frac{C_0}{t-\delta}\norm{Qy}
+ \le4C_0\rho/t.
+\]
+We used $\norm V<1$, $t-\delta\ge t/2$, and $q^{-1}\le2/\sqrt3<2$.
+Similarly $E_B(T_{t/2})z=q^{-2}F E_B(T_{t/2})Pz$, and the support of $P$ in $\sigma$ gives
+\[
+ \norm{E_B(T_{t/2})z}\le q^{-2}(2C_0/t)\norm{Pz}\le4C_0/t.
+\]
+Here $F$ commutes with $E_B(T_{t/2})$, so it can be discarded from the norm bound.
+
+Split each $z_i$ into $E_B(T_{t/2})z_i$ and its complement.
+The first pieces are orthogonal across groups, with squared norms summing to at most $(4C_0/t)^2$.
+Applying the old projection need not preserve that orthogonality; we only use its contraction bound
+$\sum_i\norm{E_A(T_t)E_B(T_{t/2})z_i}^2\le\sum_i\norm{E_B(T_{t/2})z_i}^2$.
+The second pieces have $B$-spectral support where the distance to $\sigma$ is less than $t/2$,
+at distance at least $t/2$ from $T_t$ by the Lipschitz inequality.
+Lemma~\ref{separation} bounds $E_A(T_t)$ on each second piece by $2C_0/t$.
+The triangle inequality in the direct sum over groups now gives
+\[
+ \left(\sum_i\norm{E_A(T_t)z_i}^2\right)^{1/2}
+ \le4C_0/t+(2C_0/t)\left(\sum_i\norm{z_i}^2\right)^{1/2}=6C_0/t.
+\]
+For each $s$, $\xi_s=E_s z_{k(s)}$ is one of these old spectral components,
+so its squared tail is bounded by that sum. This proves \eqref{tailbounds}.
+Explicitly, if $\Sigma_i$ is the old group indexed by $i$, then
+\begin{align*}
+ \sum_{d_s\ge t}\norm{\xi_s}^2
+ &=\sum_i\sum_{\substack{s\in\Sigma_i\\d_s\ge t}}\norm{E_sz_i}^2\\
+ &\le\sum_i\sum_{\substack{s\in\Sigma\\d_s\ge t}}\norm{E_sz_i}^2
+ =\sum_i\norm{E_A(T_t)z_i}^2.
+\end{align*}
+The last equality uses old spectral orthogonality and $T_t\cap\sigma=\emptyset$ for $t\ge1$.
+
+For nonnegative masses $m_s$ at distances $d_s\ge1$, the elementary layer identity is
+\[
+ \sum_s d_s m_s=\sum_s m_s+\int_1^\infty\sum_{d_s>t}m_s\,\dd t.
+\]
+It follows by writing $d_s=1+\int_1^{d_s}\dd t$ and interchanging a finite sum and integral.
+The two total masses are $\sum_s\norm{E_sy}^2=\rho^2$ and
+$\sum_s\norm{\xi_s}^2\le\sum_i\norm{y_i}^2\le\sum_i\norm{z_i}^2=1$.
+Use $\tau_s\le d_s$, these mass bounds, and
+$\int_1^\infty t^{-2}\,\dd t=1$ to obtain the first two bounds in \eqref{moments}.
+For the restricted moment,
+\[
+ \sum_{d_s>M}d_s\norm{\xi_s}^2
+ =M\sum_{d_s>M}\norm{\xi_s}^2+
+   \int_M^\infty\sum_{d_s>t}\norm{\xi_s}^2\,\dd t
+ \le36C_0^2/M+36C_0^2/M.
+\]
+This proves the third bound.
+\end{proof}
+
+All constants are now independent of the dimension and of how close $v$ is to $\sqrt3/2$.
+We assemble them to obtain a fixed positive overlap.
+\begin{proposition}[The uniform matrix bound]\label{finite}
+Theorem~\ref{main} holds for matrices with spectral separation at least one and window radius $1/2$.
+One permissible constant is $\theta=\sqrt{1-\gamma^2}$, where
+\begin{equation}\label{absolute}
+ \begin{gathered}
+ M=1728C_0^2,\quad D_* =\sqrt{(1+16C_0^2)(1+36C_0^2)},\\
+ \gamma=\min\left\{\frac1{2\sqrt{24M}},\frac{\eta_M}{192MD_*}\right\}>0.
+ \end{gathered}
+\end{equation}
+\lean{Proof/UniformMain.lean}
+\end{proposition}
+\begin{proof}
+The last term of \eqref{moments} is at most $1/24$.
+Since $Z\ge1/12$, at least $1/24$ of its weighted mass lies at $d_s\le M$.
+There $\tau_s\le M$, giving
+\[
+ \sum_{d_s\le M}\norm{\xi_s}^2\ge1/(24M).
+\]
+The vector with components $E_sy$ on this set has norm at most $\rho$.
+If $\rho\le1/(2\sqrt{24M})$, the reverse triangle inequality yields
+\[
+ \sum_{d_s\le M}\norm{E_sy-\xi_s}^2\ge1/(96M).
+\]
+Insert this in \eqref{penalty} and use the first two moment bounds:
+\[
+ \eta_M/(96M)\le2\sqrt{ZY}\le2D_*\rho.
+\]
+If that assumption on $\rho$ fails, $\rho$ already exceeds the first term in \eqref{absolute}.
+The initially omitted case $\rho>1/2$ also exceeds it, since $M\ge1728$.
+Thus every unit vector in $\ran F$ has $(I-P)$ component of norm at least $\gamma$.
+Here the conclusion for the chosen minimizing vector applies to every other unit vector by minimality.
+By Pythagoras, $\norm{P(I-Q)}\le\sqrt{1-\gamma^2}=\theta$.
+
+Exchange $\sigma$ and $\Sigma$ and repeat. Lemma~\ref{loc} makes the two new projections complementary,
+so $\norm{(I-P)Q}\le\theta$ too.
+For completeness write $T=P(I-Q)$, $S=(I-P)Q$.
+Their ranges are orthogonal and their initial spaces lie in the orthogonal spaces
+$\ran(I-Q)$ and $\ran Q$. Hence for every $x$,
+\[
+ \norm{(P-Q)x}^2=\norm{Tx}^2+\norm{Sx}^2
+ \le\max(\norm T^2,\norm S^2)(\norm{(I-Q)x}^2+\norm{Qx}^2).
+\]
+Restriction to each initial space gives the reverse inequality, proving the identity stated in Section 1
+and the desired bound.
+If an old block is empty, $V=0$; if $\ran F=0$, its directed term vanishes.
+These cases are covered directly or by the exchanged argument.
+\end{proof}
+
+\begin{remark}[What the estimate gives]\label{limits}
+The threshold enters the proof in the group localization and in $v^2\le3/4$ in the paired block estimates.
+The strict kernel gain then yields one absolute angle bound throughout the open range.
+The constants in \eqref{absolute} are deliberately conservative: they prove a positive margin,
+but do not determine the best $\theta$, give an asymptotically sharp small-$v$ estimate,
+or show that $1/2$, the limiting distance in the two-by-two example, is the worst possible distance.
+\end{remark}
+
+\section{Arbitrary self-adjoint operators}\label{sec:operators}
+We preserve both old spectral labels and use one continuous selector for all approximations.
+Finite sets of test vectors replace a countable dense sequence, so separability of the Hilbert space is unnecessary.
+
+\begin{proposition}[Passage to operators]\label{operators}
+The conclusion of Proposition~\ref{finite} holds for a possibly unbounded self-adjoint $A$
+on any complex Hilbert space. \lean{Proof/OperatorUniform.lean}
+\end{proposition}
+\begin{proof}
+Keep gap one and $\norm V\le v<\sqrt3/2$, with $\delta=(\sqrt{1+4v^2}-1)/2<1/2$.
+The bounded perturbation $B=A+V$ is self-adjoint on $\dom A$.
+Indeed $x\in\dom((A+V)^*)$ exactly when $u\mapsto\ip{x}{(A+V)u}$ is bounded on $\dom A$
+in the Hilbert norm. Subtracting the bounded functional $\ip{V^*x}{u}$ gives precisely
+$x\in\dom A^*$, and the representing vector is $A^*x+V^*x$.
+Thus $(A+V)^*=A^*+V^*=A+V$, on the original domain.
+
+\emph{Step 1: finite approximations with old labels.}
+Choose $s_0\in\sigma$ and $t_0\in\Sigma$.
+Each old set, being a subset of $\R$, has a countable dense sequence; this does not require a separable Hilbert space.
+Let $D_{\sigma,n}$ consist of $s_0$ and the first $n$ points of that sequence, and define $D_{\Sigma,n}$ similarly.
+For $s\in\sigma$, choose $a_n(s)$ to be a nearest point of $D_{\sigma,n}$.
+For $s\notin\sigma$, choose a nearest point of $D_{\Sigma,n}$; break ties by a fixed index rule.
+Finite comparisons of continuous distance functions make each choice Borel measurable.
+Each $a_n$ has finite range, preserves the two labels on $\sigma\cup\Sigma$, and $a_n^{-1}(\sigma)=\sigma$.
+Density gives $a_n(s)\to s$ on that union, while inclusion of the fixed representatives gives
+\[
+ |a_n(s)-s|\le |s-s_0|\quad(s\in\sigma),\qquad
+ |a_n(s)-s|\le |s-t_0|\quad(s\in\Sigma).
+\]
+If $R=\max(|s_0|,|t_0|)$, the squared error is bounded there by $2|s|^2+2R^2$.
+Set $A_n=a_n(A)$, a bounded self-adjoint finite-spectrum operator.
+Its spectral measure is the pushforward $E_{A_n}(H)=E_A(a_n^{-1}(H))$, so $E_{A_n}(\sigma)=P$.
+For $x\in\dom A$, the spectral theorem gives
+\[
+ \norm{(A_n-A)x}^2=\int|a_n(s)-s|^2\,\ip{x}{E_A(\dd s)x}\longrightarrow0.
+\]
+Indeed the scalar measure is finite and has finite second moment, so the displayed error bound gives dominated convergence.
+The construction in Lean uses \texttt{SimpleFunc.approxOn}, which supplies this nearest-point construction. \lean{Proof/OperatorApproximation.lean}
+
+\emph{Step 2: finite reducing compressions.}
+Use the directed set of pairs $\iota=(n,F)$, where $n\in\mathbb N$ and $F$ is a finite subset of $\Hh$,
+ordered by increasing $n$ and inclusion of $F$.
+Let $R_{\iota}$ project onto the span of all vectors $E_A(a_n^{-1}(\{a\}))x$, with $a\in\ran a_n$ and $x\in F$.
+This span is finite-dimensional, reduces $A_n$ and $P$, and contains $F$ because the finitely many piece projections sum to $I$.
+The reduction follows directly: each generator is an $A_n$ eigenvector in one old labelled subspace;
+self-adjointness also makes the orthogonal complement invariant.
+Consequently $R_{\iota}x=x$ eventually for every fixed $x$.
+Set $B_{\iota}=A_n+R_{\iota}VR_{\iota}$. Compression preserves the two zero diagonal blocks and has norm at most $v$.
+Once $F$ contains $x$ and $Vx$, it even gives $R_{\iota}VR_{\iota}x=Vx$ exactly.
+
+Put $S_n=(\ran a_n)\cap\sigma$ and $T_n=(\ran a_n)\cap\Sigma$.
+Both are nonempty finite sets at distance at least one; $E_{A_n}(S_n)=P$.
+On $\ran R_{\iota}$ the matrix bound and localization apply.
+If one old label is absent from that block, its off-diagonal perturbation is zero and the projection difference is zero.
+Otherwise apply the matrix result to its actual two old spectral parts.
+A new eigenvalue near an old $S_n$ value lies in $O_{1/2}(S_n)$;
+one near $T_n$ has distance at least $1-\delta>1/2$ from $S_n$ and lies outside.
+Thus the finite cover $S_n,T_n$ makes the same selection even if it includes unused old points.
+On $\ker R_{\iota}$ the perturbation is zero, so the finite-window projection equals $P$ there.
+The full norm of the projection difference is bounded by the same finite-block norm:
+for an operator $L$ vanishing on the complement, $Lx=LR_{\iota}x$ and $\norm{R_{\iota}x}\le\norm x$.
+We have therefore proved
+\begin{equation}\label{approxbounds}
+ Q_{\iota}=E_{B_{\iota}}(O_{1/2}(S_n)),\qquad \norm{P-Q_{\iota}}\le\theta.
+\end{equation}
+All reductions concern bounded $A_n$; no preservation of $\dom A$ by $R_{\iota}$ is used.
+For an arbitrary positive gap, the common physical radius is
+$\rho=(\sqrt{d^2+4v^2}-d)/2$; it satisfies $\rho(d+\rho)=v^2$ and $\rho<d/2$ when $v<\sqrt3d/2$.
+The compressed norms only decrease, so the same radius works on every block.
+\lean{Proof/OperatorCompressionBound.lean}
+
+\emph{Step 3: continuous functional calculus along the net.}
+For $x\in\dom A=\dom B$, the preceding exactness gives $B_{\iota}x\to Bx$.
+For either sign,
+\[
+ (B_{\iota}\pm i)^{-1}(B\pm i)x-x
+ =(B_{\iota}\pm i)^{-1}(B-B_{\iota})x\longrightarrow0.
+\]
+Both inverses have norm at most one and $(B\pm i)\dom A=\Hh$, so the resolvents converge strongly everywhere.
+Products converge strongly when the left factors have a common norm bound:
+\[
+ \norm{S_{\iota}T_{\iota}x-STx}\le\norm{S_{\iota}}\norm{(T_{\iota}-T)x}+\norm{(S_{\iota}-S)Tx}.
+\]
+
+We need uniform approximation by the algebra generated by $1,(s+i)^{-1},(s-i)^{-1}$
+on the one-point compactification $\R\cup\{\infty\}$.
+Here is the elementary circle argument for this particular algebra.
+The map $z(s)=(s-i)/(s+i)=1-2i/(s+i)$ is a continuous bijection from this compactification
+to the unit circle, with $z(\infty)=1$. Its inverse is continuous by compactness.
+For real $s$, $|z(s)|=1$ and $z(s)-1=-2i/(s+i)\to0$ as $|s|\to\infty$.
+For $|z|=1$, $z\ne1$, the inverse is $s=i(1+z)/(1-z)$;
+at $z=e^{i\theta}$ it is $-\cot(\theta/2)$, which is real.
+This verifies the claimed bijection, including the point at infinity.
+Also $\overline{z(s)}=1+2i/(s-i)$.
+Thus a continuous function on the compactification corresponds to a continuous $2\pi$-periodic function $g(\theta)$.
+For integers $n\ge1$ set
+\[
+ \Phi_n(u)=\frac1n\left|\sum_{j=0}^{n-1}e^{iju}\right|^2
+ =\sum_{|j|<n}(1-|j|/n)e^{iju},\qquad
+ g_n(\theta)=\frac1{2\pi}\int_{-\pi}^{\pi}g(\theta-u)\Phi_n(u)\,\dd u.
+\]
+To obtain the first expansion, multiply the two finite geometric sums:
+for each $|j|<n$ there are $n-|j|$ pairs of indices with difference $j$.
+Substituting $v=\theta-u$ in each term gives the finite expansion
+\[
+ g_n(\theta)=\sum_{|j|<n}(1-|j|/n)\widehat g(j)e^{ij\theta},\qquad
+ \widehat g(j)=\frac1{2\pi}\int_{-\pi}^{\pi}g(v)e^{-ijv}\,\dd v.
+\]
+The changed integral has length $2\pi$; periodicity of $g(v)e^{-ijv}$ permits using $[-\pi,\pi]$ again.
+Thus $g_n$ is a trigonometric polynomial.
+Also $\Phi_n\ge0$ and its average is one, since only the constant term has nonzero integral.
+For $\varepsilon\le|u|\le\pi$, the finite geometric sum gives
+$\Phi_n(u)\le1/[n\sin^2(\varepsilon/2)]$.
+Indeed $|\sum_{j=0}^{n-1}e^{iju}|=|(1-e^{inu})/(1-e^{iu})|\le1/|\sin(u/2)|$.
+If $\omega_g(\varepsilon)=\sup_{|u|\le\varepsilon,\theta}|g(\theta-u)-g(\theta)|$,
+then splitting the integral at $|u|=\varepsilon$ gives
+\[
+ \norm{g_n-g}_\infty\le\omega_g(\varepsilon)
+       +\frac{2\norm g_\infty}{n\sin^2(\varepsilon/2)}.
+\]
+Uniform continuity makes the first term tend to zero with $\varepsilon$; for fixed $\varepsilon$ the second tends to zero with $n$.
+The trigonometric polynomials are polynomials in $z$ and $\overline z$, so their pullbacks belong to the resolvent algebra.
+This proves the needed uniform density without an additional approximation theorem.
+Uniform approximation and the spectral norm bound $\norm{f(T)}\le\norm f_\infty$
+show that $f(B_{\iota})\to f(B)$ strongly for every continuous $f$ vanishing at infinity.
+For a precise estimate, choose a single algebra element $p$ with $\norm{f-p}_\infty<\varepsilon$.
+Then
+\[
+ \norm{(f(B_{\iota})-f(B))x}
+ \le2\varepsilon\norm x+\norm{(p(B_{\iota})-p(B))x}.
+\]
+Let $\iota\to\infty$ first, then $\varepsilon\downarrow0$.
+The same convergence holds for every bounded continuous $f$, even when it has no limit at infinity.
+For $j\ge0$, use the continuous cutoffs
+\[
+ \eta_j(s)=1-\left(\frac{s^2}{1+s^2}\right)^{j+1}.
+\]
+They satisfy $0\le\eta_j\le1$, vanish at infinity, and tend pointwise to one.
+If $M=\norm f_\infty$, then $f\eta_j$ vanishes at infinity too, since $|f\eta_j|\le M\eta_j$.
+For fixed $j$, the preceding calculus convergence applies to $\eta_j$ and $f\eta_j$.
+Writing $f(T)=(f\eta_j)(T)+f(T)(I-\eta_j(T))$ gives
+\begin{align*}
+ \norm{(f(B_{\iota})-f(B))x}
+ &\le\norm{((f\eta_j)(B_{\iota})-(f\eta_j)(B))x}\\
+ &\quad+M\norm{(I-\eta_j(B_{\iota}))x}+M\norm{(I-\eta_j(B))x}.
+\end{align*}
+The first term tends to zero; the middle remainder vector converges strongly to the last one.
+Thus the upper limit is at most $2M\norm{(I-\eta_j(B))x}$.
+This tends to zero as $j\to\infty$ by dominated convergence for the fixed spectral measure of $B$.
+This argument uses no countable dense set in $\Hh$ and works for the directed net.
+Lean obtains the scalar uniform density by Stone--Weierstrass on the one-point compactification,
+with the same resolvent algebra; the displayed estimates then give the same operator convergence.
+\lean{Proof/OperatorBoundedCalculus.lean}
+
+\emph{Step 4: identify the full-set window by scalar idempotence.}
+Choose the continuous function $g(s)$ of $r=\dist(s,\sigma)$ which is one for $r\le\delta$,
+linear from one to zero on $[\delta,1-\delta]$, and zero for $r\ge1-\delta$.
+On the perturbed finite block, localization gives $g(B_{\iota})=Q_{\iota}$:
+near $S_n$ it is one, while near $T_n$ its distance from the full $\sigma$ is at least $1-\delta$.
+On the complementary old pieces the same assertion follows by evaluating at their unchanged old eigenvalues.
+Thus this equality holds on the whole space, although the selector uses full $\sigma$ and $Q_{\iota}$ uses finite $S_n$.
+The bounded continuous calculus gives $Q_{\iota}\to G=g(B)$ strongly.
+Since $\norm{Q_{\iota}}\le1$ and $Q_{\iota}^2=Q_{\iota}$, the product estimate gives $G^2=G$.
+Multiplicativity of the spectral integral yields $(g^2-g)(B)=0$.
+For every vector $x$, its norm-square identity gives
+\[
+ 0=\norm{(g^2-g)(B)x}^2
+   =\int|g(s)^2-g(s)|^2\,\ip{x}{E_B(\dd s)x}.
+\]
+Consequently $g(s)\in\{0,1\}$ almost everywhere for this scalar measure.
+The strict affine transition has value one only where $\dist(s,\sigma)\le\delta<1/2$,
+and value zero only where $\dist(s,\sigma)\ge1-\delta>1/2$.
+At every such point it therefore equals $\one_{O_{1/2}(\sigma)}(s)$.
+Equality of the integrals on each vector proves $G=E_B(O_{1/2}(\sigma))=Q$.
+No common null set over all vectors, or separate limiting spectrum-containment assertion, is required.
+Passing to the limit in $\norm{(P-Q_{\iota})x}\le\theta\norm x$ proves the operator bound.
+Scaling by $d$ gives Theorem~\ref{main}; the constant was chosen in the matrix theorem before any Hilbert space or approximation.
+Uniqueness of the spectral measure on Borel sets makes the conclusion valid for every representing pair.
+\lean{Proof/OperatorSelectorLimits.lean}
+\end{proof}
+
+\section{The limiting projection at equality}\label{sec:end}
+The first example shows why the open-window projection itself need not satisfy the bound at equality.
+There is nevertheless a natural projection that does.
+
+\begin{theorem}[Endpoint limit]\label{endpoint}
+If $\norm V=\sqrt3 d/2$, the strong limit
+\[
+ Q_* =\mathop{\mathrm{s\!\! -\! lim}}_{t\uparrow1} E_{A+tV}(O_{d/2}(\sigma))
+\]
+exists, reduces $A+V$, and satisfies
+\[
+ \norm{P-Q_*}\le\theta,\qquad
+ Q\le Q_*\le E_{A+V}(\{s:\dist(s,\sigma)\le d/2\}).
+\]
+\end{theorem}
+In the example $A=\diag(0,1)$, the lower endpoint eigenvector is $(\sqrt3/2,-1/2)$.
+Its projection is
+$Q_*=\left(\begin{smallmatrix}3/4&-\sqrt3/4\\-\sqrt3/4&1/4\end{smallmatrix}\right)$,
+so $\norm{P-Q_*}=1/2$, whereas $Q=0$.
+
+\begin{proof}
+Normalize $d=1$, write $B_t=A+tV$, $B=B_1$,
+$O=O_{1/2}(\sigma)$ and $D=\{s:\dist(s,\sigma)=1/2\}$.
+The set $D$ is countable. Indeed the open complement of $\sigma$ has countably many interval components
+(each contains a distinct rational), and the distance on each is the distance to its nearer finite endpoint.
+There are at most two points of $D$ in each component.
+For example $\sigma=\{0\}$ gives $D=\{-1/2,1/2\}$.
+
+\emph{Step 1: vectors with no boundary mass.}
+The resolvent identity gives norm resolvent convergence $B_t\to B$:
+\[
+ (B_t-i)^{-1}-(B-i)^{-1}=(B_t-i)^{-1}(B-B_t)(B-i)^{-1},
+\]
+whose norm is at most $(1-t)\norm V$.
+The continuous-calculus argument of Section~\ref{sec:operators} applies.
+Choose continuous ramps $0\le f_-\le\one_O\le f_+\le1$ that agree with $\one_O$
+where $|\dist(s,\sigma)-1/2|\ge\varepsilon$.
+Explicitly, with $r=\dist(s,\sigma)$, the lower ramp is one for $r\le1/2-\varepsilon$,
+linear down to zero at $r=1/2$, and zero thereafter.
+The upper ramp is one for $r\le1/2$, linear down to zero at $1/2+\varepsilon$, and zero thereafter.
+The scalar inequality $(\one_O-f_-)^2\le f_+-f_-$ gives
+\[
+ \norm{(Q_t-f_-(B_t))x}^2\le\ip{x}{(f_+-f_-)(B_t)x}.
+\]
+For fixed $\varepsilon$ the right side converges to its value for $B$.
+If $E_B(D)x=0$, that value tends to zero as $\varepsilon\downarrow0$ by dominated convergence.
+The same estimate for $B$ shows that $f_-(B)x\to Qx$.
+Together with $f_-(B_t)x\to f_-(B)x$ this proves $Q_tx\to Qx$ on $\ker E_B(D)$.
+More explicitly, at fixed $0<\varepsilon<1/2$ the triangle inequality gives
+\[
+ \limsup_{t\uparrow1}\norm{(Q_t-Q)x}
+ \le\ip{x}{(f_+-f_-)(B)x}^{1/2}+\norm{(f_-(B)-Q)x}.
+\]
+Both terms tend to zero with $\varepsilon$ when $E_B(D)x=0$; the order of limits is $t$ first, then $\varepsilon$.
+
+\emph{Step 2: a boundary eigenvector forces two-dimensional pairs.}
+Since $D$ is countable, its spectral subspace is the orthogonal sum of the eigenspaces at its points.
+Fix $\lambda\in D$ and $B(x,y)=\lambda(x,y)$ in the old blocks.
+Both old sets are at distance at least $1/2$ from $\lambda$:
+the triangle inequality and the unit gap give this for $\Sigma$ once it is known for $\sigma$.
+Indeed a nearest point $a\in\sigma$ exists, since a minimizing sequence is bounded and $\sigma$ is closed.
+It satisfies $|\lambda-a|=1/2$, and every $s\in\Sigma$ obeys
+$|s-\lambda|\ge|s-a|-|a-\lambda|\ge1/2$.
+Thus
+\[
+ y=-(A_1-\lambda)^{-1}C^*x,\quad Sx=0,\quad
+ S=A_0-\lambda-C(A_1-\lambda)^{-1}C^*.
+\]
+The inverse has norm at most two and maps into $\dom A_1$:
+on its spectral support, $|s|/|s-\lambda|\le1+2|\lambda|$.
+The operator $S$ is self-adjoint on $\dom A_0$ because its inverse term is bounded self-adjoint,
+and $x\in\dom A_0$.
+Decompose $x=x_++x_-$ by the upper and lower spectral subspaces of $A_0-\lambda$;
+both preserve its domain.
+Indeed, for the scalar spectral measure $\mu_x$ of $A_0$,
+\[
+ \int_{\{s>\lambda\}}s^2\,\dd\mu_x(s)\le\int_\R s^2\,\dd\mu_x(s)<\infty,
+\]
+and the same holds for $s<\lambda$. Thus $x_+,x_-$ and $x_+-x_-$ all belong to $\dom A_0$.
+
+Let $a_+,e_+$ be the distances to the nearest upper points of $\sigma,\Sigma$, when present.
+They are at least $1/2$, and $|a_+-e_+|\ge1$.
+Writing $r=\min(a_+,e_+)$ gives $a_+e_+\ge r(r+1)\ge3/4$,
+with equality only for $\{a_+,e_+\}=\{1/2,3/2\}$.
+As in the resolvent test,
+\[
+ \ip{x_+}{Sx_+}\ge(a_+-(3/4)/e_+)\norm{x_+}^2\ge0.
+\]
+If there is no upper $\Sigma$ point, omit the fraction; if no upper $\sigma$ point, $x_+=0$.
+The analogous lower-side bound is $-\ip{x_-}{Sx_-}\ge0$.
+Taking $\Re\ip{x_+-x_-}{Sx}=0$ cancels the cross terms as before, so both nonnegative forms vanish.
+
+If $x_+\ne0$, equality forces both upper points to exist and
+$\{a_+,e_+\}=\{1/2,3/2\}$.
+An absent upper $\Sigma$ part would make the upper form strictly positive.
+Otherwise its zero value gives $a_+-(3/4)/e_+\le0$ after division by $\norm{x_+}^2$.
+Hence $a_+e_+\le3/4$, and the opposite inequality just proved forces equality.
+More explicitly all the inequalities in
+\[
+ a_+\norm{x_+}^2\le\ip{x_+}{(A_0-\lambda)x_+}
+ =\ip{C^*x_+}{(A_1-\lambda)^{-1}C^*x_+}
+ \le\frac{\norm{C^*x_+}^2}{e_+}
+ \le\frac{3\norm{x_+}^2}{4e_+}
+\]
+are equalities, since their first and last terms agree.
+The spectral theorem then gives
+\[
+ A_0x_+=(\lambda+a_+)x_+,\quad
+ A_1C^*x_+=(\lambda+e_+)C^*x_+,\quad CC^*x_+=(3/4)x_+.
+\]
+For the middle conclusion the inverse function $1/(s-\lambda)$ has maximum $1/e_+$
+only at $s=\lambda+e_+$; all other spectral mass must vanish in an equality case.
+In detail the integrals of $s-\lambda-a_+$ on the upper $A_0$ support and of
+$1/e_+-1/(s-\lambda)$ on the $A_1$ support of $C^*x_+$ are nonnegative and zero.
+Their zero sets are the two stated singletons, so both scalar spectral measures concentrate there.
+In particular $C^*x_+\in\dom A_1$, since concentration at a finite point gives a finite second moment.
+For the last conclusion use positivity of $(3/4)I-CC^*$ and its zero quadratic form on $x_+$.
+More explicitly, set $D=(3/4)I-CC^*\succeq0$. The spectral theorem gives its positive square root,
+so $0=\ip{x_+}{Dx_+}=\norm{D^{1/2}x_+}^2$ implies $Dx_+=0$.
+These identities show that $(x_+,0)$ and $(0,C^*x_+)$ span a reducing two-dimensional subspace
+for $A,V$ and every $B_t$. Indeed, put
+\[
+ e=(x_+/\norm{x_+},0),\qquad
+ f=(0,C^*x_+/((\sqrt3/2)\norm{x_+})).
+\]
+These are orthonormal old eigenvectors in $\dom A$, with
+$Ve=(\sqrt3/2)f$ and $Vf=(\sqrt3/2)e$.
+Their finite span is invariant, and its orthogonal complement is invariant on the domain by self-adjointness.
+The finite-rank projection onto this span maps $\dom A$ into the span, hence into $\dom A$.
+For $w\in\dom A$ perpendicular to it, $\ip{Aw}{e}=\ip{w}{Ae}=0$ and likewise for $f$.
+This verifies domain reduction, as well as the corresponding bounded assertion for $V$.
+Thus it reduces $A$ and $V$. In this basis the block is
+\[
+ \begin{pmatrix}\lambda+a_+&t\sqrt3/2\\t\sqrt3/2&\lambda+e_+\end{pmatrix}.
+\]
+Negating $A,V,\lambda$ proves the identical assertion for $x_-$.
+In original coordinates the reflected identities are
+\begin{gather*}
+ \{a_-,e_-\}=\{1/2,3/2\},\qquad A_0x_-=(\lambda-a_-)x_-,\\
+ A_1C^*x_-=(\lambda-e_-)C^*x_-,\qquad CC^*x_-=(3/4)x_-.
+\end{gather*}
+With $\nu=\sqrt3/2$ the normalized basis
+$\widetilde e=(x_-/\norm{x_-},0)$ and
+$\widetilde f=(0,C^*x_-/(\nu\norm{x_-}))$ gives the original-coordinate block
+\[
+ \begin{pmatrix}\lambda-a_-&t\nu\\t\nu&\lambda-e_-\end{pmatrix}.
+\]
+In particular its contribution to $y$ is $+C^*x_-/e_-$, with the opposite sign from the upper side.
+There are at most two such pairs for this vector, and they are orthogonal when both occur,
+because their old spectral supports lie on opposite sides of $\lambda$.
+
+\emph{Step 3: convergence on each pair, then on the whole space.}
+Each pair has old diagonal entries one apart. Write the ordered entries as $u,u+1$.
+Its characteristic polynomial in $\xi$ is
+\[
+ (u-\xi)(u+1-\xi)-\frac{3t^2}{4}
+ =\left(\xi-u-\frac12\right)^2-\frac{1+3t^2}{4}.
+\]
+Thus the eigenvalues are $\xi_\pm(t)=u+1/2\pm\sqrt{1+3t^2}/2$.
+Their gap is $\sqrt{1+3t^2}>0$ for $0\le t\le1$;
+the lower moves below $u$ and the upper above $u+1$, each by $(\sqrt{1+3t^2}-1)/2$.
+For $t<1$ this is less than $1/2$. The branch starting at the $\sigma$ entry is inside $O$.
+The branch from the $\Sigma$ entry has distance at least one minus this shift from the full $\sigma$ set,
+so lies outside $O$. Thus $Q_t$ selects exactly the branch starting at the $\sigma$ entry,
+even in the presence of other old spectral points.
+Its projection is continuous up to $t=1$: for eigenvalues $\lambda_-(t)<\lambda_+(t)$,
+the lower projection is $(\lambda_+(t)I-B_t)/(\lambda_+(t)-\lambda_-(t))$,
+and the upper one is its complement.
+The denominator is $\sqrt{1+3t^2}>0$.
+The equation for $y$ shows that the original boundary eigenvector $(x,y)$ is a sum of vectors in these pairs.
+Explicitly, let $e_-$ denote the positive distance of the lower $A_1$ eigenvalue from $\lambda$.
+Omitting a zero side, the decomposition is
+\[
+ (x,y)=(x_+,-C^*x_+/e_+)+(x_-,C^*x_-/e_-).
+\]
+The two signs follow from $(A_1-\lambda)C^*x_+=e_+C^*x_+$ and
+$(A_1-\lambda)C^*x_-=-e_-C^*x_-$.
+If $x=0$, the inverse equation also forces $y=0$.
+Thus $Q_t$ converges on every boundary eigenvector, then on their closed span:
+for a finite sum $w$ approximating $x$,
+$\norm{Q_tx-Q_ux}\le2\norm{x-w}+\norm{Q_tw-Q_uw}$.
+This proves the strong Cauchy property and hence convergence there.
+Together with Step 1 this proves strong convergence everywhere.
+
+Call the limit $Q_*$. Strong convergence preserves self-adjointness by taking inner products.
+Also $Q_t^2x\to Q_*^2x$ because $\norm{Q_t}\le1$, so $Q_*^2=Q_*$.
+To see that it reduces $B$, pass to the limit in
+$Q_t(B_t-i)^{-1}=(B_t-i)^{-1}Q_t$, using norm resolvent convergence.
+The same holds at $-i$. If $x=(B-i)^{-1}y\in\dom B$, commutation gives
+$Q_*x=(B-i)^{-1}Q_*y\in\dom B$ and $BQ_*x=Q_*Bx$.
+Thus the range and kernel of $Q_*$ reduce $B$.
+It agrees with $Q$ on $\ker E_B(D)$, and preserves $E_B(D)\Hh$ because it reduces $B$.
+For the latter assertion directly, $Bx=\lambda x$ implies $BQ_*x=\lambda Q_*x$,
+so $Q_*$ preserves each boundary eigenspace. Countability, boundedness and self-adjointness then give
+invariance of their closed span and its orthogonal complement.
+On $D$ the open-window projection is zero and the closed-window projection is the identity.
+This proves the two projection inequalities in the statement.
+Equivalently, in this decomposition $Q_*=Q\oplus R$ for a projection $0\le R\le I$ on the boundary subspace.
+Finally $\norm{(P-Q_t)x}\le\theta\norm x$ for $t<1$ by Theorem~\ref{main};
+the strong limit gives the same bound for $Q_*$. Rescale by $d$.
+\end{proof}
+
+\section{Questions left by the bound}
+The estimates deliberately sacrifice numerical sharpness to keep a uniform positive margin.
+Two quantitative questions remain.
+\begin{question}
+What is the smallest universal value of $\theta$ in Theorem~\ref{main}?
+In particular, is the two-by-two limiting value $1/2$ optimal over the whole open range?
+\end{question}
+\begin{question}
+For $0\le r<\sqrt3/2$, what is the supremum of $\norm{P-Q}$ under $\norm V\le rd$?
+Can the group argument give a useful explicit function of $r$?
+\end{question}
+The present proof does not settle either question. The matrix and operator open-range theorems,
+including the approximation and the scaled sharpness examples, are formalized in Lean.
+The limiting endpoint projection $Q_*$ remains a paper result.
+
+\begin{thebibliography}{9}
+\bibitem{seelmann2016}
+A. Seelmann, \emph{Notes on the subspace perturbation problem for off-diagonal perturbations},
+Proc. Amer. Math. Soc. \textbf{144} (2016), 3825--3832.
+\href{https://doi.org/10.1090/proc/13118}{doi:10.1090/proc/13118}.
+\bibitem{seelmann2021}
+A. Seelmann, \emph{Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem},
+Operators and Matrices \textbf{15} (2021), 1181--1188.
+\bibitem{sp01}
+\emph{The half-gap theorem for spectral subspaces}, supplied manuscript and Lean formalization,
+\href{https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold}{SP-01 repository}, revision \texttt{a793523}.
+\bibitem{catalog}
+\emph{Open Problems in Numerical Linear Algebra}, problem SP-02,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA}{catalog repository},
+entry dated November 28, 2026.
+\end{thebibliography}
+
+\section*{AI disclosure}
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean.
+The author directs the research, verification and exposition. The proof has not been examined in depth by human
+experts; the novelty of its ideas has not been established.
+\end{document}

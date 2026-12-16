@@ -90,6 +90,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "Challenge.lean",
         "entry_point": "Solution.lean",
     },
+    "SP-02": {
+        "repository": "https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold",
+        "revision": "7972a197d4d9aab0d19fbc9789a4655f9c46e21e",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
 }
 
 
@@ -278,7 +284,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, and SP-02 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

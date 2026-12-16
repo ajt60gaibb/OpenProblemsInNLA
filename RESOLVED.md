@@ -19,6 +19,24 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 SP-02 — The sharp off-diagonal threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*A uniform angle bound at the off-diagonal perturbation threshold*](references/esa-sp02-2026-12-15/paper.pdf),
+Theorem 1.1 (p. 1), proves that $`\|V\|<\sqrt3 d/2`$ implies $`\|P-Q\|\le\theta`$ for one absolute
+$`\theta<1`$, for every self-adjoint, possibly unbounded operator and bounded self-adjoint off-diagonal
+perturbation, with interlacing spectral sets and no rank restriction. The two-by-two example on p. 1 reaches
+$`\|P-Q\|=1`$ at $`\|V\|=\sqrt3 d/2`$, so Seelmann's conjectured constant $`\sqrt3/2`$ is optimal.
+
+The public Lean repository at revision [`7972a19`](https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/tree/7972a197d4d9aab0d19fbc9789a4655f9c46e21e)
+proves the bound, the uniform constant and sharpness as `NLA.SP02.operator_off_diagonal_threshold`,
+`NLA.SP02.operator_off_diagonal_threshold_uniform` and `NLA.SP02.operator_off_diagonal_threshold_sharp` with
+only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public verification record
+are on the SP-02 page. The written argument passed informal AI audits; there has been no external human peer
+review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-02/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp02-2026-12-15/README.md).
+
 ## ✅ RA-01 — A universal pivot count for randomly pivoted Cholesky
 
 **Solved, affirmative, 13 December 2026.** Ezzeri Esa,

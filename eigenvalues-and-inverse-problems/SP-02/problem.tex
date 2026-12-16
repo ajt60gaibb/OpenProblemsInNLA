@@ -51,7 +51,7 @@ sharp off-diagonal threshold for spectral-subspace rotation\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -84,6 +84,157 @@ block matrices in invariant-subspace computations. The threshold
 stay separated; the unresolved assertion controls their maximal subspace
 angle. Off-diagonal structure makes this a different threshold problem
 from the general-perturbation constant \(1/2\).
+
+\subsection{Resolution --- 15 December
+2026}\label{resolution-15-december-2026}
+
+\textbf{Lean verified, affirmative.} Ezzeri Esa,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp02-2026-12-15/paper.pdf}{\emph{A
+uniform angle bound at the off-diagonal perturbation threshold}},
+Theorem 1.1 (p.~1; matrices in Sections 2--6, pp.~3--17; operators in
+Section 7, pp.~17--20), answers yes, with one constant for all cases:
+there is an absolute \(\theta<1\) such that, for every self-adjoint,
+possibly unbounded \(A\) and every bounded self-adjoint off-diagonal
+\(V\) as above,
+
+\[\|V\|<\frac{\sqrt3}{2}d\quad\Longrightarrow\quad\|P-Q\|\le\theta<1.\]
+
+The two spectral sets may interlace, no rank restriction is imposed, and
+\(\theta\) does not depend on \(A\), \(V\), \(d\) or the Hilbert space.
+The constant cannot be increased: for
+\(A=\mathop{\mathrm{diag}}\nolimits(0,d)\) with both off-diagonal
+entries of \(V\) equal to \(\sqrt3 d/2\), the eigenvalues of \(A+V\) are
+\(-d/2\) and \(3d/2\), so \(Q=0\) and \(\|P-Q\|=1\) (p.~1). Hence
+\(c_{\mathrm{opt-off}}=\sqrt3/2\), the value Seelmann conjectured. This
+settles the full question; the rank-one result below is a special case.
+Theorem 8.1 (p.~20), on a limiting projection at equality, is proved in
+the paper only and is not needed for the answer.
+
+The written argument passed informal AI audits: five reader tests of
+successive matrix revisions, reviews of the operator Lean statement and
+of the operator proof's assembly, and a reader test of the final 23-page
+paper, which found no gap. There has been no external human peer review.
+The ratings shown are historical.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp02-2026-12-15/README.md}{Paper,
+audit table, source files and AI disclosure}.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+Added 15 December 2026. The public Lean repository is
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/tree/7972a197d4d9aab0d19fbc9789a4655f9c46e21e}{\textit{savarin/NLA-SP-02-off-diagonal-rotation-threshold},
+revision \textit{7972a19}}, with toolchain
+\textit{leanprover/lean4:v4.37.0-rc1}
+(\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/lean-toolchain}{lean-toolchain})
+and mathlib commit \textit{31ce06ea}, pinned in full in
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/lake-manifest.json}{lake-manifest.json}.
+Its spectral-theorem and Stone library under \textit{lean/Spectral/} is
+a port of \textit{savarin/lean-spectral-theory} (commit
+\textit{d19e279}) through the SP-01 repository (\textit{a793523}),
+Apache-2.0.
+
+The trusted statement is
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/lean/Challenge.lean}{\textit{lean/Challenge.lean}},
+which imports only mathlib. The result declarations, proved in
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/lean/Solution.lean}{\textit{lean/Solution.lean}},
+are the operator theorems
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{NLA.SP02.operator\_off\_diagonal\_threshold}
+\item
+  \textit{NLA.SP02.operator\_off\_diagonal\_threshold\_uniform}
+\item
+  \textit{NLA.SP02.operator\_off\_diagonal\_threshold\_sharp}
+\end{itemize}
+
+and their Hermitian-matrix versions
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{NLA.SP02.off\_diagonal\_threshold}
+\item
+  \textit{NLA.SP02.off\_diagonal\_threshold\_uniform}
+\item
+  \textit{NLA.SP02.off\_diagonal\_threshold\_sharp}
+\end{itemize}
+
+Their correspondence with the original target:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Space.} Every complex Hilbert space. Separability is not
+  assumed, so the statement is stronger.
+\item
+  \textbf{Operators.} \(A\) is a linear map defined on a domain
+  submodule and self-adjoint in mathlib's sense (equal to its densely
+  defined adjoint); \(V\) is a bounded self-adjoint operator with its
+  operator norm; \(A+V\) has exactly the domain of \(A\).
+\item
+  \textbf{Spectrum and gap.} The real spectrum is the set of real
+  \(\lambda\) for which \(A-\lambda\) has no bounded, everywhere-defined
+  two-sided inverse into the domain. It is the union of closed nonempty
+  \(\sigma,\Sigma\) whose points are at distance at least \(d>0\);
+  taking \(d\) equal to the distance recovers the original.
+\item
+  \textbf{Spectral measures and off-diagonality.} \(E_A\) and
+  \(E_{A+V}\) are strongly countably additive projection-valued measures
+  representing the operators. The theorem proves that both exist, and
+  that every representing pair for which \(P=E_A(\sigma)\) satisfies
+  \(PVP=0\) and \((I-P)V(I-P)=0\) has
+  \(\|P-E_{A+V}(O_{d/2}(\sigma))\|<1\).
+\item
+  \textbf{Uniform constant.} The \textit{\_uniform} theorem chooses one
+  \(\theta<1\) before the Hilbert space and all the data, and bounds the
+  same distance by \(\theta\). This is stronger than the question.
+\item
+  \textbf{Sharpness.} For every \(d>0\), the example above on
+  \(\mathbb C^2\), with \(\|V\|=\sqrt3 d/2\), both diagonal blocks of
+  \(V\) zero, \(Q=0\) and \(\|P-Q\|=1\) for every representing pair.
+\end{itemize}
+
+No assumption beyond the original target's is added. Claude Opus 5.5
+reviewed these definitions and quantifiers, and a separate GPT 6.1 Sol
+reviewer found the operator statements a faithful extension of the
+question
+(\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/reviews/2026-12-15-operator-statement-review.md}{statement
+review},
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/notes/operator-statement.md}{notes/operator-statement.md}).
+
+Reproduction, from the repository root:
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{lake exe cache get \&\& lake build}
+\item
+  \textit{python3 scripts/check\_boundary.py comparator.json}
+\item
+  \textit{bash scripts/run\_comparator.sh} (Comparator with the NanoDa
+  and Lean kernels; \textit{LOCAL=1} outside Linux)
+\item
+  \textit{bash scripts/negative\_control.sh} (must reject
+  \(\|V\|<\sqrt3\,d\) in place of \(\|V\|<\sqrt3 d/2\))
+\end{itemize}
+
+The public verification record is GitHub Actions run
+\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/actions/runs/49627059695}{49627059695}
+on revision \textit{7972a19}, 15 December 2026, 19:25--19:32 UTC: the
+build completed (8,071 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for all six
+declarations. The negative control and Comparator, with both kernels,
+ran locally on macOS on 15 December 2026 on the same Lean files
+(\href{https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a197d4d9aab0d19fbc9789a4655f9c46e21e/notes/final-check.json}{final
+receipt}). No \textit{sorry}, custom axiom or native execution supports
+the theorems. This update relies on those records; the catalog did not
+rerun the checks. The repository is queued for submission to the Palomar
+registry.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp02-2026-12-15/README.md\#ai-disclosure}{AI
+disclosure}.
 
 \subsection{Sharp threshold for a rank-one off-diagonal block ---
 2026-11-28}\label{sharp-threshold-for-a-rank-one-off-diagonal-block-2026-11-28}
