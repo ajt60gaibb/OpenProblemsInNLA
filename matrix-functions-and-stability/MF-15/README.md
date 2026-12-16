@@ -4,7 +4,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because nonsymmetric spectral powers require a sharp dimension-uniform positivity threshold; community impact concerns matrix functions and positive matrix dynamics.  
-**Last checked:** 2026-09-11  
+**Last checked:** 2026-12-17  
 **Status:** Partially resolved  
 
 <!-- colbrook-matrix-functions -->
@@ -14,11 +14,19 @@
 
 The conventional critical exponent satisfies $`\mathrm{CE}_n\ge2n-4`$ for every $`n\ge3`$, already for rational entrywise nonnegative matrices with distinct positive eigenvalues. Combining this with the published upper bound gives $`\mathrm{CE}_4=4`$.
 
-The matching upper bound for every $`n\ge5`$, and hence the full family equality, remain unresolved. These are conventional matrix powers, not entrywise powers. The entry remains in the open count. Its difficulty and importance ratings continue to describe the surviving canonical target.
+The December 2026 update below records the subsequent progress in orders five and six.
 
 **Primary reference:** [complete authored PDF](../../references/colbrook-matrix-functions-2026-09-11/manuscripts/MF-15.pdf), [standalone TeX](../../references/colbrook-matrix-functions-2026-09-11/manuscripts/MF-15.tex), **Theorem 1 and Corollary 4**. [Independent proof review](../../references/colbrook-matrix-functions-2026-09-11/verification/reviews/MF-15-review.md) · [Authorship and submission record](../../references/colbrook-matrix-functions-2026-09-11/README.md). Verification is independent agent review, not external human peer review or formal certification.
 
 <!-- /colbrook-matrix-functions -->
+
+## Partial resolution — 2026-12-17
+
+Zi-Ning Ye’s [versioned manuscript](https://doi.org/10.5281/zenodo.25258963) gives $`\mathrm{CE}_5=6`$ for the full class (Theorem 1, combined with Colbrook’s lower bound) and the sharp exponent $`7`$ for the reducible order-six class (Corollary 2). The maintainer [reported checking both arguments in issue #438](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/438#issuecomment-7782819500).
+
+Zengchao Li’s [related results](https://doi.org/10.5281/zenodo.25029612) include exponent $`5`$ for reducible order-five matrices. See [issue #437](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/437).
+
+The matching upper bound for the unrestricted classes in orders $`n\ge6`$ remains open.
 
 ## Problem statement
 
