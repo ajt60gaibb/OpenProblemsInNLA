@@ -1,0 +1,25 @@
+% The allowed sums of Lemma 2.1 drawn as one 12-cycle. Circles: entries of the first list;
+% shaded squares: entries of the second list. Each edge is labelled, outside the cycle, with its
+% sum, which must lie in -X_3 = (-34, 0, 1, 5, 10, 30). Solid edges: the diagonal matching;
+% dashed edges: the shifted one. Node k sits at angle 90 - 30k degrees.
+\begin{center}
+\begin{tikzpicture}[
+  xnode/.style={circle,draw,minimum size=8mm,inner sep=0pt,font=\small},
+  ynode/.style={rectangle,draw,fill=black!8,minimum size=7mm,inner sep=0pt,font=\small},
+  sumlabel/.style={font=\footnotesize}]
+  \foreach \val/\sty/\idx in {0/xnode/0, -34/ynode/1, 34/xnode/2, -68/ynode/3, 69/xnode/4,
+      -59/ynode/5, 60/xnode/6, -50/ynode/7, 55/xnode/8, -25/ynode/9, 30/xnode/10, 0/ynode/11} {
+    \node[\sty] (n\idx) at ({90-30*\idx}:3.2) {$\val$};
+  }
+  % the diagonal matching x_i -- y_i: sums 0, 1, 1, 5, 5, 0
+  \foreach \ea/\eb/\lbl in {1/2/0, 3/4/1, 5/6/1, 7/8/5, 9/10/5, 11/0/0} {
+    \draw[very thick] (n\ea) -- (n\eb);
+    \node[sumlabel] at ({75-30*\ea}:3.6) {$\lbl$};
+  }
+  % the shifted matching x_i -- y_{i+1}: sums -34, -34, 10, 10, 30, 30
+  \foreach \ea/\eb/\lbl in {0/1/{-34}, 2/3/{-34}, 4/5/10, 6/7/10, 8/9/30, 10/11/30} {
+    \draw[very thick,dashed] (n\ea) -- (n\eb);
+    \node[sumlabel] at ({75-30*\ea}:3.6) {$\lbl$};
+  }
+\end{tikzpicture}
+\end{center}

@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**7 problems with open targets.** 19 retained entries are excluded from the open count.
+**6 problems with open targets.** 20 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,6 @@
 | [SP-03](SP-03/README.md) | The Euclidean distance degree of the real symplectic group | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](SP-03/problem.pdf) · [TeX](SP-03/problem.tex) |
 | [SP-07](SP-07/README.md) | The sharp spectral-matching constant for normal matrices | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](SP-07/problem.pdf) · [TeX](SP-07/problem.tex) |
 | [SP-08](SP-08/README.md) | Rank-two maximizers of spectral spread on an entry interval | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](SP-08/problem.pdf) · [TeX](SP-08/problem.tex) |
-| [SP-09](SP-09/README.md) | Unitary-orbit distance under finite block repetition | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](SP-09/problem.pdf) · [TeX](SP-09/problem.tex) |
 | [SP-10](SP-10/README.md) | The graph complement conjecture for minimum symmetric rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](SP-10/problem.pdf) · [TeX](SP-10/problem.tex) |
 
 ## Retained entries outside the open count
@@ -32,6 +31,7 @@
 | [SP-04](SP-04/README.md) | The smallest-multiplier rule for nearest unit-absolute-determinant matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-04/problem.pdf) · [TeX](SP-04/problem.tex) |
 | [SP-05](SP-05/README.md) | Symmetric minimizer for a positive definite Jordan–Kronecker product | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-05/problem.pdf) · [TeX](SP-05/problem.tex) |
 | [SP-06](SP-06/README.md) | A real-valued symbol on a Jordan curve and real Toeplitz spectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-06/problem.pdf) · [TeX](SP-06/problem.tex) |
+| [SP-09](SP-09/README.md) | Unitary-orbit distance under finite block repetition | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-09/problem.pdf) · [TeX](SP-09/problem.tex) |
 | [SP-11](SP-11/README.md) | The delta conjecture for minimum symmetric rank | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](SP-11/problem.pdf) · [TeX](SP-11/problem.tex) |
 | [SP-12](SP-12/README.md) | A chromatic lower bound for positive-semidefinite nullity with SAP | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-12/problem.pdf) · [TeX](SP-12/problem.tex) |
 | [SP-13](SP-13/README.md) | Trace-norm-small perturbations preserve Hermitian spectral distributions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-13/problem.pdf) · [TeX](SP-13/problem.tex) |
