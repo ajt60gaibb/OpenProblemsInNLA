@@ -2,13 +2,12 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**8 problems with open targets.** 18 retained entries are excluded from the open count.
+**7 problems with open targets.** 19 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [IS-01](IS-01/README.md) | Two permutation matrices generate the doubly stochastic spectral boundary | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](IS-01/problem.pdf) · [TeX](IS-01/problem.tex) |
 | [IS-05](IS-05/README.md) | The optimal decay exponent for the conditioning of sign matrices | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](IS-05/problem.pdf) · [TeX](IS-05/problem.tex) |
-| [SP-02](SP-02/README.md) | The sharp off-diagonal threshold for spectral-subspace rotation | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](SP-02/problem.pdf) · [TeX](SP-02/problem.tex) |
 | [SP-03](SP-03/README.md) | The Euclidean distance degree of the real symplectic group | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](SP-03/problem.pdf) · [TeX](SP-03/problem.tex) |
 | [SP-07](SP-07/README.md) | The sharp spectral-matching constant for normal matrices | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](SP-07/problem.pdf) · [TeX](SP-07/problem.tex) |
 | [SP-08](SP-08/README.md) | Rank-two maximizers of spectral spread on an entry interval | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](SP-08/problem.pdf) · [TeX](SP-08/problem.tex) |
@@ -29,6 +28,7 @@
 | [KE-03](KE-03/README.md) | Find a near-largest nonnormal eigenvalue using few matrix-vector products | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](KE-03/problem.pdf) · [TeX](KE-03/problem.tex) |
 | [KE-04](KE-04/README.md) | Strict interlacing across block Lanczos iterations | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](KE-04/problem.pdf) · [TeX](KE-04/problem.tex) |
 | [SP-01](SP-01/README.md) | The sharp generic threshold for spectral-subspace rotation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-01/problem.pdf) · [TeX](SP-01/problem.tex) |
+| [SP-02](SP-02/README.md) | The sharp off-diagonal threshold for spectral-subspace rotation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-02/problem.pdf) · [TeX](SP-02/problem.tex) |
 | [SP-04](SP-04/README.md) | The smallest-multiplier rule for nearest unit-absolute-determinant matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-04/problem.pdf) · [TeX](SP-04/problem.tex) |
 | [SP-05](SP-05/README.md) | Symmetric minimizer for a positive definite Jordan–Kronecker product | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-05/problem.pdf) · [TeX](SP-05/problem.tex) |
 | [SP-06](SP-06/README.md) | A real-valued symbol on a Jordan curve and real Toeplitz spectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-06/problem.pdf) · [TeX](SP-06/problem.tex) |
