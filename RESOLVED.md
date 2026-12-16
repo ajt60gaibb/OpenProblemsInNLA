@@ -37,6 +37,22 @@ review.
 [Original target and resolution](eigenvalues-and-inverse-problems/SP-02/README.md) ·
 [Paper, audits, source and disclosure](references/esa-sp02-2026-12-15/README.md).
 
+## 🏆 SP-01 — The sharp half-gap threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*The half-gap theorem for spectral subspaces*](references/esa-sp01-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), proves that $`\|V\|<d/2`$ implies $`\|P-Q\|<1`$ for every self-adjoint, possibly
+unbounded operator and bounded self-adjoint perturbation, with interlacing spectral sets and no rank
+restriction. Example 1.3 (p. 1) shows that the constant $`1/2`$ is optimal.
+
+The public Lean repository at revision [`a793523`](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/tree/a793523df5c8f0a5e0f06b72fea90dc36701a83b)
+proves both as `NLA.SP01.operator_half_gap_threshold` and `NLA.SP01.operator_half_gap_threshold_sharp`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public
+verification record are on the SP-01 page. The written argument passed informal AI audits; there has been
+no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-01/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp01-2026-12-15/README.md).
+
 ## ✅ RA-01 — A universal pivot count for randomly pivoted Cholesky
 
 **Solved, affirmative, 13 December 2026.** Ezzeri Esa,

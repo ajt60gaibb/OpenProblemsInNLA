@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Lean verified  
-**Last checked:** 2026-11-28  
+**Last checked:** 2026-12-16
 
 **Rating rationale:** Challenging reflects an optimal off-diagonal perturbation bound for arbitrary separated spectral sets; community impact is a sharp guarantee for invariant-subspace stability.
 
@@ -21,7 +21,7 @@ Writing $`O_r(S)=\{x\in\mathbb R:\mathop{\mathrm{dist}}\nolimits(x,S)< r\}`$ and
 
 hold universally? Here $`E_B`$ is the spectral projection measure of $`B`$, and norms are operator norms. No ordering of the two spectral sets is assumed.
 
-The source retains the full operator setting, encompassing Hermitian block matrices in invariant-subspace computations. The threshold $`\sqrt3/2`$ already guarantees that the perturbed spectral components stay separated; the unresolved assertion controls their maximal subspace angle. Off-diagonal structure makes this a different threshold problem from the general-perturbation constant $`1/2`$.
+The source retains the full operator setting, encompassing Hermitian block matrices in invariant-subspace computations. The threshold $`\sqrt3/2`$ already guaranteed separation of the perturbed spectral components. The question asked whether their maximal subspace angle stayed below $`\pi/2`$. The general-perturbation threshold is $`1/2`$.
 
 ## Resolution — 15 December 2026
 
@@ -114,7 +114,7 @@ for submission to the Palomar registry. [AI disclosure](../../references/esa-sp0
 $`PV(I-P)`$ has rank at most one, with no placement restriction on the
 two spectral sets and with $`A`$ possibly unbounded. This includes all
 off-diagonal perturbations of rank at most two. The unrestricted case
-remains open.
+was open at the time.
 
 Let $`v=\|V\|<\sqrt3 d/2`$ and $`Q_t=E_{A+tV}(O_{d/2}(\sigma))`$.
 The off-diagonal spectral inclusion places the two perturbed components
@@ -175,7 +175,7 @@ neighborhood gives $`Q=0`$ and the projection difference has norm one.
 
 ## References
 
- A. Seelmann, *Notes on the subspace perturbation problem for off-diagonal perturbations*, Proceedings AMS 144 (2016), 3825–3832, §1, (1.1)–(1.4), and Theorem 2.5 ([primary manuscript](https://arxiv.org/pdf/1412.6294); [journal](https://doi.org/10.1090/proc/13118)). A. Seelmann, *Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem*, Operators and Matrices 15 (2021), 1181–1188 ([primary paper](https://files.ele-math.com/articles/oam-15-74.pdf)), treats a different extension of the perturbation hypotheses.
+ A. Seelmann, *Notes on the subspace perturbation problem for off-diagonal perturbations*, Proceedings AMS 144 (2016), 3825–3832, §1, (1.1)–(1.4), and Theorem 2.5 ([primary manuscript](https://arxiv.org/pdf/1412.6294); [journal](https://doi.org/10.1090/proc/13118)). A. Seelmann, *Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem*, Operators and Matrices 15 (2021), 1181–1188 ([primary paper](https://files.ele-math.com/articles/oam-15-74.pdf)), treats a different extension of the perturbation hypotheses. Cinna Davis posted [a separate proposed proof](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/kmm-subspace-perturbation/proof.md) on 12 December 2026.
 
 ## Status check — 2026-09-08
 
