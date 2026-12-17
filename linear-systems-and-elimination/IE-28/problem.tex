@@ -34,7 +34,7 @@ limit},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-28}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-01}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-17}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ diagonal preconditioning with a nilpotent stiff limit\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -61,6 +61,71 @@ to specialist\par}
 for a positive diagonal solution of nonlinear spectral equations. It
 underlies parallel iteration for implicit Runge--Kutta and spectral
 deferred-correction methods.
+
+\subsection{Negative resolution --- 16 December
+2026}\label{negative-resolution-16-december-2026}
+
+\textbf{Lean verified, negative.} Minrui Xu's
+\href{https://doi.org/10.5281/zenodo.25223946}{\emph{A twelve-node
+counterexample to positive diagonal nilpotence for collocation}},
+Theorem 1, gives a counterexample at every stage count \(s\ge12\). For
+each such \(s\), a nonempty relatively open set of strictly increasing
+positive nodes with \(c_s=1\) contains a dyadic node tuple. There is an
+\(\varepsilon_s>0\) such that every tuple in the set and every positive
+real diagonal \(D\) satisfy \(\rho(I_s-D^{-1}A)\ge\varepsilon_s\). This
+refutes the universal conjecture. The smallest stage count admitting a
+counterexample remains open.
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/3b6792e316c3b621a1d75a08a305ac69f35feaeb/IE28/IE28.pdf}{Fixed
+manuscript} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/445}{Submission}
+·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-28\#lean-proof-and-verification-evidence}{Lean
+proof and verification evidence}.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+The
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28}{pinned
+proof package} uses Lean 4.24.0 and Mathlib
+\href{https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7}{f897ebc}.
+The
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean}{theorem
+source} exports \textit{IE28.theorem\_one} and the seed obstruction
+\textit{IE28.twelve\_node\_obstruction}.
+
+The stage count is \(s=n+1\). \textit{NormalizedChamber} consists of
+strictly increasing positive real tuples with final coordinate one,
+which are admissible in the original statement. \textit{collocationQ}
+integrates Mathlib's Lagrange cardinal polynomials from zero to each
+node, giving precisely \(A\). \textit{rootRadius} takes the maximum
+modulus of the complex characteristic roots of the stiff-limit matrix
+\(I_s-D^{-1}A\). The only restriction on the real diagonal entries is
+positivity. For every \(s\ge12\), the theorem supplies the open set, a
+tuple with a common power-of-two denominator, and one positive lower
+bound uniform over the set and all those diagonals.
+
+Follow the pinned package's setup for Lean and Mathlib, then run the
+following commands in its \textit{ie28} directory.
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{MATHLIB\_DIR=/path/to/mathlib4 bash replay.sh -\/-preflight}
+\item
+  \textit{MATHLIB\_DIR=/path/to/mathlib4 bash replay.sh}
+\end{itemize}
+
+The catalog checked statement correspondence and reviewed the public
+\href{https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109/job/153728335258}{16
+December 2026 replay}. The run rebuilt all 101 source modules serially
+with \textit{lean -j1 -\/-trust=0}. The transitive axiom report for
+both exports lists only \textit{propext}, \textit{Classical.choice} and
+\textit{Quot.sound}.
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/7cea9727f092684c090fb30cd4f678d4b77de083/IE28/transcripts/ie28-c0b8718-49884408109.txt\#L513-L519}{Dated
+transcript and axiom output} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28/THEOREM-ONE.md}{Statement
+crosswalk}. The author discloses assistance from OpenAI models.
 
 \subsection{Statement}\label{statement}
 
@@ -156,10 +221,9 @@ On 2026-09-11, checked both full papers, searched the original title and
 positive diagonal/nilpotent collocation conjecture, and searched
 MIN-SR-S existence, proofs and 2026 follow-ups. No theorem or
 counterexample settling this fixed-diagonal existence target was
-located. The 2025 paper gives current explicit evidence that the issue
-remains unresolved; its numerical optimization is not an all-node,
-all-stage existence proof. This is a bounded check. The target is
-distinct from the
+located. The 2025 paper documents the historical gap and reports
+numerical optimization for the proposed construction. This is a bounded
+check. The target is distinct from the
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-27/README.md}{LU-based
 spectral disk question} and from existing incomplete-factorization
 entries.
@@ -191,9 +255,9 @@ submission.
 
 These restricted results passed an
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ie-extensions-2026-09-13/verification/review-ie28.md}{independent
-informal AI-agent review}. \textbf{Partially resolved:} existence for
-arbitrary prescribed positive distinct nodes at every stage count
-\(s\ge4\) remains open outside the established families.
+informal AI-agent review}. At the time, the universal existence question
+for arbitrary prescribed positive distinct nodes with \(s\ge4\) remained
+open.
 
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ie-extensions-2026-09-13/README.md}{Submission
 record and verified affiliation}. Substantial AI assistance is
@@ -233,8 +297,8 @@ admit closed-form positive diagonal preconditioners \(D\) satisfying
   family of widely separated node sets at each stage count \(s\ge2\).
 \end{enumerate}
 
-Existence for arbitrary prescribed positive distinct nodes with
-\(s\ge4\) remains open.
+This result left the universal existence question for arbitrary
+prescribed positive distinct nodes with \(s\ge4\) open at the time.
 
 An independent informal audit reviewed the written proofs and reran all
 375 finite exact checks from the submitted commit. The Lean source
