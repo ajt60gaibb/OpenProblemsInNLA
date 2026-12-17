@@ -7,7 +7,7 @@
 **Difficulty:** challenging
 **Importance:** interesting to the community
 **Status:** Partially resolved
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-17
 
 **Rating rationale:** Improving the classical bound is challenging and would sharpen stability guarantees for skeleton/CUR approximation.
 
@@ -71,24 +71,15 @@ On the explicit family in Proposition 4.2, global maximum-volume
 selection, local maximum-volume swaps under the stated initialization or
 swap tolerance, pivoted QR, Bischof–Stewart QR and partial-pivoted LU all
 return pairs with inverse norm exceeding $`\sqrt n`$. The real existence
-question for $`3\le r\le n-3`$ remains open.
+question for $`3\le r\le n-3`$ was open at the time.
 [Preprint, Proposition 4.2](https://arxiv.org/html/2611.34506v1).
 
 ## Computer-assisted partial result for the real (6,3) case — 16 December 2026
 
-**Author:** Nazeeh Abdul-Hadi ([submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452)).
+Nazeeh Abdul-Hadi proves that every real $`6\times3`$ matrix $`U`$ with $`U^TU=I_3`$ has a row submatrix $`U_I`$ with $`\|U_I^{-1}\|_2\le\sqrt6`$. The paper classifies the four equality classes. [Pinned preprint](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf).
 
-Nazeeh Abdul-Hadi's [pinned preprint](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf) gives a computer-assisted partial result for the real (6,3) case only: every real $`6\times 3`$ matrix $`U`$ with $`U^TU=I_3`$ has a $`3\times 3`$ row submatrix $`U_I`$ with
-
-```math
-\|U_I^{-1}\|_2\le\sqrt 6,
-```
-
-and the preprint classifies the four equality classes.
-
-The [maintainer's review in #452](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452#issuecomment-7782814891) checked the reduction to the real six-by-three target and replayed the rational local estimates, the equality examples and both integer interval implementations; the two traversals matched the reported node and leaf counts. The review supports a computer-assisted partial result for the real (6,3) case, including its four equality classes. Replays: [integer interval cover](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/cover.cpp), [rational local estimates](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/local.py), [equality examples](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/examples.py); [verification record, including the second interval implementation](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/verification.md).
-
-The universal Lean endpoint depends on the explicit grid computation, $`0 < GTZ.Grid.check 121`$ ([Lean coverage](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/lean/GTZ/Result.lean)). The weighted (6,3) case and the broader real cases remain open. RA-18 keeps **Partially resolved**, its original ID and statement, and its place in the open count. This is an unrefereed preprint.
+The catalog review checked the reduction and replayed the rational estimates, equality examples, and both integer interval implementations. Both traversals reproduced the reported counts. In Lean, the universal implication assumes `0 < GTZ.Grid.check 121`. The weighted case and the unrestricted real conjecture remain open.
+[Review](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452#issuecomment-7782814891) · [Certificate and replay record](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/verification.md) · [Lean statement](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/lean/GTZ/Result.lean).
 
 ## Proposed complex extension (retained statement; refuted below)
 
