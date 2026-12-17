@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-01
+**Last checked:** 2026-12-17
 
 **Rating rationale:** The unresolved Schatten parameters require sharp nonnormal extremizers; their direct impact is the quantitative theory of symmetric moduli.
 
@@ -21,14 +21,15 @@ For every $`m\ge2`$, the exact dimension-two operator-norm constant is $`c_\inft
 
 **Partial result by Danilo Hernandez (`@unbowedgod`)**, with AI assistance (Claude Opus 5.5). The catalog independently reviewed the written proof and replayed all 26 exact-arithmetic checks. The author reports compilation with Lean 4.36.0 and Mathlib and an audit of 177 declarations using only `propext`, `Classical.choice`, and `Quot.sound`. The catalog audit did not replay the Lean build. [Audit and reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
 
-1. **Full dimension-two resolution for every finite Schatten exponent:** For every real $`1\le p< \infty`$ and every integer $`m\ge2`$,
+**Full dimension-two resolution for every finite Schatten exponent:** For every real $`1\le p< \infty`$ and every integer $`m\ge2`$,
 
 ```math
 c_p^{\rm sym}(m,2)=\max_{0\le r\le1}\frac{(1+r^p)^{\frac12-\frac1p}\,\bigl((1+r-r^p)^p+r^p\bigr)^{1/p}}{(1+2r-r^p)^{1/2}},
 ```
 
 attained by two real rank-one matrices and independent of $`m`$. In particular, for the Frobenius norm ($`p=2`$), $`c_2^{\rm sym}(m,2)^2`$ is the unique positive root of $`x^3+16x^2-8x-10`$ ($`c_2^{\rm sym}(m,2)\approx1.0178984906`$). The written proof of Theorem 2 gives the sharp constant for every individual unitarily invariant norm on $`M_2(\mathbb C)`$. At $`p=\infty`$ its attaining family specializes to Colbrook's pair up to common scaling and order.
-2. **Improved higher-dimensional lower bound ($`n\ge3`$):** For every $`n\ge3`$, $`m\ge2`$, and $`1\le p< \infty`$,
+
+**Improved higher-dimensional lower bound ($`n\ge3`$):** For every $`n\ge3`$, $`m\ge2`$, and $`1\le p< \infty`$,
 
 ```math
 c_p^{\rm sym}(m,n)\ge\Bigl(2^{(p-3)/2}+2^{-(p+1)/2}\Bigr)^{1/p}
@@ -37,9 +38,26 @@ c_p^{\rm sym}(m,n)\ge\Bigl(2^{(p-3)/2}+2^{-(p+1)/2}\Bigr)^{1/p}
 
 An exponent-dependent rescaling of Zhang's rank-one construction improves his displayed lower bound by a factor of $`(3/(2\sqrt2))^{1/p}`$ for every finite $`p`$. For example, $`c_2^{\rm sym}(m,n)\ge\sqrt{3/(2\sqrt2)}\approx1.02988`$.
 
-**Still open:** Determining the exact constant $`c_p^{\rm sym}(m,n)`$ for $`n\ge3`$ and $`1< p< \infty`$ remains open.
-
 **Artifacts.** [Written proof and scope](../../references/hernandez-mi09-2026-12-01/SOLUTION.md) · [Submitted Lean source](../../references/hernandez-mi09-2026-12-01/Proof.lean) · [Exact-arithmetic check script](../../references/hernandez-mi09-2026-12-01/verify_mi09.py).
+
+## Further partial result — 2026-12-13
+
+**Partial result by [mgucs](https://github.com/mgucs)**, with AI assistance from ChatGPT and OpenAI Codex. An independent Codex audit reviewed the written argument and replayed the exact and interval certificates at `b63a392`. [Review and reproduction](../../reviews/2026-12-13-mi09-frobenius.md) · [Submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/441).
+
+**Sharp Frobenius constant in dimension three.** For every $`m\ge2`$ over complex matrices,
+
+```math
+c_2^{\rm sym}(m,3)=\sqrt{\frac{3}{2\sqrt2}}.
+```
+
+The new upper bound treats full-rank sums using a computer-assisted interval proof and extends to singular sums by continuity. The known lower example attains equality. Carptopus gives the same sharp value for sums of rank at most two in every ambient dimension $`n\ge3`$. [mgucs, Theorem 1 and Sections 5–6](https://github.com/mgucs/symmetric-modulus/blob/b63a3929df302705923bd11b81c04a3a94a4d728/paper.tex) · [Carptopus, Theorem 1.3](https://github.com/Carptopus/MathExplore-Notes/blob/c133e6ffda7bf652e375a43bce77b09a5e35e7cb/research/arithmetic-symmetric-modulus-low-rank-phase-diagram/manuscript.md).
+
+**Higher-dimensional Frobenius bounds.** For every $`m\ge2`$ and $`n\ge6`$, the squared constant is at least $`11111121/10221605`$, improving Yi Yu's earlier size-six example. Yu's size-four example already separates dimensions four and above from the dimension-three value. Yu also gives the stronger uniform upper bound $`419/400`$ and finds the exact dimension-four constant for weighted-permutation totals. [mgucs, Section 4](https://github.com/mgucs/symmetric-modulus/blob/b63a3929df302705923bd11b81c04a3a94a4d728/paper.tex) · [Yu, Sections 3–4](https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/frobenius_triangle/README.md).
+
+**Lower curve for interior Schatten exponents.** For every $`n\ge5`$, $`m\ge2`$, and $`1< p<\infty`$, Proposition 4 strictly improves the lower curve in the December 1 update. Samuil Petkov's concurrent Theorem 4.3 also improves that curve using explicit weights. [mgucs, Proposition 4](https://github.com/mgucs/symmetric-modulus/blob/b63a3929df302705923bd11b81c04a3a94a4d728/paper.tex) · [Petkov, Theorem 4.3](https://hexagonmath.org/pdf/2612.01739v1#page=10).
+
+**Still open.** The exact Frobenius constants for $`n\ge4`$, the sharp dimension-free Frobenius constant, and the exact constants at other interior exponents for $`n\ge3`$ remain open.
+
 
 ## Problem statement
 
