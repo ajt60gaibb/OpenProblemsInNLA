@@ -24,7 +24,7 @@ The December 2026 update below records the subsequent progress in orders five an
 
 Zi-Ning Ye’s [versioned manuscript](https://doi.org/10.5281/zenodo.25258963) gives $`\mathrm{CE}_5=6`$ for the full class (Theorem 1, combined with Colbrook’s lower bound) and the sharp exponent $`7`$ for the reducible order-six class (Corollary 2). The maintainer [reported checking both arguments in issue #438](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/438#issuecomment-7782819500).
 
-Zengchao Li’s [related results](https://doi.org/10.5281/zenodo.25029612) include exponent $`5`$ for reducible order-five matrices. See [issue #437](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/437).
+Zengchao Li’s [order-five results](https://doi.org/10.5281/zenodo.25029612) give sharp exponents 5 for the 4+1 block split and 4 for the 3+2 split (Theorems 1.1 and 2.3). Corollary 5.1 gives the sharp exponent 6 for matrices with at most six off-diagonal arcs, including a reciprocal pair. [Review in issue #437](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/437).
 
 The matching upper bound for the unrestricted classes in orders $`n\ge6`$ remains open.
 
