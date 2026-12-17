@@ -34,7 +34,7 @@ interval},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-08}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-07}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-17}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -265,6 +265,30 @@ intervals form one problem.
 The conjecture reduces an eigenvalue optimization over a full symmetric
 matrix family to a low-rank extremizer. It sharpens spectral bounds
 obtainable from entrywise uncertainty alone.
+
+\subsection{Lean-checked nonpositive interval --- 16 December
+2026}\label{lean-checked-nonpositive-interval-16-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative}{pinned
+proof} establishes \textit{sp08\_negative\_fallatXing} for every
+\(n\ge2\) and \(-1< a\le0\) with free diagonal. \textit{sp08\_negative}
+gives the exact spread \(\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}\) for \(k\)
+nearest to \(n/(3+a)\). Up to simultaneous permutation, every maximizer
+is all ones with a \(k\times k\) block of \(a\)'s, including both
+nearest sizes in a tie.
+
+The proof formalizes Nima Sahraneshinsamani's Perron--Moment bound and
+Biborski's endpoint theorem. The author's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log}{14
+December build log} reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for both exports.
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md}{Reproduction
+and AI disclosure} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
+
+With Zhan's endpoint theorem and the earlier results, the remaining
+range is \(n\ge21\) and \(43/50< a<1\).
 
 \subsection{References}\label{references}
 
