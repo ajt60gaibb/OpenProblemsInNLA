@@ -51,7 +51,7 @@ distance under finite block repetition\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,6 +59,125 @@ to specialist\par}
 nontrivial spectral-norm orbit distance under larger unitary mixing;
 specialist impact concerns finite matrix amplification and
 operator-algebraic nearness.
+
+\subsection{Resolution --- 15 December
+2026}\label{resolution-15-december-2026}
+
+\textbf{Lean verified, negative.} Ezzeri Esa,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp09-2026-12-15/paper.pdf}{\emph{Finite
+repetition can decrease unitary-orbit distance}}, Theorem 1.2 (p.~1;
+proof in Sections 2--7, pp.~3--13), answers no. It gives an explicit
+family of diagonal complex matrices \(A(t),B(t)\) of order 18 such that
+every sufficiently small \(t>0\) gives
+
+\[\delta_{36}\bigl(A(t)^{(2)},B(t)^{(2)}\bigr)<\delta_{18}\bigl(A(t),B(t)\bigr).\]
+
+Diagonal matrices are normal, so the equality fails for \(n=18\) and
+\(k=2\): once both matrices are repeated, a larger unitary can mix the
+copies and bring the orbits closer. The construction splits the
+eigenvalues of the rigid three-point pair of the manuscript retained
+with the 14 September report below, using that report's reference
+geometry and local coordinates. Its rigidity theorem (Theorem 3.1, p.~4)
+is checked with an exact certificate generated for this proof. Theorem
+1.4 (p.~3), on which repetition counts lower the distance, is proved in
+the paper only and is not needed for the answer.
+
+The written argument passed informal AI audits: three successive reader
+tests, the last of which requested nothing. There has been no external
+human peer review. The ratings shown are historical.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp09-2026-12-15/README.md}{Paper,
+audit table, source files and AI disclosure}.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+Added 15 December 2026. The public Lean repository is
+\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69}{\textit{savarin/NLA-SP-09-orbit-distance-block-repetition},
+revision \textit{e05a1b8}}, with toolchain
+\textit{leanprover/lean4:v4.37.0-rc1}
+(\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/blob/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69/lean-toolchain}{lean-toolchain})
+and mathlib commit \textit{31ce06ea}, pinned in full in
+\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/blob/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69/lake-manifest.json}{lake-manifest.json}.
+
+The trusted statement is
+\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/blob/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69/lean/Challenge.lean}{\textit{lean/Challenge.lean}},
+which imports only mathlib. The result declarations, proved in
+\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/blob/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69/lean/Solution.lean}{\textit{lean/Solution.lean}},
+are
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{NLA.SP09.doubling\_decreases\_orbit\_distance}
+\item
+  \textit{NLA.SP09.block\_repetition\_question\_false}
+\end{itemize}
+
+Their correspondence with the original target:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Distance.} \textit{orbitDist A B} is the infimum of
+  \(\|A-U^*BU\|\) over all \(U\) with \(U^*U=I\), in the operator norm.
+  It equals the original minimum, because the unitary matrices form a
+  compact set.
+\item
+  \textbf{Repetition.} \textit{blockRepeat k A} is \(I_k\otimes A\),
+  with rows and columns indexed by (copy, index) pairs. Relabelling a
+  basis is a unitary similarity, so the distance is unchanged.
+\item
+  \textbf{Counterexample.}
+  \textit{doubling\_decreases\_orbit\_distance}: there are
+  \(a,b\in\mathbb C^{18}\) such that \(A=\mathrm{diag}(a)\) and
+  \(B=\mathrm{diag}(b)\) satisfy
+  \(\delta_{36}(A^{(2)},B^{(2)})<\delta_{18}(A,B)\).
+\item
+  \textbf{Answer.} \textit{block\_repetition\_question\_false} is the
+  negation of the original question as stated: for every \(n\ge3\),
+  every \(k\ge2\) and all \(A,B\) with \(AA^*=A^*A\) and \(BB^*=B^*B\),
+  equality of the two distances.
+\end{itemize}
+
+The Lean records less than the paper: one pair of order 18, not the
+family \(A(t),B(t)\). No assumption beyond the original target's is
+added. Claude Opus 5.5 compared these definitions and quantifiers with
+the question.
+
+Reproduction, from the repository root:
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{lake exe cache get \&\& lake build}
+\item
+  \textit{python3 scripts/check\_boundary.py comparator.json}
+\item
+  \textit{bash scripts/run\_comparator.sh} (Comparator with the NanoDa
+  and Lean kernels; \textit{LOCAL=1} outside Linux)
+\item
+  \textit{bash scripts/negative\_control.sh} (must reject one copy in
+  place of two)
+\item
+  \textit{python3 certificates/rigidity\_check.py certificates/own\_certificate.json}
+  (the certificate, in exact arithmetic)
+\end{itemize}
+
+The public verification record is GitHub Actions run
+\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/actions/runs/49610825498}{49610825498}
+on revision \textit{e05a1b8}, 15 December 2026, 18:07--20:16 UTC: the
+build completed (7,749 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for both declarations.
+Comparator, with both kernels, and the negative control ran locally on
+macOS on 15 December 2026 on the same Lean files
+(\href{https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/blob/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69/certificates/public-validation.json}{record}).
+No \textit{sorry}, custom axiom or native execution supports the
+theorems. This update relies on those records; the catalog did not rerun
+the checks. The repository is queued for submission to the Palomar
+registry.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp09-2026-12-15/README.md\#ai-disclosure}{AI
+disclosure}.
 
 \subsection{Further partial result: first-order spectral splitting ---
 14 September
