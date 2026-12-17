@@ -7,7 +7,7 @@
 **Difficulty:** challenging
 **Importance:** interesting to the community
 **Status:** Partially resolved
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-17
 
 **Rating rationale:** Improving the classical bound is challenging and would sharpen stability guarantees for skeleton/CUR approximation.
 
@@ -71,8 +71,15 @@ On the explicit family in Proposition 4.2, global maximum-volume
 selection, local maximum-volume swaps under the stated initialization or
 swap tolerance, pivoted QR, Bischof–Stewart QR and partial-pivoted LU all
 return pairs with inverse norm exceeding $`\sqrt n`$. The real existence
-question for $`3\le r\le n-3`$ remains open.
+question for $`3\le r\le n-3`$ was open at the time.
 [Preprint, Proposition 4.2](https://arxiv.org/html/2611.34506v1).
+
+## Computer-assisted partial result for the real (6,3) case — 16 December 2026
+
+Nazeeh Abdul-Hadi proves that every real $`6\times3`$ matrix $`U`$ with $`U^TU=I_3`$ has a row submatrix $`U_I`$ with $`\|U_I^{-1}\|_2\le\sqrt6`$. The paper classifies the four equality classes. [Pinned preprint](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/paper.pdf).
+
+The catalog review checked the reduction and replayed the rational estimates, equality examples, and both integer interval implementations. Both traversals reproduced the reported counts. In Lean, the universal implication assumes `0 < GTZ.Grid.check 121`. The weighted case and the unrestricted real conjecture remain open.
+[Review](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452#issuecomment-7782814891) · [Certificate and replay record](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/verification.md) · [Lean statement](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/lean/GTZ/Result.lean).
 
 ## Proposed complex extension (retained statement; refuted below)
 
