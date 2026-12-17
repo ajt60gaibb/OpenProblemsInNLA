@@ -54,6 +54,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean-proof/ProofProject/Definitions.lean",
         "entry_point": "lean-proof/Solution.lean",
     },
+    "IE-28": {
+        "repository": "https://github.com/nuodeng33/open-math-lean-studies",
+        "revision": "c0b871804a68f450a6ef075e2e92683e7dc317e7",
+        "statement_path": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
+        "entry_point": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
+    },
     "TR-01": {
         "repository": "https://github.com/yuningyang19/OpenProblemsInNLA_TR-01",
         "revision": "ed21181197ac839eac95f549404f94e7e3aa6e10",
@@ -302,7 +308,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, and SP-09 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

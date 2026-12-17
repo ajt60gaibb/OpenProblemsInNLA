@@ -19,6 +19,24 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
+
+**Lean verified, negative, 16 December 2026.** Minrui Xu's
+[*A twelve-node counterexample to positive diagonal nilpotence for collocation*](https://doi.org/10.5281/zenodo.25223946),
+Theorem 1, proves that for every $`s\ge12`$ there is a nonempty relatively
+open set of normalized positive distinct nodes, with a dyadic member, on
+which $`\rho(I_s-D^{-1}A)`$ is bounded uniformly away from zero over all
+positive real diagonals $`D`$. The smallest failing stage count remains open.
+
+The [pinned Lean source](https://github.com/nuodeng33/open-math-lean-studies/blob/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean)
+proves `IE28.theorem_one` and `IE28.twelve_node_obstruction` for the actual
+Lagrange collocation matrix. The
+[public replay](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109/job/153728335258)
+rebuilt its dependencies and reported only the three standard Lean axioms
+for both declarations.
+[Original target and resolution](linear-systems-and-elimination/IE-28/README.md) ·
+[Statement comparison and verification](linear-systems-and-elimination/IE-28/README.md#lean-proof-and-verification-evidence).
+
 ## 🏆 SP-09 — Unitary-orbit distance under finite block repetition
 
 **Lean verified, negative, 15 December 2026.** Ezzeri Esa,

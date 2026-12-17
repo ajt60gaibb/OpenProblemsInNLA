@@ -7,7 +7,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-07
+**Last checked:** 2026-12-17
 
 **Rating rationale:** Challenging reflects an all-dimensions rank structure for global spread maximizers; community impact is an extremal spectral problem for entry-bounded symmetric matrices.
 
@@ -92,6 +92,14 @@ real-interval problem. All dimensions and intervals form one problem.
 The conjecture reduces an eigenvalue optimization over a full symmetric
 matrix family to a low-rank extremizer. It sharpens spectral bounds obtainable
 from entrywise uncertainty alone.
+
+## Lean-checked nonpositive interval — 16 December 2026
+
+Susie Lu's [pinned proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative) establishes `sp08_negative_fallatXing` for every $`n\ge2`$ and $`-1< a\le0`$ with free diagonal. `sp08_negative` gives the exact spread $`\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}`$ for $`k`$ nearest to $`n/(3+a)`$. Up to simultaneous permutation, every maximizer is all ones with a $`k\times k`$ block of $`a`$'s, including both nearest sizes in a tie.
+
+The proof formalizes Nima Sahraneshinsamani's Perron–Moment bound and Biborski's endpoint theorem. The author's [14 December build log](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log) reports only `propext`, `Classical.choice` and `Quot.sound` for both exports. [Reproduction and AI disclosure](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md) · [Submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449).
+
+With Zhan's endpoint theorem and the earlier results, the remaining range is $`n\ge21`$ and $`43/50< a<1`$.
 
 ## References
 
