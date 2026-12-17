@@ -19,6 +19,23 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 SP-09 — Unitary-orbit distance under finite block repetition
+
+**Lean verified, negative, 15 December 2026.** Ezzeri Esa,
+[*Finite repetition can decrease unitary-orbit distance*](references/esa-sp09-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), constructs diagonal complex matrices $`A,B`$ of order 18 with
+$`\delta_{36}(A^{(2)},B^{(2)})<\delta_{18}(A,B)`$, so block repetition need not preserve the unitary-orbit
+distance of normal matrices. The construction builds on the three-point manuscript and S. Holden's report recorded
+with SP-09 on 14 September 2026.
+
+The public Lean repository at revision [`e05a1b8`](https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69)
+proves the counterexample and the negative answer as `NLA.SP09.doubling_decreases_orbit_distance` and
+`NLA.SP09.block_repetition_question_false` with only `propext`, `Classical.choice` and `Quot.sound`; its statement
+correspondence and public verification record are on the SP-09 page. The written argument passed informal AI
+audits; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-09/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp09-2026-12-15/README.md).
+
 ## 🏆 SP-02 — The sharp off-diagonal threshold for spectral-subspace rotation
 
 **Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
