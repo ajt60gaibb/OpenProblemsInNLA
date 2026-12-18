@@ -7,7 +7,7 @@
 **Difficulty:** challenging
 **Importance:** interesting to the community
 **Status:** Partially resolved
-**Last checked:** 2026-12-17
+**Last checked:** 2026-12-18
 
 **Rating rationale:** Improving the classical bound is challenging and would sharpen stability guarantees for skeleton/CUR approximation.
 
@@ -48,7 +48,7 @@ Also, $`t(r,n)\ge\sqrt n`$ whenever $`r+1`$ divides $`n`$ [1, Lem. 2.2], so the 
 
 The real case $`r=1`$ is elementary.
 Nesterenko [6] proved the real case $`n=4`$, $`r=2`$; Sengupta–Pautov [7] subsequently proved $`r=2`$ for all $`n`$.
-Orthogonal completion gives $`t(r,n)=t(n-r,n)`$, leaving $`3\le r\le n-3`$ as the general open range.
+Orthogonal completion gives $`t(r,n)=t(n-r,n)`$. Together with the rank-three results below, this settles the real conjecture for every $`n\le 7`$ [10, Table 2].
 These inverse norms control pseudoskeleton approximation errors [1, Thms. 3.1–3.2].
 
 ## Literature update — 2026-11-29
@@ -80,6 +80,32 @@ Nazeeh Abdul-Hadi proves that every real $`6\times3`$ matrix $`U`$ with $`U^TU=I
 
 The catalog review checked the reduction and replayed the rational estimates, equality examples, and both integer interval implementations. Both traversals reproduced the reported counts. In Lean, the universal implication assumes `0 < GTZ.Grid.check 121`. The weighted case and the unrestricted real conjecture remain open.
 [Review](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/452#issuecomment-7782814891) · [Certificate and replay record](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/verification.md) · [Lean statement](https://github.com/nazeeh111/open-mathematics/blob/a74b35411980e7a84a0ff5a30eed9ea5ec312ae7/problems/31-real-gtz/lean/GTZ/Result.lean).
+
+## Computer-assisted real cases through seven rows — 16 December 2026
+
+Acevedo, Blekherman, Debus, Lee and Riener [10, §3.3] give an independent
+proof for $`(6,3)`$ and prove the real $`(7,3)`$ case. Their preprint
+selects columns of $`A=U^T`$. For $`n=6,7`$, [Theorem 3.30](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem30)
+and [Theorem 3.31](https://arxiv.org/html/2612.26932v1#S3.Thmtheorem31),
+respectively, give three columns with $`\sigma_{\min}(A_I)\ge 1/\sqrt n`$.
+Since $`A_I=U_I^T`$, this is exactly $`\|U_I^{-1}\|_2\le\sqrt n`$.
+The attaining examples and orthogonal completion give
+
+```math
+t(3,6)=\sqrt6,\qquad t(3,7)=t(4,7)=\sqrt7.
+```
+
+The [six-row proof](https://github.com/TheNitromeFan/locally-psd-gtz/blob/065e017a9a60d014944aa1e666433e8ea3f7dff6/gtz/6-3/proof.pdf),
+dated 30 November 2026, reduces the problem to 194 symmetry classes.
+The [certificates](https://github.com/TheNitromeFan/locally-psd-gtz/tree/065e017a9a60d014944aa1e666433e8ea3f7dff6/gtz/6-3/verification)
+exclude 192 classes by linear inequalities in squared Plücker coordinates
+and the last two by polynomial identities of degrees six and ten. The [seven-row proof and certificates](https://github.com/TheNitromeFan/locally-psd-gtz/tree/065e017a9a60d014944aa1e666433e8ea3f7dff6/gtz/7-3)
+exclude 602 of 604 classes by linear and polynomial certificates.
+Interval subdivision, local estimates and signed Plücker coordinates
+exclude the last two families. The [verification programs](https://github.com/TheNitromeFan/locally-psd-gtz/tree/065e017a9a60d014944aa1e666433e8ea3f7dff6#running-the-verifiers)
+check the proposed certificates with exact arithmetic. The authors'
+[seven-row replay record](https://github.com/TheNitromeFan/locally-psd-gtz/blob/065e017a9a60d014944aa1e666433e8ea3f7dff6/gtz/7-3/verification/records/replay.json)
+covers all three charts.
 
 ## Proposed complex extension (retained statement; refuted below)
 
@@ -144,7 +170,7 @@ For real matrices, Theorem 7.2 proves the original $`\sqrt n`$ bound when the no
 
 The [independent Codex AI-agent audit](../../references/holden-ra18-2026-09-13/independent-review.md) passed these stated scopes and records the reproducibility checks and their limits. This is informal automated review, not external human peer review or formal verification. No Lean verification was performed, and no priority claim is asserted. [Manuscript source](../../references/holden-ra18-2026-09-13/manuscript/ra18.tex) · [Code, results and submission record](../../references/holden-ra18-2026-09-13/README.md).
 
-**Remaining target:** the unrestricted real conjecture, in particular general frames with $`3\le r\le n-3`$ outside the proved structured class. Realifying the complex construction does not settle it. RA-18 retains **Partially resolved**, its original ID and statement, and its place in the open count. The optimal complex growth rate also remains undetermined.
+**Remaining target:** the unrestricted real conjecture for $`n\ge 8`$ and $`3\le r\le n-3`$ outside the proved structured class. Realifying the complex construction does not settle it. RA-18 retains **Partially resolved**, its original ID and statement, and its place in the open count. The optimal complex growth rate also remains undetermined.
 
 ## References
 
@@ -166,6 +192,8 @@ The [independent Codex AI-agent audit](../../references/holden-ra18-2026-09-13/i
    [Preprint](https://arxiv.org/html/2408.16631v1).
 9. Y. Nesterenko, *Submatrices with the best-bounded inverses: an asymptotically tight upper bound for* $`\mathbb C^{n\times2}`$, arXiv: 2604.24087v1 (2026).
    [Preprint](https://arxiv.org/html/2604.24087v1).
+10. J. Acevedo, G. Blekherman, S. Debus, S. Lee, and C. Riener, *Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture*, arXiv:2612.26932v1 (2026).
+    [Preprint](https://arxiv.org/abs/2612.26932v1) · [Section 3.3](https://arxiv.org/html/2612.26932v1#S3.SS3) · [Table 2](https://arxiv.org/html/2612.26932v1#S3.T2).
 
 ## Earlier literature status check — 2026-09-11
 
