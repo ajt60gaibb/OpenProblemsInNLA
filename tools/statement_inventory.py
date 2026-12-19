@@ -114,6 +114,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Challenge.lean",
         "entry_point": "lean/Solution.lean",
     },
+    "SP-08": {
+        "repository": "https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers",
+        "revision": "bd6e489b8948c6218c4b1066911751756d01cc3a",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
     "SP-09": {
         "repository": "https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition",
         "revision": "e05a1b8cf34c46e1d86622c4f2db563b08a1aa69",

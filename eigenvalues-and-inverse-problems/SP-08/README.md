@@ -6,10 +6,77 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
+**Status:** Lean verified  
 **Last checked:** 2026-12-17
 
 **Rating rationale:** Challenging reflects an all-dimensions rank structure for global spread maximizers; community impact is an extremal spectral problem for entry-bounded symmetric matrices.
+
+## Resolution — 19 December 2026
+
+**Lean verified.** Ezzeri Esa, [*Rank-two maximizers of spectral spread on an entry interval*](../../references/esa-sp08-2026-12-19/paper.pdf),
+Theorem 1 (p. 2; proof pp. 2–23), proves the conjecture for every $`n\ge2`$ and $`-1\le a<1`$ in one argument,
+with no search over orders, matrices or parameter intervals. The maximum spread is attained by the all-ones matrix
+with a $`k\times k`$ principal block of $`a`$'s, for every integer $`k`$ nearest to $`n/(3+a)`$, and
+
+```math
+\max_{A\in\mathcal S_n[a,1]}s(A)^2=\frac{4n^2}{3+a}-(1-a)(3+a)\,\mathop{\mathrm{dist}}\nolimits\Bigl(\frac{n}{3+a},\mathbb Z\Bigr)^2 .
+```
+
+That matrix has rank two and entries in $`\{a,1\}`$. Interlacing handles $`-1< a\le0`$ (Section 2), and two
+values of a resolvent with a finite exchange of runs handle $`0< a<1`$ (Section 3). The comparisons build on
+S. Holden's 13 September report and N. Sahraneshinsamani's Perron moment approach, both recorded below. The paper
+also finds every maximizer; that classification is proved in the paper only and is not needed for the answer.
+
+The written argument passed an informal AI audit: a line-by-line referee review that found no issue. There has
+been no external human peer review. The ratings shown are historical.
+[Paper, audit, source files and AI disclosure](../../references/esa-sp08-2026-12-19/README.md).
+
+## Lean proof and verification evidence
+
+Added 19 December 2026. The public Lean repository is
+[`savarin/NLA-SP-08-rank-two-spread-maximizers`, revision `bd6e489`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a),
+with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean-toolchain)) and mathlib commit
+`31ce06ea`, pinned in full in [lake-manifest.json](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lake-manifest.json).
+
+The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean/Challenge.lean), which imports only mathlib.
+The result declarations, proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean/Solution.lean), are
+
+- `NLA.SP08.rank_two_maximizer`
+- `NLA.SP08.exact_maximum`
+
+Their correspondence with the original target:
+
+- **Matrices.** Real $`n\times n`$ matrices with `IsHermitian`, which over $`\mathbb R`$ is symmetry.
+  `EntriesInInterval a A` asks $`a\le A_{ij}\le1`$ for every $`i,j`$, the diagonal included.
+- **Spread.** `spread A hA` is the supremum minus the infimum of the eigenvalues; for $`n\ge2`$ these are
+  $`\lambda_{\max}(A)`$ and $`\lambda_{\min}(A)`$.
+- **Assertion.** `rank_two_maximizer`: for every $`n\ge2`$ and $`-1\le a<1`$ there is a symmetric $`B`$ in the box
+  with `B.rank = 2` and every entry equal to $`a`$ or $`1`$, whose spread is at least that of every symmetric matrix
+  in the box. This is the original existence assertion as stated.
+- **Maximum.** `exact_maximum` adds the squared maximum `maxSpreadSq n a`, the formula above with the distance to
+  the integers written as $`|x-\mathop{\mathrm{round}}\nolimits(x)|`$; a nearest block size exists and lies in $`[1,n-1]`$; and
+  the block matrix attains the maximum for every nearest size, ties included.
+
+The classification of all maximizers is not stated in Lean. No assumption beyond the original target's is added.
+Claude Opus 5.5 compared these definitions and quantifiers with the question.
+
+Reproduction, from the repository root:
+
+- `lake exe cache get && lake build`
+- `uv run scripts/check_boundary.py`
+- `bash scripts/run_comparator.sh` (Comparator with the NanoDa and Lean kernels; `LOCAL=1` outside Linux)
+- `bash scripts/negative_control.sh` (must reject rank 3 in place of rank 2)
+
+The local verification record is
+[`verification/2026-12-19-b8b78f2/`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a/verification/2026-12-19-b8b78f2)
+in the repository: on 19 December 2026, on macOS, a build with the project's outputs removed first (7,111 jobs),
+the boundary check, Comparator with both kernels and the negative control all passed. The public verification
+record is GitHub Actions run [50523822733](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/actions/runs/50523822733) on revision `bd6e489`,
+19 December 2026, 18:29–18:47 UTC: the build completed (7,111 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only `propext`, `Classical.choice` and `Quot.sound` for both declarations.
+No `sorry`, custom axiom or native execution supports the theorems. This update relies on those records; the
+catalog did not rerun the checks.
+[AI disclosure](../../references/esa-sp08-2026-12-19/README.md#ai-disclosure).
 
 ## López-Alfonso’s finite-order and nonnegative-strip results — 7 December 2026
 

@@ -19,6 +19,22 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
+
+**Lean verified, 19 December 2026.** Ezzeri Esa,
+[*Rank-two maximizers of spectral spread on an entry interval*](references/esa-sp08-2026-12-19/paper.pdf),
+Theorem 1 (p. 2), proves the Fallat–Xing conjecture for every $`n\ge2`$ and $`-1\le a<1`$ in one argument: the
+all-ones matrix with a $`k\times k`$ principal block of $`a`$'s, $`k`$ nearest to $`n/(3+a)`$, has rank two and
+the largest spread among real symmetric matrices with every entry in $`[a,1]`$. The comparisons build on S. Holden's
+report and N. Sahraneshinsamani's Perron moment approach, both recorded with SP-08.
+
+The public Lean repository at revision [`bd6e489`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a)
+proves the existence assertion and the exact maximum as `NLA.SP08.rank_two_maximizer` and `NLA.SP08.exact_maximum`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and verification record are
+on the SP-08 page. The written argument passed an informal AI audit; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-08/README.md) ·
+[Paper, audit, source and disclosure](references/esa-sp08-2026-12-19/README.md).
+
 ## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
 
 **Lean verified, negative, 16 December 2026.** Minrui Xu's
