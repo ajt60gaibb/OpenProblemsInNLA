@@ -34,7 +34,7 @@ interval},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-08}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-17}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-18}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,85 @@ maximizers of spectral spread on an entry interval\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solved\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Challenging reflects an all-dimensions rank
 structure for global spread maximizers; community impact is an extremal
 spectral problem for entry-bounded symmetric matrices.
+
+\subsection{Lean-checked upper interval --- 18 December
+2026}\label{lean-checked-upper-interval-18-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail}{pinned
+proof} establishes the conjecture for every real \(a\) with
+\(43/50< a< 1\) and every order \(n\ge 2\), with free diagonal.
+
+\textbf{Setup.} Let \(\mathcal S_n[a,1]\) be the set of real symmetric
+\(n\times n\) matrices whose entries, the diagonal included, all lie in
+\([a,1]\), and let \(s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)\) denote
+the spread of a matrix \(A\). For \(0\le k\le n\), let \(S_{n,k}(a)\) be
+the all-ones \(n\times n\) matrix with its leading \(k\times k\)
+principal block replaced by \(a\)'s, and let
+\(Z_{n,k}(a)=n^2+(1-a)\bigl(2nk-(3+a)k^2\bigr)\), so that
+\(s(S_{n,k}(a))=\sqrt{Z_{n,k}(a)}\).
+
+\textbf{Theorem (Lean-verified).} Consider any \(43/50< a< 1\) and
+\(n\ge 2\). Let \(k\) be any block size maximizing \(Z_{n,k}(a)\) over
+\(0\le k\le n\); these are the integers nearest \(n/(3+a)\), so there is
+one such \(k\), or two tied ones when \(n/(3+a)\) is a half-integer, and
+both then give the same spread. Then: 1. \textbf{Maximum spread:} The
+maximum spread among all matrices in \(\mathcal S_n[a,1]\) is
+\(\sqrt{Z_{n,k}(a)}\). 2. \textbf{Maximizers:} A matrix achieves the
+maximum spread if and only if it is a simultaneous row--column
+permutation of \(S_{n,k}(a)\). When \(n/(3+a)\) is a half-integer, the
+maximizers are the permutations of \(S_{n,k}(a)\) for both values of
+\(k\). 3. \textbf{Rank 2:} Every maximizer has rank two.
+
+In Lean these are \textit{sp08\_tail\_fallatXing} (the conjecture
+exactly as this page states it) and \textit{sp08\_tail} (the stronger
+exact form above).
+
+The proof formalizes Biborski's endpoint theorem and uses no other
+input, so it does not rely on any hypotheses. The author's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/VERIFICATION.log}{build
+log} reports only \textit{propext}, \textit{Classical.choice}, and
+\textit{Quot.sound}.
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/LEAN_VERIFICATION.md}{Reproduction
+and AI disclosure}.
+
+This settles the range the 16 December 2026 note recorded as remaining.
+The conjecture now holds for every order \(n\ge2\) and every
+\(a\in[-1,1)\), by combining the results recorded on this page. Note
+that the status is \textbf{Solved} rather than \textbf{Lean verified}
+because only the ranges of \(a\) in \((-1,0]\) and \((43/50,1)\) are
+covered by formal Lean proofs.
+
+\subsection{Lean-checked nonpositive interval --- 16 December
+2026}\label{lean-checked-nonpositive-interval-16-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative}{pinned
+proof} establishes \textit{sp08\_negative\_fallatXing} for every
+\(n\ge2\) and \(-1< a\le0\) with free diagonal. \textit{sp08\_negative}
+gives the exact spread \(\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}\) for \(k\)
+nearest to \(n/(3+a)\). Up to simultaneous permutation, every maximizer
+is all ones with a \(k\times k\) block of \(a\)'s, including both
+nearest sizes in a tie.
+
+The proof formalizes Nima Sahraneshinsamani's Perron--Moment bound and
+Biborski's endpoint theorem. The author's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log}{14
+December build log} reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for both exports.
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md}{Reproduction
+and AI disclosure} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
+
+With Zhan's endpoint theorem and the earlier results, the remaining
+range is \(n\ge21\) and \(43/50< a<1\).
 
 \subsection{López-Alfonso's finite-order and nonnegative-strip results
 --- 7 December
@@ -265,30 +337,6 @@ intervals form one problem.
 The conjecture reduces an eigenvalue optimization over a full symmetric
 matrix family to a low-rank extremizer. It sharpens spectral bounds
 obtainable from entrywise uncertainty alone.
-
-\subsection{Lean-checked nonpositive interval --- 16 December
-2026}\label{lean-checked-nonpositive-interval-16-december-2026}
-
-Susie Lu's
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative}{pinned
-proof} establishes \textit{sp08\_negative\_fallatXing} for every
-\(n\ge2\) and \(-1< a\le0\) with free diagonal. \textit{sp08\_negative}
-gives the exact spread \(\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}\) for \(k\)
-nearest to \(n/(3+a)\). Up to simultaneous permutation, every maximizer
-is all ones with a \(k\times k\) block of \(a\)'s, including both
-nearest sizes in a tie.
-
-The proof formalizes Nima Sahraneshinsamani's Perron--Moment bound and
-Biborski's endpoint theorem. The author's
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log}{14
-December build log} reports only \textit{propext},
-\textit{Classical.choice} and \textit{Quot.sound} for both exports.
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md}{Reproduction
-and AI disclosure} ·
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
-
-With Zhan's endpoint theorem and the earlier results, the remaining
-range is \(n\ge21\) and \(43/50< a<1\).
 
 \subsection{References}\label{references}
 

@@ -19,6 +19,23 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## SP-08 — Rank-two maximizers of spectral spread on an entry interval
+
+**Solved, recorded 18 December 2026.** The Fallat–Xing conjecture holds for every order $`n\ge2`$ and
+every $`a\in[-1,1)`$, by combining results recorded on the
+[canonical entry](eigenvalues-and-inverse-problems/SP-08/README.md): Xingzhi Zhan at $`a=-1`$; Susie Lu's Lean
+proof for $`-1< a\le0`$; Neil J. Calkin et al. for $`2\le n\le7`$; Oscar López-Alfonso's small-order preprint
+for $`8\le n\le20`$ and large-order preprint for $`0< a\le43/50`$ at $`n\ge21`$; and Susie Lu's Lean
+proof for $`43/50< a<1`$. Note that the other results in the SP-08 entry, such as Nima Sahraneshinsamani's
+and Sidney Holden's results, cover some overlapping intervals of $`n`$ and $`a`$.
+
+The status is **Solved** rather than **Lean verified** because only the ranges of $`a`$ in $`(-1,0]`$ and
+$`(43/50,1)`$ are covered by formal Lean proofs: the
+[nonpositive interval](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-nonpositive-interval--16-december-2026)
+and the
+[upper interval](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026),
+both reporting only `propext`, `Classical.choice`, and `Quot.sound`.
+
 ## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
 
 **Lean verified, negative, 16 December 2026.** Minrui Xu's
