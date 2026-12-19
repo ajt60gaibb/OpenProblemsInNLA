@@ -12,7 +12,7 @@ included, in $`[a,1]`$, the spread is largest for the matrix of ones with a $`k\
 $`a`$'s, for every integer $`k`$ nearest to $`n/(3+a)`$ (Theorem 1, p. 2; proof pp. 2–23). Its square is
 
 ```math
-\max s(A)^2=\frac{4n^2}{3+a}-(1-a)(3+a)\,\operatorname{dist}\Bigl(\frac{n}{3+a},\mathbb Z\Bigr)^2 .
+\max s(A)^2=\frac{4n^2}{3+a}-(1-a)(3+a)\,\mathop{\mathrm{dist}}\nolimits\Bigl(\frac{n}{3+a},\mathbb Z\Bigr)^2 .
 ```
 
 That matrix has rank two and entries in $`\{a,1\}`$, so the Fallat–Xing conjecture holds in every order. One
