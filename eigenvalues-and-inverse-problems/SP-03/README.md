@@ -2,20 +2,26 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
-**Status:** Partially resolved  
-**Last checked:** 2026-09-14  
+**Status:** Solution claimed  
+**Last checked:** 2026-12-20  
 
 **Rating rationale:** Challenging reflects an all-ranks algebraic critical-point count with only low-rank computations; specialist impact concerns the algebraic complexity of symplectic matrix nearness.
 
+## Proposed negative resolution — 20 December 2026
+
+The [18 December manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) from [akhan343](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461), claims $`D_4=31{,}392`$ for generic complex data and the bilinear Frobenius objective, against the conjectured $`65{,}664`$. The finite formula relies on geometric completeness and a logarithmic characteristic-class calculation (Lemma 5.1), both awaiting independent review. Lean checks supporting algebra and conditional arithmetic.
+
+The submitter separately reports $`D_4\ge31{,}186`$ by replaying the contraction checks for Holden's 31,183 archived roots and certifying three additional separated simple roots. The submission discloses substantial AI assistance. [Verification scope](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/REPORT.md) · [Certificates and replay instructions](https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed#reproduce-the-results).
+
 ## Supporting Stein reduction and critical-point certificates — 14 September 2026
 
-Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation). The [report](../../references/holden-sp-continuations-2026-09-14/SP-03/report.pdf), Sections 3–8, supplies the reciprocal-eigenvalue denominator factorization, Stein normal form, Euler-characteristic and parity arguments, and zero-coupling boundary analysis. These supporting results do not evaluate the generic degree in all ranks. The submitted certificates report 543 simple rank-three roots and 31,183 rank-four roots; parity yields lower bounds 544 and 31,184, not completeness. The independent audit distinguishes complete low-rank reruns from sampled rank-four checking. The new all-rank parity theorem is recorded as partial progress. The proposed all-rank formula remains open; status is Partially resolved.
+Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation). The [report](../../references/holden-sp-continuations-2026-09-14/SP-03/report.pdf), Sections 3–8, supplies the reciprocal-eigenvalue denominator factorization, Stein normal form, Euler-characteristic and parity arguments, and zero-coupling boundary analysis. These supporting results do not evaluate the generic degree in all ranks. The submitted certificates report 543 simple rank-three roots and 31,183 rank-four roots; parity yields lower bounds 544 and 31,184, not completeness. The independent audit distinguishes complete low-rank reruns from sampled rank-four checking. The new all-rank parity theorem is recorded as partial progress. The proposed all-rank formula remained open at that review.
 
 See the [independent informal Codex AI-agent review](../../references/holden-sp-continuations-2026-09-14/SP-03/independent-review.md) for the exact audited scope and checks, and the [submission record](../../references/holden-sp-continuations-2026-09-14/README.md) for verified affiliation, original materials and reproduction details. No full resolution, external human peer review, formal verification or historical novelty is claimed. No Lean verification was performed.
 
 ## Supporting algebraic reduction — 12 September 2026
 
-Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) gives [a skew-multiplier reduction](../../references/holden-spectral-2026-09-12/SP-03/proof.md) to a saturated quartic system on the regular locus and proves that generic critical points avoid the singular denominator. An [independent informal Codex AI-agent audit](../../references/holden-spectral-2026-09-12/verification/SP-09-SP-07-SP-03-review.md) passed this reduction. It does not count new generic critical points; the rederived $`D_1=4`$ is already due to Baaijens and Draisma. The all-ranks formula remains open and status stays Open. [Submission and verified affiliation](../../references/holden-spectral-2026-09-12/README.md). No novelty, external human peer review or formal verification is claimed.
+Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) gives [a skew-multiplier reduction](../../references/holden-spectral-2026-09-12/SP-03/proof.md) to a saturated quartic system on the regular locus and proves that generic critical points avoid the singular denominator. An [independent informal Codex AI-agent audit](../../references/holden-spectral-2026-09-12/verification/SP-09-SP-07-SP-03-review.md) passed this reduction. It does not count new generic critical points; the rederived $`D_1=4`$ is already due to Baaijens and Draisma. The all-ranks formula remained open at that review. [Submission and verified affiliation](../../references/holden-spectral-2026-09-12/README.md). No novelty, external human peer review or formal verification is claimed.
 
 
 For each $`m\ge1`$, set
