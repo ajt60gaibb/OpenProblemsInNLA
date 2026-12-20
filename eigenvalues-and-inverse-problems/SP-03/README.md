@@ -9,7 +9,7 @@
 
 ## Proposed negative resolution — 20 December 2026
 
-The [18 December manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) from [akhan343](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461), claims $`D_4=31{,}392`$ for generic complex data and the bilinear Frobenius objective, against the conjectured $`65{,}664`$. The finite formula relies on geometric completeness and a logarithmic characteristic-class calculation (Lemma 5.1), both awaiting independent review. Lean checks supporting algebra and conditional arithmetic.
+The [18 December manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) from [akhan343](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461) claims $`D_4=31{,}392`$ for generic complex data and the bilinear Frobenius objective, against the conjectured $`65{,}664`$. The finite formula relies on geometric completeness and a logarithmic characteristic-class calculation (Lemma 5.1), both awaiting independent review. Lean checks supporting algebra and conditional arithmetic.
 
 The submitter separately reports $`D_4\ge31{,}186`$ by replaying the contraction checks for Holden's 31,183 archived roots and certifying three additional separated simple roots. The submission discloses substantial AI assistance. [Verification scope](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/REPORT.md) · [Certificates and replay instructions](https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed#reproduce-the-results).
 
