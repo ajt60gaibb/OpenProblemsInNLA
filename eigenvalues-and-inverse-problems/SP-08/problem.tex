@@ -34,7 +34,7 @@ interval},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-08}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-18}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-20}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,133 @@ maximizers of spectral spread on an entry interval\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Solved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Challenging reflects an all-dimensions rank
 structure for global spread maximizers; community impact is an extremal
 spectral problem for entry-bounded symmetric matrices.
+
+\subsection{Resolution --- 19 December
+2026}\label{resolution-19-december-2026}
+
+\textbf{Lean verified.} Ezzeri Esa,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp08-2026-12-19/paper.pdf}{\emph{Rank-two
+maximizers of spectral spread on an entry interval}}, Theorem 1 (p.~2;
+proof pp.~2--23), proves the conjecture for every \(n\ge2\) and
+\(-1\le a<1\) in one argument, with no search over orders, matrices or
+parameter intervals. The maximum spread is attained by the all-ones
+matrix with a \(k\times k\) principal block of \(a\)'s, for every
+integer \(k\) nearest to \(n/(3+a)\), and
+
+\[\max_{A\in\mathcal S_n[a,1]}s(A)^2=\frac{4n^2}{3+a}-(1-a)(3+a)\,\mathop{\mathrm{dist}}\nolimits\Bigl(\frac{n}{3+a},\mathbb Z\Bigr)^2 .\]
+
+That matrix has rank two and entries in \(\{a,1\}\). Interlacing handles
+\(-1< a\le0\) (Section 2), and two values of a resolvent with a finite
+exchange of runs handle \(0< a<1\) (Section 3). The comparisons build on
+S. Holden's 13 September report and N. Sahraneshinsamani's Perron moment
+approach, both recorded below. The paper also finds every maximizer;
+that classification is proved in the paper only and is not needed for
+the answer.
+
+The written argument passed an informal AI audit: a line-by-line referee
+review that found no issue. There has been no external human peer
+review. The ratings shown are historical.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp08-2026-12-19/README.md}{Paper,
+audit, source files and AI disclosure}.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+Added 19 December 2026. The public Lean repository is
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a}{\textit{savarin/NLA-SP-08-rank-two-spread-maximizers},
+revision \textit{bd6e489}}, with toolchain
+\textit{leanprover/lean4:v4.37.0-rc1}
+(\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean-toolchain}{lean-toolchain})
+and mathlib commit \textit{31ce06ea}, pinned in full in
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lake-manifest.json}{lake-manifest.json}.
+
+The trusted statement is
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean/Challenge.lean}{\textit{lean/Challenge.lean}},
+which imports only mathlib. The result declarations, proved in
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/blob/bd6e489b8948c6218c4b1066911751756d01cc3a/lean/Solution.lean}{\textit{lean/Solution.lean}},
+are
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{NLA.SP08.rank\_two\_maximizer}
+\item
+  \textit{NLA.SP08.exact\_maximum}
+\end{itemize}
+
+Their correspondence with the original target:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Matrices.} Real \(n\times n\) matrices with
+  \textit{IsHermitian}, which over \(\mathbb R\) is symmetry.
+  \textit{EntriesInInterval a A} asks \(a\le A_{ij}\le1\) for every
+  \(i,j\), the diagonal included.
+\item
+  \textbf{Spread.} \textit{spread A hA} is the supremum minus the
+  infimum of the eigenvalues; for \(n\ge2\) these are
+  \(\lambda_{\max}(A)\) and \(\lambda_{\min}(A)\).
+\item
+  \textbf{Assertion.} \textit{rank\_two\_maximizer}: for every \(n\ge2\)
+  and \(-1\le a<1\) there is a symmetric \(B\) in the box with
+  \textit{B.rank = 2} and every entry equal to \(a\) or \(1\), whose
+  spread is at least that of every symmetric matrix in the box. This is
+  the original existence assertion as stated.
+\item
+  \textbf{Maximum.} \textit{exact\_maximum} adds the squared maximum
+  \textit{maxSpreadSq n a}, the formula above with the distance to the
+  integers written as \(|x-\mathop{\mathrm{round}}\nolimits(x)|\); a
+  nearest block size exists and lies in \([1,n-1]\); and the block
+  matrix attains the maximum for every nearest size, ties included.
+\end{itemize}
+
+Esa's Lean declarations cover existence and the exact maximum under the
+original assumptions. Lu's interval proofs below also formalize the
+classification of all maximizers on their respective ranges. Claude Opus
+5.5 compared these definitions and quantifiers with the question.
+
+Reproduction, from the repository root:
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{lake exe cache get \&\& lake build}
+\item
+  \textit{uv run scripts/check\_boundary.py}
+\item
+  \textit{bash scripts/run\_comparator.sh} (Comparator with the NanoDa
+  and Lean kernels; \textit{LOCAL=1} outside Linux)
+\item
+  \textit{bash scripts/negative\_control.sh} (must reject rank 3 in
+  place of rank 2)
+\end{itemize}
+
+The local verification record is
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a/verification/2026-12-19-b8b78f2}{\textit{verification/2026-12-19-b8b78f2/}}
+in the repository: on 19 December 2026, on macOS, a build with the
+project's outputs removed first (7,111 jobs) and the boundary check
+passed. The author's separate Comparator transcript records acceptance
+by both kernels with the sandbox disabled. Its rank-three negative
+control was rejected. The public verification record is GitHub Actions
+run
+\href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/actions/runs/50523822733}{50523822733}
+on revision \textit{bd6e489}, 19 December 2026, 18:29--18:47 UTC: the
+build completed (7,111 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for both declarations.
+No \textit{sorry}, custom axiom or native execution supports the
+theorems. This update relies on those records; the catalog did not rerun
+the checks.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp08-2026-12-19/README.md\#ai-disclosure}{AI
+disclosure}.
 
 \subsection{Lean-checked upper interval --- 18 December
 2026}\label{lean-checked-upper-interval-18-december-2026}
@@ -80,13 +200,22 @@ principal block replaced by \(a\)'s, and let
 \(n\ge 2\). Let \(k\) be any block size maximizing \(Z_{n,k}(a)\) over
 \(0\le k\le n\); these are the integers nearest \(n/(3+a)\), so there is
 one such \(k\), or two tied ones when \(n/(3+a)\) is a half-integer, and
-both then give the same spread. Then: 1. \textbf{Maximum spread:} The
-maximum spread among all matrices in \(\mathcal S_n[a,1]\) is
-\(\sqrt{Z_{n,k}(a)}\). 2. \textbf{Maximizers:} A matrix achieves the
-maximum spread if and only if it is a simultaneous row--column
-permutation of \(S_{n,k}(a)\). When \(n/(3+a)\) is a half-integer, the
-maximizers are the permutations of \(S_{n,k}(a)\) for both values of
-\(k\). 3. \textbf{Rank 2:} Every maximizer has rank two.
+both then give the same spread. Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Maximum spread:} The maximum spread among all matrices in
+  \(\mathcal S_n[a,1]\) is \(\sqrt{Z_{n,k}(a)}\).
+\item
+  \textbf{Maximizers:} A matrix achieves the maximum spread if and only
+  if it is a simultaneous row--column permutation of \(S_{n,k}(a)\).
+  When \(n/(3+a)\) is a half-integer, the maximizers are the
+  permutations of \(S_{n,k}(a)\) for both values of \(k\).
+\item
+  \textbf{Rank 2:} Every maximizer has rank two.
+\end{enumerate}
 
 In Lean these are \textit{sp08\_tail\_fallatXing} (the conjecture
 exactly as this page states it) and \textit{sp08\_tail} (the stronger
@@ -100,36 +229,9 @@ log} reports only \textit{propext}, \textit{Classical.choice}, and
 \href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/LEAN_VERIFICATION.md}{Reproduction
 and AI disclosure}.
 
-This settles the range the 16 December 2026 note recorded as remaining.
-The conjecture now holds for every order \(n\ge2\) and every
-\(a\in[-1,1)\), by combining the results recorded on this page. Note
-that the status is \textbf{Solved} rather than \textbf{Lean verified}
-because only the ranges of \(a\) in \((-1,0]\) and \((43/50,1)\) are
-covered by formal Lean proofs.
-
-\subsection{Lean-checked nonpositive interval --- 16 December
-2026}\label{lean-checked-nonpositive-interval-16-december-2026}
-
-Susie Lu's
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative}{pinned
-proof} establishes \textit{sp08\_negative\_fallatXing} for every
-\(n\ge2\) and \(-1< a\le0\) with free diagonal. \textit{sp08\_negative}
-gives the exact spread \(\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}\) for \(k\)
-nearest to \(n/(3+a)\). Up to simultaneous permutation, every maximizer
-is all ones with a \(k\times k\) block of \(a\)'s, including both
-nearest sizes in a tie.
-
-The proof formalizes Nima Sahraneshinsamani's Perron--Moment bound and
-Biborski's endpoint theorem. The author's
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log}{14
-December build log} reports only \textit{propext},
-\textit{Classical.choice} and \textit{Quot.sound} for both exports.
-\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md}{Reproduction
-and AI disclosure} ·
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
-
-With Zhan's endpoint theorem and the earlier results, the remaining
-range is \(n\ge21\) and \(43/50< a<1\).
+On 18 December this result closed the last range left by the earlier
+work. Together those results established the full conjecture, with both
+of Lu's interval proofs checked in Lean.
 
 \subsection{López-Alfonso's finite-order and nonnegative-strip results
 --- 7 December
@@ -154,7 +256,7 @@ by continuity. The independent Arb replay passed all four certificate
 checks, including 7,826,054 boxes in 86 consecutive parameter intervals.
 
 These results overlap the earlier dimension-eight work credited below.
-The full target remains \textbf{Partially resolved}.
+At that stage the full target was \textbf{Partially resolved}.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/lopez-alfonso-sp08-2026-12-07/review.md}{Review
 and replay details} ·
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/421}{Author's
@@ -211,9 +313,10 @@ Together with exact rational and interval-arithmetic certificates in
   finite-dimensional trapping argument.
 \end{enumerate}
 
-Status remains \textbf{Partially resolved}. This continuation gives a
-global continuous upper bound on the stated Perron--Moment parameter
-range and exact discrete results in the stated cases.
+At that stage the status was \textbf{Partially resolved}. This
+continuation gives a global continuous upper bound on the stated
+Perron--Moment parameter range and exact discrete results in the stated
+cases.
 
 The seven companion certificate programs were replayed. An independent
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/sahraneshinsamani-sp08-2026-12-03/verify_two_cliques.py}{exact
@@ -259,8 +362,8 @@ argument, reran all 1,048,128 integer positive-definiteness tests at the
 case in the elementary left-strip partition. The earlier reviewed Holden
 strip also covers \([-1,-97/100]\).
 
-Status remains \textbf{Partially resolved}: arbitrary dimensions
-\(n \ge 9\) remain open outside the boundary strips.
+At that stage the status was \textbf{Partially resolved}: arbitrary
+dimensions \(n \ge 9\) were still open outside the boundary strips.
 
 \subsection{Reviewed continuation --- 13 September
 2026}\label{reviewed-continuation-13-september-2026}
@@ -275,10 +378,10 @@ endpoint matrices whose centered sign matrix has rank at most two. Its
 nonnegative-parameter case includes exact rational polynomial-positivity
 certificates.
 
-Status remains \textbf{Partially resolved}: outside the strip, arbitrary
-centered sign matrices of rank at least three remain untreated. Rank at
-most two for the centered sign matrix is not a hypothesis available for
-every maximizer.
+At that stage the status was \textbf{Partially resolved}: outside the
+strip, arbitrary centered sign matrices of rank at least three were
+still untreated. Rank at most two for the centered sign matrix is not a
+hypothesis available for every maximizer.
 
 The
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-continuations-2026-09-13/verification/SP-08/review.md}{independent
@@ -304,8 +407,8 @@ and \(a\).
 The partial results passed an
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-spectral-2026-09-12/verification/SP-08-review.md}{independent
 informal Codex AI-agent audit}, including exact certificate and coverage
-checks. Status remains Partially resolved; the remaining dimensions and
-interval parameters are unresolved.
+checks. The status at that stage was Partially resolved, with other
+dimensions and intervals still open.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-spectral-2026-09-12/README.md}{Submission,
 certificate reproduction and verified affiliation}. No novelty, external
 human peer review or formal verification is claimed.
@@ -338,6 +441,30 @@ The conjecture reduces an eigenvalue optimization over a full symmetric
 matrix family to a low-rank extremizer. It sharpens spectral bounds
 obtainable from entrywise uncertainty alone.
 
+\subsection{Lean-checked nonpositive interval --- 16 December
+2026}\label{lean-checked-nonpositive-interval-16-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative}{pinned
+proof} establishes \textit{sp08\_negative\_fallatXing} for every
+\(n\ge2\) and \(-1< a\le0\) with free diagonal. \textit{sp08\_negative}
+gives the exact spread \(\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}\) for \(k\)
+nearest to \(n/(3+a)\). Up to simultaneous permutation, every maximizer
+is all ones with a \(k\times k\) block of \(a\)'s, including both
+nearest sizes in a tie.
+
+The proof formalizes Nima Sahraneshinsamani's Perron--Moment bound and
+Biborski's endpoint theorem. The author's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log}{14
+December build log} reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for both exports.
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md}{Reproduction
+and AI disclosure} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
+
+As of 16 December, Zhan's endpoint theorem and the earlier results left
+the range \(n\ge21\) and \(43/50< a<1\).
+
 \subsection{References}\label{references}
 
 S. M. Fallat and Y. Xing,
@@ -368,8 +495,9 @@ separately.
 Rechecked \href{https://arxiv.org/html/2510.15919}{Corless and
 collaborators}, especially the proved cases and conclusion. The
 conjecture holds for all displayed interval parameters through order
-seven, with additional \(a=0\) dimensions, but the general all-orders
-statement remains open. Spread/rank-two searches found no subsequent
-completion. The status now explicitly records these substantive proved
-ranges rather than describing the entire entry simply as open.
+seven, with additional \(a=0\) dimensions, and the general all-orders
+statement was still open at that check. Spread/rank-two searches found
+no subsequent completion. The status now explicitly records these
+substantive proved ranges rather than describing the entire entry simply
+as open.
 \end{document}

@@ -19,22 +19,23 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
-## SP-08 — Rank-two maximizers of spectral spread on an entry interval
+## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
 
-**Solved, recorded 18 December 2026.** The Fallat–Xing conjecture holds for every order $`n\ge2`$ and
-every $`a\in[-1,1)`$, by combining results recorded on the
-[canonical entry](eigenvalues-and-inverse-problems/SP-08/README.md): Xingzhi Zhan at $`a=-1`$; Susie Lu's Lean
-proof for $`-1< a\le0`$; Neil J. Calkin et al. for $`2\le n\le7`$; Oscar López-Alfonso's small-order preprint
-for $`8\le n\le20`$ and large-order preprint for $`0< a\le43/50`$ at $`n\ge21`$; and Susie Lu's Lean
-proof for $`43/50< a<1`$. Note that the other results in the SP-08 entry, such as Nima Sahraneshinsamani's
-and Sidney Holden's results, cover some overlapping intervals of $`n`$ and $`a`$.
+**Lean verified, 19 December 2026.** Ezzeri Esa,
+[*Rank-two maximizers of spectral spread on an entry interval*](references/esa-sp08-2026-12-19/paper.pdf),
+Theorem 1 (p. 2), proves the Fallat–Xing conjecture for every $`n\ge2`$ and $`-1\le a<1`$ in one argument: the
+all-ones matrix with a $`k\times k`$ principal block of $`a`$'s, $`k`$ nearest to $`n/(3+a)`$, has rank two and
+the largest spread among real symmetric matrices with every entry in $`[a,1]`$. The comparisons build on S. Holden's
+report and N. Sahraneshinsamani's Perron moment approach, both recorded with SP-08.
 
-The status is **Solved** rather than **Lean verified** because only the ranges of $`a`$ in $`(-1,0]`$ and
-$`(43/50,1)`$ are covered by formal Lean proofs: the
-[nonpositive interval](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-nonpositive-interval--16-december-2026)
-and the
-[upper interval](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026),
-both reporting only `propext`, `Classical.choice`, and `Quot.sound`.
+The public Lean repository at revision [`bd6e489`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a)
+proves the existence assertion and the exact maximum as `NLA.SP08.rank_two_maximizer` and `NLA.SP08.exact_maximum`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and verification record are
+on the SP-08 page. The written argument passed an informal AI audit; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-08/README.md) ·
+[Paper, audit, source and disclosure](references/esa-sp08-2026-12-19/README.md).
+
+The resolution recorded on 18 December combined Xingzhi Zhan’s endpoint theorem, the finite-order results of Calkin and collaborators, Oscar López-Alfonso’s finite-order and strip results, and Susie Lu’s Lean proofs on $`(-1,0]`$ and $`(43/50,1)`$. Lu’s [upper-interval proof](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026) also classifies every maximizer in that range. See [PR #462](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/462).
 
 ## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
 

@@ -1,0 +1,1827 @@
+\documentclass[11pt]{amsart}
+\usepackage{style}
+
+% Theorem 1, Lemmas 2-4 and equations (1)-(42) keep the numbers of the reviewed draft, which the review
+% (reviews/) and BLUEPRINT.md cite.
+\counterwithout{theorem}{section}
+\counterwithout{equation}{section}
+\newtheorem*{question*}{Question}
+\theoremstyle{definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{plain}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+% Two Lean files for one statement, in the style of \lean.
+\newcommand{\leantwo}[2]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}, \texttt{lean/#2}}\par}
+
+\title{Rank-two maximizers of spectral spread on an entry interval}
+\subjclass[2020]{15A18, 15A42, 15B57}
+\keywords{spectral spread, symmetric matrices, rank two, interlacing, Fallat--Xing conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Fix $n\ge2$ and $-1\le a<1$. Among real symmetric $n\times n$ matrices whose entries, diagonal included,
+lie in $[a,1]$, the spread $\lambda_{\max}-\lambda_{\min}$ is largest for the matrix of ones with a
+principal $k\times k$ block of $a$'s, $k$ a nearest integer to $n/(3+a)$. This matrix has rank two, so a
+conjecture of Fallat and Xing holds in every order; we also find every maximizer. Earlier proofs covered
+$a=-1$, a strip of $a$ near $-1$, and, with computer-assisted proofs, every order up to $20$ and the
+orders $n\ge21$ with $0<a\le43/50$. This proof uses no search: interlacing handles
+$-1<a\le0$, and two values of a resolvent with a finite exchange of runs handle $0<a<1$. Lean checks
+the maximum and its attainment.
+\end{abstract}
+
+\maketitle
+
+\section*{The question}
+
+\begin{question*}[Fallat and Xing]
+For $n\ge2$ and $-1\le a<1$, does some real symmetric $n\times n$ matrix of rank exactly two, with every
+entry in $\{a,1\}$, have the largest spread among all real symmetric $n\times n$ matrices with every
+entry, diagonal included, in $[a,1]$?
+\end{question*}
+
+\subsection*{Context}
+Fallat and Xing~\cite{fallat-xing} conjectured that the answer is yes, after Zhan~\cite{zhan} had found
+the maximum spread on symmetric intervals, which normalize to $a=-1$. Calkin, Corless, Gonzalez-Vega,
+Sendra and Sendra~\cite{calkin-corless} proved the conjecture for $2\le n\le7$ by computing with
+resultants. Holden~\cite{holden} proved it for $-1\le a\le-1+(1+\sqrt2)/n^2$ in every order, and
+Sahraneshinsamani~\cite{sahraneshinsamani-eight} for $n=8$. L\'opez-Alfonso proved it for
+$8\le n\le20$~\cite{lopez-alfonso-small} and for $n\ge21$ with $0<a\le43/50$~\cite{lopez-alfonso-large},
+both computer-assisted. The question is SP-08 of the catalog Open Problems in Numerical Linear
+Algebra~\cite{catalog}, which asks for the existence of a rank-two maximizer only.
+
+Theorem~\ref{thm:main} below answers the question for every $n\ge2$ and $-1\le a<1$ at once, with no
+search over orders, endpoint matrices or parameter intervals, and finds every maximizer.
+
+This paper is for readers who know the spectral theorem, Cauchy interlacing and the Perron--Frobenius
+theorem.
+
+\begin{example*}
+Take $n=2$ and $a=0$. The nearest integer to $n/(3+a)=2/3$ is $k=1$, and
+\[
+ B_1=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+\]
+has eigenvalues $(1\pm\sqrt5)/2$, so $s(B_1)=\sqrt5$. Formula~\eqref{eq:round} below, with $\beta=1$
+and $c=3$, gives $s(B_1)^2=16/3-3\,(1-2/3)^2=5$. No matrix does better: when $x,y,z\in[0,1]$, the matrix
+$\bigl(\begin{smallmatrix}x&y\\y&z\end{smallmatrix}\bigr)$ has spread $\sqrt{(x-z)^2+4y^2}\le\sqrt{1+4}$.
+\end{example*}
+
+\subsection*{What Lean checks}
+Lean checks the first two sentences of Theorem~\ref{thm:main}: the maximum spread, attained by $B_k$
+for every nearest integer $k$, and so a maximizer of rank exactly two with entries in $\{a,1\}$
+(\texttt{lean/Solution.lean}, using only the three standard axioms). The classification of all
+maximizers, in its last two sentences, is proved here on paper only. Lemmas~\ref{lem:lists},
+\ref{lem:mainineq} and~\ref{lem:word} name their Lean files, and \texttt{BLUEPRINT.md} in the
+accompanying repository maps every step.
+
+\section{Statement and reductions}\label{sec:prior}
+Write $J$ for the matrix of ones and $\mathbf 1$ for the vector of ones.
+For a real symmetric matrix $A$ let
+$s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)$.
+Throughout, $\beta=1-a$, $\gamma=2-\beta$, $c=4-\beta=3+a$.
+If $z$ is the indicator of $k$ coordinates, $1\le k<n$, put
+$B_k=S_{n,k}(a)=J-\beta zz^\top$. This matrix is all ones except
+for a principal $k$ by $k$ block of $a$'s. On the span of the two
+group indicators its trace is
+$n-\beta k$ and its determinant is $-\beta k(n-k)$. It vanishes
+on the orthogonal complement. Thus it has rank two and
+\begin{equation}\label{eq:round}
+ s(B_k)^2=4n^2/c-\beta c(k-n/c)^2.
+\end{equation}
+Since $n/4<n/c\le n/2$, some nearest integer always lies in $[1,n-1]$
+when $n\ge2$.
+
+\begin{theorem}\label{thm:main}
+Suppose $n\ge2$ and $-1\le a<1$. Among real symmetric $n$ by $n$ matrices
+with all entries in $[a,1]$, including the diagonal, the maximum spread
+is $s(B_k)$ for $k$ nearest to $n/(3+a)$.
+Both choices are optimal at a rounding tie. Moreover, for $-1<a<1$
+these are all the maximizers up to simultaneous permutation of rows and
+columns. At $a=-1$ we may also conjugate by any diagonal sign matrix,
+and these are all the maximizers then.
+\end{theorem}
+The point of the proof is to retain the rounding loss in
+\eqref{eq:round}, including equality for $n/c$ a half integer.
+We first show that every entry is an endpoint. Draw an edge for
+each $a$, counting loops. Our target for $a>-1$ is one clique and
+isolates in this graph.
+
+\smallskip
+\noindent
+\textbf{For $-1<a\le0$} we compare the two interlacing lists left
+after removing the eigenvalues that determine the spread. The
+product comparison in Lemma~\ref{lem:lists} and the sum-of-squares
+bound \eqref{eq:interlace} measure the cost of different unlooped rows.
+
+\smallskip
+\noindent
+\textbf{For $0<a<1$} we use two values of a resolvent, one for each
+extreme eigenvalue. A finite exchange (Lemma~\ref{lem:word}) reduces
+one sign class to a clique or a join. An exact remainder handles
+the other. The last step uses the fact that once the first clique has
+integer size, a competing second clique must lie within one vertex of it.
+
+\smallskip
+\noindent{\small
+This proof builds on ideas from Sahraneshinsamani's signed-threshold and
+Perron moment approach~\cite{sahraneshinsamani-continuation}.
+Identity~\eqref{eq:holden} and its nonpositive comparison follow
+Holden~\cite[Section 4]{holden}. All comparisons are derived below.}
+\subsection{The form of a maximizer}
+A maximizer exists even by a finite reduction. Given any matrix in the
+box, fix its unit extreme eigenvectors. Moving each independent entry
+to the endpoint that maximizes the difference of their two Rayleigh
+quotients can only increase the spread. A largest spread among the
+finitely many endpoint matrices therefore suffices for existence.
+
+Let $A$ be any maximizer in the full box. Its spread is positive by
+comparison with $B_1$.
+For unit top and bottom eigenvectors $x,y$ put $E=xx^\top-yy^\top$.
+The linear functional $C\mapsto\tr(EC)$ is bounded above by $s(C)$
+and attains equality at $A$. Therefore $A_{ij}=a$ for $E_{ij}<0$
+and $A_{ij}=1$ for $E_{ij}>0$.
+
+In fact there are no ties. If $E_{ij}=0$, changing that entry and
+its symmetric mate by any allowed nonzero amount preserves the
+linear functional. Thus the same vectors attain both Rayleigh bounds
+on the changed matrix, since its spread cannot have increased.
+The vectors $x,y$ are orthogonal since the spread is positive. They
+are eigenvectors of the change for the same eigenvalue, since the
+difference of their Rayleigh quotients on the change is zero.
+Every nonzero eigenvalue of the change is simple. Thus both vectors
+belong to its kernel and vanish on the affected indices.
+Then a whole row of $E$ vanishes, so applying the same reasoning across
+this row forces both vectors to vanish everywhere.
+
+Consequently $A=J-\beta H$ with $H$ symmetric and binary. Set
+$S=J-2H$, so $A=(\gamma J+\beta S)/2$. By comparison with the
+nearest integer block,
+\begin{equation}\label{eq:violation}
+ \Delta=\frac{4n^2/c-s(A)^2}{\beta}
+   \le c\,\dist(n/c,\mathbb Z)^2\le c/4 .
+\end{equation}
+Thus $s(A)^2\ge n^2+\beta(n^2/c-c/4)>n^2$, since $2n>c$.
+Since $\|A\|\le n$, the extreme eigenvalues have opposite signs.
+
+\paragraph{The symmetric interval.}
+Suppose $a=-1$, so $A=S$ and $s(A)^2\ge2n^2-1$ by \eqref{eq:round}.
+Two rows with the same diagonal sign must agree up to a sign.
+Otherwise, after multiplying by a common sign and conjugating by a
+diagonal sign matrix, their indices and a distinguishing third
+index give a principal submatrix
+\[
+ \begin{pmatrix}1&1&1\\1&1&-1\\1&-1&\pm1\end{pmatrix}.
+\]
+Indeed normalize the first two diagonal signs and their mutual entry
+to $1$. Disagreement must now be in a third column.
+This submatrix has eigenvalue $2$ and the remaining two roots satisfy
+$x^2\mp x-2=0$. By interlacing some eigenvalue other than the two
+extremes has modulus at least $1$, even after reversing the common
+sign. Thus $s(A)^2\le2(\tr A^2-1)=2n^2-2$, a contradiction.
+Both diagonal signs must occur, as otherwise the matrix has rank one.
+Within each diagonal class switch signs so all rows agree. This is
+possible by taking the multipliers relating those rows to a fixed
+representative, since multiplying the columns by signs preserves row
+equalities. The cross entries are then constant and a simultaneous
+switch on one class can make them all positive. We have obtained
+a block $B_k$, so \eqref{eq:round} gives precisely the claimed choices.
+
+\paragraph{The asymmetric interval.}
+We now have $\gamma>0$. For $n=2$ the squared spread is the squared
+diagonal difference plus four times the squared off-diagonal entry.
+Its maximum requires opposite diagonal endpoints and off-diagonal
+entry $1$. Thus take $n\ge3$. For every sign vector $d$,
+\[
+ \mathbf1^\top E\mathbf1\ge d^\top Ed .
+\]
+Indeed replace $S$ by $\diag(d)S\diag(d)$, keeping the $J$ term
+unchanged, and test with $\diag(d)x,\diag(d)y$. The contribution of
+$S$ is preserved, so maximality proves the inequality.
+Equivalently the sum of $E_{ij}$ with $i$ in a set and $j$ outside
+is nonnegative for every set. Taking singletons gives
+$r_i:=\sum_{j\ne i} E_{ij}\ge0$. If every $r_i$ vanished,
+the cut at $\{i,j\}$ would give $r_i+r_j-2E_{ij}\ge0$ for $i\ne j$.
+All off-diagonal entries would then be nonpositive with zero row
+sums off the diagonal, contrary to the absence of ties.
+Hence $\mathbf1^\top E\mathbf1=\sum r_i>0$ since $\tr E=0$.
+Orient $x$ so that $X=\mathbf1^\top x>|Y|$, where $Y=\mathbf1^\top y$.
+By the singleton cuts $Xx_i-Yy_i\ge E_{ii}$.
+In particular $x_i>0$ whenever $E_{ii}>0$ since then $|x_i|>|y_i|$.
+These vertices form an independent set in $H$.
+The other vertices have $|y_i|>|x_i|$ and form at most two cliques
+with loops, separated according to the sign of $y_i$, with no edges
+between the cliques. Denote the independent set of unlooped vertices
+by $F$. A clique in $H$ always includes the loops. We will also use
+that no nontrivial cut consists entirely of edges of $H$, as every
+entry of $E$ across such a cut would be negative.
+
+We suppose for a contradiction that $H$ fails to be a single clique
+with isolates. The cases $H=0$ and $H=J$ are already impossible because the
+spread exceeds $n$. Once the contradiction is obtained,
+\eqref{eq:round} will finish the proof.
+
+\subsection{Two elementary block identities}
+We use the same identities with real positive group masses, where
+an array on the groups denotes its congruence by the diagonal matrix
+of square roots of the masses, with any additional zero eigenvalues.
+This is the compression to normalized group indicators at integer sizes.
+Use $N$ for total mass and $\mathcal D$ for the analogue of $\Delta$
+with $N$ in place of $n$. We use the spectral theorem and the
+min--max principle, including interlacing for compressions and
+rank-one updates. For a symmetric nonnegative matrix, replacing a
+unit eigenvector of largest absolute eigenvalue by its entrywise
+absolute value gives a nonnegative top eigenvector, with eigenvalue
+equal to the spectral radius. For positive entries this vector is
+strictly positive by the eigenvector equation.
+
+\paragraph{Two disjoint cliques and isolates.}
+Let $H$ consist of two cliques of masses $P\ge B>0$ and isolates
+of total mass $N-P-B\ge0$. Suppose $J/\beta-H$ has extreme eigenvalues
+$L>0$ and $-r<0$. Write $-m$ for the remaining eigenvalue on the
+three indicators, adjoining zero if the last group is absent. Then
+$0\le m<B$ by interlacing a positive rank-one update of
+$-\diag(P,B,0)$. Indeed if $P>B$ the pole $-B$ has nonzero overlap
+and is removed. If $P=B$ just one copy remains and it is the bottom.
+Indeed an eigenvector at $-B$ must be orthogonal to the rank-one
+direction by the equation in the $B$ coordinate. It must therefore
+lie in the original $-B$ eigenspace and be orthogonal to that direction.
+Let $U=P-m$, $V=B-m$, $w=V/(U+V)$. Then
+\begin{equation}\label{eq:twoclique}
+ \mathcal D=c[(1-w)(P-N/c)^2+w(B-N/c)^2]+\beta UV.
+\end{equation}
+For the verification, if the last group has positive mass then the
+determinant is nonzero and $m>0$. The eigenvalue equation at $-m$ gives
+\[
+ \beta=P/U+B/V-(N-P-B)/m,\qquad
+ N=P+B+\gamma m+m^2/U+m^2/V .
+\]
+The latter identity also holds at $m=0$ without isolates.
+The trace gives $N/\beta-(L-r)=P+B-m=P+V$.
+By taking the squared Frobenius norm one obtains
+\begin{align*}
+ \mathcal D
+ &=c(P+V-N/c)^2+2\gamma(P^2+B^2-(P+V)^2)+2\beta m^2\\
+ &=c(P-N/c)^2+2m^2(1-V/U)+2(\beta-1)UV+\gamma V^2.
+\end{align*}
+The second equality uses the secular equation. Average the last
+line with the version interchanging $P,B$ and $U,V$, with weights
+$1-w,w$, to get \eqref{eq:twoclique}. For $B=0$ use $w=0$ and omit $\beta UV$, directly by
+\eqref{eq:round} with real masses. For two nonempty integer cliques both squares are
+at least $\dist(n/c,\mathbb Z)^2$ and $\beta UV>0$.
+This excludes the case with no edges out of $F$.
+
+\paragraph{A clique and a join.}
+On three groups of masses $B,P,v>0$ put a clique of mass $P$ in $H$,
+and join an independent set of mass $B$ to a second clique of mass $v$.
+Thus the array of $J-\beta H$ is
+\[
+ \begin{pmatrix}1&1&a\\1&a&1\\a&1&a\end{pmatrix}.
+\]
+Write the eigenvalues as $\lambda\ge\beta m>0>-\mu$.
+Indeed the determinant is $-\gamma\beta^2 BPv<0$ and the first
+diagonal entry is positive. The trace is $t=B+a(P+v)$.
+The sum of principal minors of order two is
+$-\beta B(P+v)+\beta\gamma v(B-P)$. Using these coefficients
+gives $(\lambda+\mu)^2=(t-\beta m)^2-4[e_2-\beta m(t-\beta m)]$
+with $e_2$ the indicated sum. This yields Holden's identity
+\begin{align}
+ \mathcal D
+ &=c(P+v-N/c)^2+4\gamma v(B-P)-2tm+3\beta m^2 \notag\\
+ &=c[(1-\gamma)(P+v-N/c)^2+\gamma(P-N/c)^2]
+       +\beta\gamma v^2+2t(\gamma v-m)+3\beta m^2 .
+ \label{eq:holden}
+\end{align}
+
+For $-1<a\le0$ and integer masses this already suffices, as in
+Holden's negative-parameter argument. Here $m\le\gamma v$.
+In detail, take the monic characteristic polynomial $f$ of the three
+groups and $g$ of the first and last groups. By expansion at
+$h_0=\beta\gamma v$ one has
+\[
+ g(z)=z^2-(B+av)z+a\beta Bv,\qquad
+ f(h_0)=h_0[g(h_0)-\beta\gamma^2 Pv].
+\]
+The smaller root of $g$ is nonpositive since $a\le0$, and its
+larger root is at least $\beta m$ by interlacing. If $h_0<\beta m$
+then $g(h_0)\le0$, contrary to $f(h_0)>0$ between zero and the
+smaller positive eigenvalue. For $t\ge0$ now use the two weighted
+squares in \eqref{eq:holden}. For $t<0$ we have $D=P+v-B>0$.
+Subtracting the block deficit at $B$ from \eqref{eq:holden} gives
+\[
+ \mathcal D-c(B-N/c)^2
+ =\gamma[(2v-D)^2+2BD]-2tm+3\beta m^2\ge0 .
+\]
+In the first case the weighted squares pay at least the rounding
+allowance, and in the second the square at $B$ does. Both have
+strict surplus from $3\beta m^2>0$, contrary to \eqref{eq:violation}.
+
+\section{Nonpositive lower endpoints}\label{sec:negative}
+Assume $-1<a\le0$, so $1\le\beta<2$ and $0<\gamma\le1$.
+By the two-clique comparison we may assume at least one edge from
+$F$ to a looped vertex. If all rows on $F$ coincide and each looped
+clique has uniform adjacency to $F$, the cut restriction excludes
+joining $F$ to all looped vertices. In this uniform case there must
+be two cliques, one joined to $F$ and one separate. The preceding
+three-type comparison rules this out. The remaining alternatives are
+\begin{itemize}
+\item There are two looped cliques and some vertex of $F$ is adjacent
+to one vertex but not another of the same clique (a mixed incidence).
+\item Two rows on $F$ differ and the first alternative does not apply.
+\end{itemize}
+Indeed, when the rows on $F$ coincide and there is only one clique,
+a neighbor of $F$ would be a universal vertex, contradicting the cut
+restriction. Throughout we may choose the Perron vector of $H$ supported
+on a single component attaining the spectral radius.
+\subsection{Two interlacing lists}
+We first give a general comparison. It only requires $\beta>0$,
+binary symmetric $H$, and positive numbers $l,u,p$ such that
+$l,-u$ are the extreme eigenvalues of $A/\beta=J/\beta-H$
+and $p$ is the Perron root of $H$. Put
+\[
+ z=l-u,\qquad q=n/\beta-z,\qquad \delta=q-p,\qquad
+ m=\tr H^2=\mathbf 1^\top H\mathbf 1,\qquad R=m-p^2 .
+\]
+Choose a unit nonnegative Perron vector $w$ and put $v=(\mathbf 1^\top w)^2$,
+so that $v\ge p$ by $H\le J$ entrywise.
+Write $h_i$ for the eigenvalues of $H$ with one copy of $p$ removed,
+and $s_i$ for the eigenvalues of $-A/\beta$ after removing $u,-l$.
+We adjoin one zero to \emph{each} of these lists to avoid endpoint
+conventions. Let $b_+$ and $-b_-$ be the largest and smallest entries
+of the augmented $h$ list. Put
+\[
+ d=b_+-b_--\delta,\qquad
+ \rho=R-b_+^2-b_-^2,\qquad \tau=\sum_i s_i^2 .
+\]
+Thus $\tau$ measures the spectrum omitted in computing the spread,
+in units of $\beta^2$.
+
+\begin{lemma}\label{lem:lists}
+One has $-b_-\le\delta,d\le b_+$, and
+\begin{align}
+ \tau&\ge d^2+\rho,\label{eq:tau}\\
+ \beta(p+l)(p-u)(p-d)&\ge v(p-b_+)(p+b_-).\label{eq:secant}
+\end{align}
+\leantwo{Proof/RankOneInterlacing.lean}{Proof/DeterminantSecant.lean}
+\end{lemma}
+\begin{proof}
+For two interlacing lists
+$x_1\ge y_1\ge x_2\ge\cdots\ge y_{k-1}\ge x_k$
+put $r_0=\sum x_i-\sum y_i$. Then $x_k\le r_0\le x_1$,
+and for $P\ge x_1$,
+\[
+ \sum x_i^2\ge r_0^2+\sum y_i^2,\qquad
+ \prod(P-x_i)\le(P-r_0)\prod(P-y_i).
+\]
+Indeed replace $x_1,x_2$ by $y_1$ and $x_1+x_2-y_1$.
+The sum is preserved, the sum of squares drops by
+$2(x_1-y_1)(y_1-x_2)$, and the product of the corresponding
+two factors increases by $(x_1-y_1)(y_1-x_2)$.
+Set aside $y_1$ and continue with the shorter interlacing lists.
+The survivor is $r_0$, giving the assertions also for ties.
+
+By rank-one interlacing of $H$ and $H-J/\beta$, in decreasing order
+we have $p\ge u$ and
+\[
+ b_+=h_1\ge s_1\ge h_2\ge\cdots\ge s_{n-1}\ge h_n=-b_- .
+\]
+Inserting a common zero preserves interlacing, since the numbers
+of entries above any level in the two lists still differ by zero
+or one in the same direction. By traces $\sum h_i-\sum s_i=\delta$.
+Thus $\delta$ lies between the stated bounds. Now the $s$ list
+interlaces with the shorter $h$ list obtained by removing its two
+ends. This time the difference of sums is $d$, and the shorter list
+has sum of squares $\rho$. This proves the bounds on $d$ and
+\eqref{eq:tau}, and also gives
+\[
+ \prod_i(p-s_i)\le(p-d)\prod_{i=2}^{n-1}(p-h_i).
+\]
+
+If $p=b_+$ then \eqref{eq:secant} follows by nonnegativity.
+Otherwise $p$ is simple. Evaluate the determinant of $pI+A/\beta$
+in an orthonormal eigenbasis of $H$ beginning with $w$. This gives
+\[
+ (p-u)(p+l)\prod_i(p-s_i)=\frac v\beta\prod_i(p-h_i).
+\]
+Both sides include the same extra factor $p$ from the padding.
+Indeed the diagonal part $pI-H$ has first entry zero, so the only
+surviving contribution from the rank-one update in the determinant
+is its first diagonal entry times the remaining diagonal product.
+Using the preceding product bound and cancelling positive factors
+proves \eqref{eq:secant}.
+\end{proof}
+
+In particular $q=p+\delta\ge p-b_-\ge0$, since the spectral radius
+of $H$ is $p$. Set
+\[
+ t=m-q^2,\qquad L=(\gamma t+\beta\tau)/2,\qquad h=q-n/c.
+\]
+We use two identities, obtained from
+$l^2+u^2=\tr (A/\beta)^2-\tau=n^2/\beta^2-\gamma m/\beta-\tau$.
+First, substituting $2lu=l^2+u^2-z^2$ gives
+\begin{equation}\label{eq:product}
+ \beta(p+l)(p-u)=L+p^2+\gamma p\delta+\delta^2-n\delta .
+\end{equation}
+Second, using $s(A)^2/\beta^2=2(l^2+u^2)-z^2$ gives
+\begin{equation}\label{eq:deficit}
+ \Delta=c h^2+4L=c h^2+2\gamma t+2\beta\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:mainineq}
+Write
+\[
+ \begin{gathered}
+ x=d/p,\qquad M=1+\gamma-\gamma x,\qquad \alpha=2\gamma(1-x)/M,\\
+ G=\frac{(1-x)(1+\gamma x)}{M},\qquad W=(v-p)\frac{(p-b_+)(p+b_-)}p.
+ \end{gathered}
+\]
+In particular $M\ge1$ and $W\ge0$. Then
+\begin{align}
+ \Delta&\ge c(h-\alpha\delta)^2+\frac4M(B+\gamma W),
+       \label{eq:mainineq}\\
+ B&=\frac\beta2\tau+\frac\gamma2(d^2+\rho)
+                    -\gamma d\delta+\gamma G\delta^2.\notag
+\end{align}
+\lean{Proof/MatrixMaster.lean}
+\end{lemma}
+\begin{proof}
+Put $D=(b_+-\delta)(b_-+\delta)$ and use
+$(p-b_+)(p+b_-)=(p-\delta)(p-d)-D$ together with
+\eqref{eq:product} in \eqref{eq:secant}.
+Subtracting the contribution of $p$ in $v=p+(v-p)$ and using
+$2D=t+2p\delta-d^2-\rho$ gives
+\[
+ (p-d)L\ \ge\
+ (p-d)\big[(n-cq)\delta+(c-1)\delta^2\big]
+     -pd\delta-\frac p2(t-d^2-\rho)+pW .
+\]
+Multiply by $\gamma$ and add $pL=p(\gamma t+\beta\tau)/2$.
+The $t$ terms cancel. Divide by $pM$ and substitute the result into
+\eqref{eq:deficit}. Completing the square in $h$ leaves the stated
+coefficient of $\delta^2$, since
+$(c-1)M-c\gamma(1-x)=1+\gamma x$.
+\end{proof}
+
+\subsection{Small compressions}
+A looped vertex and its unlooped neighbor give $p\ge(1+\sqrt5)/2$
+and $b_-\ge(\sqrt5-1)/2$ by interlacing.
+If the rows on $F$ differ, take two vertices there and a third
+distinguishing them. On these three vertices $S$ has a $J_2$ block,
+last column beginning with $1,-1$ in some order, and last diagonal
+entry $-1$. Its eigenvalues are $2,1,-2$. Since
+$A/\beta=S/2+\gamma J/(2\beta)$,
+\begin{equation}\label{eq:twoF}
+ \lambda_2(A/\beta)\ge1/2,\qquad \tau\ge1/4
+\end{equation}
+with the eigenvalues in descending order.
+
+Suppose instead, or in addition, that we have the first alternative.
+Take a pair in one clique distinguished by a vertex of $F$, one
+vertex of the other clique and that vertex of $F$, in that order.
+Up to permutation the induced array of $H$ is
+\[
+ H_z=\begin{pmatrix}
+ 1&1&0&1\\ 1&1&0&0\\ 0&0&1&z\\ 1&0&z&0
+ \end{pmatrix},\qquad z=0,1 .
+\]
+In these local formulas $z$ denotes this binary entry.
+Here $p\ge2$ and $b_+\ge1$ by the two cliques.
+The two characteristic polynomials $\det(xI-H_z)$ are respectively
+\[
+ (x-1)(x^3-2x^2-x+1),\qquad x^4-3x^3+4x-1.
+\]
+Each has one negative and three positive roots, since the determinant
+is negative and at least two eigenvalues are positive. At least two
+roots are at least $1$ by interlacing. Substitution of $.55$ and $.26$
+respectively gives negative values, so the third positive eigenvalue
+exceeds the indicated number. In particular
+\begin{equation}\label{eq:rho}
+ \rho>(.55)^2\quad(z=0),\qquad \rho>(.26)^2\quad(z=1).
+\end{equation}
+
+Let $T=J_4/\beta-H_z$. The two middle eigenvalues alone give
+\begin{equation}\label{eq:mixbound}
+ \beta\tau+\gamma h_0>c(1+\gamma)/8,\qquad
+ h_0=\begin{cases}.29&z=0,\\ .058&z=1.\end{cases}
+\end{equation}
+Here is the verification. Put $g=\gamma$ locally. The polynomials
+$P_z(x)=\beta\det(xI-T)$ are
+\begin{align*}
+ P_0(x)&=D(x)+g(-x^4-3x^3-x^2+2x+1),\\
+ P_1(x)&=D(x)+g(-x^4-3x^3+4x+1),\\
+ D(x)&=2x^4+2x^3-3x^2-2x .
+\end{align*}
+There are two positive and two negative eigenvalues. Indeed the determinant
+is $g/\beta>0$ and the extreme eigenvalues are above $1$ and at most $-1$,
+respectively. The upper extreme follows by testing on indices $1,2,4$ with
+$(-1,1,2)$, an eigenvector for $S/2$ there of eigenvalue $1$ with nonzero
+sum, and adding $\gamma J/(2\beta)$. For the lower extreme use rank-one
+interlacing with $-H_z$, since $H_z$ has two eigenvalues at least one.
+
+We bound the positive middle eigenvalue below by $u_0$ and the negative one
+above by $-v_0$, with
+\[
+\begin{array}{c|cc}
+ z &u_0&v_0\\\hline
+ 0&2g/5&11/20\\
+ 1&g(1+g)/2&1/2-g/5 .
+\end{array}
+\]
+Since both test points lie strictly between the extreme roots, we need
+only $P_z(u_0),P_z(-v_0)\ge0$. For $z=0$ the two values are
+\[
+ \frac g{625}(125+200g-20g^2-88g^3-16g^4),\qquad
+ \frac{6842+819g}{160000},
+\]
+both positive as $20+88+16<125$. For $z=1$ they are
+\begin{gather*}
+ \frac{g^2(1-g)}{16}
+ (g^6+3g^5+7g^4+13g^3+12g^2+16g+4),\\
+ \frac1{10000}
+ (1250-3875g+3300g^2+1040g^3-48g^4-16g^5).
+\end{gather*}
+The quadratic in the second line has negative discriminant and
+the higher-degree terms sum to a nonnegative number.
+
+Interlacing in the full matrix now gives $\tau\ge u_0^2+v_0^2$.
+The difference $\beta(u_0^2+v_0^2)+g h_0-c(1+g)/8$ is respectively
+\[
+ \frac{142-155g+78g^2-64g^3}{400},\qquad
+ \frac{250-967g+655g^2+710g^3-250g^5}{1000}.
+\]
+The first numerator is at least $142-155g+14g^2\ge1$.
+The second is convex since $1310+4260g-5000g^3\ge570$.
+Its tangent at $9/20$ is $(8215g+20537)/3200>0$.
+This proves \eqref{eq:mixbound}.
+
+\subsection{A necessary inequality for a maximizer}
+We may assume $\delta>0$. Otherwise $0\le q\le p$ and $t\ge R$.
+The two-by-two matrix of a loop and an unlooped neighbor gives
+$R\ge(3-\sqrt5)/2>3/8$ by interlacing. If the rows on $F$ differ,
+\eqref{eq:deficit} and \eqref{eq:twoF} give
+$\Delta\ge3\gamma/4+\beta/2>c/4$. In the first alternative
+$R\ge b_+^2\ge1$, so \eqref{eq:deficit} and \eqref{eq:mixbound}
+give $\Delta\ge2\gamma+2\beta\tau>c/4$. Both contradict \eqref{eq:violation}.
+
+Also $x=d/p<1/2$. Otherwise $d\ge p/2$, so
+$d-\delta=2d-b_++b_-\ge b_-$. As $G\ge0$ and $\tau\ge d^2$,
+\[
+ B\ge d^2-\gamma d\delta\ge d b_-\ge1/2
+\]
+by the two-vertex bounds on $p,b_-$. But $cM/16\le9/32$
+in this range, contradicting \eqref{eq:mainineq}.
+
+Write $d_\pm=\max(\pm d,0)$. By \eqref{eq:mainineq} maximality requires
+\begin{equation}\label{eq:necessary}
+ \beta\tau+\gamma[\rho+(\delta-d_+)^2+d_-^2+2W]
+ \ \le\ 2(B+\gamma W)\le\frac{c(1+\gamma-\gamma d/p)}8.
+\end{equation}
+For $0\le x<1/2$ use $G\ge1/2$ (after clearing $M$ the difference
+is affine in $\gamma$ and nonnegative at $0,1$).
+For $x<0$ use $\delta\le p$ and $G-x=(1-2x)/M\ge1/2$.
+
+The first alternative is now excluded. Since $p\ge2$ there,
+$\rho-(c/(16p))^2>h_0$ by \eqref{eq:rho} for both values of $z$
+(the subtracted square is at most $9/1024$).
+Use $d_-^2+cd/(8p)\ge-(c/(16p))^2$ to see that
+\eqref{eq:necessary} contradicts \eqref{eq:mixbound}.
+Thus for the remainder the rows of $F$ differ and the first
+alternative does not apply.
+
+\subsection{What the two interlacing lists force}
+For $d\ge0$ we claim
+\begin{equation}\label{eq:interlace}
+ \tau+\rho\ge d^2+2\rho+2(1/2+d)(1/2-\sqrt\rho)_+
+ \ge
+ \begin{cases}
+ 3/8+d/2+d^2/2&0\le d\le1/2,\\
+ d^2+1/2&d\ge1/2.
+ \end{cases}
+\end{equation}
+Here and below $u_+=\max(u,0)$. Since $\delta>0$ we have $b_+>0$,
+and also $b_->0$. Write the eigenvalues of $-H$ in decreasing order
+as $b_-,z_1,\ldots,z_{n-3},-b_+,-p$ (omit both padding zeros), and the middle eigenvalues
+of $A/\beta$ as $t_1,\ldots,t_{n-2}$ in decreasing order.
+Rank-one interlacing gives $t_i\ge z_i\ge t_{i+1}$.
+The sums of squares are $\rho$ for the $z_i$ and $\tau$ for the $t_i$.
+By the traces $\sum t_i-\sum z_i=-d$.
+Let $\lambda=t_1\ge1/2$ by \eqref{eq:twoF}. The differences
+$a_i=z_i-t_{i+1}\ge0$ sum to $\lambda+d$, so for $d\ge0$ the
+list of $z_i$ cannot be empty. Then
+$z_i\le\sqrt\rho-\sum_{j<i}a_j$ by interlacing. Consequently
+\[
+ \tau-\rho
+ =\lambda^2+\sum_i(a_i^2-2z_i a_i)
+ \ge\lambda^2+(\lambda+d)^2-2\sqrt\rho(\lambda+d)
+ =d^2+2(\lambda+d)(\lambda-\sqrt\rho).
+\]
+Combine with $\tau\ge d^2+\rho$ from \eqref{eq:tau}. Minimizing the
+resulting lower bound for $\tau+\rho$ over $\sqrt\rho\ge0$ gives
+\eqref{eq:interlace}, with minimizer $\min(1/2,(1/2+d)/2)$.
+
+If $d\ge1/2$ this gives $\tau+\rho\ge3/4$.
+Since $\tau\ge1/4$ and $\beta=2(1-\gamma)+\gamma$, the left side of
+\eqref{eq:necessary} is at least $(1-\gamma)/2+3\gamma/4$,
+which is at least $c(1+\gamma)/8$ by comparison at $\gamma=0,1$.
+For $d\ge1/2$ the right side of \eqref{eq:necessary} is strictly
+less than $c(1+\gamma)/8$, so $d<1/2$. Also if $d<0$ and $\delta\ge.9$, then
+\[
+ \beta\tau+\gamma[\rho+\delta^2+d^2+2W+cd/(8p)]
+ \ge\beta/4+\gamma\big(.81-(15/128)^2\big)
+ >c(1+\gamma)/8 .
+\]
+Use $1/p<5/8$ and compare endpoints again.
+This excludes that case as well.
+
+Suppose first that the chosen Perron component is a clique.
+Another looped clique exists since $F$ has neighbors.
+No vertex of $F$ distinguishes two of its vertices, since the
+chosen clique is isolated and otherwise gives the first alternative
+with $z=0$. Thus all vertices of that other clique have the same
+nonempty set of neighbors in $F$. That component has exactly two
+nonzero eigenvalues, one of each sign, by its compression on the
+clique and its independent neighbors. Thus $\rho=0$ and
+$d+\delta=b_+-b_-$ equals the size of the other clique.
+In particular $d<0$ is already excluded since it would imply
+$\delta>1$. For $0\le d<1/2$, \eqref{eq:interlace} with $\rho=0$ gives
+\[
+ \tau+(\delta-d)^2\ge d^2+d+1/2+(1-2d)^2\ge21/20>3/4 .
+\]
+Since $\gamma>0$, this gives a strict contradiction to
+\eqref{eq:necessary} by the same interpolation as for $d\ge1/2$.
+
+\subsection{The cost of a nonclique}
+The chosen Perron component is therefore a nonclique. Put $\omega=4/9$.
+We claim $p(v-p)\ge p/(p+2)>\omega$.
+
+For the first bound put $z_i=pw_i/\sqrt v$. The eigenvector equation
+gives $0\le z_i\le1$. We have
+\[
+ \sum_i z_i=p,\quad \sum_i z_i^2=p^2/v,\quad
+ \sum_i z_i(1-z_i)=p-p^2/v,\quad
+ p(v-p)=\frac vp\sum_{H_{ij}=0}z_i z_j.
+\]
+Here the missing-pair sum is $p^2-z^\top H z=p^2-p\sum_i z_i^2$.
+If $p(v-p)<p/(p+2)$ then $v<p+1/(p+2)$, hence
+$\sum_i z_i(1-z_i)=p-p^2/v<p/(p+1)^2$.
+Every $z_i$ is either below $1/(p+1)$ or above $p/(p+1)$.
+Some vertex is in the latter class, as otherwise the sum would be
+at least $p^2/(p+1)$. All pairs in that class, including loops, must
+be edges. Indeed the total weight of the missing ordered pairs is
+\[
+ \sum_{H_{ij}=0} z_i z_j
+ =p\sum_i z_i(1-z_i)<p^2/(p+1)^2,
+\]
+whereas even a single missing pair of vertices in the latter class
+would have weight greater than $p^2/(p+1)^2$.
+A vertex in the smaller class cannot be adjacent to one in the
+larger class, as the eigenvector equation would then give $pz_i>p/(p+1)$.
+The larger class is consequently a whole connected component. Its
+positive coordinates put it in the chosen component, contradicting
+our assumption that this component is a nonclique. This proves the
+first bound, and the second follows from $p>8/5$.
+
+Put $u_0=1/p<5/8$. We will keep the term in $\tau$ in the next
+calculation. From the definitions,
+\[
+ 2b_+b_-=2p\delta+t-\rho-d^2-2d\delta,\qquad
+ \gamma t\le c/8-\beta\tau
+\]
+by \eqref{eq:deficit}. First use nonnegativity of
+$(p-b_+)(p+b_-)$ to insert $\omega$ in $W$. Substituting the last
+two relations into the expansion
+\[
+ 2\gamma W\ge2\gamma\omega
+ \big[1-(d+\delta)u_0-b_+b_-u_0^2\big]
+\]
+and using $\rho\ge0$ and $\tau\ge1/4$, we get
+\begin{align}
+ 2\gamma W&\ge\gamma A_0+\omega u_0^2(\beta/4-c/8),
+ \label{eq:W}\\
+ A_0&=2\omega[1-(d+2\delta)u_0]
+       +\omega u_0^2(d^2+2d\delta).\notag
+\end{align}
+
+For $d<0$ we have $\delta<.9$. In
+$A_0+cdu_0/8$ all terms containing $d$ together contribute a
+nonnegative amount, since
+$2\omega(1-\delta u_0)> 2(4/9)(1-.9\cdot5/8)>3/8$.
+Complete the square in $\delta$ in \eqref{eq:necessary}, using
+\eqref{eq:W}. Subtracting the rightmost quantity there from the
+leftmost gives at least
+\[
+ \beta/4-c(1+\gamma)/8+2\gamma\omega
+   +u_0^2\big[\omega(\beta/4-c/8)-4\gamma\omega^2\big].
+\]
+This is positive. It is concave in $\gamma$ and at zero is at
+least $1/4$. At one it is smallest at $u_0=5/8$ and there equals
+$607/10368$.
+
+For $0\le d<1/2$ use \eqref{eq:interlace}, \eqref{eq:W} and
+$\tau\ge1/4$. The same difference is at least
+\begin{align*}
+ E_0={}&(1-\gamma)/2+
+ \gamma\big[3/8+d/2+d^2/2+(\delta-d)^2+A_0\big]\\
+ &+\omega u_0^2(\beta/4-c/8)
+        -c(1+\gamma-\gamma du_0)/8 .
+\end{align*}
+Again $E_0$ is concave in $\gamma$ and positive at zero.
+At $\gamma=1$ it decreases in $u_0\in[0,5/8]$. Indeed the difference
+quotient of the quadratic $A_0+3du_0/8$ between two such values,
+writing $\bar u$ for their midpoint, is
+\[
+ d(3/8-2\omega+2\omega \bar u d)-4\omega\delta(1-\bar u d)<0
+\]
+and the remaining quadratic term also decreases.
+At $u_0=5/8$, completing the square at $\delta=(119d+80)/144$
+gives
+\[
+ E_0\ge(20543d^2-15332d+3806)/20736>0
+\]
+by the negative discriminant. This is the final contradiction to
+\eqref{eq:necessary}, establishing the theorem for $-1<a\le0$.
+
+\section{Positive entries}\label{sec:positive}
+We turn to $0<a<1$, with $0<\beta<1$. The proof uses two comparisons.
+We first replace the deficit on the positive coordinates of a bottom
+eigenvector by a clique. On the negative coordinates the alternative
+to clique replacement is a join. We exclude that alternative first.
+We then show that the two-clique comparison retains the loss from
+rounding to the nearest integer. The notation of the preceding section
+is local to that section. We retain $H,\beta,\gamma,c$ and again
+assume \eqref{eq:violation} for an endpoint maximizer.
+Hence $s=s(A)$ satisfies
+\[
+ s^2\ge4n^2/c-\beta c/4=n^2+\beta(n^2/c-c/4).
+\]
+Write $-\beta r$ for the smallest eigenvalue. It is negative since the
+top eigenvalue is at most $n$. For its unit eigenvector $y$,
+$y^\top H y\le(\|y\|_1^2+(\mathbf1^\top y)^2)/2$ by keeping
+the terms with the same sign. Hence $r=y^\top H y-(\mathbf1^\top y)^2/\beta
+\le n/2$.
+\subsection{Orders, masses and two values of a resolvent}
+
+Give each vertex mass $1/r$, and write $N=n/r\ge2$ for total mass.
+The auxiliary comparisons may use arbitrary positive real masses.
+All vertex counts and bounds in vertex units concern the original
+graph, unless explicitly stated otherwise.
+A symmetric kernel $D=(D_{ij})$ on masses $m_i$ acts by
+$(Df)_i=\sum_j D_{ij} m_j f_j$ in the space with
+$\langle f,g\rangle=\sum_i m_i f_i g_i$. Write $1$ for the constant
+function and $J$ for the kernel of ones. In orthonormal coordinates
+a kernel is the congruence of its array by $\diag(\sqrt{m_i})$,
+and $1$ has coordinates $\sqrt{m_i}$. A cell on which all kernel
+values are constant against each cell, including itself, can be
+merged into one mass, deleting only zero eigenvalues.
+Thus the original weighted $J-\beta H$ has extreme eigenvalues
+$\beta L$ and $-\beta$, where $s/r=\beta(L+1)$.
+Write $h=1/r=N/n$ for one vertex's mass and $\eta=1/L$.
+Then
+\begin{equation}\label{eq:eta}
+ \frac{\beta}{N}\le\eta<\frac{\beta}{N-\beta}<1,\qquad
+ L>N/2,\qquad \eta(N-1)<\beta ,
+\end{equation}
+since $N\ge2$, $\beta L\le N$ and $s/r>N$.
+When $n\ge4$ we also have $\eta<4/5$. Indeed
+$\beta(1+1/\eta)\ge N\sqrt{4/c-\beta c/(4n^2)}$. The squared ratio of
+$\beta$ to this square root is
+$\beta^2 c/(4-\beta c^2/(4n^2))\le 3/(4-9/64)<(8/9)^2$,
+since $\beta^2c$ and $\beta c^2$ increase up to $\beta=1$.
+Therefore $2\le N<(8/9)(1+1/\eta)$, as needed.
+
+Because $a>0$, the top eigenvector can be taken strictly positive.
+Normalize $x,y$ in this same weighted inner product for the sign rule,
+with $x$ the positive top eigenvector. This changes both ordinary unit
+vectors by the same factor $\sqrt r$, preserving every sign. Thus
+$H_{ij}=1$ precisely for $y_i y_j>x_i x_j$.
+Choose the sign of $y$ so that $\langle 1,y\rangle\ge0$.
+There are no edges between the positive and negative sets $P,Q$ of $y$,
+and any zeros are isolated. Each sign set gives a threshold graph.
+To see this, order its vertices by $|y_i|/x_i$. If the product
+of the largest and smallest ratios exceeds one, the largest vertex
+is universal, with a loop. Otherwise the smallest vertex is isolated,
+without a loop. Repeat on the remaining vertices and reverse the deletions.
+We obtain a word of
+two operations, adjoining an isolated mass ($I$), or adjoining a
+universal mass with its full diagonal square ($U$).
+In particular the nonisolated vertices of a nonempty graph of this
+type form one connected component. Its last $U$ joins all earlier
+vertices. We call these and the last $U$ itself \emph{active}.
+All subsequent vertices are isolated.
+
+For any part of the graph with mass $T$, denote by $D$ its deficit
+kernel, and put
+\[
+ Y(z)=1+z\langle 1,(I-zD)^{-1}1\rangle,\qquad
+ F(z)=\frac{Y(z)-1-zT}{z^2}
+     =\langle 1,D(I-zD)^{-1}1\rangle.
+\]
+Use $K=F(-\eta)$ and, when the spectral radius is less than one,
+$G=F(1)$. Both quantities add on a disjoint union and vanish on
+isolates. We use subscripts to indicate the graph in question.
+A clique of mass $b$ has $K_b=b^2/(1+\eta b)$
+and, for $0\le b<1$, $G_b=b^2/(1-b)$.
+
+For any symmetric kernel with entries in $[0,1]$ and mass at most
+$N$, its least eigenvalue is at least $-N/2$. In a unit Rayleigh
+quotient bound the cross term below by $-2ij$, where $i,j$ are
+the integrals of the positive and negative parts. Use
+$2ij\le(i+j)^2/2\le N/2$. Thus $LI+D$ is positive definite
+since $L>N/2$. For $D=H$ we have
+\begin{equation}\label{eq:Ktotal}
+ g_H=(I+\eta H)^{-1}1>0,\qquad
+ \langle 1,g_H\rangle=\beta L,\qquad K_H=L(N-\beta L).
+\end{equation}
+Indeed $(LI+H)x=\langle1,x\rangle1/\beta$, giving
+$g_H=\beta Lx/\langle1,x\rangle$. The third identity follows by
+taking the inner product of $g_H=1-\eta H g_H$ with $1$.
+
+For $D$ of mass $T$ with $\eta T<1$, the solution
+$g_D=(I+\eta D)^{-1}1$ satisfies $1-\eta T\le g_D\le1$.
+Indeed if its minimum $u$ is nonpositive then its maximum $v$ must
+be positive, and $u\ge1-\eta Tv$, $v\le1-\eta Tu$.
+This gives $(1-\eta^2T^2)u\ge1-\eta T>0$, a contradiction.
+The stated bounds now follow from $g_D=1-\eta Dg_D$.
+On a clique of any mass $T$ the solution is $1/(1+\eta T)$.
+
+\paragraph{The gain from replacing a graph.}
+We will replace $H$ by a graph $\widehat H$ of the same total mass
+so that $J/\beta-\widehat H$ has smallest eigenvalue $-1$ and
+$K_{\widehat H}=K_H-\kappa$ with $\kappa\ge0$.
+The replacements consist of disjoint cliques, isolates and graphs
+of mass at most $N-1$. Thus $0<g_{\widehat H}\le1$ by \eqref{eq:eta}.
+Writing $g=g_{\widehat H}$, still at the original $L$, gives
+\[
+ \langle1,g\rangle=N-K_{\widehat H}/L=\beta L+\kappa/L,\qquad
+ (J/\beta-\widehat H)g=Lg+\frac{\kappa}{\beta L}1 .
+\]
+As $\langle1,g\rangle\ge\langle g,g\rangle$, the Rayleigh quotient
+gives $\widehat L\ge L+\kappa/(\beta L)$ for the new largest eigenvalue.
+For a graph $D$ on total mass $N$ put
+\[
+ \mathcal D(D)=\frac{4N^2/c-s(J-\beta D)^2}{\beta},
+ \qquad d_*=\dist(N/c,h\mathbb Z).
+\]
+The spread gain yields
+\begin{equation}\label{eq:gain}
+ \mathcal D(\widehat H)+2(1+\eta)\kappa
+ \le\mathcal D(H)\le c d_*^2\le c h^2/4,
+\end{equation}
+since $\mathcal D(H)=h^2\Delta$, $d_*=h\,\dist(n/c,\mathbb Z)$,
+and $\beta[(\widehat L+1)^2-(L+1)^2]\ge2(1+\eta)\kappa$.
+
+We also record the monotonicity used below. When $D$ has Perron
+root below one, $I-D$ is positive definite and $u_D=(I-D)^{-1}1\ge1$.
+Indeed any nonzero negative part $u_-$ would give
+$0<\langle u_-,1\rangle\le-\langle u_-,(I-D)u_-\rangle<0$
+by nonnegativity of $D$. Thus $u_D\ge0$ and $u_D=1+Du_D\ge1$.
+If $D\le E$ entrywise and both roots are below one then
+\[
+ G_E-G_D=\langle u_E,(E-D)u_D\rangle\ge0 ,
+\]
+strictly if some entry increases. This follows by subtracting
+the two inverse operators, since $G_D=\langle1,u_D\rangle-T$.
+When applying this fact, we split cells into smaller masses as needed
+to put both graphs on a common weighted space.
+
+\subsection{An exact remainder and the two replacements}
+For a nonzero binary graph $D$ with mass $T$, let $q$ be its
+Perron root, $w$ a nonnegative unit Perron vector and
+$f=qw/\langle 1,w\rangle$. Then $0\le f\le1$ by the eigenvector
+equation. Set
+\[
+ M=\tr D^2=\langle1,D1\rangle,\qquad R=M-q^2 .
+\]
+The equality here uses binary entries, with the mass weights on
+both indices. For every regular resolvent value,
+\begin{equation}\label{eq:exact}
+ F(z)-\frac{q^2}{1-zq}
+   =\langle D(1-f),(I-zD)^{-1}1\rangle .
+\end{equation}
+Indeed $Df=qf$ and $\langle1,f\rangle=q$. The first vector in this
+inner product is nonnegative with integral $R$. In particular
+\begin{equation}\label{eq:pf}
+ K-K_q\ge R\min g_D,\qquad
+ 0\le G-G_q\le R(1+T+G)\quad(q<1).
+\end{equation}
+For the latter use $1\le (I-D)^{-1}1=1+D(I-D)^{-1}1\le1+T+G$.
+For subgraphs that are whole components of $H$, $g_D$ is the
+restriction of $g_H$.
+
+Suppose first that $\langle1,y\rangle>0$.
+The eigenvector equation on the two sides, after rescaling $y$ by
+$\beta/\langle1,y\rangle$, gives
+\[
+ H_P t=t+1,\qquad H_Q u=u-1,
+\]
+with $t>0$ and $u>0$ the positive and absolute negative parts.
+There are no zero coordinates by the equation on an isolated vertex.
+If $Q$ is nonempty its Perron root is strictly below one by testing
+against $u$ (or by pairing the equation with a nonnegative Perron vector).
+Write $B_0=\langle1,t\rangle$. We have $t_i\le B_0-1$, so $B_0>1$
+and both the mass of $P$ and its Perron root are at least
+$p_0=B_0/(B_0-1)$. For the Perron root use $H_Pt\ge p_0t$.
+Moreover, writing $G=G_Q$ (zero for the empty graph),
+\[
+ N+\beta+G=T_P+B_0\ge p_0^2/(p_0-1)\ge4,
+\]
+since $B_0-\langle 1,u\rangle=\beta$ and
+$\langle1,u\rangle=T_Q+G$. Here $T_P,T_Q$ are the total masses
+of the two sign sets.
+Set $p=T_P$ if $P$ is a clique, and otherwise choose the
+smaller root $1<p\le2$ of
+\begin{equation}\label{eq:cliquepressure}
+ \frac{p^2}{p-1}=N+\beta+G .
+\end{equation}
+For a clique the equation also holds, since the eigenvector relation
+gives $B_0=T_P/(T_P-1)$ and $p=p_0$. In this case we keep
+the actual clique even if $p>2$. In the nonclique case
+we have $p\le p_0$ by monotonicity on the lower branch (and trivially if
+$p_0>2$). Hence $K_P\ge K_p$ by \eqref{eq:pf} and the monotonicity of
+the clique cost. Let $0\le b<1$ be defined by $G_b=G$.
+The mass of $Q$ is at least $b$, by entrywise comparison with the
+clique if the mass of $Q$ is below $1$.
+We can replace $P$ by a clique of mass $p$ and spare isolates,
+and $Q$ by any graph of mass at most $N-p$, with Perron root below
+one and the same $G$, padding with isolates. The new smallest
+eigenvalue of $J/\beta-\widehat H$ is $-1$. Indeed
+$\langle1,(I-\widehat H)^{-1}1\rangle=N-p^2/(p-1)+G=-\beta$
+is the secular equation there. In fact $(I-\widehat H)^{-1}1$ is
+a corresponding eigenvector. Exactly one eigenvalue of $-\widehat H$
+lies below $-1$, all others strictly above, so interlacing suffices.
+
+If $\langle1,y\rangle=0$, both sign sets are nonempty and the
+restriction of $|y|$ to each is a positive eigenvector of eigenvalue
+one for its deficit. Each Perron root equals one.
+We replace both by cliques of mass one and pad with isolates.
+Interlacing or subtraction of the two clique indicators gives the required
+smallest eigenvalue. In this case set $p=b=1$. Both cost savings
+are nonnegative by \eqref{eq:pf}.
+
+The comparison to use now depends on the cost on the second side.
+\begin{itemize}
+\item If the sum is positive and $K_Q<K_b$, replacing $Q$ by its
+clique would lose cost control. In Sections~\ref{sec:exchange}
+and~\ref{sec:star} we replace $Q$ by a join. For independent mass
+at least $2/3$ we then extend it to use the whole mass $N-p$.
+We will rule this case out before appealing to integrality of $p/h$.
+\item Otherwise both replacements by cliques save cost or leave
+it unchanged. Starting in Section~\ref{sec:two} we prove that the
+first component must already be a clique. This puts $p$ on the
+grid $h\mathbb Z$. Then a second component would have to beat the
+rounding loss using just the fraction $w$ in \eqref{eq:twoclique}.
+\end{itemize}
+In both cases we use \eqref{eq:gain} at the \emph{original} value
+$\eta=1/L$. The comparison graph can have nonintegral masses,
+so maximality of the original graph gives no direct comparison
+of their spreads.
+\subsection{Exchanging runs at fixed \texorpdfstring{$G$}{G}}\label{sec:exchange}
+
+For a graph of mass $T$ with Perron root below one, fix the two
+functionals $G=F(1)$ and $K=F(-\eta)$ from the preceding section,
+where $0<\eta<1$ and $\eta T<1$. Within the next lemma $a,b$
+denote moving boundaries, unrelated to the endpoint and clique parameters.
+A run is a maximal interval of one operation in a word.
+We write $I(B)$ and $U(v)$ for runs of masses $B$ and $v$.
+
+\begin{lemma}\label{lem:word}
+Every finite word with $G>0$ can be replaced at the same $G,T$
+and no greater $K$ by a word of at most two runs. The possible
+outputs are a clique with isolates, $U I$, or a clique joined to
+an independent set, $I U$, allowing zero length at an end.
+\lean{Proof/WordReduction.lean}
+\end{lemma}
+\begin{proof}
+Under the addition of a run of length $t$ the updates starting from
+$Y=1$ are
+\[
+ I:\quad Y\longmapsto Y+zt,\qquad
+ U:\quad 1/Y\longmapsto1/Y-zt.
+\]
+For $U$, the old coordinates of the solution of
+$(I-zD)w=1$ are rescaled by $1+zt w_{\rm new}$.
+The new constant coordinate satisfies
+$w_{\rm new}=(1+zt w_{\rm new})Y_{\rm old}$.
+Solving gives the displayed update, including its value of $Y$
+on the extended graph.
+
+The case $z=1$ also gives a feasibility test. A prefix has Perron root
+below one precisely when $I-D$ is positive definite.
+For a new $U$ the Schur complement of its old block in $I-D$ is
+$1-tY_{\rm old}(1)$, using normalized group indicators. Thus, starting
+with an admissible prefix, we just need positivity of this number.
+Adding $I$ is unrestricted. At $z=-\eta$ the bound
+ $1-\eta T\le Y(-\eta)\le1$ follows from $0<g_D\le1$ applied
+to that prefix. The updates at both arguments are strictly
+increasing functions of the incoming value on their feasible domains.
+
+It suffices to replace the first three runs, keeping their total length
+$T_0$ and their value of $G$ fixed. This leaves $Y(1)$ unchanged,
+so the suffix remains feasible. Decreasing $K$ on the prefix decreases
+it at the end. We will replace those three runs by two, after which
+induction on the run count proves the lemma.
+
+\paragraph{The two possible replacements.}
+For $I(a)U(u)$ followed by any number of isolates the updates give
+\begin{equation}\label{eq:joinF}
+ F(z)=\frac{u(u+2a+za(u+a))}{1-zu-z^2ua},\qquad u(1+a)<1 .
+\end{equation}
+For either order of the first three runs there is both a $U I$ and
+an $I U$ replacement at the required $G$. For $U I$ choose the unique
+clique of mass $b_0$ with $b_0^2/(1-b_0)=G$. We have $b_0<T_0$ by
+strict entrywise comparison with a clique when $T_0<1$, and by
+$b_0<1$ otherwise. For $I U$, putting $a=T_0-u$ in \eqref{eq:joinF}
+reduces the equation at $1$ to
+\[
+ G[1-(1+T_0)u+u^2]=u[T_0(2+T_0)-(1+T_0)u].
+\]
+The left minus the right is an upward quadratic, positive at zero
+and negative at $\min(T_0,1)$. At $T_0<1$ this uses
+$G(1-T_0)<T_0^2$ by the clique comparison. At $T_0\ge1$
+the left side at $1$ is nonpositive and the right side is positive.
+Hence the smaller root is strictly between the two test points.
+There the right side is positive, so $1-u(1+a)>0$, as required
+for feasibility. Increasing $u$ at fixed total mass strictly increases
+$G$ among feasible joins, by inclusion.
+
+Describe the triple by the lengths $(a,u)$ of its first two runs,
+with $\epsilon=1$ for $I U I$ and $\epsilon=-1$ for $U I U$.
+The two replacements are $(0,u_0)$ and $(b,v)$ with $b+v=T_0$.
+In each case $b>a$. For $U I U$ the new initial clique must be
+larger than the original first run by strict inclusion. For $I U I$,
+turning the final isolates into universal vertices would strictly
+increase $G$ or reach the Perron constraint. Thus the replacement
+has $v<T_0-a$.
+
+\paragraph{A finite difference.}
+Compare any two feasible triples $(a,u),(b,v)$ of this same type,
+total mass and $G$, with $0\le a<b$ and $u,v>0$, allowing zero length in the third
+position. At $z=1,-\eta$
+put $w=\epsilon z$ and
+\[
+ D_a=1/(1+wa),\quad L_a=D_a-wu,\qquad
+ D_b=1/(1+wb),\quad L_b=D_b-wv .
+\]
+Interchanging $U,I$ inverts $Y$ and negates its argument.
+The value $Y_a$ for the first triple thus satisfies
+$Y_a(z)^\epsilon=L_a^{-1}+w(T_0-a-u)$, and similarly for $Y_b$.
+All denominators are positive by feasibility. Set
+\[
+ r_0=\frac{b+v-a-u}{b-a},\qquad
+ 1+H(w)=\frac{1-L_aL_b}{1-D_aD_b}.
+\]
+Here $H(w)>0$, since $L_i<D_i\le1$ for $w>0$ and
+$L_i>D_i\ge1$ for $w<0$, with $D_b\ne1$.
+Subtraction gives
+\[
+ L_aL_b(Y_b^\epsilon-Y_a^\epsilon)
+ =w(b-a)\big[(1-L_aL_b)r_0-(1-D_aD_b)\big] .
+\]
+Hence $r_0=1/(1+H(\epsilon))\in(0,1)$ and $v<u$.
+As $w(1-L_aL_b)>0$, the cost change from the first triple to the
+second has the sign of $\epsilon(H(-\epsilon\eta)-H(\epsilon))$.
+Here a reversal of sign for $\epsilon=-1$ comes from the reciprocal
+on the left in the difference formula.
+With $k=1-\eta$, its sign is therefore that of
+\begin{equation}\label{eq:crossing}
+ Z=(a+b)(1+\epsilon k a)(1+\epsilon k b)-\epsilon\eta k a^2b^2
+        -a^2/v-b^2/u .
+\end{equation}
+Indeed
+\[
+ H(w)=\frac{u(1+wa)+v(1+wb)-wuv(1+wa)(1+wb)}{a+b+wab}.
+\]
+On subtracting over the common positive denominator, the numerator
+after multiplication by $\epsilon$ is $(1+\eta)uvZ$.
+
+\paragraph{Choosing the replacement.}
+Return to three positive runs $(a,u)$. If the cost at $(0,u_0)$ is
+no greater, choose that replacement. Otherwise \eqref{eq:crossing}
+applied from $(0,u_0)$ to $(a,u)$ gives
+\[
+ 1/u_0>1/a+\epsilon k .
+\]
+We show $Z<0$ from $(a,u)$ to $(b,v)$, so this second replacement works.
+
+For $U I U$ we have $b<1$ and $1/v>1/u>1/u_0>1/a-k$.
+The needed comparison follows from
+\[
+ (a^2+b^2)(1/a-k)-(a+b)(1-ka)(1-kb)
+ =(1-ka)\big[b(b-a)/a+kb(a+b)\big]>\eta k a^2 b^2 ,
+\]
+since $1-ka>\eta$ and $0<a<b<1$.
+
+For $I U I$ put $C=1+ka$. Here $u_0<a/C$ gives
+$G=u_0^2/(1-u_0)<a^2/[C(1-\eta a)]$. Comparing with
+\eqref{eq:joinF} and dropping the term $u^2(1+a)$ in its numerator
+yields
+\begin{equation}\label{eq:threshold}
+ a/u>(2+a)C(1-\eta a)+a(1+a)
+      = C^2+C+a(1+a)(1-\eta C)>C^2 ,
+\end{equation}
+as $1-\eta C=k(1-\eta a)>0$.
+Moreover at $w=1$,
+\[
+ \frac{u-v}{b-a}=1-r_0=\frac{D_aD_b-L_aL_b}{1-L_aL_b}>uv
+\]
+by $D_a=L_a+u$, $D_b=L_b+v$. Hence $1/v>1/u+b-a$.
+Finally
+\begin{align*}
+ &(a^2+b^2)C^2/a+a^2(b-a)-(a+b)C(1+kb)\\
+ &\qquad=(b-a)\big[C(b/a-ka)+a^2\big]>0 ,
+\end{align*}
+since the bracket is at least $1+(1-k^2)a^2$.
+This proves $Z<0$ and finishes the induction.
+\end{proof}
+\subsection{The comparison with a joined clique}\label{sec:star}
+
+In the positive-sum case use the clique of mass $p$ above, and let
+$b\in[0,1)$ be given by $G=b^2/(1-b)$.
+Suppose first that $K_Q<K_b$. Ignore trailing isolates in $Q$ and
+let $T$ denote its active mass. The active component is nonempty,
+and Lemma~\ref{lem:word} applies. The one-run or $U I$ case would
+have cost $K_b$. Hence $Q$ can be replaced at fixed $G$ by a graph
+$I(B)U(v)$ with $B+v=T$, $B,v>0$, of cost $K(B,v)\le K_Q$.
+Here we use the original equal masses. The last $U$ of the
+original active component had mass at least $1/r$.
+Keeping just one such vertex universal and deleting all edges among
+the others can only decrease $G$ by the entrywise comparison.
+This produces $I(T-h)U(h)$. At fixed total $T$ the value $G$ for $I(B)U(v)$
+is strictly increasing with $v$ by the same argument. Therefore
+\begin{equation}\label{eq:vmin}
+ v\ge 1/r.
+\end{equation}
+We have $T>b$ by strict comparison with a clique if $T<1$, and
+by $b<1$ otherwise.
+
+By \eqref{eq:joinF} the two run updates give
+\[
+ F(z)=\frac{v(v+2B+zB(v+B))}{1-zv-z^2vB},
+ \quad G=F(1),\quad K(B,v)=F(-\eta),\quad v(1+B)<1 .
+\]
+At fixed $B>0$, any positive target $G$ has exactly one solution
+$0<v<1/(1+B)$. Indeed in
+\[
+ G(1-v(1+B))=v[B(2+B)+v(1+B)]
+\]
+the sides exchange order between the endpoints and their difference
+is quadratic with one positive root. Thus $G$ increases strictly
+with $v$. Also $\eta B\le\eta(N-p)<\beta<1$ when $B+v\le N-p$.
+
+By \eqref{eq:crossing} for $I U I$ from $(0,b)$ to $(B,v)$
+with total mass $B+v$, $K(B,v)<K_b$ is equivalent to
+\[
+ b<\frac{B}{1+(1-\eta)B}.
+\]
+Here the second triple has last length zero. The right side
+increases with $B$, so the inequality remains true when $B$ increases
+at fixed $G$.
+Writing $C=1+(1-\eta)B$, \eqref{eq:threshold} therefore gives
+\begin{equation}\label{eq:vupper}
+ v<B/D,\qquad D=(2+B)C(1-\eta B)+B(1+B).
+\end{equation}
+
+In particular $D\ge2$ since $C\ge1$ and $1-\eta B\ge1-B$
+(use $B(1+B)\ge2$ for $B\ge1$). Thus $v<B/2$.
+We treat small $B$ directly and larger $B$ by increasing it.
+
+\paragraph{Small independent set.}
+Let $B\le2/3$. Then $h\le v<B/2\le1/3$ by \eqref{eq:vupper},
+so $n=N/h>6$ and $\eta<4/5$. We first record an exact expression for
+the effect of the second component at the \emph{original} top eigenvalue $L$.
+Put $s_1=p-1$, $d=p-N/c$ and $K_*=(1+\eta p)(K_H-K_p)$.
+For the one-clique characteristic polynomial
+\[
+ \chi(z)=\beta z^2+(\beta p-N)z-p(N-p)
+\]
+we have $\chi(L)=-K_*$ by \eqref{eq:Ktotal}, and
+$\chi(-1)=s_1 G$ by \eqref{eq:cliquepressure}.
+Summing and completing a square gives
+\[
+ \mathcal D(H)=c d^2+2(K_*-s_1G)
+                    +\beta(L-1+p-N/\beta)^2.
+\]
+For example the discriminant of $\chi$ is $4N^2/c-\beta c d^2$.
+Write $s_0=1/(1+\sqrt c)$, so
+$2+(c-1)s_0-1/s_0=0$. The pressure equation gives
+$cd=2+(c-1)s_1-1/s_1+G$, hence
+\[
+ s_1=s_0+z(cd-G),\qquad
+ z=\frac{s_1 s_0}{1+(c-1)s_1 s_0}<2/c.
+\]
+Consequently $cd^2-2(s_1-s_0)G=c(d-zG)^2+z(2-cz)G^2\ge0$.
+Since $K_H-K_p\ge K_Q\ge K(B,v)$, this gives
+\begin{equation}\label{eq:smallstar}
+ \mathcal D(H)\ge2\big[(1+\eta p)K(B,v)-s_0 G\big].
+\end{equation}
+
+We next show
+\[
+ \frac{K(B,v)}G\ge\frac{1-\eta B}{1+B}.
+\]
+At fixed $B$, the ratio
+\[
+ \frac{1-v(1+B)}{1+\eta v(1-\eta B)}
+ \cdot\frac{B(2-\eta B)+v(1-\eta B)}
+             {B(2+B)+v(1+B)}
+\]
+decreases with $v$. For the second factor use
+$(1-\eta B)(2+B)-(2-\eta B)(1+B)=-(1+\eta)B$.
+Increase $v$ until the corresponding $b$ reaches $B/C<1$.
+This is possible by the fixed-$B$ quadratic. At equality \eqref{eq:vupper}
+still holds because $v^2(1+B)>0$ was dropped in \eqref{eq:threshold}.
+Thus $B+v<3B/2\le1$ throughout. At equality \eqref{eq:crossing} gives $K=K_b$
+and $K_b/G_b=(1-\eta B)/(1+B)$.
+
+Since $p>1$ and $B\le2/3$, concavity in $\eta$ yields
+\[
+ (1+\eta p)\frac{K(B,v)}G
+ \ge (1+\eta)\frac{1-2\eta/3}{1+2/3}
+ \ge \min\{3/5,63/125\}>1/2 .
+\]
+Moreover $G\ge v(2B+v)>5v^2$ since $v<B/2$.
+As $s_0<3/8$, \eqref{eq:smallstar} now gives
+$\mathcal D(H)>G/4>v^2\ge h^2$, contrary to \eqref{eq:gain}.
+
+\paragraph{Lengthening a larger independent set.}
+Now take $B\ge2/3$. Compare with the join of the same $G$ on
+the entire available mass $N-p$, with lengths $B_f,v_f$.
+Its existence follows from the two-run construction in
+Lemma~\ref{lem:word}. We will show
+\begin{equation}\label{eq:extension}
+ 2(1+\eta)\big[K(B,v)-K(B_f,v_f)\big]\ge v^2-v_f^2 .
+\end{equation}
+If the original join already fills the mass there is nothing to do.
+Otherwise $B_f>B$ by the same inclusion argument as in that lemma.
+Apply the finite difference to the original join padded with isolates
+and the final join, so $v_f<v$.
+
+For this calculation write $(x,u)=(B,v)$ and $(y,v')=(B_f,v_f)$.
+Let $A_x=1+x$, $C_x=1+kx$ with $k=1-\eta$,
+$R_x=1+\eta u(1-\eta x)$, and similarly use $y,v'$ for the other
+join. Put $X=1/u$, $Y=1/v'>X$.
+With $\epsilon=1$ in \eqref{eq:crossing}, set
+\[
+ -Z=x^2Y+y^2X-(x+y)C_x C_y+\eta k x^2y^2 .
+\]
+Retaining the factors in the finite difference gives
+\begin{equation}\label{eq:secantslope}
+ \frac{K(x,u)-K(y,v')}{u-v'}
+ =\frac{(1+\eta)(-Z)}
+ {R_xR_y\,[A_xY+A_yX-A_xA_y]}.
+\end{equation}
+For clarity, the finite difference at $w=-\eta$ divided by $\eta^2$
+first gives, using the $H(w)$ of the lemma,
+\[
+ K(y,v')-K(x,u)=
+ \frac{(y-x)(x+y-\eta xy)}{R_xR_y}
+ \frac{H(-\eta)-H(1)}{1+H(1)} .
+\]
+Here $L_x=R_x/(1-\eta x)$ and similarly for $y$.
+Substitute the numerator $(1+\eta)uv'Z$ over the common denominator
+$(x+y-\eta xy)(x+y+xy)$ from \eqref{eq:crossing}, and divide
+by $u-v'=(y-x)H(1)/(1+H(1))$. This gives \eqref{eq:secantslope}
+with positive denominator since $XA_y>A_xA_y$ by $uA_x<1$.
+
+Let $D$ be the denominator from \eqref{eq:vupper} at $x$.
+That bound also applies at $y$, since the threshold for $b$ is
+increasing. Hence both $R_x,R_y$ are below $1+\eta/4$. Indeed
+\[
+ u(1-\eta x)<\frac{x}{(2+x)+x(1+x)}<1/4
+\]
+by $C_x\ge1$ and $(x-1)^2+1>0$, and likewise for $y$.
+Put $r_1=1+3\eta/2$. Then
+$(1+\eta)^2/(R_xR_y)\ge r_1$ since
+$(1+\eta)^2-r_1(1+\eta/4)^2=3\eta^2(2-\eta)/32$.
+
+The basic coefficient bound we need is
+\[
+ r_1 x(D-C_x^2)\ge A_x .
+\]
+By \eqref{eq:threshold}, $D-C_x^2=C_x+xA_x k(1-\eta x)$.
+For $x\ge1$ the ratio on the left to $A_x$ is at least
+$r_1(1+k)/2\ge1$. For $2/3\le x\le1$, use $1-\eta x\ge k$.
+The ratio is then at least
+\[
+ r_1\big[(2/5)(1+2k/3)+4k^2/9\big]
+ =1+k/15+32k^2/45-2k^3/3\ge1 .
+\]
+
+Now $X>D/x$. Substitution in $-Z=x^2(Y-X)+(x^2+y^2)X
+-(x+y)C_xC_y+\eta k x^2y^2$ and expansion in $y-x$ give
+\begin{align*}
+ -Z&\ge x^2(Y-X)+2x(D-C_x^2)+\eta k x^4\\
+ &\quad +(3+4kx+k^2x^2)(y-x)+(D/x-k C_x+\eta k x^2)(y-x)^2.
+\end{align*}
+The last coefficient is positive by $D>C_x^2$. Thus
+\[
+ r_1(-Z)\ge r_1x^2(Y-X)+2A_x+(y-x)
+             = r_1x^2(Y-X)+A_x+A_y.
+\]
+But $2r_1x^2>A_x/X$ by the same coefficient bound, and
+\[
+ (u+v')(A_xY+A_yX)
+ \le 2(A_x+A_y)+(A_x/X)(Y-X)
+\]
+by $X/Y\le1$. Consequently
+$2r_1(-Z)\ge(u+v')(A_xY+A_yX)$.
+This proves \eqref{eq:extension} by \eqref{eq:secantslope}.
+
+\paragraph{The full join.}
+Temporarily denote the final masses by $B,v$, so $B\ge2/3$,
+$B+p+v=N$, and $p=1+s_1$ with $0<s_1<\infty$.
+Let $\widehat H$ consist of the $p$ clique and this join.
+In coordinates of the groups of masses $B,p,v$, $J-\beta\widehat H$
+is the congruence by $\diag(\sqrt B,\sqrt p,\sqrt v)$ of
+\[
+ \begin{pmatrix}1&1&a\\1&a&1\\a&1&a\end{pmatrix}.
+\]
+Its smallest eigenvalue is $-\beta$ by the pressure comparison.
+Write the other eigenvalues as $\lambda\ge\beta m>0$.
+Indeed the determinant is $-\gamma\beta^2 B p v$ and the matrix
+has a positive top eigenvalue. Its trace is $t=B+a(p+v)$, so
+\[
+ \lambda=t+\beta-\beta m,\qquad x:=m/v=\gamma Bp/\lambda.
+\]
+By \eqref{eq:holden}, expanding around $p-av$,
+\begin{equation}\label{eq:full}
+ \mathcal D(\widehat H)
+ = c(p-av-N/c)^2+\gamma(\beta-ca)v^2
+      +2t(\gamma v-m)+3\beta m^2.
+\end{equation}
+
+Set $A_0=1/s_1+a$. The formula for $G$ and
+\eqref{eq:cliquepressure} show
+\[
+ A_0=B+v+G=\frac{B+v(1+B)}{1-v(1+B)},\qquad
+ A_0-B=v(1+B)(1+A_0).
+\]
+It follows that
+\[
+ \lambda-Bp=s_1(A_0-B)+av-\beta m=v(Z-\beta x),
+ \qquad Z=(1+B)(1+\gamma s_1)+a .
+\]
+Since $\lambda\ge B$ by a diagonal test, $x\le\gamma p$
+and $Z\ge\gamma p$, so $Z-\beta x\ge0$. Thus
+\[
+ \frac{2t(\gamma v-m)}{v^2}
+ =2\gamma\frac{t}{\lambda}(Z-\beta x)
+ \ge 2\gamma u_0(Z-\beta x),\qquad
+ u_0=\frac{2+3a}{5}\le \frac{t}{t+\beta}.
+\]
+Using $3\beta x^2-2\gamma u_0\beta x\ge-\beta\gamma^2/3$ and
+$Z\ge 2/3+\gamma$ in \eqref{eq:full} gives
+\[
+ \frac{\mathcal D(\widehat H)}{v^2}
+ \ge\gamma(\beta-ca)+2\gamma u_0(2/3+\gamma)-\beta\gamma^2/3
+ >c/4 .
+\]
+Indeed the difference between this lower bound and $c/4$ is
+$(32a^3-40a^2+33a+75)/60>0$ for $0<a<1$.
+
+Restoring subscripts, \eqref{eq:gain} and \eqref{eq:extension} give
+${\mathcal D}(H)>c v_f^2/4+v^2-v_f^2\ge ch^2/4$ since the original
+$v$ is at least $h$. This contradiction finishes the joined-clique case.
+\subsection{The comparison with two cliques}\label{sec:two}
+
+The remaining comparison has two cliques of masses $p\ge b\ge0$,
+with the other vertices isolated. When $\langle1,y\rangle>0$ we
+are in the case $K_Q\ge K_b$ and use \eqref{eq:cliquepressure} with
+$G=b^2/(1-b)$. Since $T_Q\ge b$ by entrywise comparison, there
+is room for both cliques. When $\langle1,y\rangle=0$ take $p=b=1$.
+In both cases the cost saving is nonnegative and the normalized
+bottom eigenvalue of $J/\beta-\widehat H$ is $-1$.
+Apply \eqref{eq:twoclique} with $(P,B)=(p,b)$ and unchanged notation
+$U,V,w$ there, with the convention for $b=0$. As $w\le1/2$,
+\eqref{eq:gain} implies
+\begin{equation}\label{eq:pfirst}
+ |p-N/c|\le h/\sqrt2,\qquad (1+\eta)\kappa\le ch^2/8 .
+\end{equation}
+We need a discrete estimate on any active nonclique on either side.
+The quantity $R_*=R/h^2$ is the minimum squared Frobenius error of
+approximation of its unweighted adjacency matrix $C$ by a matrix of
+rank at most one. Indeed the error against $tuv^\top$ for unit
+$u,v$ is $\tr C^2-2t u^\top C v+t^2$. The largest possible
+$|u^\top C v|$ is the spectral radius of $C$, attained on a common
+Perron vector. Restricting the matrix and its approximant to a
+principal submatrix can only reduce the minimum error.
+There is an unlooped vertex since all looped vertices on one side form
+a clique. Two unlooped vertices together with the universal vertex give
+a submatrix with eigenvalues $2,-1,0$, hence $R_*\ge1$.
+If the sole unlooped vertex has both a neighbor and a nonneighbor in
+the clique, the submatrix on these three has squared Frobenius norm $6$
+and characteristic polynomial $x^3-2x^2-x+1$. Its largest root is
+below $9/4$ by substitution and monotonicity above that point.
+Thus $R_*>6-(9/4)^2=15/16$.
+
+The only other possibility on $m$ active vertices is $J_m$ with one
+missing loop. Its nonzero eigenvalues are $m-1+\xi,-\xi$, where
+$\xi^2=(m-1)(1-\xi)$ and $0<\xi<1$. Hence $R_*=\xi^2$ increases
+with $m$, and is $(\sqrt3-1)^2>8/15$ for $m=3$ and
+$((\sqrt{21}-3)/2)^2>5/8$ for $m=4$. In particular
+\begin{equation}\label{eq:integerR}
+ R_*\ge5/8\quad\text{for every active nonclique with }m\ge4 .
+\end{equation}
+
+\subsection{A size estimate in vertex units}
+In the two-clique comparison, suppose the first component is a
+nonclique. If the sum is zero, take either nonclique as the first
+component. Write $m$ for the number of its vertices and $d=n-m\ge1$.
+The positive top eigenvector forces the bottom vector to take both
+signs, giving the last inequality. Put
+\[
+ P_*=p/h,\quad Q_*=q/h,\quad R_*=R/h^2,\quad
+ e=\eta h,\quad C(x)=\frac{x^2}{1+ex}.
+\]
+Here $q$ is the Perron root of the first component, $M,R$ are its
+quantities in \eqref{eq:exact}, and $e^{-1}$ is the original
+top eigenvalue divided by $\beta$. Thus $Q_*\ge P_*\ge r$,
+$\eta=er$, $\beta/n\le e<\beta/(n-\beta r)$.
+With $g$ the minimum of $g_H$ on the component, \eqref{eq:pf} gives
+\[
+ \kappa/h^2\ge C(Q_*)-C(P_*)+g R_*.
+\]
+There is a useful exterior contribution. On the outside graph $D$
+the Perron root is at most $1$, also with any zero coordinates
+included. Hence $\langle1,g_D\rangle\ge dh/(1+\eta)$ by the
+spectral theorem. Since $g_H=1-\eta H g_H$ is positive and integrates
+to $\beta L$,
+\begin{equation}\label{eq:outside}
+ (1+\eta)g\ge (1+\eta)(1-\beta)+ed\ge 1-\beta m/n.
+\end{equation}
+
+The first square of the two-clique identity, with weight at least
+$1/2$, and \eqref{eq:gain} give
+\begin{equation}\label{eq:vertexcost}
+ (1-\beta m/n)R_*+(1+\eta)[C(Q_*)-C(P_*)]
+             +\frac c4(P_*-n/c)^2\le\frac c8 .
+\end{equation}
+We can combine the last two terms. For $P_*\le x<y\le2n/3$,
+\begin{align*}
+ \frac{(1+\eta)(C(y)-C(x))}{y^2-x^2}
+ &=\frac{1+er}{1+ey}\frac{1+exy/(x+y)}{1+ex}\\
+ &\ge\frac{2/3}{1+2\beta/3}
+ \ge\frac58-\frac\beta4
+ \ge\frac c4-\frac n{2(x+y)}.
+\end{align*}
+Indeed $e/(1+er)\le\beta/n$, so $(1+ey)/(1+er)\le1+2\beta/3$.
+The second factor is at least $(1+ex/2)/(1+ex)>2/3$ since $e<2/n$.
+The next inequality uses $\beta(1-\beta)\le1/4$.
+Multiplication by $y^2-x^2$ gives a lower bound of
+$(c/4)[(y-n/c)^2-(x-n/c)^2]$.
+Take $x=P_*\le n/c+1/\sqrt2<2n/3$ and $y=\min(Q_*,2n/3)$,
+allowing equality $x=y$ by the undivided inequality.
+The alternative $Q_*\ge2n/3$ is impossible as
+$(2n/3-n/c)^2>1/2$. Discarding the square when $Q_*<n/c$ gives
+\begin{equation}\label{eq:Qstar}
+ (1-\beta m/n)R_*+\frac c4(Q_*-n/c)_+^2\le\frac c8.
+\end{equation}
+If $R_*\ge1/2$, then
+\begin{equation}\label{eq:count}
+ \frac dn R_*+\frac34(Q_*-n/3)_+^2\le\frac38 .
+\end{equation}
+Indeed bound the second term of \eqref{eq:Qstar} below by $\beta$
+times that of \eqref{eq:count} and subtract $(1-\beta)/2$.
+
+\subsection{Excluding all but two vertices}
+Suppose $m\ge3$. Every active graph satisfies
+\[
+ R_*\ge m-Q_* .
+\]
+Indeed if $D$ is its unweighted adjacency matrix, every row sum of
+$D^2-D$ is the sum of $\deg(j)-1$ over neighbors $j$ of that row,
+counting a loop once. All these summands are nonnegative.
+The row sums are therefore at most $\tr D^2-m$, using binary entries.
+Multiply by a nonnegative Perron vector and sum the inequalities
+to get $Q_*^2-Q_*\le\tr D^2-m$.
+
+If $R_*\ge15/16$, \eqref{eq:count} forces $d/n\le2/5$.
+Using $R_*\ge m-Q_*$ and minimizing a quadratic in $Q_*$ yields
+\[
+ \frac38\ge\frac dn R_*+\frac34(Q_*-n/3)_+^2
+ \ge d(2/3-d/n)-\frac{d^2}{3n^2}.
+\]
+For $d\ge2$ this last quantity is at least $2(2/3-2/5)-4/75>3/8$.
+For $d=1$ we have $n\ge4$, giving at least
+$2/3-1/4-1/48>3/8$. Both cases are impossible.
+
+Thus the graph is $J_m$ with one missing loop. Here
+$Q_*=m-1+\xi$ with $\xi\ge\sqrt3-1>1/\sqrt2$.
+By \eqref{eq:Qstar} we have $n/3\ge n/c>m-1$, hence $n\ge3m-2\ge7$.
+As $p\le2$ for a nonclique, \eqref{eq:pfirst} gives
+$r\ge P_*/2\ge(n/4-1/\sqrt2)/2>1/2$.
+The minimum $g$ is attained on a looped vertex, which has every
+possible neighbor. The solution on the unlooped vertex exceeds $g$
+by $e$ times its own value, so
+\[
+ g=\frac{1-e}{1+e(m-1)(1-e)},\qquad
+ \frac1{(1+\eta)g}
+ =1+\frac e{1+er}\left(m-r+\frac e{1-e}\right).
+\]
+Since $e/(1-e)\le1/(n-r-1)$ and $n-r-1\ge n-m-1\ge3$,
+the expression in parentheses is at most
+\[
+ m-r+1/(n-r-1)\le m-1/2+1/(n-3/2)<m-3/10\le2n/5.
+\]
+The first inequality uses decrease in $r$ and the last uses $n\ge3m-2$.
+It follows that $(1+\eta)g\ge1/(1+2\beta/5)$. But then
+\[
+ (1+\eta)\kappa/h^2\ge (1+\eta)g R_*
+ >\frac{8/15}{1+2\beta/5}>\frac c8,
+\]
+since $(4-\beta)(1+2\beta/5)\le4+9/40<64/15$.
+This contradicts \eqref{eq:pfirst}.
+
+\subsection{The exceptional two-vertex component}
+Here $Q_*=\varphi=(1+\sqrt5)/2$, $R_*=2-\varphi>3/8$,
+and the component is a single loop with a pendant vertex.
+If the bottom vector sums to zero then the two active components
+both have this form. Indeed a threshold component on at least
+three vertices has Perron root at least $2$ in vertex units by
+its universal vertex. Both replacements cost at least
+$(1-2\beta/n)R_*$ in the units of \eqref{eq:vertexcost}.
+Since $n\ge4$, $2(1-\beta/2)(3/8)\ge c/8$, impossible.
+
+Take positive sum. Since the second component has unweighted Perron
+root below $r\le\varphi$, it is empty or a singleton loop.
+In the empty case use Lemma~\ref{lem:lists} and \eqref{eq:deficit}
+on the original unweighted $H$. They apply for all $\beta>0$
+when the extreme eigenvalues have opposite signs. The non-Perron
+eigenvalues of $H$ are nonpositive and at least
+$-\varphi$, so the variable $q$ of that section lies in $[0,\varphi]$.
+Thus $m-q^2\ge3-\varphi^2=2-\varphi$ in that notation. Hence
+$\Delta\ge2(2-\beta)(2-\varphi)>c/4$, a contradiction.
+
+Suppose the other active component is a single loop. Then $1<r<\varphi$
+and $b=h$. Solving the two equations for $t$ on the first component
+gives $t_{\rm loop}=r(r+1)/(1+r-r^2)$ and
+$t_{\rm pendant}=r^2/(1+r-r^2)$. Thus, in vertex units,
+\begin{equation}\label{eq:phi}
+ n+\beta r+\frac1{r-1}
+ =\frac{P_*^2}{P_*-r}
+ =\frac{2+3r}{1+r-r^2}.
+\end{equation}
+In particular $P_*<11/7$. To see this, by \eqref{eq:pfirst}
+we have $n/c\le P_*+1/\sqrt2\le\varphi+1/\sqrt2<19/8$, so
+$n+\beta r<(c+\beta)19/8=19/2$. The rightmost fraction in
+\eqref{eq:phi} minus $1/(r-1)$ is increasing on $(1,\varphi)$
+and takes the value $928/93>19/2$ at $11/8$. Hence $r<11/8$.
+At $x=11/7$ we have
+\[
+ x^2(1+r-r^2)-(2+3r)(x-r)=(26r^2-12r-33)/49<0
+\]
+by substitution at $r=11/8$. Since $P_*$ is the smaller root of
+this quadratic in $x$, the claimed bound follows.
+
+By direct subtraction
+\[
+ \frac{(1+\eta)(C(\varphi)-C(P_*))}{\varphi^2-P_*^2}
+ =\frac{1+er}{1+e\varphi}
+   \frac{1+e\varphi P_*/(\varphi+P_*)}{1+eP_*}
+ \ge 1-\frac{2\beta}{n}.
+\]
+The first factor loses at most $\beta(\varphi-r)/n$ from $1$,
+and the second at most $\beta P_*/(2n)$, since
+$e^{-1}+P_*\ge n/\beta$. Thus by \eqref{eq:outside},
+\[
+ (1+\eta)\kappa/h^2\ge
+ (1-2\beta/n)(R_*+\varphi^2-P_*^2)
+ =(1-2\beta/n)(3-P_*^2)>(1-2\beta/n)/2.
+\]
+To see why this suffices even in the smallest orders, keep the
+square for the singleton clique in \eqref{eq:twoclique}.
+Write $\mu=m/h$ for the middle magnitude in vertex units. Then
+\[
+ n=P_*+1+\gamma\mu+\frac{\mu^2}{P_*-\mu}
+                    +\frac{\mu^2}{1-\mu}
+ \ge P_*+\frac1{1-\mu}.
+\]
+Thus $1-\mu>1/(n-1)$ and $UV/h^2\ge(1-\mu)^2>1/(n-1)^2$.
+Also $1/w=2+(P_*-1)/(1-\mu)<n+1$.
+Since $b=h$ is a grid point, $(b-N/c)^2\ge d_*^2$.
+Consequently \eqref{eq:gain} requires
+\[
+ \frac{1-2\beta/n}{2}+\frac{\beta}{2(n-1)^2}
+ <(1-w)c/8<\frac{n}{n+1}\frac{4-\beta}{8}.
+\]
+But the first expression exceeds the last at $\beta=0,1$, hence
+throughout. At $1$, multiplying their difference by $8n(n+1)(n-1)^2$
+and writing $X=n-3\ge0$ gives $X^4+6X^3+5X^2-8X+4>0$.
+
+This proves that the first component is
+a clique in every order, and both are cliques in the zero-sum case.
+
+\subsection{The remaining component}
+We have $p/h$ integral. If $b=0$ then $G=0$, so $Q$ has no
+edges and $H$ is already a single clique with isolates, excluded
+by assumption. If $b>0$ and $b/h$ is integral, both grid squares
+in \eqref{eq:twoclique} are at least $d_*^2$ and $\beta UV>0$,
+contrary to \eqref{eq:gain}. Thus $0<b<1<p$, the sum is positive
+and the active part of $Q$ is a nonclique. The first square in \eqref{eq:twoclique}
+is at least $d_*^2$ before weighting. Since $\beta UV>0$ and
+$\kappa=K_Q-K_b\ge0$, it follows that
+\begin{equation}\label{eq:spare}
+ |b-N/c|<d_*,\qquad
+ 2(1+\eta)(K_Q-K_b)+\beta UV\le c w d_*^2 .
+\end{equation}
+Since $p>b$ and $p/h$ is integral, $p>N/c$. Write $k=p/h$.
+Since $(k-1)h$ is a grid point,
+$(k-1)h<N/c$ by \eqref{eq:pfirst} and thus $b>(k-1)h$. Therefore
+\[
+  k>n/c,\qquad p-b<h=p/k,\qquad b/p>1-1/k.
+\]
+Let $m$ now be the number of active vertices of $Q$ and $q$ its
+Perron root in mass units. Use $R_*=R/h^2$ and $Q_*=q/h$ this time
+for the second component. By \eqref{eq:pf} we have
+$\varphi\le Q_*\le b/h<r<k$, the first bound from a loop and an
+unlooped neighbor. In particular $k\ge2$.
+Restrict $D=H_Q$ to its active vertices, of mass $T=mh$.
+Deleting isolates preserves $G$, so comparison with a clique gives
+$mh\ge b>(k-1)h$ and hence $m\ge k$. Write
+$M=\tr D^2$ and $R=M-q^2>0$. Indeed the loop and its unlooped
+neighbor give a nonsingular two-by-two minor, so the rank is at least two.
+Let $s=p-1$ and $t=1-b$ locally in this comparison.
+The pressure relation reads
+\[
+ 1/s-1/t=N+\beta-4-s+t.
+\]
+Equivalently $1-s/t=s[N-cp+(c-1)s+t]$.
+Since $c(p-h/\sqrt2)\le N<cp$, $h=(1+s)/k$ and $3<c<4$, we get
+\[
+ 1-s/t<s(3s+t),\qquad
+ s/t<1+s\big((2\sqrt2/k)(1+s)-2s\big).
+\]
+Evaluating the characteristic polynomial on the
+three groups at $-p$ and $-b$ gives
+\[
+ \beta(\widehat L+p)(p-1)U=p^2(p-b),\qquad
+ \beta(\widehat L+b)(1-b)V=b^2(p-b).
+\]
+For example the polynomial is
+\[
+ z(z+p)(z+b)-\frac{
+ pz(z+b)+bz(z+p)+(N-p-b)(z+p)(z+b)}{\beta}.
+\]
+Since $\beta(\widehat L+p)\le N+\beta p<4p$, this implies
+\[
+ U/h>\frac k4(1+t/s),\qquad
+ V/h>\frac k4(b/p)^2(1+s/t).
+\]
+Let $A_*=\tfrac14+U(U+V)/h^2$. Since $(1+t/s)(1+s/t)\ge4$,
+\begin{equation}\label{eq:Alower}
+ A_*>\frac14+\frac{k^2}{16}\left[(1+t/s)^2+4(b/p)^2\right].
+\end{equation}
+As $\beta UV=w\beta U(U+V)$ and $c=4-\beta$, \eqref{eq:spare} gives
+\[
+ 2(1+\eta)(K_Q-K_b)
+ \le w\big[c h^2/4-\beta U(U+V)\big]=w h^2(1-\beta A_*).
+\]
+Since $0<w\le1/2$ and $K_Q\ge K_b$, this yields
+\begin{equation}\label{eq:tiny}
+ \beta A_*\le1,\qquad 0\le K_Q-K_b\le\frac{h^2}{4}(1-\beta A_*).
+\end{equation}
+By \eqref{eq:pf}, $K_Q-K_q\ge (1-\eta(N-p))R\ge(1-\beta)R$.
+Since $K_b-K_q\le b^2-q^2$ by subtraction, we have, for
+$\lambda=(b^2-q^2)/R$,
+\begin{equation}\label{eq:mini}
+ (1-\lambda-\beta)R_*\le(1-\beta A_*)/4 .
+\end{equation}
+On the active graph alone, of mass $T=m/r$, \eqref{eq:pf} gives
+\[
+ \frac{(b-q)(b+q-bq)}{(1-b)(1-q)}
+   =G_b-G_q\le R(1+T+G_b)
+   =R\,\frac{1+(1-b)(T-b)}{1-b}.
+\]
+Consequently
+\begin{equation}\label{eq:lamb}
+ \lambda\le [1+(1-b)(T-b)](1-q)\frac{b+q}{b+q-bq}
+ \le [1+(1-b)(T-b)](1-q^2).
+\end{equation}
+The second comparison uses that the fraction increases in $b$ up to
+its value $1+q$ at $1$.
+
+Our aim for every $k\ge2$ is to show
+\begin{equation}\label{eq:linear}
+ (1-\lambda)R_*>1/4,\qquad 1-\lambda>1/A_* .
+\end{equation}
+These contradict \eqref{eq:mini} by linear interpolation in $\beta$
+between $0$ and $1/A_*$ with the other quantities held fixed.
+Indeed the left side of \eqref{eq:mini} minus the right is
+\[
+ (1-\beta A_*)[(1-\lambda)R_*-1/4]
+ +\beta A_* R_*(1-\lambda-1/A_*),
+\]
+a convex combination of two strictly positive numbers under
+\eqref{eq:linear}.
+
+\paragraph{Four or more vertices in the first clique.}
+Let $k\ge4$. We have $3s+4t<1$ from $b/p>3/4$.
+In particular $b>17/20$. Indeed otherwise $t\ge3/20$, so
+$s<2/15$, $s/t<8/9$ and $3s+t<1-3t\le11/20$.
+Then $1/9<1-s/t<s(3s+t)<1/9$.
+Also the upper bound for $s/t$ gives
+\[
+ s/t<1+s(5/7-9s/7)\le1+25/252<10/9,
+\]
+since $2\sqrt2/k<5/7$. Thus $A_*>1/4+(19/10)^2+4(3/4)^2>6$
+by \eqref{eq:Alower}. In particular $\beta<1/6$.
+From \eqref{eq:mini} in mass units and $b>3h$ we obtain
+\[
+ (1-\beta)M\le (1-\beta)R+q^2
+ \le b^2+\frac{h^2}{4}(1-6\beta)<\frac65(1-\beta)b^2 .
+\]
+
+For the last inequality use $h^2<b^2/9$ and
+$1+(1-6\beta)/36<1+(1-6\beta)/5$.
+
+We show $q^2>2/5$. On the active graph alone let
+$T_i=\langle1,D^i1\rangle$. Then
+\[
+ T_2\le M(T+M/T)/2,\qquad T_3\le M^2,\qquad
+ (1-q^2)(G-M)\le T_2+T_3 .
+\]
+For the first estimate, express $D$ in an orthonormal basis beginning
+with $1/\sqrt T$. Its first column of squared norm $T_2/T$ counts
+twice in its squared Frobenius norm $M$ except for the diagonal
+entry $M/T$. The second bound uses $D\le J$ entrywise between
+nonnegative copies of $D1$. For the third use the spectral expansion
+of $G-M=\langle1,D^2(I-D)^{-1}1\rangle$ and
+$(1-q^2)/(1-x)\le1+x$ for $|x|\le q$.
+Since $\sqrt M\le T\le N-p<3p<4b$, we have
+$(T+M/T)/2\le(4b+M/(4b))/2<(43/20)b$.
+Thus $q^2\le2/5$ would give
+\[
+ \frac1{1-b}=\frac G{b^2}
+ \le\frac65+2\left(\frac{43}{20}b+\frac65b^2\right).
+\]
+This fails at $17/20$ by $233/3000$. For larger $b<1$ every
+difference quotient of the left side is at least $(20/3)^2$,
+whereas those of the right side are at most $43/10+24/5$.
+
+Now $1+(1-b)(T-b)\le1+3b(1-b)<25/18$ since $b>17/20$.
+Hence $\lambda<5/6$ by \eqref{eq:lamb}.
+This proves \eqref{eq:linear} for $R_*\ge3/2$.
+If $R_*<3/2$ then
+\[
+ q^2=b^2-\lambda R>b^2-3h^2/2>5b^2/6>3/5,
+\]
+so $\lambda<(25/18)(2/5)<3/5$. As $m\ge k\ge4$,
+\eqref{eq:integerR} gives $R_*\ge5/8$, proving \eqref{eq:linear}.
+
+\paragraph{Two or three vertices in the first clique.}
+Whenever $T\le3q/2$, the first comparison of \eqref{eq:lamb}
+implies $\lambda\le1-q^2$. Indeed
+$(T-b)(b+q)\le(T-q)2q\le q^2$ by $b\ge q$,
+which is precisely the needed comparison after cancellation of $1-b$.
+
+For $k=2$ we have $r>\varphi>8/5$, so $s<1/4$, $b/p>4/5$ and
+$s/t<1+\sqrt2/4<3/2$. Thus by \eqref{eq:Alower}
+\[
+ A_*>\tfrac14+\tfrac14\big[(5/3)^2+4(4/5)^2\big]>31/20.
+\]
+The universal vertex implies $m=2$, as three active vertices already
+have $Q_*\ge2$. Thus $Q_*=\varphi$, $R_*=2-\varphi$ and $T<3q/2$.
+So $1-\lambda\ge q^2>\varphi^2/4>20/31$ and
+$(1-\lambda)R_*>\varphi^2(2-\varphi)/4=1/4$.
+
+For $k=3$ we have $b/p>2/3$ and $s/t<1+s(1-s)\le5/4$.
+Thus $A_*>1/4+(9/16)[(9/5)^2+4(2/3)^2]>3$.
+If $m=3$ then $Q_*\ge2$ and $T\le3q/2$, so
+$1-\lambda\ge q^2>4/9$. For $J_3$ with one missing loop
+we have $Q_*^2R_*=4$ from the two-group determinant.
+In every other case $R_*\ge15/16$ by the three-vertex estimates above.
+Both give $(1-\lambda)R_*>1/4$.
+
+Finally if $k=3$ and $m\ge4$, the universal vertex gives
+$Q_*\ge(1+\sqrt{4m-3})/2$, so $Q_*>23/10$ and $m\le6$.
+Hence $q>23/30$, $T-b\le(6-23/10)/(23/10)<5/3$ and
+\[
+ \lambda\le[1+(1-b)(T-b)](1-q^2)
+ <(1+(7/30)(5/3))(1-(23/30)^2)<3/5 .
+\]
+Since $R_*\ge5/8$ by \eqref{eq:integerR}, \eqref{eq:linear}
+holds in this case too. This concludes the case $0<a<1$.
+Thus on every asymmetric interval $H$ must be a single clique
+with isolates. Equation~\eqref{eq:round} now gives exactly the
+nearest integer choices. Together with the symmetric case this
+proves Theorem~\ref{thm:main}.
+
+\section*{Acknowledgments}
+
+The comparisons build on Holden's report~\cite{holden} and on Sahraneshinsamani's
+work~\cite{sahraneshinsamani-eight,sahraneshinsamani-continuation}, both submitted to the
+catalog~\cite{catalog}.
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5
+formalize it in Lean. The author directs the research, verification and exposition. The proof has not been
+examined in depth by human experts; the novelty of its ideas has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
