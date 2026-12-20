@@ -19,6 +19,11 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-03 — The Euclidean distance degree of the real symplectic group
+
+**Solution claimed, 20 December 2026.** A [pinned manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) claims $`D_4=31{,}392`$ for generic complex data under the original bilinear Frobenius objective, against the conjectured $`65{,}664`$. The geometric completeness argument and logarithmic characteristic-class calculation await independent review. The author separately reports certificates for $`D_4\ge31{,}186`$.
+[Original target and evidence](eigenvalues-and-inverse-problems/SP-03/README.md) · [Submission and review discussion](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
+
 ## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
 
 **Lean verified, 19 December 2026.** Ezzeri Esa,
