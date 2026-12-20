@@ -8,7 +8,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Status:** Lean verified  
-**Last checked:** 2026-12-17
+**Last checked:** 2026-12-20
 
 **Rating rationale:** The problem is a uniform existence assertion for a positive diagonal solution of nonlinear spectral equations. It underlies parallel iteration for implicit Runge–Kutta and spectral deferred-correction methods.
 
@@ -150,3 +150,9 @@ the positive-parameter branches of Families I and II. Compilation and
 axiom checking are author-reported. [Audit and pinned Lean reproduction](../../reviews/2026-12-01-hernandez-submissions.md).
 
 [Written proof](../../references/hernandez-ie28-2026-12-01/SOLUTION.md) · [Lean source](../../references/hernandez-ie28-2026-12-01/Proof.lean) · [Exact-arithmetic check script](../../references/hernandez-ie28-2026-12-01/verify_ie28.py).
+
+## Computer-assisted positive result at four nodes — 18 December 2026
+
+Runkai Feng's [technical report](https://doi.org/10.5281/zenodo.25400150), Theorem 1.1, proves that every prescribed set of four distinct positive real nodes admits a single strictly positive diagonal $`D`$ with $`(I_4-D^{-1}A)^4=0`$ for the collocation matrix above. Sections 3–4 use interval inclusions on a cover of the normalized node ratios and Brouwer's fixed-point theorem.
+
+The author's binary64 and Q64 replays each checked 177,094 leaves in 48 packets using shared chart formulas. A separate 208-bit implementation checked 80 selected leaves. The [record](https://zenodo.org/records/25400150) provides the certificates and `python3 run.py full` replay. The report discloses substantial AI assistance, and the catalog reviewed the report and replay description. [Submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/460).
