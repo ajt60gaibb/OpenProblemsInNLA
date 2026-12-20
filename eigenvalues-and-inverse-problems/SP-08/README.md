@@ -6,10 +6,35 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
-**Last checked:** 2026-12-17
+**Status:** Solved  
+**Last checked:** 2026-12-18
 
 **Rating rationale:** Challenging reflects an all-dimensions rank structure for global spread maximizers; community impact is an extremal spectral problem for entry-bounded symmetric matrices.
+
+## Lean-checked upper interval — 18 December 2026
+
+Susie Lu's [pinned proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail) establishes the conjecture for every real $`a`$ with $`43/50< a< 1`$ and every order $`n\ge 2`$, with free diagonal.
+
+**Setup.** Let $`\mathcal S_n[a,1]`$ be the set of real symmetric $`n\times n`$ matrices whose entries, the diagonal included, all lie in $`[a,1]`$, and let $`s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)`$ denote the spread of a matrix $`A`$. For $`0\le k\le n`$, let $`S_{n,k}(a)`$ be the all-ones $`n\times n`$ matrix with its leading $`k\times k`$ principal block replaced by $`a`$'s, and let $`Z_{n,k}(a)=n^2+(1-a)\bigl(2nk-(3+a)k^2\bigr)`$, so that $`s(S_{n,k}(a))=\sqrt{Z_{n,k}(a)}`$.
+
+**Theorem (Lean-verified).** Consider any $`43/50< a< 1`$ and $`n\ge 2`$. Let $`k`$ be any block size maximizing $`Z_{n,k}(a)`$ over $`0\le k\le n`$; these are the integers nearest $`n/(3+a)`$, so there is one such $`k`$, or two tied ones when $`n/(3+a)`$ is a half-integer, and both then give the same spread. Then:
+1. **Maximum spread:** The maximum spread among all matrices in $`\mathcal S_n[a,1]`$ is $`\sqrt{Z_{n,k}(a)}`$.
+2. **Maximizers:** A matrix achieves the maximum spread if and only if it is a simultaneous row–column permutation of $`S_{n,k}(a)`$. When $`n/(3+a)`$ is a half-integer, the maximizers are the permutations of $`S_{n,k}(a)`$ for both values of $`k`$.
+3. **Rank 2:** Every maximizer has rank two.
+
+In Lean these are `sp08_tail_fallatXing` (the conjecture exactly as this page states it) and `sp08_tail` (the stronger exact form above).
+
+The proof formalizes Biborski's endpoint theorem and uses no other input, so it does not rely on any hypotheses. The author's [build log](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/VERIFICATION.log) reports only `propext`, `Classical.choice`, and `Quot.sound`. [Reproduction and AI disclosure](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/LEAN_VERIFICATION.md).
+
+This settles the range the 16 December 2026 note recorded as remaining. The conjecture now holds for every order $`n\ge2`$ and every $`a\in[-1,1)`$, by combining the results recorded on this page. Note that the status is **Solved** rather than **Lean verified** because only the ranges of $`a`$ in $`(-1,0]`$ and $`(43/50,1)`$ are covered by formal Lean proofs.
+
+## Lean-checked nonpositive interval — 16 December 2026
+
+Susie Lu's [pinned proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative) establishes `sp08_negative_fallatXing` for every $`n\ge2`$ and $`-1< a\le0`$ with free diagonal. `sp08_negative` gives the exact spread $`\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}`$ for $`k`$ nearest to $`n/(3+a)`$. Up to simultaneous permutation, every maximizer is all ones with a $`k\times k`$ block of $`a`$'s, including both nearest sizes in a tie.
+
+The proof formalizes Nima Sahraneshinsamani's Perron–Moment bound and Biborski's endpoint theorem. The author's [14 December build log](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log) reports only `propext`, `Classical.choice` and `Quot.sound` for both exports. [Reproduction and AI disclosure](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md) · [Submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449).
+
+With Zhan's endpoint theorem and the earlier results, the remaining range is $`n\ge21`$ and $`43/50< a<1`$.
 
 ## López-Alfonso’s finite-order and nonnegative-strip results — 7 December 2026
 
@@ -47,7 +72,6 @@ An [independent informal Codex AI-agent integration review](../../references/sah
 
 Status remains **Partially resolved**: arbitrary dimensions $`n \ge 9`$ remain open outside the boundary strips.
 
-
 ## Reviewed continuation — 13 September 2026
 
 Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) supplies a proof for the unrestricted strip $`-1\le a\le-1+(1+\sqrt2)/n^2`$ in every dimension, with a rank-two endpoint maximizer. The [continuation report](../../references/holden-continuations-2026-09-13/SP-08/report.pdf), Theorems 1–2 and the boundary-strip proof, also bounds all endpoint matrices whose centered sign matrix has rank at most two. Its nonnegative-parameter case includes exact rational polynomial-positivity certificates.
@@ -56,13 +80,11 @@ Status remains **Partially resolved**: outside the strip, arbitrary centered sig
 
 The [independent informal Codex AI-agent review](../../references/holden-continuations-2026-09-13/verification/SP-08/review.md) records its accepted scope and checks. [Submission, original package, reproduction and verified affiliation](../../references/holden-continuations-2026-09-13/README.md). This is not external human peer review or formal verification; no Lean verification was performed.
 
-
 ## Further partial results — 12 September 2026
 
 Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) supplies [a signed-threshold reduction and exact certificates](../../references/holden-spectral-2026-09-12/SP-08/proof.md) proving maximum spreads $`\sqrt{73}`$, $`\sqrt{133}`$, and $`\sqrt{161}`$ for $`(n,a)=(8,1/2),(10,0),(11,0)`$, respectively. Explicit rank-two endpoint matrices attain each bound. These finite cases supplement the previously cited ranges; they do not prove the conjecture for all $`n`$ and $`a`$.
 
 The partial results passed an [independent informal Codex AI-agent audit](../../references/holden-spectral-2026-09-12/verification/SP-08-review.md), including exact certificate and coverage checks. Status remains Partially resolved; the remaining dimensions and interval parameters are unresolved. [Submission, certificate reproduction and verified affiliation](../../references/holden-spectral-2026-09-12/README.md). No novelty, external human peer review or formal verification is claimed.
-
 
 ## Problem statement
 
@@ -92,14 +114,6 @@ real-interval problem. All dimensions and intervals form one problem.
 The conjecture reduces an eigenvalue optimization over a full symmetric
 matrix family to a low-rank extremizer. It sharpens spectral bounds obtainable
 from entrywise uncertainty alone.
-
-## Lean-checked nonpositive interval — 16 December 2026
-
-Susie Lu's [pinned proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative) establishes `sp08_negative_fallatXing` for every $`n\ge2`$ and $`-1< a\le0`$ with free diagonal. `sp08_negative` gives the exact spread $`\sqrt{n^2+(1-a)(2nk-(3+a)k^2)}`$ for $`k`$ nearest to $`n/(3+a)`$. Up to simultaneous permutation, every maximizer is all ones with a $`k\times k`$ block of $`a`$'s, including both nearest sizes in a tie.
-
-The proof formalizes Nima Sahraneshinsamani's Perron–Moment bound and Biborski's endpoint theorem. The author's [14 December build log](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/VERIFICATION.log) reports only `propext`, `Classical.choice` and `Quot.sound` for both exports. [Reproduction and AI disclosure](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c246163f3ab4c0a5df90ddca3cdec311ebecc601/sp08-negative/LEAN_VERIFICATION.md) · [Submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449).
-
-With Zhan's endpoint theorem and the earlier results, the remaining range is $`n\ge21`$ and $`43/50< a<1`$.
 
 ## References
 

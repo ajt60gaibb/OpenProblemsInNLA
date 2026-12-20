@@ -197,7 +197,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [SP-05](../../../eigenvalues-and-inverse-problems/SP-05/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [SP-06](../../../eigenvalues-and-inverse-problems/SP-06/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [SP-07](../../../eigenvalues-and-inverse-problems/SP-07/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-08](../../../eigenvalues-and-inverse-problems/SP-08/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [SP-08](../../../eigenvalues-and-inverse-problems/SP-08/README.md) | Solved | missing-statement | Not audited here. |
 | [SP-09](../../../eigenvalues-and-inverse-problems/SP-09/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [SP-10](../../../eigenvalues-and-inverse-problems/SP-10/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [SP-11](../../../eigenvalues-and-inverse-problems/SP-11/README.md) | Lean verified | shared-statement-source | Not audited here. |
@@ -240,6 +240,6 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
-- **Solved (7):** AC-12, IE-07, KE-02, MI-10, MI-14, TR-23, TR-25.
-- **Partially resolved (72):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-03, SP-07, SP-08, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
+- **Solved (8):** AC-12, IE-07, KE-02, MI-10, MI-14, SP-08, TR-23, TR-25.
+- **Partially resolved (71):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-03, SP-07, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
 - **Open (0):** None.
