@@ -34,7 +34,7 @@ interval},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-08}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-17}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-20}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -139,9 +139,10 @@ Their correspondence with the original target:
   matrix attains the maximum for every nearest size, ties included.
 \end{itemize}
 
-The classification of all maximizers is not stated in Lean. No
-assumption beyond the original target's is added. Claude Opus 5.5
-compared these definitions and quantifiers with the question.
+Esa's Lean declarations cover existence and the exact maximum under the
+original assumptions. Lu's interval proofs below also formalize the
+classification of all maximizers on their respective ranges. Claude Opus
+5.5 compared these definitions and quantifiers with the question.
 
 Reproduction, from the repository root:
 
@@ -162,9 +163,11 @@ Reproduction, from the repository root:
 The local verification record is
 \href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a/verification/2026-12-19-b8b78f2}{\textit{verification/2026-12-19-b8b78f2/}}
 in the repository: on 19 December 2026, on macOS, a build with the
-project's outputs removed first (7,111 jobs), the boundary check,
-Comparator with both kernels and the negative control all passed. The
-public verification record is GitHub Actions run
+project's outputs removed first (7,111 jobs) and the boundary check
+passed. The author's separate Comparator transcript records acceptance
+by both kernels with the sandbox disabled. Its rank-three negative
+control was rejected. The public verification record is GitHub Actions
+run
 \href{https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/actions/runs/50523822733}{50523822733}
 on revision \textit{bd6e489}, 19 December 2026, 18:29--18:47 UTC: the
 build completed (7,111 jobs), the boundary check passed all five checks,
@@ -175,6 +178,60 @@ theorems. This update relies on those records; the catalog did not rerun
 the checks.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-sp08-2026-12-19/README.md\#ai-disclosure}{AI
 disclosure}.
+
+\subsection{Lean-checked upper interval --- 18 December
+2026}\label{lean-checked-upper-interval-18-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail}{pinned
+proof} establishes the conjecture for every real \(a\) with
+\(43/50< a< 1\) and every order \(n\ge 2\), with free diagonal.
+
+\textbf{Setup.} Let \(\mathcal S_n[a,1]\) be the set of real symmetric
+\(n\times n\) matrices whose entries, the diagonal included, all lie in
+\([a,1]\), and let \(s(A)=\lambda_{\max}(A)-\lambda_{\min}(A)\) denote
+the spread of a matrix \(A\). For \(0\le k\le n\), let \(S_{n,k}(a)\) be
+the all-ones \(n\times n\) matrix with its leading \(k\times k\)
+principal block replaced by \(a\)'s, and let
+\(Z_{n,k}(a)=n^2+(1-a)\bigl(2nk-(3+a)k^2\bigr)\), so that
+\(s(S_{n,k}(a))=\sqrt{Z_{n,k}(a)}\).
+
+\textbf{Theorem (Lean-verified).} Consider any \(43/50< a< 1\) and
+\(n\ge 2\). Let \(k\) be any block size maximizing \(Z_{n,k}(a)\) over
+\(0\le k\le n\); these are the integers nearest \(n/(3+a)\), so there is
+one such \(k\), or two tied ones when \(n/(3+a)\) is a half-integer, and
+both then give the same spread. Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Maximum spread:} The maximum spread among all matrices in
+  \(\mathcal S_n[a,1]\) is \(\sqrt{Z_{n,k}(a)}\).
+\item
+  \textbf{Maximizers:} A matrix achieves the maximum spread if and only
+  if it is a simultaneous row--column permutation of \(S_{n,k}(a)\).
+  When \(n/(3+a)\) is a half-integer, the maximizers are the
+  permutations of \(S_{n,k}(a)\) for both values of \(k\).
+\item
+  \textbf{Rank 2:} Every maximizer has rank two.
+\end{enumerate}
+
+In Lean these are \textit{sp08\_tail\_fallatXing} (the conjecture
+exactly as this page states it) and \textit{sp08\_tail} (the stronger
+exact form above).
+
+The proof formalizes Biborski's endpoint theorem and uses no other
+input, so it does not rely on any hypotheses. The author's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/VERIFICATION.log}{build
+log} reports only \textit{propext}, \textit{Classical.choice}, and
+\textit{Quot.sound}.
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/c2a19b5991b2e1445bd6d91eafd6de7dc2732abe/sp08-tail/LEAN_VERIFICATION.md}{Reproduction
+and AI disclosure}.
+
+On 18 December this result closed the last range left by the earlier
+work. Together those results established the full conjecture, with both
+of Lu's interval proofs checked in Lean.
 
 \subsection{López-Alfonso's finite-order and nonnegative-strip results
 --- 7 December
@@ -199,7 +256,7 @@ by continuity. The independent Arb replay passed all four certificate
 checks, including 7,826,054 boxes in 86 consecutive parameter intervals.
 
 These results overlap the earlier dimension-eight work credited below.
-The full target remains \textbf{Partially resolved}.
+At that stage the full target was \textbf{Partially resolved}.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/lopez-alfonso-sp08-2026-12-07/review.md}{Review
 and replay details} ·
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/421}{Author's
@@ -256,9 +313,10 @@ Together with exact rational and interval-arithmetic certificates in
   finite-dimensional trapping argument.
 \end{enumerate}
 
-Status remains \textbf{Partially resolved}. This continuation gives a
-global continuous upper bound on the stated Perron--Moment parameter
-range and exact discrete results in the stated cases.
+At that stage the status was \textbf{Partially resolved}. This
+continuation gives a global continuous upper bound on the stated
+Perron--Moment parameter range and exact discrete results in the stated
+cases.
 
 The seven companion certificate programs were replayed. An independent
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/sahraneshinsamani-sp08-2026-12-03/verify_two_cliques.py}{exact
@@ -304,8 +362,8 @@ argument, reran all 1,048,128 integer positive-definiteness tests at the
 case in the elementary left-strip partition. The earlier reviewed Holden
 strip also covers \([-1,-97/100]\).
 
-Status remains \textbf{Partially resolved}: arbitrary dimensions
-\(n \ge 9\) remain open outside the boundary strips.
+At that stage the status was \textbf{Partially resolved}: arbitrary
+dimensions \(n \ge 9\) were still open outside the boundary strips.
 
 \subsection{Reviewed continuation --- 13 September
 2026}\label{reviewed-continuation-13-september-2026}
@@ -320,10 +378,10 @@ endpoint matrices whose centered sign matrix has rank at most two. Its
 nonnegative-parameter case includes exact rational polynomial-positivity
 certificates.
 
-Status remains \textbf{Partially resolved}: outside the strip, arbitrary
-centered sign matrices of rank at least three remain untreated. Rank at
-most two for the centered sign matrix is not a hypothesis available for
-every maximizer.
+At that stage the status was \textbf{Partially resolved}: outside the
+strip, arbitrary centered sign matrices of rank at least three were
+still untreated. Rank at most two for the centered sign matrix is not a
+hypothesis available for every maximizer.
 
 The
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-continuations-2026-09-13/verification/SP-08/review.md}{independent
@@ -349,8 +407,8 @@ and \(a\).
 The partial results passed an
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-spectral-2026-09-12/verification/SP-08-review.md}{independent
 informal Codex AI-agent audit}, including exact certificate and coverage
-checks. Status remains Partially resolved; the remaining dimensions and
-interval parameters are unresolved.
+checks. The status at that stage was Partially resolved, with other
+dimensions and intervals still open.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-spectral-2026-09-12/README.md}{Submission,
 certificate reproduction and verified affiliation}. No novelty, external
 human peer review or formal verification is claimed.
@@ -404,8 +462,8 @@ December build log} reports only \textit{propext},
 and AI disclosure} ·
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/449}{Submission}.
 
-With Zhan's endpoint theorem and the earlier results, the remaining
-range is \(n\ge21\) and \(43/50< a<1\).
+As of 16 December, Zhan's endpoint theorem and the earlier results left
+the range \(n\ge21\) and \(43/50< a<1\).
 
 \subsection{References}\label{references}
 
@@ -437,8 +495,9 @@ separately.
 Rechecked \href{https://arxiv.org/html/2510.15919}{Corless and
 collaborators}, especially the proved cases and conclusion. The
 conjecture holds for all displayed interval parameters through order
-seven, with additional \(a=0\) dimensions, but the general all-orders
-statement remains open. Spread/rank-two searches found no subsequent
-completion. The status now explicitly records these substantive proved
-ranges rather than describing the entire entry simply as open.
+seven, with additional \(a=0\) dimensions, and the general all-orders
+statement was still open at that check. Spread/rank-two searches found
+no subsequent completion. The status now explicitly records these
+substantive proved ranges rather than describing the entire entry simply
+as open.
 \end{document}

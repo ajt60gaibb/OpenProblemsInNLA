@@ -35,6 +35,8 @@ on the SP-08 page. The written argument passed an informal AI audit; there has b
 [Original target and resolution](eigenvalues-and-inverse-problems/SP-08/README.md) ·
 [Paper, audit, source and disclosure](references/esa-sp08-2026-12-19/README.md).
 
+The resolution recorded on 18 December combined Xingzhi Zhan’s endpoint theorem, the finite-order results of Calkin and collaborators, Oscar López-Alfonso’s finite-order and strip results, and Susie Lu’s Lean proofs on $`(-1,0]`$ and $`(43/50,1)`$. Lu’s [upper-interval proof](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026) also classifies every maximizer in that range. See [PR #462](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/462).
+
 ## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
 
 **Lean verified, negative, 16 December 2026.** Minrui Xu's
