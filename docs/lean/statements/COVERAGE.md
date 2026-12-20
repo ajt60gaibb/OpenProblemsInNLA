@@ -11,7 +11,7 @@ Registered entries: **218**.
 - missing-statement: **85**
 - shared-statement-source: **45**
 
-The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
+The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
 
 Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; add `--check` to reject stale generated files. The base commit is explicit so unrelated working-branch commits do not change the inventory.
 
