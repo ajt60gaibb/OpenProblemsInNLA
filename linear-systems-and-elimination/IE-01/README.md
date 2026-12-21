@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Lean verified  
-**Last checked:** 2026-09-11  
+**Last checked:** 2026-12-20
 
 > **LEAN VERIFIED — complete classification.** The conjecture holds for restart length three and fails for every restart length at least four. The paper and its public Lean verification record settle the entire original target. This retained entry is excluded from the open count.
 
@@ -28,6 +28,10 @@ Faber, Liesen, and Tichý, [*On the Forsythe conjecture*](https://doi.org/10.100
 M. J. Colbrook, G. Stepaniants, and A. Townsend, *A Complete Resolution of Forsythe's Conjecture for Restarted Conjugate Gradients*, [arXiv:2609.04659v2](https://arxiv.org/abs/2609.04659v2), submitted September 4 and revised September 7, 2026, **Theorem 1.1**.
 
 Theorem 1.1 proves termination or separate convergence of the even and odd normalized residuals for $`s=2,3`$. For each $`s\ge4`$, it constructs a diagonal positive definite matrix of dimension exactly $`s+4`$ and a nonterminating iteration whose even normalized residuals do not converge. Thus the original target is affirmative at $`s=3`$ and negative at every $`s\ge4`$, with no remaining cases. The real SPD, exact-arithmetic and residual-normalization conventions match the original statement, and the counterexamples satisfy $`s< n`$. Together with Akaike's classical $`s=1`$ theorem, this gives the sharp threshold $`s\in\{1,2,3\}`$.
+
+## Revised paper: the exact dimension threshold — 20 December 2026
+
+Colbrook, Stepaniants and Townsend's [December 7 revision, arXiv:2609.04659v3](https://arxiv.org/abs/2609.04659v3), [Theorem 1.2](https://arxiv.org/html/2609.04659v3#S1.Thmtheorem2), classifies the counterexamples by both dimension and restart length. On Hermitian positive definite systems in exact arithmetic, order-$`n`$ counterexamples for restarted CG, GMRES and MINRES exist exactly when $`4\le s\le n-4`$; the examples can be real and diagonal with real initial data. Outside this range the process terminates or normalized residual directions converge separately on each parity. The revision also proves the same order criterion for GMRES and MINRES on nonsingular Hermitian systems. These are additional paper results. The entry's existing Lean status concerns the original restarted-CG question and the pinned v2 evidence below, not the v3 extensions.
 
 ## Lean proof and verification evidence
 
