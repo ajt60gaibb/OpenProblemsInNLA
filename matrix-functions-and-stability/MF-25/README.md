@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-07
+**Last checked:** 2026-12-20
 
 ## Problem statement
 
@@ -78,6 +78,14 @@ Even if Conjecture 1 does not hold, the following weaker asymptotic statement ma
 \lim_{m\to\infty}\frac{d(m)}{m^2}=1.
 ```
 
+
+## Lean-verified obstruction to Conjecture 1 — 20 December 2026
+
+Ashhad Khan's [Theorem 1.1](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/mf25.pdf) disproves Conjecture 1: for every $`m\ge19`$, $`d(m)\le m(m-1)-1`$. In particular, $`d(19)\le341`$, not $`342`$. The obstruction applies to all output degrees $`r\ge m(m-1)`$, so no monotonicity in the covered degree is needed.
+
+The [pinned Lean statements](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/statements.txt) start from the span of $`1,x`$, permit at most $`m`$ product extensions with free linear combinations, and take real Euclidean closure of the exact-degree output set. This matches the catalog model, including cancellations and higher-degree intermediates. The declarations `MF25.equation`, `MF25.upper`, and `MF25.conjecture_false` state the obstruction, upper bound, and negative answer. The [author's axiom report](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/axioms.txt) lists only standard Lean axioms for these declarations. [Reproduction instructions and build records](https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation#run-the-checks) pin Lean 4.37.0-rc1, Mathlib, and Tau Ceti. The submission discloses substantial AI assistance. An independent Linux replay on 20 December 2026 built `+MF25.Main` at the pinned revision and repeated the transitive axiom checks for all three declarations, confirming only `propext`, `Classical.choice`, and `Quot.sound`. That replay did not include the separate directionwise integer certificate.
+
+The same manuscript's Theorem 1.2 gives an exact six-product segment through $`x^{32}`$ in each fixed coefficient direction, with direction-dependent length and a separate exact integer certificate. That does not imply density throughout the degree-32 stratum. The entry remains **Partially resolved**: Conjecture 2 holds as recorded below, while exact $`d(m)`$ and the alternative $`d(6)\in\{30,32\}`$ remain open. [Issue #467](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467).
 
 ## Why it matters
 
@@ -435,8 +443,9 @@ existence result through the real inverse function theorem.
 The proof also gives $`d(m)\ge m^2-(6+o(1))m^2/\log_2 m`$.
 [Paterson–Stockmeyer, §3.2, Theorem 5](https://doi.org/10.1137/0202007).
 
-Conjecture 1, $`d(m)=m^2-m`$, remains open. This is an
-asymptotic result in the full real same-degree model.
+At the time of this result Conjecture 1 remained open; see the
+20 December 2026 obstruction above. This asymptotic result is in the
+full real same-degree model.
 
 [Written proof](../../references/hernandez-mf25-2026-12-01/SOLUTION.md) ·
 [Submitted Lean source](../../references/hernandez-mf25-2026-12-01/Proof.lean) ·

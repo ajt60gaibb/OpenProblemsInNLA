@@ -34,7 +34,7 @@ budget},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-25}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-07}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-20}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -119,6 +119,46 @@ statement may still be true.
 \textbf{Conjecture 2.}
 
 \[\lim_{m\to\infty}\frac{d(m)}{m^2}=1.\]
+
+\subsection{Lean-verified obstruction to Conjecture 1 --- 20 December
+2026}\label{lean-verified-obstruction-to-conjecture-1-20-december-2026}
+
+Ashhad Khan's
+\href{https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/mf25.pdf}{Theorem
+1.1} disproves Conjecture 1: for every \(m\ge19\), \(d(m)\le m(m-1)-1\).
+In particular, \(d(19)\le341\), not \(342\). The obstruction applies to
+all output degrees \(r\ge m(m-1)\), so no monotonicity in the covered
+degree is needed.
+
+The
+\href{https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/statements.txt}{pinned
+Lean statements} start from the span of \(1,x\), permit at most \(m\)
+product extensions with free linear combinations, and take real
+Euclidean closure of the exact-degree output set. This matches the
+catalog model, including cancellations and higher-degree intermediates.
+The declarations \textit{MF25.equation}, \textit{MF25.upper}, and
+\textit{MF25.conjecture\_false} state the obstruction, upper bound, and
+negative answer. The
+\href{https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/axioms.txt}{author's
+axiom report} lists only standard Lean axioms for these declarations.
+\href{https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation\#run-the-checks}{Reproduction
+instructions and build records} pin Lean 4.37.0-rc1, Mathlib, and Tau
+Ceti. The submission discloses substantial AI assistance. An independent
+Linux replay on 20 December 2026 built \textit{+MF25.Main} at the pinned
+revision and repeated the transitive axiom checks for all three
+declarations, confirming only \textit{propext},
+\textit{Classical.choice}, and \textit{Quot.sound}. That replay did not
+include the separate directionwise integer certificate.
+
+The same manuscript's Theorem 1.2 gives an exact six-product segment
+through \(x^{32}\) in each fixed coefficient direction, with
+direction-dependent length and a separate exact integer certificate.
+That does not imply density throughout the degree-32 stratum. The entry
+remains \textbf{Partially resolved}: Conjecture 2 holds as recorded
+below, while exact \(d(m)\) and the alternative \(d(6)\in\{30,32\}\)
+remain open.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467}{Issue
+\#467}.
 
 \subsection{Why it matters}\label{why-it-matters}
 
@@ -501,8 +541,9 @@ result through the real inverse function theorem. The proof also gives
 \href{https://doi.org/10.1137/0202007}{Paterson--Stockmeyer, §3.2,
 Theorem 5}.
 
-Conjecture 1, \(d(m)=m^2-m\), remains open. This is an asymptotic result
-in the full real same-degree model.
+At the time of this result Conjecture 1 remained open; see the 20
+December 2026 obstruction above. This asymptotic result is in the full
+real same-degree model.
 
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/hernandez-mf25-2026-12-01/SOLUTION.md}{Written
 proof} ·

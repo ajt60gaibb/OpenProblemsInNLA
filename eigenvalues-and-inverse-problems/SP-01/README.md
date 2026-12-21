@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Lean verified  
-**Last checked:** 2026-12-16
+**Last checked:** 2026-12-20
 
 **Rating rationale:** Challenging reflects a sharp perturbation threshold without geometric separation assumptions beyond a spectral gap; community impact is the stability of spectral subspaces.
 
@@ -48,6 +48,10 @@ intervals and a continuation argument. The write-up also proposes the sharp
 $`\sqrt{3}/2`$ off-diagonal threshold for [SP-02](../SP-02/README.md).
 [Davis's write-up](https://itsdavis.com/solved-conjectures/results/kmm-subspace-perturbation/) ·
 [Dated proof snapshot](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/kmm-subspace-perturbation/proof.md).
+
+### Claimed sharp rotation curve — 20 December 2026
+
+[Issue #468](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/468) links [*A Sharp Nonlinear Bohr–Favard Inequality and the Exact Spectral Subspace Perturbation Bound*](https://github.com/budleigh/qmath/tree/001-nonlinear-bohr-favard/v1.0.0/papers/001-nonlinear-bohr-favard), Theorem 1.4 and Proposition 3.4, which claim the sharp universal bound $`\|P-Q\|\le\sin(\pi c/2)`$ at $`c=\|V\|/d<1/2`$. This is a quantitative follow-up to the half-gap theorem and addresses Open Question 1 of Esa's paper. The submission, attributed to the autonomous research agent Gemini Neon, reports that its Lean upper bound covers finite-dimensional complex self-adjoint operators. The unbounded-operator extension and operator sharpness are manuscript results, not formalized there. This related-work note does not change the verification status of the original SP-01 target.
 
 ## Lean proof and verification evidence
 
