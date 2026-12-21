@@ -23,7 +23,7 @@
 \title{Finite termination of block alternating least squares\\
 for smoothed tensors at linear width}
 \renewcommand{\shorttitle}{Finite termination of block ALS at linear width}
-\date{Preprint, 20 December 2026. Not peer reviewed.}
+\date{Preprint, 21 December 2026. Not peer reviewed.}
 \subjclass[2020]{15A69, 65F99, 90C26}
 \keywords{tensor decomposition, alternating least squares, smoothed analysis, finite termination}
 
@@ -112,6 +112,28 @@ the latter is a different algorithmic class. The catalog's November partial reso
 \cite{orthogonal} gives random-start ALS at width $r$ for bases close to arbitrarily
 oriented, scaled orthonormal frames, including zero bases, at a large polynomial dimension
 threshold. Theorem~\ref{thm:main} preserves arbitrary base matrices.
+
+Three preprints from December 2026 are related. Pullagurla \cite{pullagurla} reports a separate
+answer to Question~\ref{q:catalog} for arbitrary bases under Gaussian smoothing: four ALS
+updates of whole factor matrices at width $8r-1$, for $r\ge1$ and $n\ge\max(2,r)$,
+from specified input-independent coordinate starts, with a prescribed choice among tied
+least-squares minimizers (Theorems~1 and~11). For $r\ge2$ and $n\ge r$, Theorem~9 gives
+three whole-factor updates at width $2r-1$ with a residual-dependent first tie choice.
+For $r\ge2$, the exact-fit arguments in both papers interpolate a matrix polynomial of
+degree at most $2r-2$. In the four-update method the third update leaves the fitted tensor
+unchanged; in Theorem~\ref{thm:main} every block solve has a unique minimizer and strictly
+lowers the loss.
+
+For full-column-rank factors, 512 Lab \cite{whitening} reports relative-error approximation
+using $r$ terms after compression and iterative whitening, followed by rank-one ALS.
+The arithmetic bound is polynomial in $n,r,\log\kappa,\log(1/\varepsilon),\log(1/\delta)$,
+where $\kappa$ is the largest factor condition number and $\delta$ is the failure probability.
+Appendices~E--F also give cyclic ALS refinement on the original tensor when an upper bound
+on the factor condition numbers is available.
+
+Li \cite{li} reports local instability of undamped parallel ALS after column normalization
+at exact fits with unique whole-factor least-squares solves, for full-column-rank target
+factors and $r<k\le r^2$ (Theorems~3.3 and~3.4).
 
 This paper is for readers who know least squares, tensors and Gaussian measure. The proof
 uses no knowledge of Lean. In the accompanying repository, \texttt{lean/Challenge.lean}
@@ -1036,9 +1058,12 @@ polynomial. This explains where the linear width is spent. The equality of the t
 in~\eqref{eq:nodes} is the point at which the two cycles turn separate increments into samples
 of that one polynomial.
 
+Pullagurla \cite{pullagurla} reports whole-factor methods at width $8r-1$ and, for $r\ge2$,
+at width $2r-1$, using specified choices among tied minimizers.
 \begin{question}
-Can a method with the same arbitrary-base smoothing guarantee achieve a smaller linear
-width, or use a schedule with fewer distinct auxiliary slopes?
+Can a method in which every solve has a unique minimizer and strictly lowers the loss, with the
+same arbitrary-base smoothing guarantee, achieve a smaller linear width, or use a schedule with
+fewer distinct auxiliary slopes?
 \end{question}
 \begin{question}
 Under what explicit quantitative assumptions on the smoothed factors can this trajectory

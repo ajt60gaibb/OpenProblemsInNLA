@@ -134,7 +134,7 @@ EXTERNAL_PROJECTS = {
     },
     "TR-09": {
         "repository": "https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition",
-        "revision": "fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9",
+        "revision": "c9898e4531edc568fda0b044603ca318f0f9f03d",
         "statement_path": "lean/Challenge.lean",
         "entry_point": "lean/Solution.lean",
     },

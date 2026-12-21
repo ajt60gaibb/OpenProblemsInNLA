@@ -30,6 +30,6 @@ The numerical runs of both audits are supporting evidence only. No human has rev
 The revisions both audits read are kept byte for byte in the Lean repository's `reviews/revisions/`. Folder and file
 names the audits mention are those they were written in; the paper was `paper.tex` until 20 December. Two machine
 paths are shortened to `~`, one in the 12-20 report and one in the first line of the 12-15 `commands.txt`, whose
-digest in `hashes.txt` therefore differs; outputs of a file-rule check of the author's workspace are not kept. Since
-the 12-20 audit the paper has gained the AI disclosure and a line on page one saying it is a preprint, and its title
-is set without the optional running-head argument; nothing else has changed.
+digest in `hashes.txt` therefore differs; outputs of a file-rule check of the author's workspace are not kept. Since those reviews, the paper has gained its AI disclosure and a discussion of the December preprints, and its
+first further question has been narrowed to methods with unique, strictly improving solves. Theorem 1 and its
+proof are unchanged.

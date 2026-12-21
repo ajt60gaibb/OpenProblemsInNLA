@@ -9,7 +9,7 @@
 **Rating rationale:** Extreme because a uniform convergence guarantee must handle arbitrary smoothed factors, random initialization and near-exact recovery below quadratic overparameterization; broad importance includes nonconvex optimization and machine learning.  
 **Status:** Lean verified
 
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-21
 
 ## Resolution — 20 December 2026
 
@@ -39,15 +39,25 @@ in the genericity witness; the corrected witness was re-checked and found correc
 the paper found no issue. There has been no external human peer review. The ratings shown are historical.
 [Preprint, audits, source files and AI disclosure](../../references/esa-tr09-2026-12-20/README.md).
 
+Aditya Reddy Pullagurla, [*Four alternating least-squares updates almost surely fit tensors with Gaussian-perturbed
+factors*](https://doi.org/10.5281/zenodo.25313256) (Zenodo, 17 December 2026), reports a separate answer for arbitrary
+bases under Gaussian smoothing: four ALS updates of whole factor matrices at width $`8r-1`$, for $`r\ge1`$ and
+$`n\ge\max(2,r)`$, from specified input-independent coordinate starts, with a prescribed choice among tied
+least-squares minimizers (Theorems 1 and 11). For $`r\ge2`$ and $`n\ge r`$, Theorem 9 gives three whole-factor
+updates at width $`2r-1`$ with a residual-dependent first tie choice. In the four-update method the third update
+leaves the fitted tensor unchanged; in Esa's theorem every block solve has a unique minimizer and strictly lowers
+the loss. Section 1 of Esa's preprint discusses these results and related December preprints by
+[512 Lab](https://doi.org/10.5281/zenodo.25391194) and [Xiang Li](https://doi.org/10.5281/zenodo.25108136).
+
 ## Lean proof and verification evidence
 
 Added 20 December 2026. The public Lean repository is
-[`savarin/NLA-TR-09-smoothed-tensor-decomposition`, revision `fc0bccf`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9),
-with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean-toolchain)) and mathlib commit
-`31ce06ea`, pinned in full in [lake-manifest.json](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lake-manifest.json).
+[`savarin/NLA-TR-09-smoothed-tensor-decomposition`, revision `c9898e4`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/c9898e4531edc568fda0b044603ca318f0f9f03d),
+with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/c9898e4531edc568fda0b044603ca318f0f9f03d/lean-toolchain)) and mathlib commit
+`31ce06ea`, pinned in full in [lake-manifest.json](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/c9898e4531edc568fda0b044603ca318f0f9f03d/lake-manifest.json).
 
-The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean/Challenge.lean), which imports only mathlib.
-The result declaration, proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean/Solution.lean), is
+The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/c9898e4531edc568fda0b044603ca318f0f9f03d/lean/Challenge.lean), which imports only mathlib.
+The result declaration, proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/c9898e4531edc568fda0b044603ca318f0f9f03d/lean/Solution.lean), is
 
 - `Result.main_theorem`
 
@@ -85,12 +95,12 @@ Reproduction, from the repository root:
 - `bash scripts/negative_control.sh` (must reject the statement with a final residual of 1 in place of 0)
 
 The local verification record is
-[`verification/2026-12-20-0f05ac2/`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/verification/2026-12-20-0f05ac2)
+[`verification/2026-12-20-0f05ac2/`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/c9898e4531edc568fda0b044603ca318f0f9f03d/verification/2026-12-20-0f05ac2)
 in the repository: on 20 December 2026, on macOS, a build with the project's outputs removed first (8,155 jobs),
-the boundary check, Comparator with both kernels and the negative control all passed; no Lean source, Lake file,
-toolchain, Comparator configuration or check script has changed since that revision. The public verification
-record is GitHub Actions run [50741149149](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/actions/runs/50741149149) on revision `fc0bccf`,
-21 December 2026, 06:13–06:22 UTC: the build completed (8,155 jobs), the boundary check passed all five checks,
+the boundary check, Comparator with both kernels and the negative control all passed; the Lean sources, Lake files, toolchain, Comparator configuration and proof-check scripts are unchanged between
+`0f05ac2` and the cited `c9898e4`. The public verification
+record is GitHub Actions run [50909449549](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/actions/runs/50909449549) on revision `c9898e4`,
+21 December 2026, 22:00:49–22:08:30 UTC: the build completed (8,155 jobs), the boundary check passed all five checks,
 and the transitive axiom check reports only `propext`, `Classical.choice` and `Quot.sound` for the declaration.
 No `sorry`, custom axiom or native execution supports the theorem. This update relies on those records; the
 catalog did not rerun the checks. The repository is queued for submission to the Palomar registry.

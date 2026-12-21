@@ -1,9 +1,9 @@
 # TR-09 · Subquadratic overparameterization for iterative decomposition of smoothed tensors
 
-**Ezzeri Esa** · 20 December 2026 · **Lean verified**
+**Ezzeri Esa** · 21 December 2026 · **Lean verified**
 
 [Preprint](preprint.pdf) · [TeX](preprint.tex) · [Original problem](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09/README.md) ·
-[Lean repository at `fc0bccf`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9)
+[Lean repository at `c9898e4`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/c9898e4531edc568fda0b044603ca318f0f9f03d)
 
 ## What is settled
 
@@ -32,14 +32,15 @@ The written argument passed two informal AI audits; the reports are in [reviews/
 | [Referee](reviews/2026-12-20-ai-referee.md) | the 17-page paper | every line; the proof, Theorem 1 against the Lean statement and the catalog's conditions are correct; no issue |
 
 Each audit was a fresh GPT 6.1 Sol agent with no part in writing the text. The paper is written from the corrected
-manuscript. Since the second audit it has gained the AI disclosure and a line on page one saying it is a preprint,
-and its title is set without the optional running-head argument; the PDF's text is otherwise unchanged. Every
+manuscript. Since those reviews, the paper has gained its AI disclosure and a discussion of the December preprints, and its
+first further question has been narrowed to methods with unique, strictly improving solves. Theorem 1 and its
+proof are unchanged. Every
 revision read is kept byte for byte in the Lean repository's `reviews/revisions/`. These are informal audits under the
 [catalog policy](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/682a9088485f7c080d1d9de70e72f5644421ea94/CONTRIBUTING.md#lean-verification); no external human peer review is claimed.
 The Lean verification evidence is on the [TR-09 page](../../tensor-computations/TR-09/README.md#lean-proof-and-verification-evidence).
 
 Run `latexmk -pdf preprint.tex` here with [style.sty](style.sty) and [refs.bib](refs.bib) in place. The files are
-copied from the Lean repository at `fc0bccf` under its Apache-2.0 [license](LICENSE).
+copied from the Lean repository at `c9898e4` under its Apache-2.0 [license](LICENSE).
 
 ## AI disclosure
 
