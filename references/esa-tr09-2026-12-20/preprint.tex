@@ -1,0 +1,1061 @@
+\documentclass[11pt]{amsart}
+\usepackage{style}
+\usepackage{booktabs,array,enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\spanof}{span}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Tfit}{\mathcal T}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Bc}{\mathcal B}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\Mspace}{\mathcal M}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert_F}
+\newcommand{\trp}{^{\mathsf T}}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Finite termination of block alternating least squares for smoothed tensors at linear width},
+ pdfauthor={}}
+\counterwithout{theorem}{section}
+\title{Finite termination of block alternating least squares\\
+for smoothed tensors at linear width}
+\renewcommand{\shorttitle}{Finite termination of block ALS at linear width}
+\date{Preprint, 20 December 2026. Not peer reviewed.}
+\subjclass[2020]{15A69, 65F99, 90C26}
+\keywords{tensor decomposition, alternating least squares, smoothed analysis, finite termination}
+
+\begin{document}
+\begin{abstract}
+We specify block alternating least squares of width $11r$ that exactly decomposes a once-smoothed
+rank-$r$ tensor after $66r-4$ solves, for $r\ge2$ and $n\ge r+1$. Every prescribed random sign
+initialization succeeds almost surely, each solve is unique and strictly improving, and every execution
+has an explicit polynomial arithmetic bound. Orthogonal slice compensation records the increments of
+two projection cycles; polynomial interpolation then explains the last least-squares fit.
+\end{abstract}
+\maketitle
+
+\begin{theorem}\label{thm:main}
+Fix integers $r\ge1$, $n\ge r+1$, arbitrary real $n\times r$ base matrices and $\rho>0$.
+Independently add $N(0,\rho^2/n)$ to all their entries, obtaining $A,B,C$ and
+$T=\sum_{i=1}^r a_i\otimes b_i\otimes c_i$.
+The block ALS specified in Section~\ref{sec:algorithm} uses only $T,n,r$ and input-independent
+fair signs. One measurable null set of factor draws works for all signs: outside it the method
+returns all $k$ slots with zero residual after exactly $m$ solves, where
+\[
+ (k,m)=\begin{cases}(1,3),&r=1,\\(11r,66r-4),&r\ge2.\end{cases}
+\]
+Each selected design is injective; each solve is the unique unrestricted block minimizer and
+strictly lowers the squared Frobenius residual. On every input tensor and every sign string,
+including failed runs, the counted implementation uses at most
+$10^7(n+1)^5(r+1)^4$ real arithmetic operations and comparisons.
+\lean{Solution.lean}
+\end{theorem}
+
+\noindent\textbf{The idea.}
+A moving column contributes to two orthogonal parts of the tensor. Its least-squares motion in a
+plane forces other columns in the same block to compensate on a third slice. Two cycles return
+the moving factors to their starting values while leaving these compensating columns behind.
+Their products encode a matrix polynomial; the last block fits every residual slice in its span.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, font=\small, node distance=7mm]
+\node[draw,rounded corners,align=center,inner sep=5pt] (p) {plane projection\\moves a column};
+\node[draw,rounded corners,align=center,right=of p,inner sep=5pt] (u) {third-slice fit\\forces compensation};
+\node[draw,rounded corners,align=center,right=of u,inner sep=5pt] (f) {recorded products\\span the final fit};
+\draw[->] (p)--(u); \draw[->] (u)--(f);
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{A calculation by hand.}
+For $r=1,n=2$, take $a=(1,0)$, $b=(1,1)$, $c=(1,2)$ and positive signs.
+From $(x,y,z)=(0,e_1,e_1)$, the three fits give $(a,e_1,e_1)$, $(a,b,e_1)$,
+then $(a,b,c)$. The squared residuals are $10,9,8,0$.
+
+\newpage
+\section{The question and the scope of the result}\label{sec:question}
+
+For matrices $X,Y,Z$ with $k$ columns define the fitted tensor and its loss by
+\begin{equation}\label{eq:loss}
+ \Tfit(X,Y,Z)=\sum_{\ell=1}^k x_\ell\otimes y_\ell\otimes z_\ell,
+ \qquad \Phi(X,Y,Z)=\norm{T-\Tfit(X,Y,Z)}^2.
+\end{equation}
+For example, with one slot $x=e_1,y=e_1,z=2e_1$, the only nonzero fitted entry is
+$\Tfit_{111}=2$. A block selects some columns of one mode, varies every entry of those columns,
+and freezes every other entry. For instance, an $X$ block selecting columns $1$ and $3$ has
+$2n$ free real variables. It minimizes the full loss~\eqref{eq:loss}, including every frozen slot.
+
+Arvanitakis, Srinivas and Vijayaraghavan posed the following problem at COLT 2026
+\cite{asv2026}; we state its catalog form \cite{catalog}.
+\begin{question}\label{q:catalog}
+For once-smoothed factors with arbitrary deterministic bases and $\rho=r^{-q}$, $q>0$ fixed,
+is there a randomly initialized, explicitly specified ALS or gradient method with
+$k(r)=o(r^2)$ and a polynomial dimension threshold $n_0(r)$ which, for every
+$n\ge n_0(r)$ and $0<\varepsilon<1$, returns relative Frobenius error at most $\varepsilon$
+in $\operatorname{poly}(n,r,\log(1/\varepsilon))$ exact real operations?
+The smoothing event should have probability $1-o_r(1)$, with at least inverse-polynomial
+conditional success over input-independent initialization. The update and restart rules must
+be specified, and the trajectory must consist of the permitted optimization steps.
+\end{question}
+
+The earlier ALS guarantee of Arvanitakis, Srinivas and Vijayaraghavan uses
+$k=O(r^2)$ and a random start \cite{asv2025}. The VALG work \cite{valg} reports partial
+progress at subquadratic width with additional assumptions; the catalog records those
+assumptions as a limitation of its application to Question~\ref{q:catalog}.
+The catalog also records two different kinds of supporting result by Holden
+\cite{holden}: local mixed-block convergence under nearly orthogonal Gram conditions
+(Theorem~4.1 and Corollary~4.2), and exact algebraic recovery with $2r-1$ terms
+(Theorem~7.1). The former does not provide entry from an input-independent start;
+the latter is a different algorithmic class. The catalog's November partial resolution
+\cite{orthogonal} gives random-start ALS at width $r$ for bases close to arbitrarily
+oriented, scaled orthonormal frames, including zero bases, at a large polynomial dimension
+threshold. Theorem~\ref{thm:main} preserves arbitrary base matrices.
+
+This paper is for readers who know least squares, tensors and Gaussian measure. The proof
+uses no knowledge of Lean. In the accompanying repository, \texttt{lean/Challenge.lean}
+specifies the algorithm and the complete statement, and \texttt{lean/Solution.lean} proves that
+statement. In particular, the formal statement includes the common exceptional set, the exact
+solve count, unrestricted block uniqueness and the cost on failed executions. The mathematical
+theorem here has the same quantifiers and conclusions. We number slots and cycle pairs from
+one; the formal code numbers them from zero. File names at the end of lemmas locate their
+formal counterparts; the accompanying blueprint gives the finer correspondence.
+
+\subsection*{Why the choice of blocks and start matters}
+Tan and Wang \cite{tanwang} claim a finite-termination obstruction below width $r^{d-1}$
+for order-$d$ CP decomposition by ALS that updates one whole factor matrix at a time,
+from almost every initialization. Here $d=3$, so that threshold would be $r^2$.
+Our blocks select proper subsets of columns, and our initialization is a fixed axis frame
+with finitely many random sign choices, all first factors being zero. Its distribution is
+supported on finitely many points and is singular with respect to Lebesgue measure on the
+space of initial factors. Thus both the specified update class and the initialization
+quantifier differ. A statement about almost every unrestricted start gives no conclusion
+at any of our starts. Theorem~\ref{thm:main} gives no random dense-start or whole-factor
+finite-termination guarantee, and asserts no obstruction to such methods.
+
+\subsection*{How to read the proof}
+The rank-one case is a complete small example. For higher rank we first specify all blocks,
+then calculate their action in a two-dimensional plane. A third direction makes each desired
+plane fit compatible with a unique full block solve. Interpolation explains the last solve;
+a changing-basis witness then verifies that all assumptions hold outside a common null set.
+The last section counts the actual arithmetic and checks the question's conditions individually.
+
+\section{A complete small case}\label{sec:rankone}
+
+Let $r=1$ and suppress the column subscript. Start with $x=0$ and
+$y_0=\sigma e_1,z_0=\eta e_1$, where $\sigma,\eta\in\{-1,1\}$ are independent fair signs.
+For example, $\sigma=-1,\eta=1$ gives $y_0=(-1,0,\ldots)$ and $z_0=e_1$.
+There are three blocks: the whole vector $x$, then $y$, then $z$.
+
+The next calculation isolates the usual rank-one fit before any coupled blocks are needed.
+\begin{lemma}[RankOneRecovery]\label{lem:one}
+Put $s=b\trp y_0$ and $t=c\trp z_0$. If $a\ne0$, $st\ne0$, and neither
+$b$ nor $c$ lies on the first coordinate axis, the three minimizers are unique and are
+\[
+ x=st a,\qquad y=b/s,\qquad z=c/t.
+\]
+All three decreases are strict, and the last residual is zero. These hypotheses hold almost
+surely under the smoothing model, simultaneously for all signs.
+\lean{Proof/RankOneRecovery.lean}
+\end{lemma}
+\begin{proof}
+The $x$ design is $y_0\otimes z_0$, a unit vector. Contracting $a\otimes b\otimes c$
+against it gives $st a$. The next design is $st a\otimes z_0$, of squared norm
+$s^2t^2\|a\|_2^2$, so the $y$ normal equation gives
+\[
+ y=\frac{(st\|a\|_2^2)t}{s^2t^2\|a\|_2^2}b=b/s.
+\]
+Now $x\otimes y=t a\otimes b$, and the $z$ normal equation gives $z=c/t$.
+The first fitted tensor changes from zero to a nonzero tensor. The second changes because
+$b/s\ne y_0$, and the third changes because $c/t\ne z_0$. An injective least-squares
+design has positive definite Gram matrix; a nonzero displacement from its unique minimizer
+has positive squared design norm. This proves strict decrease at each step.
+All excluded events are zeros of nonzero coordinate polynomials; for example $b_1=0$ or
+$\sum_{i=2}^n b_i^2=0$. Their zero sets are null under a positive-variance Gaussian density.
+Changing signs changes no excluded event.
+\end{proof}
+
+For the numerical example on page one, the four nonzero target entries are $1,2,1,2$.
+The first fit keeps the first entry, leaving $4+1+4=9$; the second keeps the first and third,
+leaving $4+4=8$; the last keeps all four. This also explains why two solves need not suffice.
+
+\section{The specified algorithm}\label{sec:algorithm}
+
+Throughout this section $r\ge2$. The construction has three parts: a fixed signed frame,
+a fixed list of slots, and a fixed block schedule. For $r=2,n=3$ it has $22$ slots and
+$128$ solves. None of its coefficients is obtained from a hidden factor of the input.
+
+\subsection{Directions and constants}
+In mode two let $F$ be the first $r$ coordinate vectors with independent fair signs, and let
+$f$ be the next signed coordinate vector. In mode three let $g,h,u$ be the first three
+coordinate vectors with independent fair signs. All $r+4$ signs are drawn independently
+of the tensor and of its smoothing. For example, for $r=2,n=3$ a possible choice is
+$F=[e_1,-e_2]$, $f=e_3$, $g=-e_1$, $h=e_2$, $u=-e_3$.
+The coordinates in different modes belong to different copies of $\R^n$.
+
+Write $z(a)=g+ah$; thus $z(1/2)=g+h/2$. Define
+\begin{align}
+ L(d,a)&=\frac{1+da}{1+a^2},&K(d,a)&=L(0,d)L(d,a),\label{eq:L}\\
+ \kappa_4(b)&=K(1/2,-b),&\alpha(b)&=b\kappa_4(b)/10,\label{eq:alpha}\\
+ \kappa_1(b)&=K(-1,\alpha(b)),&\kappa_2&=K(-1,1/2)=1/5,\notag\\
+ \kappa_3&=L(0,-1)=1/2,&\tau(b)&=\kappa_1(b)\kappa_2\kappa_3\kappa_4(b).\label{eq:tau}
+\end{align}
+For example,
+\[
+ \kappa_4(1)=\frac45\frac{1-1/2}{2}=\frac15,\quad
+ \alpha(1)=\frac1{50},\quad \kappa_1(1)=\frac{1225}{2501},\quad
+ b_\star:=\tau(1)=\frac{49}{5002}.
+\]
+Only cycles with $b=b_\star$ or $b=1$ will be used. All these numbers are fixed rationals,
+precomputed in the arithmetic model. In particular,
+\begin{equation}\label{eq:ordering}
+ 0<\alpha(b_\star)<b_\star<\alpha(1)<1/2,\qquad 0<\tau(b_\star),\tau(1)<1.
+\end{equation}
+Indeed $\kappa_4(b)=4(1-b/2)/(5(1+b^2))$ is positive and at most $4/5$ for $0<b\le1$,
+so $0<\alpha(b)<b$. Also $49/5002<1/50$. The four positive factors of $\tau$
+are each less than one: $\kappa_1=(1-\alpha)/(2(1+\alpha^2))<1/2$, and the others
+are bounded by $1/5,1/2,4/5$.
+
+\subsection{Slots}
+The preparation order is the six-element list
+\begin{equation}\label{eq:prep}
+ \mathcal D=(\alpha(b_\star),\alpha(1),1/2,-b_\star,-1,0).
+\end{equation}
+For $r=2$ the slopes are approximately $0.00078,0.02,0.5,-0.00980,-1,0$.
+The slot names in the next table are disjoint. Set every first factor to zero and initialize
+the other factors as follows.
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Slots & Number & Second factors & Third factors\\
+\midrule
+$G$ & $r$ & $F$ & $g+u$ in slot 1; $g$ in the others\\
+$U$ & $r$ & $F$ & $u$\\
+$V$ & $1$ & $f$ & $u$\\
+$H_a$, each $a\in\mathcal D$ & $6r$ total & $F$ in each group & $z(a)$\\
+$L_1,\ldots,L_{3r-1}$ & $3r-1$ & $f$ & $u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $r=2$ the counts are $2+2+1+12+5=22$. Here $L_j$ names a slot;
+$L(d,a)$ in~\eqref{eq:L} is a scalar function. Initially every slot contributes zero.
+The last slots will record information through ordinary block minimization.
+
+\subsection{Schedule}
+Perform these blocks in the stated order.
+\begin{enumerate}
+\item Update $X$ on $G\cup U\cup\{V\}$, then $Y$ on $G\cup U$.
+\item For each $a\in\mathcal D$ in order, update $X$, then $Y$, on $H_a$.
+Then update $H_{1/2}$ in mode $X$, $H_{-1}$ in mode $Y$, and $H_0$ in mode $X$.
+\item For $j=1,\ldots,3r-1$, run cycle $b_\star$ followed by cycle $1$.
+Each cycle visits the auxiliary groups in each row of the following table, then $G$.
+There is one solve per visit.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+List & Auxiliary slopes, followed by $G$ & Projection multiplier\\
+\midrule
+1 & $-1,\ \alpha(b)$; then $G$ & $\kappa_1(b)$\\
+2 & $-1,\ 1/2$; then $G$ & $\kappa_2$\\
+3 & $-1$; then $G$ & $\kappa_3$\\
+4 & $1/2,\ -b$; then $G$ & $\kappa_4(b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The modes alternate $Y,X,Y,X,\ldots$ continuously after step 2, including across pairs.
+There are eleven visits per cycle. Thus, in chronological order, the principal visits
+have modes $Y,X,X,Y$ in cycle $b_\star$ and $X,Y,Y,X$ in cycle $1$.
+For instance, the first three visits of a pair are $Y$ on $H_{-1}$,
+$X$ on $H_{\alpha(b_\star)}$, then a principal $Y$ block.
+
+Every principal visit selects $G$ together with extra slots in the \emph{same} block:
+\begin{center}
+\begin{tabular}{@{}clp{2.9in}@{}}
+\toprule
+Mode & Default extras & Replacement exception\\
+\midrule
+$X$ & $U\cup\{V\}$ & At list 2 of cycle $b_\star$, use $U\cup\{L_j\}$.\\
+$Y$ & $U$ & At list 2 of cycle $1$, if $j>r$, use $U_{2:r}\cup\{L_j\}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exceptions replace the default extras. In particular, $V$ is excluded at the recording
+$X$ block, and $U_1$ is excluded at the recording $Y$ block. For $r=2$, only $L_3,L_4,L_5$
+undergo the latter block. After all pairs, update $Z$ on \emph{only}
+$L_1,\ldots,L_{3r-1}$ and return all $11r$ slots.
+
+\subsection{The actual solve and all stopping rules}\label{sec:runner}
+The implementation uses scalar increments. Order the slots globally as $G,U,V$, the six $H_a$
+groups in preparation order $\mathcal D$, then $L_1,\ldots,L_{3r-1}$, with columns inside each
+group in increasing order. Selected slots inherit this order. Enumerate the free coordinates by
+output coordinate first, selected slot second, and observations $(i,j,t)$ lexicographically. Let
+$e=\operatorname{vec}(T-\Tfit)$ and let $D_b$ be the full $n^3$-row design. For an $X$ block,
+the column for coordinate $(v,\ell)$ has entry
+\[
+ (D_b)_{(i,j,t),(v,\ell)}=\mathbf1_{i=v}(y_\ell)_j(z_\ell)_t;
+\]
+the other modes are obtained by moving the coordinate indicator. As a small example,
+with $n=2$, one selected slot, $y=e_1,z=e_2$, the two columns put an increment
+in tensor entries $(1,1,2)$ and $(2,1,2)$, respectively.
+
+Form $D_b\trp D_b$ and $D_b\trp e$ by ordinary dot products, and solve the augmented normal
+system by Gauss--Jordan elimination. At pivot column $j$, scan rows $j,j+1,\ldots$ for the
+first nonzero pivot, interchange rows, divide the entire pivot row by that pivot, and eliminate
+the column from every other row. A missing pivot reports failure. Add the resulting increments
+only to the selected entries. This specifies even the path taken at an unsuccessful solve;
+there is no inverse or minimizer oracle.
+
+If the design is injective, its Gram matrix is positive definite, so this elimination succeeds.
+Its solution $\delta_*$ satisfies $D_b\trp(e-D_b\delta_*)=0$, and for every increment $v$,
+\[
+ \|e-D_bv\|_2^2=\|e-D_b\delta_*\|_2^2+\|D_b(v-\delta_*)\|_2^2.
+\]
+Thus the computed update is precisely the unique unrestricted block minimizer used in the proof.
+
+Before each block, evaluate the full squared residual at the current state. The check at
+initialization is this precheck for the first block, rather than a separate evaluation.
+If it is zero, return success immediately with all slots. Otherwise compute the proposal. Evaluate its full
+squared residual; install it only if that value is strictly smaller. A nondecreasing proposal
+reports failure. At the end of the schedule, success requires zero residual; otherwise report
+failure. There are no restarts, no resampling and no additional factor construction.
+Section~\ref{sec:cost} counts initialization, normal equations, elimination, objective evaluations
+and all real guards exactly in this model.
+
+\section{Opening fits and plane projections}\label{sec:opening}
+
+We now analyze the algorithm. The hidden factors are used only in the proof. For a mode-three
+vector $v$, let $T(v)=A\diag(C\trp v)B\trp$ be the contraction of $T$ against $v$.
+For instance, $T(g)_{ij}=\sum_t T_{ijt}g_t$; if $g=-e_1$ this is minus the first slice.
+We write $(M\otimes v)_{ijt}=M_{ij}v_t$.
+
+Put $e_1=e\in\R^r$ in the formulas below and define
+\begin{align}
+ \Ac&=\col A,&\Bc&=\col B,&
+ D&=\diag(C\trp g),&E&=\diag(C\trp h),\notag\\
+ S&=B\trp F,&\Lambda&=ED^{-1},&P&=ADS,&Q&=BS^{-\mathsf T},\label{eq:coordinates}\\
+ \widehat R&=S^{-1}RS.\notag
+\end{align}
+For example, if $S=I,D=I,E=\diag(1,2)$ then $P=A$, $Q=B$,
+$\Lambda=\diag(1,2)$ and $\widehat R=R$.
+Until Section~\ref{sec:generic}, assume $A,B$ have full column rank, $S,D,E$ are invertible,
+and $\Bc\ne\col F$. That section proves these and every later assumption almost surely.
+Invertibility of $F\trp B$ also gives $f\notin\Bc$: if $f=Bv$, then $0=F\trp f=S\trp v$
+forces $v=0$, contrary to $\|f\|_2=1$.
+
+The coordinate choices give three useful identities:
+\begin{equation}\label{eq:identities}
+ T(g)=PQ\trp,\quad T(h)=P\widehat\Lambda Q\trp,\quad T(v)FQ\trp=T(v).
+\end{equation}
+For the last, multiply out $B\trp F=S$ and $Q\trp=S^{-1}B\trp$.
+In particular $T(g),T(h)$ have rank $r$ and row space $\Bc$.
+
+The first block separates two orthogonal slices. This gives its minimizer without a large
+normal-equation calculation.
+\begin{lemma}[FirstXRecovery]\label{lem:firstx}
+The opening $X$ block has injective design and unique solution
+\[
+ X_G=P,\qquad X_U=R_0:=T(u)F-Pee\trp,\qquad x_V=v_0:=T(u)f.
+\]
+It improves strictly.
+\lean{Proof/FirstXRecovery.lean}
+\end{lemma}
+\begin{proof}
+The new $g$ and $u$ fits are, respectively,
+\[
+ X_GF\trp,\qquad (X_U+X_Gee\trp)F\trp+x_Vf\trp.
+\]
+The transformation from the unknowns to $X_G,X_U+X_Gee\trp,x_V$ is invertible:
+recover $X_U$ by subtracting $X_Gee\trp$. Since $[F,f]$ has orthonormal columns, the
+least-squares coefficients of the two slices are $T(g)F=P$, $T(u)F$ and $T(u)f$.
+This proves the formula and injectivity. The new $g$ fit $PF\trp$ is nonzero, so the
+loss falls strictly from its initial value.
+\end{proof}
+
+The next block extends those projected slices to their full row spaces.
+\begin{lemma}[FirstYRecovery]\label{lem:firsty}
+Suppose also that $R_0$ has rank $r$. There is a unique $a\in\R^r$ with $R_0a=v_0$.
+The opening $Y$ block has injective design, improves strictly, and has unique solution
+\[
+ Y_G=Q,\qquad Y_U=Q-fa\trp.
+\]
+After it, the $g$ and $u$ residual slices vanish; the plane residual is $T(h)\otimes h$.
+\lean{Proof/FirstYRecovery.lean}
+\end{lemma}
+\begin{proof}
+Every column of $R_0$ and $v_0$ lies in $\Ac$. Thus $R_0$ is a basis of $\Ac$ and
+determines $a$. A zero $g$ residual forces $PY_G\trp=T(g)=PQ\trp$, hence $Y_G=Q$.
+For this value, the proposed $u$ fit is
+\begin{align*}
+ Pee\trp Q\trp+R_0(Q-fa\trp)\trp+v_0f\trp
+ &= (Pee\trp+R_0)Q\trp-R_0af\trp+v_0f\trp\\
+ &=T(u)FQ\trp=T(u).
+\end{align*}
+Rank $r$ of $R_0$ forces $Y_U$ uniquely. These two exact fits attain the lower bound zero
+on the changing slices. A zero tensor perturbation first forces the $G$ perturbation to
+vanish on $g$, then the $U$ perturbation to vanish on $u$, proving design injectivity.
+Before the block the $g$ fit was $T(g)FF\trp$. It cannot equal $T(g)$, since its row space
+is contained in $\col F$ while $T(g)$ has row space $\Bc\ne\col F$. The improvement is strict.
+All other third-mode directions are untouched.
+\end{proof}
+
+The later computation reduces to the following two-dimensional projection. It is the scalar
+reason for all the constants in the schedule.
+\begin{lemma}[PlaneTensor]\label{lem:plane}
+Suppose the current plane residual is $\theta T(h)\otimes(h-dg)$ with $\theta>0$.
+If a group's plane contribution is $M_0\otimes z(a)$, its best unrestricted matrix increment
+and new residual are
+\begin{equation}\label{eq:projection}
+ \Delta M=\theta\frac{a-d}{1+a^2}T(h),\qquad
+ R_{\rm new}=\theta L(d,a)T(h)\otimes(h-ag).
+\end{equation}
+The decrease is $\theta^2(a-d)^2\norm{T(h)}^2/(1+a^2)$.
+\lean{Proof/PlaneTensor.lean}
+\end{lemma}
+\begin{proof}
+The coefficient of the projection of $h-dg$ onto $g+ah$ is
+$\ip{h-dg}{g+ah}/\|g+ah\|_2^2=(a-d)/(1+a^2)$.
+Subtracting this projection gives
+\[
+ h-dg-\frac{a-d}{1+a^2}(g+ah)
+ =\frac{1+ad}{1+a^2}(h-ag).
+\]
+The squared norm removed is $(a-d)^2/(1+a^2)$, which proves the loss formula.
+\end{proof}
+For example, $d=0,a=1/2,\theta=1$ gives increment $2T(h)/5$, residual
+$T(h)\otimes(4h-2g)/5$, and decrease $\norm{T(h)}^2/5$.
+
+We must next realize this unrestricted matrix projection by actual factor updates.
+\begin{lemma}[AuxiliaryGroups]\label{lem:aux}
+The first $X,Y$ pair on each $H_a$ realizes~\eqref{eq:projection} with $M_0=0$;
+each individual solve is unique, injective and strictly improving. Later single visits
+realize~\eqref{eq:projection} by rescaling the changing factor. All auxiliary factors retain
+full column rank, provided the principal visits realize their asserted plane fits.
+\lean{Proof/AuxiliaryGroups.lean}
+\end{lemma}
+\begin{proof}
+Set $M=\theta(a-d)T(h)/(1+a^2)$, a nonzero multiple of $T(h)$.
+The initial second factors are $F$, so the first $X$ fit is $MF$ and the matrix fitted is
+$MFF\trp$. The first decrease is $\|MF\|_F^2\|z(a)\|_2^2>0$.
+The matrix $MF$ has rank $r$, since $T(h)F=AES$. On the following $Y$ fit the unconstrained
+matrix target is still $M$: the contribution of every other slot is unchanged between the two
+solves. It is attained by $Y=Q$, because $MFQ\trp=M$.
+Full rank makes that factor solution unique. The second decrease is
+$\norm{M-MFF\trp}^2\|z(a)\|_2^2>0$, by the row-space condition.
+
+For the later visits, the sign of the scalar increment in~\eqref{eq:projection} is the
+sign of $a-d$. In preparation the successive slopes are
+\[
+ 0,\alpha(b_\star),\alpha(1),1/2,-b_\star,-1,0,1/2,-1,0.
+\]
+In a cycle each list starts at zero and ends at zero after its principal visit.
+Every entrance to a positive slope is from a smaller slope, and every entrance to a negative
+slope is from a larger one. Both entrances to $H_0$ come from $-1$.
+Thus every increment to a given group has the same nonzero sign as its first matrix value.
+Its old and desired matrices are nonzero scalar multiples of $T(h)$ of the same sign.
+Rescale the changing full-rank factor to realize the desired matrix. The frozen factor
+has rank $r$ and $z(a)\ne0$, so the design is injective and the minimizer unique.
+The loss formula proves strictness.
+
+All adjacent slopes are different. Their transition factors are positive: the only
+opposite-sign transitions are $1/2$ to $-b_\star$ or $-1$, and $-1$ to
+$\alpha(b)$ or $1/2$; each has $1+ad>0$. This also keeps every residual multiplier positive.
+\end{proof}
+
+At the end of preparation the slope is zero and the plane residual is
+$\theta_1T(h)\otimes h$. Here $\theta_1>0$ is the product of the nine transition factors
+$L(d,a)$ in the displayed preparation sequence; it is a fixed rational independent of the
+input. The principal factors are still $(P,Q)$, and the $u$ fit remains exact.
+For later use, $\theta_1$ is a proof constant, never computed from data.
+
+\section{Two cycles that reset the principal factors}\label{sec:cycles}
+
+For the moment consider only the plane. At the start of a cycle take $(X_G,Y_G)=(P,Q)$
+and residual $\theta T(h)\otimes h$. Each auxiliary list is followed by a slope-zero
+principal visit. Write its last slope as $a_i'$. Immediately before that visit,
+the residual multiplier is $\theta\prod_{\ell\le i}\kappa_\ell$; the return factor
+$L(a_i',0)$ equals one. Thus the required principal matrix increment is
+$\theta d_iT(h)$, where
+\begin{align}
+ d_1&=-\alpha(b)\kappa_1=-b\tau(b),&
+ d_2&=-\kappa_1\kappa_2/2,\notag\\
+ d_3&=\kappa_1\kappa_2\kappa_3=-d_2,&
+ d_4&=b\tau(b)=-d_1.\label{eq:increments}
+\end{align}
+The first identity uses $\alpha=b\kappa_4/10$ and $\kappa_2\kappa_3=1/10$.
+As a numerical check, for $b=1$ these four increments divided by $\theta$ are
+$-49/5002,-245/5002,245/5002,49/5002$.
+
+The cancellation in~\eqref{eq:increments} is useful only if the individual factors reset,
+so we now compute all four factor pairs.
+\begin{lemma}[PrincipalCycle]\label{lem:cycle}
+Put
+\begin{equation}\label{eq:HJ}
+ t=\theta d_1,\quad w=\frac{d_1+d_2}{d_1}>1,\quad
+ H=I+t\Lambda,\quad J=I+wt\Lambda,\quad W=\widehat{JH^{-1}}.
+\end{equation}
+If $H,J$ are invertible, the successive factor pairs realizing the four principal plane
+fits are those in Table~\ref{tab:cycle}. Each plane design is injective. Each cycle returns
+$(P,Q)$ and leaves residual $\tau(b)\theta T(h)\otimes h$.
+\lean{Proof/PrincipalCycle.lean}
+\end{lemma}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Visit & Cycle $b_\star$ & Cycle $1$\\
+\midrule
+1 & $(P,Q\widehat H\trp)$ & $(P\widehat H,Q)$\\
+2 & $(PW,Q\widehat H\trp)$ & $(P\widehat H,QW\trp)$\\
+3 & $(P,Q\widehat H\trp)$ & $(P\widehat H,Q)$\\
+4 & $(P,Q)$ & $(P,Q)$\\
+\bottomrule
+\end{tabular}
+\caption{The $t,w,H,J,W$ are those of the respective cycle. The four target matrices are
+$P\widehat H Q\trp,P\widehat JQ\trp,P\widehat H Q\trp,PQ\trp$.}
+\label{tab:cycle}
+\end{table}
+\begin{proof}
+The cumulative increments in~\eqref{eq:increments} are
+$\theta d_1,\theta(d_1+d_2),\theta d_1,0$.
+Using $T(h)=P\widehat\Lambda Q\trp$ gives the four target matrices in the caption.
+Since $H,J$ are diagonal, they commute, and conjugation preserves products:
+\[
+ W\widehat H=S^{-1}JH^{-1}HS=\widehat J
+ =\widehat H W.
+\]
+Consequently every pair in the table has the required product. For example,
+$(PW)(Q\widehat H\trp)\trp=PW\widehat H Q\trp=P\widehat JQ\trp$.
+The successive changes affect only the scheduled mode. The frozen factor has full column
+rank, so its matrix-product map is injective, proving uniqueness for the plane subproblem.
+The four list multipliers multiply to $\tau(b)$.
+\end{proof}
+
+For example, at $b=1$ we have $w=6$. If $\Lambda=\diag(1,2)$, then
+$H=\diag(1+t,1+2t)$ and $J=\diag(1+6t,1+12t)$; only these displayed scalar
+denominators and numerators need stay nonzero for this cycle.
+
+The special choice $b_\star=\tau(1)$ makes the two recording visits use the same node.
+Let
+\begin{equation}\label{eq:nodes}
+ \theta_j=\theta_1[\tau(b_\star)\tau(1)]^{j-1},\qquad
+ t_j=-b_\star\tau(b_\star)\theta_j.
+\end{equation}
+In cycle $1$ of this pair the starting multiplier is $\tau(b_\star)\theta_j$, so its node is
+$-\tau(1)\tau(b_\star)\theta_j=t_j$ as well. These $3r-1$ nodes are nonzero and distinct:
+their common ratio lies strictly between zero and one. For instance $t_2/t_1$
+equals the fixed positive rational $\tau(b_\star)\tau(1)<1$.
+
+The two changes that will be recorded are the first $X_G$ column at visit 2 of cycle
+$b_\star$, and the first $Y_G$ column at visit 2 of cycle $1$. Write
+$\lambda_i=\Lambda_{ii}$, $p=DSe$, $q'=S^{-\mathsf T}e$.
+For diagonal $R$ direct multiplication gives
+$P\widehat R=ADRS$ and $Q\widehat R\trp=BR S^{-\mathsf T}$.
+It follows that
+\begin{align}
+ \Delta x_j&=(w_\star-1)t_j
+       \sum_{i=1}^r\frac{p_i\lambda_i}{1+t_j\lambda_i}a_i,\notag\\
+ \Delta y_j&=(w_1-1)t_j
+       \sum_{i=1}^r\frac{q'_i\lambda_i}{1+t_j\lambda_i}b_i.\label{eq:changes}
+\end{align}
+Indeed $JH^{-1}-I=(w-1)t\Lambda(I+t\Lambda)^{-1}$.
+Here $w_\star,w_1$ refer to the respective cycles; they need not agree.
+These formulas are analysis of the least-squares iterates, not instructions for computing them.
+
+\section{The third slice forces the recorded columns}\label{sec:joint}
+
+The plane calculation alone does not prove that the actual full blocks follow it: the first
+slot of $G$ has third factor $g+u$. Let $x=X_Ge$ and $y=Y_Ge$. Its contribution on $u$
+is $xy\trp$. Each principal block must move this contribution while preserving the exact
+$u$ fit. All extra selected slots have third factor $u$, so they cannot affect the plane.
+
+The objective splits into the orthogonal sum of the plane loss, the $u$ loss and a frozen
+remainder. The plane has the lower bound from Lemma~\ref{lem:cycle}; the $u$ loss has
+lower bound zero. The next lemma attains both bounds simultaneously, and proves uniqueness
+over \emph{all} selected entries rather than over a restricted parameterization.
+\begin{lemma}[JointSolves]\label{lem:joint}
+Suppose the $u$ fit is exact and the plane hypotheses hold. At an $X$ visit assume $[Y_U,f]$
+is a basis of $\Bc+\R f$ and write $y=Y_Uc+\gamma f$. The unique extra corrections are
+\begin{equation}\label{eq:jointx}
+ \Delta X_U=-\Delta x\,c\trp,\qquad
+ \Delta x_{\rm extra}=-\gamma\Delta x.
+\end{equation}
+Here the extra slot is $V$, or the fresh $L_j$ at the exception.
+At a default $Y$ visit, if $X_U$ is a basis of $\Ac$ and $x=X_Uc$, the unique correction is
+\begin{equation}\label{eq:jointy}
+ \Delta Y_U=-\Delta y\,c\trp.
+\end{equation}
+At an exceptional $Y$ visit replace that basis by $[X_{U_{2:r}},x_{L_j}]$. If
+$x=X_{U_{2:r}}c+\nu_jx_{L_j}$, the corrections are
+\begin{equation}\label{eq:jointrecord}
+ \Delta Y_{U_{2:r}}=-\Delta y\,c\trp,\qquad \Delta y_{L_j}=-\nu_j\Delta y.
+\end{equation}
+Every such full block has injective design, a unique minimizer and strict decrease.
+\lean{Proof/JointSolves.lean}
+\end{lemma}
+\begin{proof}
+The plane fit first forces the $G$ update, since its frozen factor has full rank.
+In an $X$ block the resulting $u$ increment is $\Delta x\,y\trp$. The extra increments
+in~\eqref{eq:jointx} contribute
+\[
+ (-\Delta x\,c\trp)Y_U\trp+(-\gamma\Delta x)f\trp
+ =-\Delta x\,(Y_Uc+\gamma f)\trp=-\Delta x\,y\trp.
+\]
+The required coordinates exist because $y\in\Bc\subset\Bc+\R f$.
+They are unique by the independence of $[Y_U,f]$.
+For a default $Y$ block the extra contribution is
+$X_U(-\Delta y\,c\trp)\trp=-X_Uc\,\Delta y\trp=-x\,\Delta y\trp$.
+The replacement-basis calculation is the same after expanding
+$x=X_{U_{2:r}}c+\nu_jx_{L_j}$.
+
+These updates keep selected first factors in $\Ac$ and selected second factors in
+$\Bc+\R f$. The plane factors themselves stay in $\Ac$ and $\Bc$.
+Thus the containments used for the next coordinate solve persist.
+The plane lower bound and zero $u$ loss are both attained, so no other values of the
+selected entries can do better. For design injectivity, a perturbation with zero fitted
+tensor first has zero $G$ part on the plane, then zero extra part by the independent
+$u$ basis. Finally, the plane change is a slope transition $d\ne0$ to zero;
+Lemma~\ref{lem:plane} makes its loss decrease positive.
+\end{proof}
+
+For a concrete compensation, suppose $y=2Y_{U_1}+3f$ and $\Delta x=v$.
+The extra columns must change by $-2v$ in $U_1$ and $-3v$ in the last slot:
+their matrix increment is $-v(2Y_{U_1}+3f)\trp=-vy\trp$.
+Nothing is copied after the solve. The values are forced within its unconstrained minimization.
+
+At pair $j$, the slot $L_j$ is fresh: its first factor is zero and its second is $f$.
+The $X$ exception, and the $Y$ exception when $j>r$, therefore leave
+\begin{equation}\label{eq:records}
+ x_{L_j}=-\gamma_j\Delta x_j,\qquad
+ y_{L_j}=\begin{cases}f,&1\le j\le r,\\
+ f-\nu_j\Delta y_j,&r<j\le3r-1.
+ \end{cases}
+\end{equation}
+After these visits the two factors in this slot are frozen. Section~\ref{sec:generic}
+will establish every basis hypothesis and $\gamma_j\ne0$, $\nu_j\ne0$ where used.
+For $r=2$, the first two products have second vector $f$ and the last three record both changes.
+
+\section{Why the last least-squares fit is exact}\label{sec:interpolation}
+
+Suppose now that the $\lambda_i$ are distinct and nonzero, and $p_iq'_i\ne0$ for every $i$.
+Clear the common denominators in~\eqref{eq:changes} by setting
+\begin{align}
+ d(t)&=\prod_{i=1}^r(1+t\lambda_i),&
+ \ell_i(t)&=\prod_{s\ne i}(1+t\lambda_s),\notag\\
+ X(t)&=\sum_i p_i\lambda_i\ell_i(t)a_i,&
+ Y(t)&=\sum_i q'_i\lambda_i\ell_i(t)b_i.\label{eq:polynomials}
+\end{align}
+These are vector polynomials used only in the proof. For example, if $r=2$,
+$\lambda_1=1,\lambda_2=2$ and $p_i=q'_i=1$, then
+$X(t)=(1+2t)a_1+2(1+t)a_2$, with the analogous formula for $Y$.
+Their degrees are at most $r-1$. Formula~\eqref{eq:changes} says that
+$\Delta x_j$ and $\Delta y_j$ are nonzero scalar multiples of $X(t_j)$ and $Y(t_j)$;
+the multipliers are $(w_\star-1)t_j/d(t_j)$ and $(w_1-1)t_j/d(t_j)$, respectively.
+
+Interpolation will do two jobs: separate the nuisance $f$ direction, and recover every
+true slice direction from the remaining matrix products.
+\begin{lemma}[InterpolationPolynomials]\label{lem:poly}
+The polynomials $\ell_i$ form a basis of the polynomials of degree at most $r-1$.
+The first $r$ vectors $X(t_1),\ldots,X(t_r)$ are independent.
+Writing $M(t)=X(t)Y(t)\trp$, its evaluations at any $2r-1$ distinct nodes are independent
+and span $M(t)$ at every real $t$. Their span contains every $a_i b_i\trp$.
+\lean{Proof/InterpolationPolynomials.lean}
+\end{lemma}
+\begin{proof}
+At $\zeta_i=-1/\lambda_i$, the value $\ell_s(\zeta_i)$ is zero for $s\ne i$, while
+\[
+ \ell_i(\zeta_i)=\prod_{s\ne i}(1-\lambda_s/\lambda_i)\ne0.
+\]
+This proves independence of the $r$ polynomials, hence the basis assertion. Evaluation
+at $r$ distinct nodes is invertible on polynomials of degree at most $r-1$: a polynomial
+in its kernel has $r$ roots and must be zero. The vectors $p_i\lambda_i a_i$ are independent,
+so evaluating their linear combination~\eqref{eq:polynomials} gives the claimed vector basis.
+
+The $r^2$ matrices $a_i b_s\trp$ are independent: multiplying a relation on the left
+by a left inverse of $A$ and on the right by the transpose of a left inverse of $B$
+recovers its coefficient matrix. The coordinate polynomials of $M$ in this basis are
+\[
+ p_iq'_s\lambda_i\lambda_s\ell_i(t)\ell_s(t).
+\]
+Their scalar multipliers are nonzero. The products $\ell_i\ell_s$ span every polynomial
+of degree at most $2r-2$: for each $0\le m\le2r-2$ choose $m=a+b$ with
+$0\le a,b\le r-1$, expand $t^a$ and $t^b$ in the $\ell$ basis, and multiply.
+
+Suppose $\sum_j c_jM(v_j)=0$ at $2r-1$ distinct nodes. Independence of the matrix
+basis implies $\sum_j c_j f(v_j)=0$ for every polynomial $f$ of degree at most $2r-2$.
+Taking $f(t)=\prod_{h\ne j}(t-v_h)/(v_j-v_h)$ gives $c_j=0$.
+Thus these evaluations are independent. Entrywise Lagrange interpolation gives
+\[
+ M(t)=\sum_j M(v_j)\prod_{h\ne j}\frac{t-v_h}{v_j-v_h}.
+\]
+At $t=\zeta_i$ only the $(i,i)$ coordinate remains, and its coefficient
+$p_iq'_i\lambda_i^2\ell_i(\zeta_i)^2$ is nonzero. This puts $a_i b_i\trp$ in the span.
+\end{proof}
+
+In the $r=2$ example, $X(-1)=-a_1$, $Y(-1)=-b_1$ and
+$X(-1/2)=a_2$, $Y(-1/2)=b_2$. Thus the quadratic matrix polynomial takes the
+values $a_1b_1\trp$ and $a_2b_2\trp$ at these two points; any three distinct samples
+of it already span both. The algorithm does not evaluate either point.
+
+The actual recorded products contain an extra $f$ term, so we must remove it inside their
+span rather than silently discard it.
+\begin{lemma}[RecordedColumns]\label{lem:span}
+Under the stated assumptions and the nonzero coefficients in~\eqref{eq:records},
+the $3r-1$ matrices $x_{L_j}y_{L_j}\trp$ are independent. Their span contains every
+$a_i b_i\trp$.
+\lean{Proof/RecordedColumns.lean}
+\end{lemma}
+\begin{proof}
+Let $\Fc=\{af\trp:a\in\Ac\}$ and
+$\Mspace=\spanof\{a_i b_s\trp:1\le i,s\le r\}$. For example, at $r=2$ their dimensions
+are $2$ and $4$. Their intersection is zero: if $af\trp$ lies in $\Mspace$ and $a\ne0$,
+one nonzero row shows $f\in\Bc$, a contradiction.
+
+The first $r$ recorded products are nonzero scalar multiples of $X(t_j)f\trp$.
+They form a basis of $\Fc$ by Lemma~\ref{lem:poly}. For $j>r$, expand~\eqref{eq:records}:
+\[
+ x_{L_j}y_{L_j}\trp
+ =-\gamma_j\Delta x_j f\trp
+   +\gamma_j\nu_j\Delta x_j\Delta y_j\trp.
+\]
+The first term is already in the span of the first $r$ products. The second is a nonzero
+multiple of $M(t_j)\in\Mspace$. The last $2r-1$ such matrices are independent by
+Lemma~\ref{lem:poly}. Since $\Fc\cap\Mspace=\{0\}$, the entire list of $3r-1$ products
+is independent. Subtracting the first terms using the initial $r$ products also puts
+each $M(t_j)$, $j>r$, in the recorded span. That span therefore contains every $a_i b_i\trp$.
+\end{proof}
+
+It remains to check that the tensor being fitted in the last block is the actual full residual.
+\begin{lemma}[FinalRecordedBlock]\label{lem:final}
+The terminal $Z$ block on the $L$ slots has injective design, a unique minimizer and zero
+final loss. Its decrease is strict.
+\lean{Proof/FinalRecordedBlock.lean}
+\end{lemma}
+\begin{proof}
+Immediately before the last block, the residual on $u$ is zero. Its plane component is
+$\theta_{\rm end}T(h)\otimes h$ with $\theta_{\rm end}>0$; the $g$ component is zero.
+Every fitted third vector so far belongs to $\spanof\{g,h,u\}$, so on its orthogonal
+complement the residual equals the input. For every third-mode vector $v$, the input
+contraction $T(v)=A\diag(C\trp v)B\trp$ lies in
+$\spanof\{a_i b_i\trp\}$. Thus every coordinate slice of the residual lies in that space,
+and therefore in the recorded span of Lemma~\ref{lem:span}.
+This conclusion concerns the sum of all frozen slots: the compensating terms on $u$
+cancel there, including their $f$ contributions.
+
+Write the residual as $\sum_j(x_{L_j}y_{L_j}\trp)\otimes v_j$ and add $v_j$ to the
+current $z_{L_j}$. This attains zero loss and changes only the selected third factors.
+Independence of the recorded matrices makes each vector $v_j$ unique, and also proves
+design injectivity. Finally $T(h)\ne0$ and $\theta_{\rm end}>0$, so the old loss was positive.
+\end{proof}
+
+\section{One exceptional set for the entire trajectory}\label{sec:generic}
+
+The argument so far is conditional on explicit ranks and nonzero scalars. We now discharge
+all those conditions for arbitrary base matrices. Fix $n,r$ and one sign choice first.
+The $3nr$ perturbed entries have a joint density everywhere, for any means and any $\rho>0$.
+
+The elementary null-set fact explains why a single well-chosen witness suffices for many
+changing bases.
+\begin{lemma}[PolynomialNullSet]\label{lem:null}
+A nonzero real polynomial has a Lebesgue-null zero set. A finite rational recursion whose
+denominators and required tests are nonzero at one point is defined, with all those tests
+nonzero, outside a finite union of such zero sets.
+\lean{Proof/PolynomialNullSet.lean}
+\lean{Proof/RationalGenericity.lean}
+\end{lemma}
+\begin{proof}
+For one variable the polynomial has finitely many roots. For more variables, write it as
+a polynomial in the last variable with polynomial coefficients. Choose one nonzero
+coefficient. Outside its null zero set, the last-variable polynomial is nonzero and has
+finitely many roots. Fubini's theorem proves the assertion by induction.
+For the recursion, put each rational expression over a polynomial denominator, proceeding
+in its finite order. At a point where the recursion and tests are all nonzero, each
+relevant numerator and denominator evaluates nonzero and hence is a nonzero polynomial.
+Exclude their zero sets. Polynomial zero sets are closed, so the exceptional set is measurable.
+\end{proof}
+For example, the coefficient $(1+t\lambda)^{-1}$ fails only on the zero set
+$1+t\lambda=0$; a nonzero coefficient at one witness shows that its numerator was not the
+zero polynomial. The second assertion is about a fixed finite recursion, not a claim that
+all rational functions are everywhere defined.
+
+\subsection{The fixed rank and interpolation conditions}
+Full ranks of $A,B$ and invertibility of $S=B\trp F$ are nonzero-minor conditions.
+The condition $\Bc\ne\col F$ follows generically by requiring at least one entry of
+$(I-FF\trp)B$ to be nonzero. For example, $B=F+fe\trp$ has $S=I$ and satisfies this
+condition; $A$ can be any coordinate $r$-frame. The coordinate map $B\mapsto S$ is
+surjective, since $B=FS\trp$ realizes any square $S$.
+Thus each entry of $Se$ is a nonzero polynomial, and each entry of $S^{-\mathsf T}e$
+has a nonzero cofactor numerator. For the latter assertion, any specified inverse entry
+can be made nonzero by choosing an appropriate permutation matrix $S$.
+
+The three orthonormal directions $g,h,u$ allow their contractions of $C$ to be prescribed
+arbitrarily and independently. Nonzero $D_{ii},E_{ii}$, distinct ratios
+$\lambda_i=E_{ii}/D_{ii}$ and avoidance of
+\begin{equation}\label{eq:poles}
+ -1/t_j,\qquad -1/(w_\star t_j),\qquad -1/(w_1t_j)
+\end{equation}
+are consequently nonzero-polynomial conditions after clearing the $D_{ii}$ denominators.
+For example, distinctness of $\lambda_i,\lambda_s$ excludes
+$E_{ii}D_{ss}-E_{ss}D_{ii}=0$, which is not an identity because the four entries can be
+prescribed freely. Each avoidance condition excludes a nonzero linear polynomial in
+$D_{ii},E_{ii}$. There are finitely many nodes. These tests ensure the invertibility of
+every $H,J$, the interpolation assumptions and the nonvanishing of every $p_i,q'_i$.
+
+\subsection{A witness for all the changing bases}\label{sec:witness}
+What remains is the rank of $R_0$, the bases used in Lemma~\ref{lem:joint}, and the recorded
+coefficients $\gamma_j,\nu_j$. Coordinate solves in a full-rank matrix $N$ can be written
+$(N\trp N)^{-1}N\trp v$. All preceding formulas therefore give a finite rational recursion
+in $A,B,C$. We provide one witness for these tests. It is allowed to have repeated ratios:
+the distinct-ratio tests just considered are separate nonzero polynomials.
+
+The corrected third contraction in the next lemma is needed to start the changing-basis
+induction with both scalar coefficients equal to one.
+\begin{lemma}[WitnessAllPairs]\label{lem:witness}
+For each fixed $r\ge2,n\ge r+1$ and fixed signs, there is an input for which $R_0$ has rank
+$r$, every successive helper and replacement basis has the required rank, and every
+$\gamma_j,\nu_j$ used in~\eqref{eq:records} is nonzero.
+\lean{Proof/WitnessAllPairs.lean}
+\end{lemma}
+\begin{proof}
+Take $A$ to be the first $r$ unsigned coordinate vectors and set
+\begin{equation}\label{eq:witness}
+ B=F+fe\trp,\qquad C\trp g=\mathbf1,\quad C\trp u=\mathbf1+e,
+ \quad C\trp h=\delta\mathbf1,
+\end{equation}
+where $\delta>0$ will be sufficiently small for this fixed rank.
+For example at $r=2$ and positive signs, $B=[e_1+e_3,e_2]$ and the first three rows of
+$C$ are $(1,1),(\delta,\delta),(2,1)$. In general one realization is
+$C=g\mathbf1\trp+h\delta\mathbf1\trp+u(\mathbf1+e)\trp$.
+Here
+\[
+ S=I,\quad B\trp f=e,\quad D=I,\quad E=\delta I,\quad P=A,\quad Q=B.
+\]
+The opening fits give, with every term displayed,
+\begin{align*}
+ T(u)&=A(I+ee\trp)B\trp,\\
+ R_0&=T(u)F-Aee\trp=A(I+ee\trp)-Aee\trp=A,\\
+ v_0&=T(u)f=A(I+ee\trp)e=2Ae,\\
+ a&=2e,\qquad X_U=A,\qquad Y_U=B-2fe\trp.
+\end{align*}
+Also $T(h)=\delta AB\trp$ has rank $r$ and row space different from $\col F$, so every
+initial auxiliary pair works for each $\delta>0$.
+
+Since $\Lambda=\delta I$, Table~\ref{tab:cycle} has the scalar form
+$(X_G,Y_G)=(sA,vB)$ at every principal state, with $s,v=1+O(\delta)$.
+For fixed $r$ there are finitely many nodes, and their denominators
+$1+t_j\delta,1+w_\star t_j\delta,1+w_1t_j\delta$ are nonzero near zero.
+Every principal scalar increment is $O(\delta)$. At either recording visit it is exactly
+\begin{equation}\label{eq:scalarchange}
+ \frac{(w-1)t_j\delta}{1+t_j\delta}\ne0.
+\end{equation}
+
+Inductively, columns $2,\ldots,r$ of $X_U,Y_U$ remain those of $A,B$, and
+\begin{equation}\label{eq:xizeta}
+ X_{U_1}=\xi Ae,\qquad Y_{U_1}=\zeta Be-2f,\qquad \xi,\zeta=1+O(\delta).
+\end{equation}
+The base case has $\xi=\zeta=1$. Here are all three induction steps.
+\begin{enumerate}
+\item At an $X$ visit,
+\[
+ vBe=\frac v\zeta(\zeta Be-2f)+\frac{2v}\zeta f.
+\]
+All other basis coefficients are zero. If $\Delta x=\Delta s\,Ae$, the helper update is
+$\xi\leftarrow\xi-\Delta s\,v/\zeta$.
+The last selected first vector changes by $-2\Delta s\,vAe/\zeta$.
+At the recording visit $\gamma_j=2v/\zeta\ne0$ and
+$x_{L_j}=\ell Ae$ with $\ell=-2\Delta s\,v/\zeta\ne0$.
+\item At a default $Y$ visit, $sAe=(s/\xi)(\xi Ae)$, with all other coefficients zero.
+If $\Delta y=\Delta v\,Be$, then $\zeta\leftarrow\zeta-s\Delta v/\xi$.
+\item At an exceptional $Y$ visit, the replacement basis is
+$[A_{2:r},\ell Ae]$. Its coordinate for $sAe$ on the last vector is
+$\nu_j=s/\ell\ne0$, and the others are zero. Thus neither $\xi$ nor $\zeta$ changes;
+only $y_{L_j}$ changes among the extras.
+\end{enumerate}
+For rigor, the $O(\delta)$ assertion means that these finitely many rational functions
+extend continuously to $\delta=0$ with $\xi(0)=\zeta(0)=s(0)=v(0)=1$, and their deviations
+are $O(\delta)$. At each default step, division by $\xi$ or $\zeta$ preserves this property
+and the added increment is $O(\delta)$. At an exceptional step the coefficient $\nu_j$
+may grow as $\delta\to0$, but neither it nor the changed recorded second vector is used
+in any later helper recursion: that slot is frozen in its first two modes after the visit.
+Thus this large coefficient does not enter the induction for $\xi,\zeta$.
+Taking a sufficiently small common positive $\delta$ over the finite schedule keeps all
+these helper coefficients nonzero.
+
+The columns $[Y_U,f]$ are independent because $[B,f]$ are independent and the coefficient
+on $Be$ in the first column is $\zeta\ne0$. The columns of $X_U$ are independent because
+its first one is $\xi Ae$ and the rest are $A_{2:r}$. At each replacement visit the columns
+$[A_{2:r},\ell Ae]$ are independent because $\ell\ne0$. This proves every required test.
+\end{proof}
+
+The witness intentionally uses $\lambda_i=\delta$ for all $i$. It certifies the changing
+bases and recorded nonzero coefficients, whereas different inputs certify the distinct-ratio
+polynomials. There is no need for a common witness: the product of finitely many nonzero
+real polynomials is nonzero. In particular, the sets on which all their tests succeed have
+full measure simultaneously. The allowed small $\delta$ may depend on $r$.
+
+We can now turn the conditional trajectory into the claimed success statement.
+\begin{proof}[Recovery part of Theorem~\ref{thm:main}]
+For fixed signs, apply Lemma~\ref{lem:null} to the rational recursion certified by
+Lemma~\ref{lem:witness}, together with the fixed tests above. The resulting finite union of
+polynomial zero sets has probability zero under every translated positive-variance Gaussian
+law. Outside it, Lemmas~\ref{lem:firstx}--\ref{lem:joint} establish the actual trajectory
+inductively, and Lemmas~\ref{lem:span}--\ref{lem:final} establish its exact terminal fit.
+
+There are $2^{r+4}$ sign strings. Union their exceptional sets to obtain one measurable null
+set of factor draws, independent of the sign choice. Off this set the conclusions hold for
+every allowed start. The opening fits leave the nonzero $h$ slice. Every subsequent completed
+plane projection leaves a positive multiplier of $T(h)\otimes(h-ag)$.
+Between the first two visits to a fresh auxiliary group, even the unrestricted matrix
+projection has positive residual; the restricted first fit has a smaller feasible set and
+therefore cannot have zero residual. Thus no earlier state has zero full loss. Every proposed minimizer
+is unique and strictly improving, so the guarded runner follows all scheduled blocks and
+accepts them. The final block attains zero. The rank-one case is Lemma~\ref{lem:one}.
+\end{proof}
+
+The null set is stated on factor draws, exactly as in the frozen statement. The returned
+trajectory is a function only of the tensor and signs, so the same success assertion is
+valid for the induced input-tensor law. No trajectory assumption has been imposed on a base
+triple; all the assumptions used in the proof have been deduced from its smoothing.
+
+\section{Arithmetic cost and the question's conditions}\label{sec:cost}
+
+In the exact real model, each addition, subtraction, multiplication, division and real
+comparison costs one. Reads, copies, discrete index operations, sign bits and fixed rational
+constants cost zero. The input tensor is supplied in coordinates; constructing it from its
+unknown factors is not part of the algorithm. For example, evaluating one fitted entry
+with $k$ slots uses $2k$ multiplications and $k$ additions, followed by one subtraction
+to obtain its error. This is the model counted in the formal statement.
+
+The solve count follows directly from the displayed schedule:
+\begin{equation}\label{eq:count}
+ 2+12+3+22(3r-1)+1=66r-4.
+\end{equation}
+The rank-one schedule has three solves. The next bound does not assume success or even a
+rank-$r$ input: aborting a computation only shortens its loops.
+\begin{lemma}[OperationCount]\label{lem:cost}
+For $n\ge r+1$, $r\ge1$, every execution described in Section~\ref{sec:runner} costs at most
+$10^7(n+1)^5(r+1)^4$ operations and real comparisons, including initialization and all guards.
+\lean{Proof/OperationCount.lean}
+\end{lemma}
+\begin{proof}
+Write $M=n^3$ and let $d$ be the number of free scalar entries in a block.
+No selected set has more than $3r$ slots: the largest is the terminal set of $3r-1$
+slots or the opening set of $2r+1$ slots. Hence $d\le3nr$ and $k\le11r$, also for $r=1$.
+The following bounds count the explicit loops in the runner.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Computation & Cost bound\\
+\midrule
+Initializer & $6nk$\\
+Full error vector & $M(3k+1)$\\
+Full squared residual & $M(3k+3)$\\
+Block design & $Md$\\
+Gram matrix and normal right side & $2Md(d+1)$\\
+Elimination, including pivot tests & $2d(d+1)^2$\\
+Install increments & $d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the initializer, there are $3nk$ entries and at most two scalar operations per entry.
+For the residual, beyond the error vector each entry costs one square and one addition.
+A dot product of length $M$ costs $2M$; there are $d^2+d$ normal-equation dot products.
+For elimination, at most $d^2$ candidate pivot tests are made. At each of $d$ pivots,
+there are $d+1$ divisions and $2(d-1)(d+1)$ multiply/subtract operations.
+Their total is at most $2d(d+1)^2$.
+
+Include both the pre-block and proposal residual evaluations and their two guards. For the
+first block, this precheck is the initialization residual test; it is counted here once.
+One attempted block is bounded by
+\begin{equation}\label{eq:blockcost}
+ M(9k+7+3d+2d^2)+2d(d+1)^2+d+2.
+\end{equation}
+Put $N=n+1$, $R=r+1$. Since $d\le3nr$ and $d+1\le3NR$, the first term is at most
+\[
+ (99+7+9+18)N^5R^3=133N^5R^3.
+\]
+The next three terms are at most $54N^5R^3$, $3N^5R^3$ and $2N^5R^3$.
+Thus~\eqref{eq:blockcost} is at most $200N^5R^3$.
+There are at most $66r$ attempted blocks in either rank case. Initialization costs at most
+$66nr\le66N^5R^4$, and a final residual evaluation and zero test cost at most
+$M(33r+3)+1\le37N^5R^4$. Therefore the entire run costs at most
+\[
+ (13200+66+37)N^5R^4=13303N^5R^4<10^7N^5R^4.
+\]
+All of these are bounds on executed operations, not estimates requiring nonsingularity.
+They cover failed pivots, rejected proposals, early successful stops and terminal failure.
+\end{proof}
+
+Together with~\eqref{eq:count}, this completes the proof of Theorem~\ref{thm:main}.
+The displayed bound is deliberately loose; the result concerns polynomial arithmetic time,
+not optimizing its exponent or constant.
+
+\subsection*{The conditions of Question~\ref{q:catalog}, one at a time}
+\begin{enumerate}
+\item \emph{Subquadratic width and a polynomial dimension threshold.}
+Take $n_0(r)=r+1$, $k(1)=1$, and $k(r)=11r$ for $r\ge2$.
+Then $k(r)/r^2=11/r\to0$.
+\item \emph{Arbitrary bases and the prescribed smoothing.}
+The base triple is unrestricted. The null-set proof works for every $\rho>0$, hence for
+$\rho=r^{-q}$ with every fixed $q>0$. It requires no conditioning, balance or orientation hypothesis.
+\item \emph{Input-independent random initialization.}
+All signs are sampled before input access. The axis frame, slopes, slot counts and block
+schedule depend only on $n,r$. No normalization by an input statistic is needed.
+\item \emph{The required optimization trajectory.}
+Each block minimizes the full loss over every entry of selected columns in a single mode.
+The design is injective on the success event, so ordinary least squares has exactly the
+trajectory proved here. Hidden factors, ratios, polynomial evaluations and witness coordinates
+are never used to choose an iterate.
+\item \emph{Explicit updates, stopping and restarts.}
+Normal equations, pivot order, strict-decrease rejection, zero-residual stopping and terminal
+failure are specified in Section~\ref{sec:runner}; the schedule specifies every selected set.
+There are no restarts or hidden trial computations.
+\item \emph{Smoothing probability followed by initialization probability.}
+One smoothing event of probability one works for all sign choices. Conditional success
+on that event is one, stronger than the two probabilities requested.
+\item \emph{Accuracy and arithmetic time.}
+Zero residual gives every relative tolerance $0<\varepsilon<1$, with the same event and run.
+Lemma~\ref{lem:cost} bounds every execution independently of $\varepsilon$ and $\rho$.
+In particular it is polynomial in the requested variables.
+\end{enumerate}
+
+\section{Limitations and further questions}
+
+The theorem is about exact real arithmetic. The proof supplies nonvanishing determinants,
+not lower bounds on their magnitudes, so it supplies neither a bit-complexity bound nor a
+finite-precision stability guarantee. Normal equations can amplify poor conditioning.
+For $r\ge2$, the output keeps all $11r$ slots and need not recover the hidden $r$ summands. No incoherence
+or conditioning assumption on the deterministic bases is being used to infer these stronger
+properties.
+
+The coefficient $11$ comes from $r$ principal slots, $r$ helper slots, one additional helper,
+six auxiliary groups of $r$ slots and $3r-1$ recorded slots. The last number has a specific
+role: $r$ products remove the $f$ direction, and $2r-1$ sample a degree-$(2r-2)$ matrix
+polynomial. This explains where the linear width is spent. The equality of the two nodes
+in~\eqref{eq:nodes} is the point at which the two cycles turn separate increments into samples
+of that one polynomial.
+
+\begin{question}
+Can a method with the same arbitrary-base smoothing guarantee achieve a smaller linear
+width, or use a schedule with fewer distinct auxiliary slopes?
+\end{question}
+\begin{question}
+Under what explicit quantitative assumptions on the smoothed factors can this trajectory
+be implemented with a polynomial number of bits while attaining a requested relative error?
+\end{question}
+\begin{question}
+Is there an arbitrary-base smoothing guarantee for approximation to every requested relative
+accuracy at width $O(r)$, from an absolutely continuous random start, with blocks that update
+entire factor matrices?
+\end{question}
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol formalizes it in Lean. The
+author directs the research, verification and exposition. The proof has not been examined in depth by human
+experts; the novelty of its ideas has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

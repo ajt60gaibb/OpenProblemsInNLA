@@ -7,9 +7,94 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because a uniform convergence guarantee must handle arbitrary smoothed factors, random initialization and near-exact recovery below quadratic overparameterization; broad importance includes nonconvex optimization and machine learning.  
-**Status:** Partially resolved
+**Status:** Lean verified
 
 **Last checked:** 2026-11-29
+
+## Resolution — 20 December 2026
+
+**Lean verified.** Ezzeri Esa, [*Finite termination of block alternating least squares for smoothed tensors at linear width*](../../references/esa-tr09-2026-12-20/preprint.pdf),
+Theorem 1 (p. 1; proof pp. 3–16), answers the question for arbitrary base factors. For every $`r\ge2`$,
+$`n\ge r+1`$ and $`\rho>0`$, a block ALS of width $`k=11r`$, started from a fixed axis frame with fair random
+signs, returns $`k`$ summands with zero residual after exactly $`66r-4`$ block solves; for $`r=1`$ width one and
+three solves suffice. One null set of smoothed draws serves every sign string: the smoothing event has probability
+one, and the conditional success probability on it is one. Each solve minimizes the full squared residual over every
+entry of the selected columns of one mode, with an injective design, a unique minimizer and a strictly smaller
+residual; there are no restarts. Every execution, on every input tensor and sign string and including failed runs,
+uses at most $`10^7(n+1)^5(r+1)^4`$ exact real operations and comparisons, independent of $`\varepsilon`$ and
+$`\rho`$. So $`k(r)=11r=o(r^2)`$ and $`n_0(r)=r+1`$, and the same run meets every $`0<\varepsilon<1`$; Section 9
+(p. 16) takes the conditions one at a time.
+
+A column moving in one plane of the tensor forces other columns of its block to compensate on a third slice
+(Sections 4 and 6). Two cycles return the moving factors to their start but leave the compensating columns behind
+(Section 5, Lemma 8); their products sample a matrix polynomial of degree $`2r-2`$, and the last block fits every
+residual slice in their span (Section 7, Lemmas 10–12). Genericity reduces to finitely many polynomial conditions,
+each shown not identically zero, those along the trajectory by one explicit witness input (Section 8, Lemmas 13–14).
+The theorem is about exact real arithmetic: it gives no
+bit-complexity or finite-precision guarantee, and for $`r\ge2`$ the $`11r`$ returned summands need not be the
+hidden ones (Section 10).
+
+The written argument passed two informal AI audits. A line-by-line review of the source manuscript found one error,
+in the genericity witness; the corrected witness was re-checked and found correct. A line-by-line referee review of
+the paper found no issue. There has been no external human peer review. The ratings shown are historical.
+[Preprint, audits, source files and AI disclosure](../../references/esa-tr09-2026-12-20/README.md).
+
+## Lean proof and verification evidence
+
+Added 20 December 2026. The public Lean repository is
+[`savarin/NLA-TR-09-smoothed-tensor-decomposition`, revision `fc0bccf`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9),
+with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean-toolchain)) and mathlib commit
+`31ce06ea`, pinned in full in [lake-manifest.json](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lake-manifest.json).
+
+The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean/Challenge.lean), which imports only mathlib.
+The result declaration, proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/blob/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/lean/Solution.lean), is
+
+- `Result.main_theorem`
+
+Its correspondence with the original target:
+
+- **Input.** For every $`r\ge1`$, $`n\ge r+1`$, real base factors `base` and $`\rho>0`$, `smoothedLaw base rho`
+  is the product (`Measure.pi`) of mathlib's `gaussianReal` at each base entry with variance $`\rho^2/n`$, and
+  `inputTensor` forms $`T=\sum_j a_j\otimes b_j\otimes c_j`$ from the draw. Every $`\rho>0`$ is allowed, in
+  particular $`\rho=r^{-q}`$.
+- **Algorithm.** `execute r T s` is the whole method as a program. The initializer `initial r s` uses only $`n`$,
+  $`r`$ and the sign bits `s`, and the schedule `schedule r` only $`r`$; the input enters only through $`T`$. Each
+  block forms the normal equations of the full squared residual over every entry of its selected columns and solves
+  them by Gauss–Jordan elimination with the first nonzero pivot. The run stops at zero residual and fails on a
+  missing pivot, on a step that does not lower the residual, or on a positive residual at the end; there are no
+  restarts.
+- **Cost.** A counter rises by one at every real addition, subtraction, multiplication, division, equality test
+  and order test; `arithmeticBound n r` is $`10^7(n+1)^5(r+1)^4`$.
+- **Assertion.** `main_theorem`: every execution, on every tensor and sign string, costs at most
+  `arithmeticBound n r`; and some measurable `N` has `smoothedLaw base rho N = 0`, such that for every draw outside
+  `N` and every sign string the run succeeds with `solveCount r + 1` states, from `initial r s` to residual zero,
+  each step the scheduled block with an injective design (`designInjective`), its unique minimizer
+  (`uniqueMinimizer`) and a strictly smaller residual. Here `width r` is $`11r`$ and `solveCount r` is $`66r-4`$
+  for $`r\ge2`$; both are $`1`$ and $`3`$ for $`r=1`$.
+
+The question's probability $`1-o_r(1)`$ and inverse-polynomial conditional success are both strengthened to one,
+and relative accuracy $`\varepsilon`$ to exact recovery; the dimension threshold is $`n_0(r)=r+1`$. No assumption
+beyond the original target's is added. Claude Opus 5.5 compared these definitions and quantifiers with the
+question in two statement reviews before the proof began.
+
+Reproduction, from the repository root:
+
+- `lake exe cache get && lake build`
+- `uv run scripts/check_boundary.py`
+- `bash scripts/run_comparator.sh` (Comparator with the NanoDa and Lean kernels; `LOCAL=1` outside Linux)
+- `bash scripts/negative_control.sh` (must reject the statement with a final residual of 1 in place of 0)
+
+The local verification record is
+[`verification/2026-12-20-0f05ac2/`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/fc0bccfeb4a61bfa1d80e32242df5c4b5f1cfbc9/verification/2026-12-20-0f05ac2)
+in the repository: on 20 December 2026, on macOS, a build with the project's outputs removed first (8,155 jobs),
+the boundary check, Comparator with both kernels and the negative control all passed; no Lean source, Lake file,
+toolchain, Comparator configuration or check script has changed since that revision. The public verification
+record is GitHub Actions run [50741149149](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/actions/runs/50741149149) on revision `fc0bccf`,
+21 December 2026, 06:13–06:22 UTC: the build completed (8,155 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only `propext`, `Classical.choice` and `Quot.sound` for the declaration.
+No `sorry`, custom axiom or native execution supports the theorem. This update relies on those records; the
+catalog did not rerun the checks. The repository is queued for submission to the Palomar registry.
+[AI disclosure](../../references/esa-tr09-2026-12-20/README.md#ai-disclosure).
 
 ## Partial resolution — 29 November 2026
 

@@ -38,7 +38,7 @@ If you would like to get involved but don't know how, please email [townsend@cor
 | [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 4 |
 | [Matrix functions and stability](matrix-functions-and-stability/README.md) | 8 |
 | [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 10 |
-| [Tensor computations](tensor-computations/README.md) | 12 |
+| [Tensor computations](tensor-computations/README.md) | 11 |
 | [Nonnegative and positive factorizations](nonnegative-and-positive-factorizations/README.md) | 3 |
 | [Matrix inequalities and norms](matrix-inequalities-and-norms/README.md) | 10 |
 | [Frames and matrix designs](frames-and-matrix-designs/README.md) | 7 |
