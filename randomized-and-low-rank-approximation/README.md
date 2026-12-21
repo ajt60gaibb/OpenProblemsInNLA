@@ -2,11 +2,10 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**11 problems with open targets.** 19 retained entries are excluded from the open count.
+**10 problems with open targets.** 20 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [RA-01](RA-01/README.md) | Optimal pivot count for RPCholesky trace approximation | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-01/problem.pdf) · [TeX](RA-01/problem.tex) |
 | [RA-11](RA-11/README.md) | Optimal trace-estimation complexity using Kronecker matrix-vector queries | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-11/problem.pdf) · [TeX](RA-11/problem.tex) |
 | [RA-14](RA-14/README.md) | Optimal query complexity of spectral rank-$`k`$ approximation | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](RA-14/problem.pdf) · [TeX](RA-14/problem.tex) |
 | [RA-15](RA-15/README.md) | Query complexity from Schatten to spectral norms | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-15/problem.pdf) · [TeX](RA-15/problem.tex) |
@@ -23,6 +22,7 @@
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [KE-05](KE-05/README.md) | Spectral-gap-independent constants for randomized block polynomial interpolation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](KE-05/problem.pdf) · [TeX](KE-05/problem.tex) |
+| [RA-01](RA-01/README.md) | Optimal pivot count for RPCholesky trace approximation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](RA-01/problem.pdf) · [TeX](RA-01/problem.tex) |
 | [RA-02](RA-02/README.md) | Polynomial trace-error factor after exactly the target rank of pivots | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](RA-02/problem.pdf) · [TeX](RA-02/problem.tex) |
 | [RA-03](RA-03/README.md) | Improve the randomized LU squared-error factor to $`2^k`$ | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](RA-03/problem.pdf) · [TeX](RA-03/problem.tex) |
 | [RA-04](RA-04/README.md) | Clustered singular-value gaps in randomized block Krylov approximation | **✅ SOLVED** | hard | interesting to specialist | [PDF](RA-04/problem.pdf) · [TeX](RA-04/problem.tex) |

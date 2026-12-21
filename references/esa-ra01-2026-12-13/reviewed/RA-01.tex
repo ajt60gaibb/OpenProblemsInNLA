@@ -1,0 +1,183 @@
+\input{style}
+\newcommand{\tagname}{RA-01}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\noteheading{A linear pivot bound for randomly pivoted Cholesky}
+{A shared Gaussian comparison for the distribution of pivot sets}
+
+\begin{theorem}\label{main}
+Let $A$ be an $n\times n$ complex Hermitian positive semidefinite matrix, $1\le r\le n$, $0<\varepsilon<1$, and $\tau=\sum_{j>r}\lambda_j(A)$, with eigenvalues in decreasing order. Starting at $R_0=A$, at a nonzero residual $R$ sample $i$ with probability $R_{ii}/\tr R$ and replace $R$ by
+\[
+                 R'=R-Re_i e_i^* R/R_{ii}.
+\]
+Keep a zero residual zero. Then
+\[
+ \boxed{\displaystyle
+   \E\tr R_k\le (1+\varepsilon)\tau,\qquad
+            k=\min\{n,\lceil 19r/\varepsilon\rceil\}.}
+\]
+\end{theorem}
+
+\paragraph{Plan.}
+Write $\mu$ for the law of the unordered first $r$ pivots and $\nu(S)=\det A_{SS}/e_r(A)$ for volume sampling, with $e_j$ the elementary symmetric polynomial of the eigenvalues. We prove
+\begin{equation}\label{key}
+                \sum_{|S|=r,\ \nu(S)>0}\frac{\mu(S)^2}{\nu(S)}\le e^{7r}
+                    \qquad(\rk A>r).
+\end{equation}
+The essential step is to sum products of occupation diagonals over all $S$. A change of Gaussian covariance handles each product, then a \emph{single} Gaussian on the original coordinate space handles the sum. The conditional matrices can vary arbitrarily with $S$ within the trace bounds below. This avoids a correlation loss growing with the rank.
+
+\paragraph{Prior work.}
+The source is \sourcelink{randomized-and-low-rank-approximation} in Townsend's collection. We build on Diar Heidary, \emph{Iterated-logarithmic pivot bounds for randomly pivoted Cholesky} (29 September 2026), especially Sections 2--5 and 7. The local copy is \texttt{sources/Heidary-RA-01.pdf}. We include the needed arguments. Section 1 below specializes Heidary's occupation interpolation to exponent $1/2$ for the actual pivot orders. Section 2 uses the terminal completion and ridge comparison from that manuscript. The new summation in Section 3 replaces the pointwise optimization of its Section 6. We make no priority claim.
+
+\paragraph{Reduction.}
+Every update is a compression by a codimension-one orthogonal projection between two factors $R^{1/2}$. Thus $0\preceq R'\preceq R$, and rank drops by one at every nonzero step. Exhaustion proves the claim for $\rk A\le r$. Assume $\rk A>r$. The pivoted columns vanish in the residual. Schur complementation shows that every supported set $S$ has $A_{SS}\succ0$, and conversely every order of such a set has positive probability.
+\newpage
+\section{An inequality on orders of a fixed set}
+Fix a supported $S$. At a prefix with remaining labels $J\subseteq S$, let $\Gamma=R_{JJ}/\tr R$ where $R$ is the current residual. The weight of the next label $i\in J$ is $\Gamma_{ii}$. These weights need not sum to one over $J$. The sum $Z$ of products of weights over all completions in $J$ satisfies $Z=\sum_{i\in J}\Gamma_{ii}Z_i$, where $Z_i$ denotes the child sum, and the empty path has weight one. At the root $Z=\mu(S)$. The law conditional on completing the set has transition probabilities $a_i=\Gamma_{ii}Z_i/Z$.
+
+Let $M$ be the conditional mean of the sum of $\Gamma$ over remaining steps, extending each by zeros in deleted positions. If $M_i$ are the child means, then
+\[
+             N_i=\Gamma+M_i,\qquad M=\sum_i a_iN_i.
+\]
+Use child determinants on their own coordinates. In particular $M$ is positive definite on $J$ since $\Gamma$ is. We claim at the root, writing $M_S$ for this mean,
+\begin{equation}\label{occ}
+              \mu(S)^2\le 4^{r-1}\det M_S\prod_{j\in S}(M_S)_{jj}.
+\end{equation}
+
+Here are details of the entropy estimate. For a node of size $d\ge2$ put
+\[
+ I=\sum_j\log M_{jj}-\log Z,\quad
+ C=\sum_j\log M_{jj}-\log\det M,\quad
+ x_j=\Gamma_{jj}/M_{jj},\quad b=\sum_j x_j .
+\]
+All $0<x_j<1$. With $\theta^{(j)}_j=x_j$ and
+$\theta^{(j)}_i=a_i(M_i)_{jj}/M_{jj}$ for $i\ne j$, each $\theta^{(j)}$ is a probability vector. Substitution gives
+\begin{align*}
+ D:=I-\sum_i a_i I_i
+   &=\sum_j \KL(a\|\theta^{(j)})\\
+   &\ge -\log b+(d-1)\log\frac{d-1}{d-b}
+      \ \ge\ b-1-\log b .
+\end{align*}
+Indeed $\KL(u\|v)=\sum u_i\log(u_i/v_i)$, and grouping all diagonal and all off-diagonal terms separately gives the first inequality by the log-sum inequality. The second uses $-\log(1-u)\ge u$.
+
+Put $H(a)=-\sum a_i\log a_i$ and
+\[
+  B=\log\det M-\sum_i a_i(\log\det M_i+\log\Gamma_{ii}).
+\]
+Then $C-\sum a_i C_i=D+H(a)-B$. Schur complementation at $i$ gives $\det N_i\ge \Gamma_{ii}\det M_i$. Thus for $X_i=M^{-1/2}N_iM^{-1/2}$,
+$B\ge-\sum a_i\log\det X_i$. The unit vector $M^{1/2}e_i/\sqrt{M_{ii}}$ has Rayleigh quotient $x_i$ in $X_i$. In a basis starting with it, Hadamard's inequality and $\log u\le u-1$ give
+\[
+ \log\det X_i\le\log x_i+\tr X_i-x_i-(d-1).
+\]
+\newpage
+Since $\sum a_i X_i=I_d$, this yields $H(a)-B\le1+\sum a_i\log(x_i/a_i)\le1+\log b$. Therefore
+\[
+ (C-2I)-\sum_i a_i(C_i-2I_i)
+       \le 2+2\log b-b\le\log 4 .
+\]
+At dimension one $C=I=0$. Iterating down the tree and exponentiating proves \eqref{occ}.
+
+\section{Bounds on the conditional mean}
+Write $G=A_{SS}$, $K=G^{-1}$, $X=A_{:S}K$, and
+\[
+         A=XGX^*+E,\qquad E\succeq0,\quad E_{:S}=0,\qquad c=\tr E\ge\tau .
+\]
+The trace bound follows by projecting onto the orthogonal complement of the rank-$r$ first term. In particular $c>0$. Set
+\[
+     W=X^*X+(c/r)K,\qquad C_S=W^{-1},\qquad
+     B_0=A(A+(\tau/r)I)^{-1}.
+\]
+At any of the prefixes above, the residual is $X_J U X_J^*+E$, with $X_J$ the indicated columns and $U=(K_{JJ})^{-1}$. This follows by taking the Schur complement in $G$ since $X_{S:}=I$ and $E$ vanishes on $S$. Thus $\Gamma=U/\tr R$ and
+\[
+ \tr(W_{JJ}\Gamma)=
+ \frac{\tr(X_J U X_J^*)+(c/r)|J|}{\tr(X_J U X_J^*)+c}\le1.
+\]
+Consequently $\tr(WM_S)\le r$ and $\det M_S\le\det C_S$ by AM--GM.
+
+Let $\xi=c/r$ and $F=XGX^*$. The coefficient of $t^r$ in $\det(I+tA)$ is $e_r(A)$. Since $\log\det(I+Y)\le\tr Y$ for positive semidefinite $Y$, factoring out $I+F/\xi$ gives
+\[
+ e_r(A)\le \xi^r\det(I+A/\xi)
+ \le e^{c/\xi}\xi^r\det(I+F/\xi)
+ = e^r\det G\det W .
+\]
+The last equality uses $\det(I+UV)=\det(I+VU)$. Hence
+\begin{equation}\label{two}
+        \det M_S\le e^r\nu(S),\qquad
+        \tr\big((B_0)_{SS}^{-1}M_S\big)\le r .
+\end{equation}
+For the second claim take the column selector $P_S$ and $Y=A^{1/2}P_S$. Then
+\[
+ C_S=G[Y^*(A+\xi I)Y]^{-1}G
+       \preceq [A(A+\xi I)^{-1}]_{SS}\preceq (B_0)_{SS}.
+\]
+Indeed $Y[Y^*(A+\xi I)Y]^{-1}Y^*\preceq(A+\xi I)^{-1}$ by the orthogonal projection formula. Invert the comparison and apply $\tr(WM_S)\le r$.
+\newpage
+\section{A Gaussian sum over all terminal sets}
+\begin{lemma}\label{lem:gauss}
+Let $0\preceq B\preceq I_n$ with $\tr B\le2r$. On any family of $r$-sets $S$ with $B_{SS}\succ0$ let $M_S\succ0$ satisfy $\tr(B_{SS}^{-1}M_S)\le r$. Then
+\[
+                 \sum_S \prod_{i\in S}(M_S)_{ii}\le (8e^2)^r .
+\]
+\end{lemma}
+\begin{proof}
+Draw a single circular complex normal $g$ of covariance $B$, obtained by applying $B^{1/2}$ to a vector of independent entries of density $\pi^{-1}e^{-|z|^2}$ on $\C$. For a fixed $S$, let $P$ denote the law of $g_S$ and $Q$ the circular complex normal of covariance $D=B_{SS}+M_S$ on the same $r$ coordinates. The density with covariance $D$ is $(\pi^r\det D)^{-1}e^{-z^*D^{-1}z}$. Thus
+\[
+ \KL(Q\|P)=\tr(B_{SS}^{-1}M_S)
+      -\log\det(I+B_{SS}^{-1/2}M_SB_{SS}^{-1/2})\le r.
+\]
+For $F(z)=\prod_{i\in S}|z_i|^2$, Jensen applied under $Q$ to $F\,dP/dQ$ gives
+\[
+ \log\E_P F\ge \E_Q\log F-\KL(Q\|P)
+      \ge\sum_{i\in S}\log (M_S)_{ii}-2r .
+\]
+Indeed each $|z_i|^2/D_{ii}$ has exponential law of mean one under $Q$, and $\int_0^\infty e^{-x}\log x\,dx\ge\int_0^1\log x\,dx=-1$.
+
+The left side before taking logs comes from the same $g$ for every set. Hence
+\begin{align*}
+ \sum_S\prod_{i\in S}(M_S)_{ii}
+ &\le e^{2r}\E e_r(|g_1|^2,\ldots,|g_n|^2)\\
+ &\le (2e^2)^r\E\exp(\|g\|^2/2)
+    =(2e^2)^r\det(I-B/2)^{-1}
+    \le (8e^2)^r .
+\end{align*}
+The second bound uses the coefficient of degree $r$ in $\prod_i(1+t|g_i|^2)$ at $t=1/2$. The equality follows by diagonalizing $B$, also for singular $B$. The last bound uses $-\log(1-x/2)\le x\log2$ on $[0,1]$.
+\end{proof}
+
+Now $0\preceq B_0\preceq I$, and $\tr B_0\le r+(r/\tau)\sum_{j>r}\lambda_j(A)=2r$. Combining \eqref{occ}, \eqref{two} and Lemma~\ref{lem:gauss} yields
+\[
+       \sum_S\frac{\mu(S)^2}{\nu(S)}
+          \le 4^{r-1}e^r(8e^2)^r\le e^{7r}.
+\]
+This proves \eqref{key}. Only this analysis uses a Gaussian vector. The algorithm still pivots on the original coordinates.
+\newpage
+\section{From the likelihood to the pivot count}
+Put $t=r/\tau$ and $P(R)=\det(I+tR)$. Denote by $R(S)$ the residual after pivoting on $S$. Schur complementation gives
+\[
+ \E_{\nu}e_j(R(S))=\binom{r+j}{j}\frac{e_{r+j}(A)}{e_r(A)}
+                 \le \binom{r+j}{j}\frac{\tau^j}{j!}.
+\]
+Indeed multiplying by $\det A_{SS}$ completes the minor, and any positive larger principal minor has every principal subminor positive. Each monomial of degree $r+j$ contains at least $j$ tail eigenvalues. Summing with weight $t^j$ and using $\binom{r+j}{j}\le2^{r+j}$ gives $\E_\nu P(R(S))\le2^r e^{2r}\le e^{3r}$. Cauchy--Schwarz and \eqref{key} now imply
+\[
+                     \E\sqrt{P(R_r)}\le e^{5r}.
+\]
+For $T=\tr R>0$, the rank-one determinant formula and the pivot probabilities give
+\[
+ \E[P(R')\mid R]
+    =P(R)\frac{\tr(R(I+tR)^{-1})}{T}
+    \le P(R)\min(1,2\tau/T).
+\]
+Here the first $r$ terms in the trace cost at most $r/t$, and the rest at most $\tau$ since $R\preceq A$. By AM--GM on the leading $r$ terms and $1+u\le e^u$ on the tail, $P(R)^{1/r}\le e(1+T/\tau)$. Splitting at $T=\tau$ gives, including $R=0$,
+$\E[P(R')\mid R]\le4eP(R)^{1-1/r}$.
+Iterate conditionally for $r$ more steps using concavity. Since $(1-1/r)^r\le1/2$ and $P\ge1$,
+\[
+ \E P(R_{2r})\le (4e)^r\E P(R_r)^{(1-1/r)^r}\le e^{8r}.
+\]
+The exponent is zero at $r=1$. On $T>8\tau$ the conditional contraction factor is at most $1/4$. Trace is nonincreasing, so the same contraction holds for the potential multiplied by $\one_{\{T>8\tau\}}$. After another $8r$ steps its expectation is at most one. As $P(R)\ge tT$, this gives $\E\tr R_{10r}\le9\tau$.
+
+Finally $\E[T'\mid R]=T-\tr(R^2)/T\le T-(T-\tau)_+^2/(rT)$ with zero absorbed. The subtracted function is convex, using $T-2\tau+\tau^2/T$ above $\tau$ before division by $r$. Jensen therefore shows that while $u=\E T/\tau-1$ is positive after step $10r$,
+\[
+                    u_{\rm next}\le u-u^2/(9r).
+\]
+Unless the excess becomes nonpositive, its reciprocal increases by at least $1/(9r)$. Hence $\lceil9r/\varepsilon\rceil$ further steps suffice. The total is at most $\lceil19r/\varepsilon\rceil$, with exhaustion at $n$ always available. \hfill$\square$
+\end{document}

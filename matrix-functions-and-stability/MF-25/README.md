@@ -4,9 +4,9 @@
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
 
-**Difficulty:** challenging  
+**Difficulty:** extreme  
 **Importance:** interesting to the community  
-**Rating rationale:** Real coefficient-space density and sharp degree exclusions must both be established for arbitrary budgets. The result would give a benchmark for designing low-cost matrix-function approximations.  
+**Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
 **Last checked:** 2026-12-07
 

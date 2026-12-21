@@ -54,6 +54,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean-proof/ProofProject/Definitions.lean",
         "entry_point": "lean-proof/Solution.lean",
     },
+    "IE-28": {
+        "repository": "https://github.com/nuodeng33/open-math-lean-studies",
+        "revision": "c0b871804a68f450a6ef075e2e92683e7dc317e7",
+        "statement_path": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
+        "entry_point": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
+    },
     "TR-01": {
         "repository": "https://github.com/yuningyang19/OpenProblemsInNLA_TR-01",
         "revision": "ed21181197ac839eac95f549404f94e7e3aa6e10",
@@ -89,6 +95,36 @@ EXTERNAL_PROJECTS = {
         "revision": "762bd5ec5050a96f5e6ba3926b6cda4816fcd4b0",
         "statement_path": "Challenge.lean",
         "entry_point": "Solution.lean",
+    },
+    "RA-01": {
+        "repository": "https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count",
+        "revision": "c4dbdff1d150b9fba1d2dee1e5541b83b7475078",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-01": {
+        "repository": "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold",
+        "revision": "a793523df5c8f0a5e0f06b72fea90dc36701a83b",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-02": {
+        "repository": "https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold",
+        "revision": "7972a197d4d9aab0d19fbc9789a4655f9c46e21e",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-08": {
+        "repository": "https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers",
+        "revision": "bd6e489b8948c6218c4b1066911751756d01cc3a",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-09": {
+        "repository": "https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition",
+        "revision": "e05a1b8cf34c46e1d86622c4f2db563b08a1aa69",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
     },
 }
 
@@ -278,7 +314,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

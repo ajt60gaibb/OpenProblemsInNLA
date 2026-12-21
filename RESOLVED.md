@@ -19,6 +19,119 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-03 — The Euclidean distance degree of the real symplectic group
+
+**Solution claimed, 20 December 2026.** A [pinned manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) claims $`D_4=31{,}392`$ for generic complex data under the original bilinear Frobenius objective, against the conjectured $`65{,}664`$. The geometric completeness argument and logarithmic characteristic-class calculation await independent review. The author separately reports certificates for $`D_4\ge31{,}186`$.
+[Original target and evidence](eigenvalues-and-inverse-problems/SP-03/README.md) · [Submission and review discussion](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
+
+## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
+
+**Lean verified, 19 December 2026.** Ezzeri Esa,
+[*Rank-two maximizers of spectral spread on an entry interval*](references/esa-sp08-2026-12-19/paper.pdf),
+Theorem 1 (p. 2), proves the Fallat–Xing conjecture for every $`n\ge2`$ and $`-1\le a<1`$ in one argument: the
+all-ones matrix with a $`k\times k`$ principal block of $`a`$'s, $`k`$ nearest to $`n/(3+a)`$, has rank two and
+the largest spread among real symmetric matrices with every entry in $`[a,1]`$. The comparisons build on S. Holden's
+report and N. Sahraneshinsamani's Perron moment approach, both recorded with SP-08.
+
+The public Lean repository at revision [`bd6e489`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a)
+proves the existence assertion and the exact maximum as `NLA.SP08.rank_two_maximizer` and `NLA.SP08.exact_maximum`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and verification record are
+on the SP-08 page. The written argument passed an informal AI audit; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-08/README.md) ·
+[Paper, audit, source and disclosure](references/esa-sp08-2026-12-19/README.md).
+
+The resolution recorded on 18 December combined Xingzhi Zhan’s endpoint theorem, the finite-order results of Calkin and collaborators, Oscar López-Alfonso’s finite-order and strip results, and Susie Lu’s Lean proofs on $`(-1,0]`$ and $`(43/50,1)`$. Lu’s [upper-interval proof](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026) also classifies every maximizer in that range. See [PR #462](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/462).
+
+## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
+
+**Lean verified, negative, 16 December 2026.** Minrui Xu's
+[*A twelve-node counterexample to positive diagonal nilpotence for collocation*](https://doi.org/10.5281/zenodo.25223946),
+Theorem 1, proves that for every $`s\ge12`$ there is a nonempty relatively
+open set of normalized positive distinct nodes, with a dyadic member, on
+which $`\rho(I_s-D^{-1}A)`$ is bounded uniformly away from zero over all
+positive real diagonals $`D`$. The smallest failing stage count remains open.
+
+The [pinned Lean source](https://github.com/nuodeng33/open-math-lean-studies/blob/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean)
+proves `IE28.theorem_one` and `IE28.twelve_node_obstruction` for the actual
+Lagrange collocation matrix. The
+[public replay](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109/job/153728335258)
+rebuilt its dependencies and reported only the three standard Lean axioms
+for both declarations.
+[Original target and resolution](linear-systems-and-elimination/IE-28/README.md) ·
+[Statement comparison and verification](linear-systems-and-elimination/IE-28/README.md#lean-proof-and-verification-evidence).
+
+## 🏆 SP-09 — Unitary-orbit distance under finite block repetition
+
+**Lean verified, negative, 15 December 2026.** Ezzeri Esa,
+[*Finite repetition can decrease unitary-orbit distance*](references/esa-sp09-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), constructs diagonal complex matrices $`A,B`$ of order 18 with
+$`\delta_{36}(A^{(2)},B^{(2)})<\delta_{18}(A,B)`$, so block repetition need not preserve the unitary-orbit
+distance of normal matrices. The construction builds on the three-point manuscript and S. Holden's report recorded
+with SP-09 on 14 September 2026.
+
+The public Lean repository at revision [`e05a1b8`](https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69)
+proves the counterexample and the negative answer as `NLA.SP09.doubling_decreases_orbit_distance` and
+`NLA.SP09.block_repetition_question_false` with only `propext`, `Classical.choice` and `Quot.sound`; its statement
+correspondence and public verification record are on the SP-09 page. The written argument passed informal AI
+audits; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-09/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp09-2026-12-15/README.md).
+
+## 🏆 SP-02 — The sharp off-diagonal threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*A uniform angle bound at the off-diagonal perturbation threshold*](references/esa-sp02-2026-12-15/paper.pdf),
+Theorem 1.1 (p. 1), proves that $`\|V\|<\sqrt3 d/2`$ implies $`\|P-Q\|\le\theta`$ for one absolute
+$`\theta<1`$, for every self-adjoint, possibly unbounded operator and bounded self-adjoint off-diagonal
+perturbation, with interlacing spectral sets and no rank restriction. The two-by-two example on p. 1 reaches
+$`\|P-Q\|=1`$ at $`\|V\|=\sqrt3 d/2`$, so Seelmann's conjectured constant $`\sqrt3/2`$ is optimal.
+
+The public Lean repository at revision [`7972a19`](https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/tree/7972a197d4d9aab0d19fbc9789a4655f9c46e21e)
+proves the bound, the uniform constant and sharpness as `NLA.SP02.operator_off_diagonal_threshold`,
+`NLA.SP02.operator_off_diagonal_threshold_uniform` and `NLA.SP02.operator_off_diagonal_threshold_sharp` with
+only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public verification record
+are on the SP-02 page. The written argument passed informal AI audits; there has been no external human peer
+review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-02/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp02-2026-12-15/README.md).
+
+## 🏆 SP-01 — The sharp half-gap threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*The half-gap theorem for spectral subspaces*](references/esa-sp01-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), proves that $`\|V\|<d/2`$ implies $`\|P-Q\|<1`$ for every self-adjoint, possibly
+unbounded operator and bounded self-adjoint perturbation, with interlacing spectral sets and no rank
+restriction. Example 1.3 (p. 1) shows that the constant $`1/2`$ is optimal.
+
+The public Lean repository at revision [`a793523`](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/tree/a793523df5c8f0a5e0f06b72fea90dc36701a83b)
+proves both as `NLA.SP01.operator_half_gap_threshold` and `NLA.SP01.operator_half_gap_threshold_sharp`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public
+verification record are on the SP-01 page. The written argument passed informal AI audits; there has been
+no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-01/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp01-2026-12-15/README.md).
+
+## 🏆 RA-01 — A universal pivot count for randomly pivoted Cholesky
+
+**Lean verified, 15 December 2026** (solved, affirmative, 13 December 2026). Ezzeri Esa,
+[*A linear pivot bound for randomly pivoted Cholesky*](references/esa-ra01-2026-12-13/paper.pdf),
+Theorem 1.2 (p. 1), proves the original expected relative trace-error guarantee with
+$`k=\min\{n,\lceil19r/\varepsilon\rceil\}`$ pivots. It covers every complex Hermitian
+positive-semidefinite input, every $`1\le r\le n`$ and every $`0<\varepsilon<1`$ under the
+specified adaptive diagonal sampling rule in exact arithmetic. The zero-tail case
+terminates exactly. No spectral envelope or rank-dependent overhead remains. The least
+constant is a separate question.
+
+The argument passed independent informal reviews by two AI agents,
+[Codex](references/esa-ra01-2026-12-13/review-codex.md) and
+[Claude](references/esa-ra01-2026-12-13/review-claude.md). The public Lean repository at
+revision [`c4dbdff`](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/tree/c4dbdff1d150b9fba1d2dee1e5541b83b7475078)
+proves this bound as `NLA.RA01.rpcholesky_universal_pivot_count` with only `propext`,
+`Classical.choice` and `Quot.sound`; its statement correspondence and public verification
+record are on the RA-01 page.
+[Original target and resolution](randomized-and-low-rank-approximation/RA-01/README.md) ·
+[Paper, source and disclosure](references/esa-ra01-2026-12-13/README.md).
+
 ## Three partial resolutions by Danilo Hernandez — 1 December 2026
 
 - **MI-09** gives the sharp constant for every unitarily invariant norm
@@ -757,7 +870,7 @@ The [independent informal Codex AI-agent review](references/holden-ra18-2026-09-
 
 ### RA-01 - tail-envelope pivot-count guarantees - Sidney Holden
 
-**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remains open.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
+**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remained open at that date.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
 
 The partial results passed a separate [independent informal Codex AI-agent audit](references/holden-ra01-2026-09-13/independent-review.md). Exact and floating checks passed. No Lean verification, external human peer review or historical novelty claim is asserted. [Retained original target](randomized-and-low-rank-approximation/RA-01/README.md) · [Source, authorship, affiliation and provenance](references/holden-ra01-2026-09-13/README.md). Permanent IDs and the open count are unchanged.
 

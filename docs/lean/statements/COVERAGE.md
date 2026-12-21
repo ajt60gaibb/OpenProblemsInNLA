@@ -6,12 +6,12 @@ This generated source inventory covers every permanent registered ID. It does no
 
 Registered entries: **218**.
 
-- external-statement-source: **8**
+- external-statement-source: **14**
 - local-statement-source: **74**
-- missing-statement: **91**
+- missing-statement: **85**
 - shared-statement-source: **45**
 
-The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
+The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
 
 Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; add `--check` to reject stale generated files. The base commit is explicit so unrelated working-branch commits do not change the inventory.
 
@@ -72,7 +72,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [IE-25](../../../linear-systems-and-elimination/IE-25/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [IE-26](../../../linear-systems-and-elimination/IE-26/README.md) | Solved | shared-statement-source | Not audited here. |
 | [IE-27](../../../linear-systems-and-elimination/IE-27/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [IE-28](../../../linear-systems-and-elimination/IE-28/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [IE-28](../../../linear-systems-and-elimination/IE-28/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [IS-01](../../../eigenvalues-and-inverse-problems/IS-01/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [IS-02](../../../eigenvalues-and-inverse-problems/IS-02/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [IS-03](../../../eigenvalues-and-inverse-problems/IS-03/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -164,7 +164,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [PF-03](../../../nonnegative-and-positive-factorizations/PF-03/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [PF-04](../../../nonnegative-and-positive-factorizations/PF-04/README.md) | Solved | shared-statement-source | Not audited here. |
 | [PF-05](../../../nonnegative-and-positive-factorizations/PF-05/README.md) | Lean verified | shared-statement-source | Not audited here. |
-| [RA-01](../../../randomized-and-low-rank-approximation/RA-01/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [RA-01](../../../randomized-and-low-rank-approximation/RA-01/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [RA-02](../../../randomized-and-low-rank-approximation/RA-02/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [RA-03](../../../randomized-and-low-rank-approximation/RA-03/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [RA-04](../../../randomized-and-low-rank-approximation/RA-04/README.md) | Solved | shared-statement-source | Not audited here. |
@@ -190,15 +190,15 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [RE-05](../../../randomized-and-low-rank-approximation/RE-05/README.md) | Solved | shared-statement-source | Not audited here. |
 | [RE-06](../../../randomized-and-low-rank-approximation/RE-06/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [SF-01](../../../matrix-functions-and-stability/SF-01/README.md) | Lean verified | local-statement-source | Not audited here. |
-| [SP-01](../../../eigenvalues-and-inverse-problems/SP-01/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-02](../../../eigenvalues-and-inverse-problems/SP-02/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-03](../../../eigenvalues-and-inverse-problems/SP-03/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [SP-01](../../../eigenvalues-and-inverse-problems/SP-01/README.md) | Lean verified | external-statement-source | Not audited here. |
+| [SP-02](../../../eigenvalues-and-inverse-problems/SP-02/README.md) | Lean verified | external-statement-source | Not audited here. |
+| [SP-03](../../../eigenvalues-and-inverse-problems/SP-03/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-04](../../../eigenvalues-and-inverse-problems/SP-04/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [SP-05](../../../eigenvalues-and-inverse-problems/SP-05/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [SP-06](../../../eigenvalues-and-inverse-problems/SP-06/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [SP-07](../../../eigenvalues-and-inverse-problems/SP-07/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-08](../../../eigenvalues-and-inverse-problems/SP-08/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-09](../../../eigenvalues-and-inverse-problems/SP-09/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [SP-08](../../../eigenvalues-and-inverse-problems/SP-08/README.md) | Lean verified | external-statement-source | Not audited here. |
+| [SP-09](../../../eigenvalues-and-inverse-problems/SP-09/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [SP-10](../../../eigenvalues-and-inverse-problems/SP-10/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [SP-11](../../../eigenvalues-and-inverse-problems/SP-11/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [SP-12](../../../eigenvalues-and-inverse-problems/SP-12/README.md) | Lean verified | shared-statement-source | Not audited here. |
@@ -241,5 +241,5 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
 - **Solved (7):** AC-12, IE-07, KE-02, MI-10, MI-14, TR-23, TR-25.
-- **Partially resolved (77):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IE-28, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-01, SP-02, SP-03, SP-07, SP-08, SP-09, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
+- **Partially resolved (70):** AC-02, AC-03, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-20, IE-24, IE-25, IE-27, IS-01, IS-05, KE-01, MD-05, MF-01, MF-04, MF-09, MF-10, MF-15, MF-19, MF-20, MF-25, MI-01, MI-02, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, MI-30, NM-01, NR-01, PF-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-07, SP-10, TR-03, TR-05, TR-09, TR-10, TR-11, TR-12, TR-16, TR-18, TR-19, TR-22, TR-24, TR-30, TR-31.
 - **Open (0):** None.
