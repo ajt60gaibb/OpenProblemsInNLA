@@ -2,10 +2,78 @@
 
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
+**Status:** Lean verified  
 **Last checked:** 2026-11-29
 
 **Rating rationale:** A longstanding sharp bound for all unitarily invariant norms remains beyond the known interpolation range; it would strengthen matrix-power and matrix-mean estimates.
+
+## Resolution — 20 December 2026
+
+**Lean verified.** Ezzeri Esa, [*A crossed power inequality for all unitarily invariant norms*](../../references/esa-mi02-2026-12-20/paper.pdf),
+Theorem 1 (p. 1; proof pp. 2–7), proves the inequality for positive definite matrices of every order, every
+$`t\in[0,1]`$ and every unitarily invariant norm. With $`q=\max(t,1-t)`$ it proves the stronger chain of weak
+majorizations
+
+```math
+s\Bigl(\frac{A^tB^{1-t}+B^tA^{1-t}}{2}\Bigr)\prec_w\lambda\Bigl(\Bigl(\frac{A^q+B^q}{2}\Bigr)^{1/q}\Bigr)\prec_w\lambda\Bigl(\frac{A+B}{2}\Bigr),
+```
+
+and for $`0< t<1`$ both conclusions extend to positive semidefinite inputs. The main step is a rational inequality
+(Section 2). A dilation writes its left side as a product with a Hermitian factor; a convex function whose
+derivative matches the remaining weights (Section 4) turns a trace inequality, proved through a sign symmetry of a
+logarithm (Section 3), into every Ky Fan sum (Section 5).
+
+The written argument passed two informal AI audits of an earlier draft: a line-by-line referee review and a
+mathematics check that re-derived five steps; neither found an issue. There has been no external human peer review.
+The ratings shown are historical.
+[Paper, audits, source files and AI disclosure](../../references/esa-mi02-2026-12-20/README.md).
+
+## Lean proof and verification evidence
+
+Added 20 December 2026. The public Lean repository is
+[`savarin/NLA-MI-02-crossed-heinz-inequality`, revision `da48e53`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/tree/da48e53bc7c28fc2ebb409d1218fc8960aeefd29),
+with toolchain `leanprover/lean4:v4.37.0-rc1` ([lean-toolchain](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/blob/da48e53bc7c28fc2ebb409d1218fc8960aeefd29/lean-toolchain)) and mathlib commit
+`31ce06ea`, pinned in full in [lake-manifest.json](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/blob/da48e53bc7c28fc2ebb409d1218fc8960aeefd29/lake-manifest.json).
+
+The trusted statement is [`lean/Challenge.lean`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/blob/da48e53bc7c28fc2ebb409d1218fc8960aeefd29/lean/Challenge.lean), which imports only mathlib.
+The result declaration, proved in [`lean/Solution.lean`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/blob/da48e53bc7c28fc2ebb409d1218fc8960aeefd29/lean/Solution.lean), is
+
+- `Result.main_theorem`
+
+Its correspondence with the original target:
+
+- **Matrices.** Complex $`n\times n`$ matrices for every $`n\ge1`$, positive definite in mathlib's sense
+  (`Matrix.PosDef`), and every real $`t`$ in the closed interval $`[0,1]`$.
+- **Powers.** `CFC.rpow A t` is mathlib's continuous functional calculus: it applies $`x\mapsto x^t`$ to the
+  eigenvalues of a positive definite matrix, and exponent zero gives the identity.
+- **Norms.** `UnitarilyInvariantNorm n` is any real function on complex $`n\times n`$ matrices that is
+  nonnegative, zero exactly at zero, subadditive, absolutely homogeneous over the complex scalars and unchanged by
+  left and right multiplication by unitary matrices. No normalization or submultiplicativity is assumed, and the
+  theorem holds for every such norm.
+- **Assertion.** `main_theorem`: $`N(A^tB^{1-t}+B^tA^{1-t})\le N(A+B)`$. This is the original question as
+  stated, answered yes.
+
+The weak majorizations and the semidefinite extension are not stated in Lean. No assumption beyond the original
+target's is added. Claude Opus 5.5 compared these definitions and quantifiers with the question.
+
+Reproduction, from the repository root:
+
+- `lake exe cache get && lake build`
+- `uv run scripts/check_boundary.py`
+- `bash scripts/run_comparator.sh` (Comparator with the NanoDa and Lean kernels; `LOCAL=1` outside Linux)
+- `bash scripts/negative_control.sh` (must reject the statement with its right side halved)
+
+The local verification record is
+[`verification/2026-12-19-e33bb36/`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/tree/da48e53bc7c28fc2ebb409d1218fc8960aeefd29/verification/2026-12-19-e33bb36)
+in the repository: on 19 December 2026, on macOS, a build with the project's outputs removed first (6,963 jobs),
+the boundary check, Comparator with both kernels and the negative control all passed; no Lean source, Lake file,
+toolchain, Comparator configuration or check script has changed since that revision. The public verification
+record is GitHub Actions run [50712419668](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/actions/runs/50712419668) on revision `da48e53`,
+21 December 2026, 02:10–02:16 UTC: the build completed (6,963 jobs), the boundary check passed all five checks,
+and the transitive axiom check reports only `propext`, `Classical.choice` and `Quot.sound` for the declaration.
+No `sorry`, custom axiom or native execution supports the theorem. This update relies on those records; the
+catalog did not rerun the checks. The repository is queued for submission to the Palomar registry.
+[AI disclosure](../../references/esa-mi02-2026-12-20/README.md#ai-disclosure).
 
 ## Problem statement
 

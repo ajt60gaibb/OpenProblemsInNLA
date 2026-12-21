@@ -2,12 +2,11 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**11 problems with open targets.** 21 retained entries are excluded from the open count.
+**10 problems with open targets.** 22 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [MI-01](MI-01/README.md) | Audenaert's two-row Schatten norm-compression conjecture | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-01/problem.pdf) · [TeX](MI-01/problem.tex) |
-| [MI-02](MI-02/README.md) | Bourin's crossed-Heinz inequality | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-02/problem.pdf) · [TeX](MI-02/problem.tex) |
 | [MI-05](MI-05/README.md) | The Marcus–de Oliveira determinantal conjecture | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-05/problem.pdf) · [TeX](MI-05/problem.tex) |
 | [MI-08](MI-08/README.md) | Minimum number of orthogonal conjugations for diagonal pinching | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-08/problem.pdf) · [TeX](MI-08/problem.tex) |
 | [MI-09](MI-09/README.md) | Sharp Schatten triangle constants for the arithmetic symmetric modulus | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-09/problem.pdf) · [TeX](MI-09/problem.tex) |
@@ -22,6 +21,7 @@
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
+| [MI-02](MI-02/README.md) | Bourin's crossed-Heinz inequality | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](MI-02/problem.pdf) · [TeX](MI-02/problem.tex) |
 | [MI-03](MI-03/README.md) | Sharp additive triangle constant for an odd number of contractions | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-03/problem.pdf) · [TeX](MI-03/problem.tex) |
 | [MI-04](MI-04/README.md) | A universal block-norm characterization of essentially Hermitian matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-04/problem.pdf) · [TeX](MI-04/problem.tex) |
 | [MI-06](MI-06/README.md) | Thompson-type domination for the arithmetic symmetric modulus | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-06/problem.pdf) · [TeX](MI-06/problem.tex) |

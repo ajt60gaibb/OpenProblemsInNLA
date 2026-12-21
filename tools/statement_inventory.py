@@ -126,6 +126,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Challenge.lean",
         "entry_point": "lean/Solution.lean",
     },
+    "MI-02": {
+        "repository": "https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality",
+        "revision": "da48e53bc7c28fc2ebb409d1218fc8960aeefd29",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
 }
 
 
