@@ -29,10 +29,13 @@ majorizations with the power mean $`((A^q+B^q)/2)^{1/q}`$, $`q=\max(t,1-t)`$.
 
 The public Lean repository at revision [`da48e53`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/tree/da48e53bc7c28fc2ebb409d1218fc8960aeefd29)
 proves the norm inequality as `Result.main_theorem` with only `propext`, `Classical.choice` and `Quot.sound`; its
-statement correspondence and verification record are on the MI-02 page. The written argument passed two informal
-AI audits; there has been no external human peer review.
+statement correspondence and verification record are on the MI-02 page. Two informal AI audits found no gap in an
+earlier draft of Esa's proof; there has been no external human peer review.
 [Original target and resolution](matrix-inequalities-and-norms/MI-02/README.md) ·
 [Paper, audits, source and disclosure](references/esa-mi02-2026-12-20/README.md).
+
+In [Theorem 1.1 of their earlier preprint](https://arxiv.org/html/2611.35532v3#S1), Tian and Xu give a separate
+proof of the norm inequality for positive semidefinite inputs and every $`0< t<1`$.
 
 ## 🟠 SP-03 — The Euclidean distance degree of the real symplectic group
 
