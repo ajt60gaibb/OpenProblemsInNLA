@@ -1,0 +1,159 @@
+MI-02 | Checks supporting the independent written-proof verdict in review.md
+Codex (outside_read_mi02), 2026-12-14
+MI-02.tex SHA-256 059646ea0dc7808fc5bb19aaf78d6e4e79a33c15b5539a4d1dc6068044ebcbca
+All line ranges refer to MI-02.tex. Symbols have their manuscript meanings.
+
+22–43, 55–85. Scope, norms and products
+
+For a decreasing list u, ∑(u_i-a)_+ is the maximum of ∑_{i≤j}u_i-ja over 0 ≤ j ≤ n,
+including j=0. Conversely ka plus the positive-part sum is at least ∑_{i≤k}u_i,
+with equality at a=u_k, including ties. On the union of two finite spectra the
+interpolant of an increasing convex function has nonnegative first slope and nonnegative
+slope increments. Applying the preceding maximum identity to each pair of truncated
+lists proves the asserted convex transformation rule even when the entries are logs.
+The dual of the norm on real diagonals is invariant under signs and permutations.
+Rearranging a test vector gives a decreasing nonnegative one, and its pairing is a sum
+of partial sums with nonnegative coefficients. SVD then handles every two-sided
+unitarily invariant norm of the matrices. Homogeneity removes the factor 1/2.
+For invertible M,N the exterior power inequality gives each partial sum of log s(MN)
+bounded by that of log s(M)+log s(N), already decreasing. Exponentiating as above
+gives line 79. Dense invertible approximations cover zeros.
+
+87–114. Trace comparison
+
+For D,E positive definite, scale E by the inverse pth root of the norm at the right
+of line 108. The normalized p-power sandwich is ≤ I. Congruence gives E^p ≤ D^(-p)
+in that normalization. The 1/p power preserves order since x/(u+x)=1-u/(u+x)
+preserves order for u>0 and the scalar integral converges at both ends for 0<1/p<1.
+For p=1 this is immediate. Undoing the scale gives exactly line 108.
+The same argument with exterior powers compares products of the k largest eigenvalues
+of (D^(1/2) E D^(1/2))^p and D^(p/2) E^p D^(p/2). Taking logs then using the exponential
+rule yields the trace bound. Cyclicity expands the latter trace as the weighted sum of
+(d_i e_j)^p. Approximate by adding εI for each monomial first. Thus no extension of
+the summed function beyond its domain is needed. Finite spectra and nonnegative
+coefficients permit summing. A zero norm product gives zero on both sides.
+
+118–145. Reduction to the rational estimate
+
+For 0<t<1/2, q=1-t and r=t/q lie in the required ranges and 1+r=1/q. After scaling,
+u f(P/u)(Q/u)=P(uI+P)^(-1)Q, and u d(C/u)=C²(uI+C)^(-1). The norms before the
+weight are bounded near zero and O(1/u) at infinity. Thus every Ky Fan triangle
+inequality passes to the integral. For instance, the Ky Fan norm is the maximum
+of Re tr(Y* M Z) over n by k isometries Y,Z. In an SVD each singular value has
+coefficient at most the average of the squared row norms of the transformed Y,Z.
+These averages lie in [0,1] and sum to k, and the first k singular vectors attain
+the bound. This also verifies the triangle inequality directly.
+The right eigenvalues c²/(u+c) increase with c≥0, so the same top k can be integrated
+throughout. The two integrated matrices are (P^r Q+Q^r P)/2 and C^(1+r).
+The block matrix in line 139 has zero Schur complement against Y>0. Averaging and
+taking the Schur complement gives inverse convexity. Applying it to the shifted
+inverses in line 138 and integrating gives C^(1+r) ≤ (A+B)/2, hence the eigenvalue
+comparison by min-max. At t=1/2 take the continuous limit, which also gives the
+power mean with exponent 1/2. Exchanging t and 1-t takes the adjoint and preserves
+q. Both endpoints give the same matrix (A+B)/2 throughout for positive definite
+inputs. For 0<t<1 all powers are continuous at zero, so adding εI and passing to
+the limit covers arbitrary kernels. No singular zeroth power is needed.
+
+147–179. Dilation and normalization
+
+Write M=I+D+ZDZ. The top contribution to U* M^(-1)(D-ZDZ)U is
+√P (I+P)^(-1)√P √Q √Q /2=f(P)Q/2. The lower contribution gives the other term.
+With Π the support projection of D, ΠXΠ=X. The partial isometry in line 158
+identifies the initial space with that support, so V*XV and X agree there up to
+unitary identification and otherwise vanish. The nonzero eigenvalues of C and D
+also match by SVD of U, and d(0)=0. Thus every original k is covered in the dilation.
+For any such D,Z, H+ZHZ=2M and L√H=√D. Hence
+LΨLH=√D M^(-1) H√D-D=√D M^(-1)(H-M)√D=X.
+This leaves M^(-1) on the correct side of H. On an eigenvalue y≥0 of D,
+x=y/(1+y) gives f(x)=y/(1+2y), (1+2y)d(x)=d(y), and (1-x)/(1+x)=1/(1+2y).
+
+183–224. Symmetry and sign
+
+Here K is invertible. Its inverse has polar factors V* and V exp(G)V*. Uniqueness
+and the Hermitian logarithm imply V=V* and VGV=-G. KHK*=H gives
+VHV=exp(-G)H exp(-G), whose inverse is line 189. Also
+I+K*K=H^(-1/2)(H+ZHZ)H^(-1/2) and K*K=exp(-2G), proving line 190.
+The path R_s is positive definite with a uniform positive lower bound. Its derivative
+is bounded, giving the stated resolvent domination. At fixed s, putting Q=Q_x gives
+Q(GR_s+R_s G)Q=QG+GQ-2xQGQ
+               =(Q-xQ²)G+G(Q-xQ²)+x[Q,[Q,G]].
+The first coefficient has scalar integral ∫₀^∞ λ/(λ+x)² dx=1 for λ>0.
+Thus the commutator remainder is integrable too. The weighted trace of the double
+commutator is 2 times the sum of b(g_i)(g_i-g_j)|Q_ij|². Swapping i,j and averaging
+gives line 219 with the positive sign. Integration in x and s yields a lower bound
+2 tr b(G)G for the endpoint difference. Since R_1=VRV and V b(G)V=-b(G),
+the difference is -2 tr b(G)log R. The claimed upper bound on tr b(G)(log R+G)
+follows. Even a discontinuous b is fixed on the finite spectrum throughout.
+
+228–246. Convex function
+
+The two positive factors of φ' increase. In the square-root series each inner sum
+is at least 1-∑_{j≥1}8^(-j)=6/7. Both series converge uniformly on [0,a], a<1/2.
+Integrating yields positive multiples of powers m+1 and m+3/2, m≥0.
+At v=d(x), √(v(v+4))=x(x+2)/(1+x). The numerator of φ' becomes 1+2x and its
+denominator becomes (1-x)(1+2x)/(1+x). This gives line 244, also at x=0
+where the right derivative is 1.
+
+248–306. Both scalar estimates
+
+For fixed s the map z ↦ z φ'(sz) is increasing on the arguments used. Thus
+f(x)φ'(s f(x)) ≤ f(s)φ'(s f(s))=s/(1-s)=β(s)ω'(s) for x≤s. For ρ<x both
+the integrand inequality and the integration direction reverse. The same reasoning
+replaces β(s) by β(ρ) in the oriented integral, proving the first bound.
+In the second bound x=0 gives equality and x≥ρ has F≤0. Otherwise 0<x<ρ<1,
+so 0<a<b<1/2 and u=x/ρ lies in (0,1). The numerator is increasing and the convex
+reciprocal lies below its chord. To verify the simplification in lines 276–281, use
+1+b ≤ (1+2x)/(1+x) and
+((1-2a)^(-1)+(1-2b)^(-1))/2 ≤ (1+x)²/((1-x)(1+2x)).
+Their product times b-a is at most x(ρ-x)/(1-x), as needed.
+For ρ≤2/3, b+4≤4(1+b)² gives v≤2√b≤2ρ√u. This is ≤ρ up to u=1/4.
+Above that split, 2√u≤1+u and ρ(1-u)≤1/2≤1-ρ² imply line 285.
+For ρ≥2/3 and u≥1/(2+ρ) the proposed upper bound is ≥1, while v²<1.
+Below that split, b≤ρ²/(2+2ρ) and d(v²)/db=2(2-b)/(1+b)^3>0. Substitution
+gives line 298. The denominator minus the numerator is ρ^4+4ρ³+7ρ²-4,
+equal to 40/81 at 2/3 and increasing. Hence v≤ρ in this last case.
+Multiplying line 285 by 1-u and adding 1-u gives (1-u)(1+v) ≤ (1+ρ)(1-x).
+The chord bound now gives F≤xρ(1+ρ). Since ω(0)=0 and ω'≥2, the conclusion follows.
+
+310–361. Trace with raised eigenvalues
+
+The operator norms of T and |Ψ| are below one, as is θ. Since ∥L²∥_op<1/2, all
+arguments of φ, including the norm product for the trace comparison, are in a
+closed interval below 1/2. The overlap weights p_ij have unit row and column sums.
+The trace estimate gives the first term in braces. The second is exact since L²=f(T).
+For ρ_j≤θ the column is nonpositive even when ρ_j=θ. Otherwise
+max(x_i,θ)≥x_i makes the difference at most F_{ρ_j}(x_i). The plus estimate yields
+β(ρ_j)(2g_j+⟨v_j,log R v_j⟩) for positive g_j and the minus estimate gives
+-β(ρ_j)⟨v_j,log R v_j⟩ for negative g_j, using log R=-ω(T).
+The retained set consists of complete ± pairs with multiplicities. The function in
+lines 354–355 is odd, vanishes on the closed central interval and is nondecreasing
+even across its jumps when θ>0. Each retained pair adds 2β(ρ)|g| to tr b(G)G. This
+accounts for the positive-column constants. The logarithm terms give tr b(G)log R,
+so the preceding sign inequality proves the trace comparison.
+
+363–389. From traces to each partial sum
+
+Congruence gives W≤W_θ and A_θ≤W_θ separately. By min-max and scalar monotonicity,
+at each ordered index w=φ(λ_i(W)) and a=φ(λ_i(A_θ)) are at most z=φ(λ_i(W_θ)).
+Therefore (w-m)_+ ≤ (z-m)_+ ≤ (a-m)_+ + z-a. This uses no operator monotonicity of φ.
+After the trace comparison, evaluate on each eigenvalue x of T. For x≥θ the term
+φ(θ f(x)) is ≥m and cancels, leaving φ(d(x))-m. For x≤θ it is ≤m and cancels
+the corresponding raised term, leaving zero. These agree at the boundary.
+To deduce the kth partial sum it suffices to set θ=λ_k(T). Then m=φ(d(θ)) is the
+kth eigenvalue on the right, so km plus the right positive-part sum equals its top
+k sum. The same expression on the left bounds its top k sum from above. This
+includes θ=0, ties and all zero matrices.
+
+391–413. Final weights and product
+
+H and W_0 increase in D, so φ'(w_i^0)=h_i in the same order. Each supporting line
+gives h_i(w_i-w_i^0)≤φ(w_i)-φ(w_i^0), including the one-sided slope at zero.
+All partial sums of the latter differences are nonpositive by the preceding step.
+The bounds ±LΨL≤W follow by congruence. Testing each signed eigenvector of LΨL
+gives the claimed weak majorization because the trace of W on any k-dimensional subspace
+is a weighted sum of its eigenvalues with weights in [0,1] summing to k.
+If S_j is the partial sum of s_i(LΨL)-w_i then the weighted sum through k equals
+h_k S_k + ∑_{j<k}(h_j-h_{j+1}) S_j ≤ 0. Combined with the product estimate
+and the tangent inequalities this bounds the Ky Fan norm of X by ∑_{i≤k}h_i w_i^0.
+Those products are precisely the first k eigenvalues of H d(T)=d(D). This closes
+the rational inequality and both comparisons for every dimension in the question.

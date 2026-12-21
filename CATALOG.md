@@ -1,8 +1,8 @@
 # All problems and their status
 
-**71 problems with open targets:** 0 open and 71 partially resolved. **147 other retained entries**, excluded from the open count.
+**70 problems with open targets:** 0 open and 70 partially resolved. **148 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 34 solved (published or independently audited); 105 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 106 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -225,7 +225,6 @@ Retained entries outside the open count:
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [MI-01](matrix-inequalities-and-norms/MI-01/README.md) | Audenaert's two-row Schatten norm-compression conjecture | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-01/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-01/problem.tex) |
-| [MI-02](matrix-inequalities-and-norms/MI-02/README.md) | Bourin's crossed-Heinz inequality | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-02/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-02/problem.tex) |
 | [MI-05](matrix-inequalities-and-norms/MI-05/README.md) | The Marcus–de Oliveira determinantal conjecture | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-05/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-05/problem.tex) |
 | [MI-08](matrix-inequalities-and-norms/MI-08/README.md) | Minimum number of orthogonal conjugations for diagonal pinching | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-08/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-08/problem.tex) |
 | [MI-09](matrix-inequalities-and-norms/MI-09/README.md) | Sharp Schatten triangle constants for the arithmetic symmetric modulus | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-09/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-09/problem.tex) |
@@ -240,6 +239,7 @@ Retained entries outside the open count:
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
+| [MI-02](matrix-inequalities-and-norms/MI-02/README.md) | Bourin's crossed-Heinz inequality | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-02/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-02/problem.tex) |
 | [MI-03](matrix-inequalities-and-norms/MI-03/README.md) | Sharp additive triangle constant for an odd number of contractions | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-03/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-03/problem.tex) |
 | [MI-04](matrix-inequalities-and-norms/MI-04/README.md) | A universal block-norm characterization of essentially Hermitian matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-04/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-04/problem.tex) |
 | [MI-06](matrix-inequalities-and-norms/MI-06/README.md) | Thompson-type domination for the arithmetic symmetric modulus | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-06/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-06/problem.tex) |

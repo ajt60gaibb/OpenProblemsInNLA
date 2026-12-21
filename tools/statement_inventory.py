@@ -126,6 +126,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Challenge.lean",
         "entry_point": "lean/Solution.lean",
     },
+    "MI-02": {
+        "repository": "https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality",
+        "revision": "da48e53bc7c28fc2ebb409d1218fc8960aeefd29",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
 }
 
 
@@ -314,7 +320,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, IE-28, TR-01, IV-01, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "
