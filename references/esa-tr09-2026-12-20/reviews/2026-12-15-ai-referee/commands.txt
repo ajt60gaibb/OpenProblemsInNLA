@@ -1,0 +1,18 @@
+Run from ~/Experiments/individual. All output redirections are inside tr09-review/.
+
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 1 --dimension 2 > tasks/nla-submissions/tr09-review/rational-r1-output.txt
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 2 --dimension 3 > tasks/nla-submissions/tr09-review/rational-r2-output.txt
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 3 --dimension 4 --seconds 240 > tasks/nla-submissions/tr09-review/rational-r3-output.txt
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 2 --dimension 4 --sign-mask 63 > tasks/nla-submissions/tr09-review/rational-r2-n4-sign63-output.txt
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 2 --dimension 3 --input witness --max-blocks 127 > tasks/nla-submissions/tr09-review/witness-r2-output.txt
+python3 -I tasks/nla-submissions/tr09-review/independent_check.py --mode modular --rank 2 --dimension 3 > tasks/nla-submissions/tr09-review/modular-r2-output.txt
+python3 -B -I tasks/nla-submissions/tr09-review/sweep_check.py > tasks/nla-submissions/tr09-review/sign-sweep-output.txt
+
+The first generic runs preceded addition of the --input witness option. Their initial JSON
+records omit input=generic; the generic inputs and computations are unchanged.
+
+V2 re-check, 2026-12-15 (only the analysis witness changes; the ALS schedule is unchanged):
+
+python3 -B -I tasks/nla-submissions/tr09-review/v2_diff_check.py > tasks/nla-submissions/tr09-review/v2-diff-output.txt
+python3 -B -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 2 --dimension 3 --input witness-v2 --max-blocks 127 > tasks/nla-submissions/tr09-review/v2-witness-r2-output.txt
+python3 -B -I tasks/nla-submissions/tr09-review/independent_check.py --mode rational --rank 3 --dimension 4 --input witness-v2 --sign-mask 127 --max-blocks 193 > tasks/nla-submissions/tr09-review/v2-witness-r3-sign127-output.txt

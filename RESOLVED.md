@@ -19,6 +19,25 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 TR-09 — Subquadratic overparameterization for iterative decomposition of smoothed tensors
+
+**Lean verified, 20 December 2026.** Ezzeri Esa,
+[*Finite termination of block alternating least squares for smoothed tensors at linear width*](references/esa-tr09-2026-12-20/preprint.pdf),
+Theorem 1 (p. 1), specifies a block ALS that, for arbitrary base factors, every $`n\ge r+1`$ and every $`\rho>0`$,
+decomposes the smoothed tensor exactly from a fixed axis frame with random signs: for $`r\ge2`$ at width $`11r`$
+after $`66r-4`$ unique, strictly improving block solves, and for $`r=1`$ at width one after three. One null set of draws serves every sign string, and every run costs at
+most $`10^7(n+1)^5(r+1)^4`$ exact real operations.
+
+The public Lean repository at revision [`c9898e4`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/c9898e4531edc568fda0b044603ca318f0f9f03d)
+proves the theorem as `Result.main_theorem` with only `propext`, `Classical.choice` and `Quot.sound`; its statement
+correspondence and verification record are on the TR-09 page. The written argument passed two informal AI audits;
+there has been no external human peer review.
+[Original target and resolution](tensor-computations/TR-09/README.md) ·
+[Preprint, audits, source and disclosure](references/esa-tr09-2026-12-20/README.md).
+
+In a [preprint of 17 December 2026](https://doi.org/10.5281/zenodo.25313256), Pullagurla reports a separate answer
+with four whole-factor ALS updates at width $`8r-1`$ that choose among tied minimizers.
+
 ## 🏆 MI-02 — Bourin's crossed-Heinz inequality
 
 **Lean verified, 20 December 2026.** Ezzeri Esa,
