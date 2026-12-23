@@ -6,10 +6,34 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
-**Last checked:** 2026-11-28
+**Status:** Lean verified  
+**Last checked:** 2026-12-23
 
 **Rating rationale:** Uniform cut-cell estimates on arbitrary smooth domains are challenging beyond rectangles; effective Neumann preconditioning has community importance.
+
+## Resolution (Lean-verified) — 23 December 2026
+
+Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains) proves the conjecture in the following stronger form. For every bounded connected smooth domain $`\Omega\subset\mathbb R^2`$, there is a constant $`P>0`$ such that for **every** $`c>0`$ there are $`U,H>0`$ such that, for every real $`0< h< H`$, RILU with $`r=ch^2`$ has positive pivots and
+
+```math
+\lambda_{\max}(M^{-1}A)\le U\,h^{-1},\qquad \lambda_{\min,+}(M^{-1}A)\ge(1+cP)^{-1},
+```
+
+so $`\kappa_+(M^{-1}A)\le U(1+cP)\,h^{-1}`$. So the conjecture holds for every choice of $`c_\Omega`$ (for example, $`c_\Omega=1`$), with $`K_\Omega=U(1+c_\Omega P)`$ and $`h_\Omega=H`$; here $`P`$ plays the role of the constant $`C_\Omega`$ in the partial result below. The same theorem holds for PMILU with $`\varepsilon=ch^2`$, which proves the two-dimensional case of [IE-25](../IE-25/README.md).
+
+*Note:* The positive pivots and the lower bound match the partial result recorded below. The new part is the upper bound $`\lambda_{\max}(M^{-1}A)\le U\,h^{-1}`$, which was open. All of these are now proved in Lean.
+
+The proof was obtained through interaction between the author and GPT-6.3, and is verified in Lean. The ratings above are historical.
+
+### Lean proof and verification evidence
+
+**Lean proof.** Folder [`ie24-smooth-domains/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains) of [`Susie-Lu/proofs-of-matrix-conjectures-in-lean`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean) at commit `aca41c0`, with Lean 4.34.1 (`lean-toolchain`) and Mathlib `d13f23b7` (all dependencies pinned in `lake-manifest.json`). Nothing outside Mathlib is used.
+
+- **The theorem proved:** `NLA.Statements.IE24Planar.bounds_for_parameter`, in `IE24Planar/Complete.lean`. It gives the result above, for both RILU and PMILU.
+- **The conjecture in this page's form:** `planar_bounds : NLA.Statements.IE24Planar.KappaFrom 0`, in `IE24Planar/Complete.lean`, which follows from the theorem at $`c=1`$.
+- **Exact-target comparison:** The linked [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains/LEAN_VERIFICATION.md) compares the Lean definitions with this page.
+- **Reproduction:** run `./ie24-smooth-domains/verify.sh`. The folder's [`VERIFICATION.log`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains/VERIFICATION.log) records a successful run from a fresh copy on 23 December 2026. The catalog did not rerun these checks.
+- **Axioms:** `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for both theorems. There is no `sorry`, `native_decide`, or custom axiom.
 
 ## Statement
 

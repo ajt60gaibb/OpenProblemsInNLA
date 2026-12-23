@@ -138,6 +138,18 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Challenge.lean",
         "entry_point": "lean/Solution.lean",
     },
+    "IE-24": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "aca41c04886a5ea92bfa6b517426f96fc61c8316",
+        "statement_path": "ie24-smooth-domains/IE24Planar/Defs.lean",
+        "entry_point": "ie24-smooth-domains/IE24Planar/Complete.lean",
+    },
+    "IE-25": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "aca41c04886a5ea92bfa6b517426f96fc61c8316",
+        "statement_path": "ie25-3d-counterexample/IE25ThreeD/Defs.lean",
+        "entry_point": "ie25-3d-counterexample/IE25ThreeD/Refute.lean",
+    },
 }
 
 
@@ -326,7 +338,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "
