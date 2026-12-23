@@ -34,7 +34,7 @@ domains},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-24}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-23}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,82 @@ conditioning for the Neumann problem on smooth planar domains\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Uniform cut-cell estimates on arbitrary
 smooth domains are challenging beyond rectangles; effective Neumann
 preconditioning has community importance.
+
+\subsection{Resolution (Lean-verified) --- 23 December
+2026}\label{resolution-lean-verified-23-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains}{pinned
+Lean proof} proves the conjecture in the following stronger form. For
+every bounded connected smooth domain \(\Omega\subset\mathbb R^2\),
+there is a constant \(P>0\) such that for \textbf{every} \(c>0\) there
+are \(U,H>0\) such that, for every real \(0< h< H\), RILU with
+\(r=ch^2\) has positive pivots and
+
+\[\lambda_{\max}(M^{-1}A)\le U\,h^{-1},\qquad \lambda_{\min,+}(M^{-1}A)\ge(1+cP)^{-1},\]
+
+so \(\kappa_+(M^{-1}A)\le U(1+cP)\,h^{-1}\). So the conjecture holds for
+every choice of \(c_\Omega\) (for example, \(c_\Omega=1\)), with
+\(K_\Omega=U(1+c_\Omega P)\) and \(h_\Omega=H\); here \(P\) plays the
+role of the constant \(C_\Omega\) in the partial result below. The same
+theorem holds for PMILU with \(\varepsilon=ch^2\), which proves the
+two-dimensional case of
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-25/README.md}{IE-25}.
+
+\emph{Note:} The positive pivots and the lower bound match the partial
+result recorded below. The new part is the upper bound
+\(\lambda_{\max}(M^{-1}A)\le U\,h^{-1}\), which was open. All of these
+are now proved in Lean.
+
+The proof was obtained through interaction between the author and
+GPT-6.3, and is verified in Lean. The ratings above are historical.
+
+\subsubsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\textbf{Lean proof.} Folder
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains}{\textit{ie24-smooth-domains/}}
+of
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean}{\textit{Susie-Lu/proofs-of-matrix-conjectures-in-lean}}
+at commit \textit{aca41c0}, with Lean 4.34.1 (\textit{lean-toolchain})
+and Mathlib \textit{d13f23b7} (all dependencies pinned in
+\textit{lake-manifest.json}). Nothing outside Mathlib is used.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The theorem proved:}
+  \textit{NLA.Statements.IE24Planar.bounds\_for\_parameter}, in
+  \textit{IE24Planar/Complete.lean}. It gives the result above, for both
+  RILU and PMILU.
+\item
+  \textbf{The conjecture in this page's form:}
+  \textit{planar\_bounds : NLA.Statements.IE24Planar.KappaFrom 0}, in
+  \textit{IE24Planar/Complete.lean}, which follows from the theorem at
+  \(c=1\).
+\item
+  \textbf{Exact-target comparison:} The linked
+  \href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains/LEAN_VERIFICATION.md}{\textit{LEAN\_VERIFICATION.md}}
+  compares the Lean definitions with this page.
+\item
+  \textbf{Reproduction:} run \textit{./ie24-smooth-domains/verify.sh}.
+  The folder's
+  \href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains/VERIFICATION.log}{\textit{VERIFICATION.log}}
+  records a successful run from a fresh copy on 23 December 2026. The
+  catalog did not rerun these checks.
+\item
+  \textbf{Axioms:} \textit{\#print axioms} reports
+  \textit{{[}propext,\ Classical.choice,\ Quot.sound{]}} for both
+  theorems. There is no \textit{sorry}, \textit{native\_decide}, or
+  custom axiom.
+\end{itemize}
 
 \subsection{Statement}\label{statement}
 
