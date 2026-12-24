@@ -6,10 +6,32 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
-**Last checked:** 2026-11-28
+**Status:** Lean verified  
+**Last checked:** 2026-12-23
 
 **Rating rationale:** Controlling the perturbed factorization uniformly for singular Neumann systems in two and three dimensions is challenging. Community impact comes from a concrete preconditioner for widely used PDE linear solves.
+
+## Resolution (Lean-verified, negative) — 23 December 2026
+
+Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample) shows that the conjecture fails for $`d=3`$. For $`\Omega`$ the open unit ball in $`\mathbb R^3`$ and every fixed $`c>0`$, there are $`C,h_0>0`$ such that, for every real $`0< h< h_0`$, PMILU with $`\varepsilon=ch^2`$ has
+
+```math
+\kappa_+(M^{-1}A)\ \ge\ C\,h^{-11/10}
+```
+
+whenever its pivots are positive ($`\kappa_+`$ is only defined then; the partial result below shows that the pivots are positive for small $`h`$). Since $`h\,\kappa_+(M^{-1}A)\ge C\,h^{-1/10}\to\infty`$ as $`h\to0`$, no $`c_\Omega,K_\Omega,h_\Omega`$ satisfy the conjecture for the ball. Since the conjecture is stated for every smooth domain in $`d\in\{2,3\}`$, this is a negative resolution. Note that the two-dimensional case holds by the PMILU version of the [IE-24](../IE-24/README.md) theorem.
+
+The proof was obtained through interaction between the author and GPT-6.3, and is verified in Lean. The ratings above are historical.
+
+### Lean proof and verification evidence
+
+**Lean proof.** Folder [`ie25-3d-counterexample/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample) of [`Susie-Lu/proofs-of-matrix-conjectures-in-lean`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean) at commit `aca41c0`, with Lean 4.34.1 (`lean-toolchain`) and Mathlib `d13f23b7` (all dependencies pinned in `lake-manifest.json`). Nothing outside Mathlib is used.
+
+- **The theorem proved:** `NLA.Statements.IE25ThreeD.ball_growth`, in `IE25ThreeD/Growth.lean`. It gives the result above.
+- **The refutation in this page's form:** `conj_ball_false : ¬ NLA.Statements.IE25ThreeD.ConjBall`, in `IE25ThreeD/Refute.lean`, which follows from `ball_growth`.
+- **Exact-target comparison:** The linked [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample/LEAN_VERIFICATION.md) compares the Lean definitions with this page.
+- **Reproduction:** run `./ie25-3d-counterexample/verify.sh`. The folder's [`VERIFICATION.log`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample/VERIFICATION.log) records a successful run from a fresh copy on 23 December 2026. The catalog did not rerun these checks.
+- **Axioms:** `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for both theorems. There is no `sorry`, `native_decide`, or custom axiom.
 
 ## Statement
 

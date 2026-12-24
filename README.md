@@ -13,13 +13,13 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 [NLA, explained](https://nla-explained.com/) welcomes papers and videos that explain proofs from this repository, with credit to the original authors and sources. If you would like to help make these results easier to understand, consider contributing an explanation.
 
 <!-- catalog-summary -->
-**69 problems with open targets:** 0 open and 69 partially resolved. **149 other retained entries**, excluded from the open count.
+**67 problems with open targets:** 0 open and 67 partially resolved. **151 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 34 solved (published or independently audited); 107 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 109 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
-**[Browse all 69 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
+**[Browse all 67 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
 <!-- /catalog-summary -->
 
 ## Special thanks
@@ -34,7 +34,7 @@ If you would like to get involved but don't know how, please email [townsend@cor
 
 | Category | Problems |
 | --- | ---: |
-| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 5 |
+| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 3 |
 | [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 4 |
 | [Matrix functions and stability](matrix-functions-and-stability/README.md) | 8 |
 | [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 10 |

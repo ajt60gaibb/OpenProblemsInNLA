@@ -19,6 +19,16 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 IE-24 — RILU conditioning for the Neumann problem on smooth planar domains
+
+**Lean verified, 23 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains) proves the conjecture in the following stronger form: on every bounded connected smooth planar domain and for every fixed $`c>0`$, RILU with $`r=ch^2`$ has positive pivots and $`\kappa_+(M^{-1}A)\le K\,h^{-1}`$ for all small $`h`$, where $`K`$ depends only on $`\Omega`$ and $`c`$. The same theorem holds for PMILU, which proves the two-dimensional case of IE-25. The Lean theorems `bounds_for_parameter` and `planar_bounds` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-24 page.
+[Original target and resolution](linear-systems-and-elimination/IE-24/README.md).
+
+## 🏆 IE-25 — Perturbed MILU conditioning for Neumann problems in two and three dimensions
+
+**Lean verified, negative resolution, 23 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample) shows that the conjecture fails for $`d=3`$: specifically, on the open unit ball in $`\mathbb R^3`$, for every fixed $`c>0`$, PMILU with $`\varepsilon=ch^2`$ has $`\kappa_+(M^{-1}A)\ge C\,h^{-11/10}`$ for all small $`h`$, with $`C>0`$ depending only on $`c`$, whenever its pivots are positive, so no constants satisfy the conjecture there. The two-dimensional case holds by the PMILU version of the IE-24 theorem. The Lean theorems `ball_growth` and `conj_ball_false` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-25 page.
+[Original target and resolution](linear-systems-and-elimination/IE-25/README.md).
+
 ## 🏆 TR-09 — Subquadratic overparameterization for iterative decomposition of smoothed tensors
 
 **Lean verified, 20 December 2026.** Ezzeri Esa,
