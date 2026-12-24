@@ -4,7 +4,7 @@
 **Importance:** interesting to the community  
 **Provenance:** source-stated extremal-value problem.  
 **Status:** Partially resolved
-**Last checked:** 2026-12-15
+**Last checked:** 2026-12-24
 
 **Rating rationale:** Determining the best constant across all sign matrices and all orders is a longstanding extremal discrepancy barrier; it sharpens a central matrix-balancing theorem.
 
@@ -372,6 +372,25 @@ so its absolute value for that signing is at most $`k-2\le C\sqrt n`$.
 
 Run `python3 check_sign_bound.py` in the problem directory with
 assertions enabled.
+
+## Literature update — 2026-12-24
+
+Evan Sinclair Smith's [22 December Lean release](https://github.com/evnsnclr/spencer-10c-p22/tree/492897c118d30a3d674bf654d33f09f3dc0eaa20)
+gives the bound
+
+```math
+C_*\le \frac{269668845}{100000000}=2.69668845.
+```
+
+The release derives a single signing for every real square matrix with
+entries in $`[-1,1]`$, at every order, with no additive error. In particular
+it covers the sign matrices defining $`C_*`$. The author reports Lean
+kernel checks and a transitive axiom audit for the bound. The catalog
+checked the statement and the published verification record.
+
+Smith's separate [large-order result](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000183&version=1)
+gives $`d_n>\sqrt{81/50}`$ for every sufficiently large $`n`$.
+This improves the large-order lower bound. The exact supremum remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
