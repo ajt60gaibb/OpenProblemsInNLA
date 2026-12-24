@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Status:** Partially resolved  
-**Last checked:** 2026-09-13
+**Last checked:** 2026-12-24
 
 **Rating rationale:** This decades-old spectral enclosure conjecture for arbitrary normal pairs is a major matrix-theory barrier with consequences for determinant and spectral analysis.
 
@@ -42,6 +42,20 @@ The conjecture would bound a determinant using only two spectra, even when the m
 The April 2026 preprint proposes a stronger conjecture rather than proving this one. The July 2026 journal paper explicitly describes the unrestricted conjecture as open and proves structured cases. Searches included `Marcus de Oliveira conjecture 2026 proof`, `Marcus Oliveira determinant counterexample`, and the exact 2026 titles. No complete proof or counterexample was located. Primary full text was checked for reference 1; reference 3's status evidence was its publisher abstract, not an independently audited proof.
 
 **Audit update (2026-09-10):** Rechecked Kovacec’s Conjecture 1 and the July 2026 publisher abstract of Mulero-Martínez, then searched for a full resolution. The latter explicitly retains the general conjecture while proving structured spectral classes. This is a bounded literature check, not a proof that no solution exists.
+
+## Literature update — 2026-12-24
+
+Huajun Huang's [preprint, Theorem 1.1](https://arxiv.org/html/2612.30246v1)
+proves the inclusion in arbitrary order when either spectrum is
+contained in a circle or a straight line. The second spectrum is
+arbitrary. This extends the earlier case in which each spectrum lies
+on a circle or a line.
+
+Valery Asiryan's [December revision](https://arxiv.org/html/2612.28466v2)
+proves the inclusion for every pair of real normal matrices of order
+four. Its proof uses Holden's signed determinant formula recorded
+above. These results cover distinct restrictions on the general
+complex-normal target, which remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

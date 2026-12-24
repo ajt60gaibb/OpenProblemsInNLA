@@ -4,7 +4,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because nonsymmetric spectral powers require a sharp dimension-uniform positivity threshold; community impact concerns matrix functions and positive matrix dynamics.  
-**Last checked:** 2026-12-17  
+**Last checked:** 2026-12-24
 **Status:** Partially resolved  
 
 <!-- colbrook-matrix-functions -->
@@ -69,6 +69,22 @@ On 2026-09-08, checked the latest listed arXiv version and searched “generaliz
 ## Audit — 2026-09-10
 
 Rechecked [Han–Johnson–Paparella, Corollary 4.5 and Question 4.7](https://arxiv.org/pdf/1407.7059). The $`n=3`$ equality is proved; the all-dimensions formula remains posed. Generalized-DN critical-exponent searches found no later resolution. The [published record](https://doi.org/10.1080/03081087.2016.1223009) confirms the 2017 article; symmetric and entrywise-power theorems do not settle it.
+
+## Literature update — 2026-12-24
+
+Robert Barritz's [preprint](https://hexagonmath.org/2612.02685v1)
+reduces the sharp upper bound in all orders to its diagonal version.
+Writing $`\mathrm{DCE}_n`$ for the critical exponent when only diagonal
+entries are tested, it proves
+
+```math
+\mathrm{CE}_n+2\le \mathrm{DCE}_{n+1}\le \mathrm{CE}_{n+1}
+\qquad (n\ge3).
+```
+
+Consequently, proving the diagonal upper bound $`2n-4`$ in every
+order would give the full upper bound in every order. The sharp
+exponent for the general class remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

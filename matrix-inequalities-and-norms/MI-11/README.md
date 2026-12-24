@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-24
 
 **Rating rationale:** This half-century-old dominance problem unifies many generalized matrix functions; its reach is substantial within matrix and representation theory.
 
@@ -77,6 +77,19 @@ average of their normalized expressions, with weights proportional
 to their dimensions and multiplicities. Thus orders four, five and
 six match the general character convention in the problem. The
 unrestricted subgroup assertion for orders seven and above remains open.
+
+## Literature update — 2026-12-24
+
+[Suvrit Sra](https://arxiv.org/abs/2612.21528v1) and
+[Dmitriy Kunisky](https://hexagonmath.org/2612.02081v1) give
+independent proofs of ordinary-immanant dominance in every order for
+complex Hermitian positive semidefinite matrices. Their theorems
+cover all irreducible characters of the full symmetric group. By
+decomposition they also cover all nonzero representation characters
+of that group. Kunisky supplies a
+[Lean formalization](https://github.com/tkunisky/lean-lieb/releases/tag/v2.0.0)
+for the ordinary case. Dominance for arbitrary proper subgroups in
+higher orders remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

@@ -1,8 +1,8 @@
 # All problems and their status
 
-**66 problems with open targets:** 0 open and 66 partially resolved. **152 other retained entries**, excluded from the open count.
+**65 problems with open targets:** 0 open and 65 partially resolved. **153 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 34 solved (published or independently audited); 109 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 110 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -310,7 +310,6 @@ Retained entries outside the open count:
 | [AC-02](arithmetic-and-complexity/AC-02/README.md) | Exact bilinear rank of the $`3\times3`$ matrix product | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](arithmetic-and-complexity/AC-02/problem.pdf) · [TeX](arithmetic-and-complexity/AC-02/problem.tex) |
 | [AC-03](arithmetic-and-complexity/AC-03/README.md) | Border rank of the $`3\times3`$ matrix product | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](arithmetic-and-complexity/AC-03/problem.pdf) · [TeX](arithmetic-and-complexity/AC-03/problem.tex) |
 | [AC-06](arithmetic-and-complexity/AC-06/README.md) | Explicit tensors with quadratic border rank | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-06/problem.pdf) · [TeX](arithmetic-and-complexity/AC-06/problem.tex) |
-| [AC-07](arithmetic-and-complexity/AC-07/README.md) | Scholz–Brauer inequality for multiplication chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](arithmetic-and-complexity/AC-07/problem.pdf) · [TeX](arithmetic-and-complexity/AC-07/problem.tex) |
 | [AC-08](arithmetic-and-complexity/AC-08/README.md) | Knuth–Stolarsky lower bound for addition chains | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](arithmetic-and-complexity/AC-08/problem.pdf) · [TeX](arithmetic-and-complexity/AC-08/problem.tex) |
 | [AC-09](arithmetic-and-complexity/AC-09/README.md) | Deterministic polynomial-time commutative Edmonds problem | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-09/problem.pdf) · [TeX](arithmetic-and-complexity/AC-09/problem.tex) |
 | [AC-10](arithmetic-and-complexity/AC-10/README.md) | An explicit rational Valiant-rigid matrix family | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-10/problem.pdf) · [TeX](arithmetic-and-complexity/AC-10/problem.tex) |
@@ -325,6 +324,7 @@ Retained entries outside the open count:
 | [AC-01](arithmetic-and-complexity/AC-01/README.md) | Is the matrix multiplication exponent two? | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-01/problem.pdf) · [TeX](arithmetic-and-complexity/AC-01/problem.tex) |
 | [AC-04](arithmetic-and-complexity/AC-04/README.md) | Minimal asymptotic rank of the small Coppersmith–Winograd tensor | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-04/problem.pdf) · [TeX](arithmetic-and-complexity/AC-04/problem.tex) |
 | [AC-05](arithmetic-and-complexity/AC-05/README.md) | Strassen's asymptotic rank conjecture for tight tensors | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](arithmetic-and-complexity/AC-05/problem.pdf) · [TeX](arithmetic-and-complexity/AC-05/problem.tex) |
+| [AC-07](arithmetic-and-complexity/AC-07/README.md) | Scholz–Brauer inequality for multiplication chains | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](arithmetic-and-complexity/AC-07/problem.pdf) · [TeX](arithmetic-and-complexity/AC-07/problem.tex) |
 | [AC-12](arithmetic-and-complexity/AC-12/README.md) | Realizing every sign-matrix permanent with negative entries confined on or above the diagonal | **✅ SOLVED** | challenging | interesting to specialist | [PDF](arithmetic-and-complexity/AC-12/problem.pdf) · [TeX](arithmetic-and-complexity/AC-12/problem.tex) |
 
 

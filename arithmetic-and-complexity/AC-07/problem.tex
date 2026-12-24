@@ -34,7 +34,7 @@ chains},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AC-07}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-24}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ inequality for multiplication chains\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -64,9 +64,9 @@ powering model.\\
 \subsection{Problem statement}\label{problem-statement}
 
 An addition chain for a positive integer \(n\) is a sequence
-\(1=a_0<a_1<\cdots<a_r=n\) in which every \(a_i\) with \(i>0\) is a sum
-of two earlier terms, which may coincide. Let \(\ell(n)\) be its minimum
-possible length \(r\). Is
+\(1=a_0< a_1<\cdots< a_r=n\) in which every \(a_i\) with \(i>0\) is a
+sum of two earlier terms, which may coincide. Let \(\ell(n)\) be its
+minimum possible length \(r\). Is
 
 \[\ell(2^n-1)\le n+\ell(n)-1\qquad(n\ge1)?\]
 
@@ -86,10 +86,9 @@ counterexample to equality. T. Agama,
 \href{https://www.researchgate.net/publication/397490267_A_PROGRESS_ON_THE_SCHOLZ_CONJECTURE_ON_ADDITION_CHAINS}{\emph{A
 Progress on the Scholz Conjecture on Addition Chains}}, manuscript dated
 10 May 2026, §1, still states the general inequality as open; its result
-imposes additional conditions on an optimal addition chain. Searches for
-``Scholz Brauer conjecture proof 2026'' and inspection of these sources
-found no proof or disproof of the unrestricted inequality.
-\textbf{Admitted: no resolution located.}
+imposes additional conditions on an optimal addition chain. At the
+September 2026 check, searches and inspection of these sources found no
+proof or disproof of the unrestricted inequality.
 
 \subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}
 
@@ -102,4 +101,60 @@ universal result; \href{https://eprint.iacr.org/2024/1199.pdf}{Agama's
 Clift's counterexample concerns equality, not this upper bound. The
 \href{https://doi.org/10.4236/am.2016.71006}{2016 ``First Conjecture''
 paper} concerns elementary binary-length bounds, a different statement.
+
+\subsection{Negative resolution ---
+2026-12-24}\label{negative-resolution-2026-12-24}
+
+Qiyuan (Alex) Gu's \href{https://hexagonmath.org/2612.02444v1}{preprint,
+Theorem 1.2} gives a positive integer with
+
+\[\ell(2^n-1)>n+\ell(n)-1.\]
+
+This counterexample resolves the universal bound in the original
+problem. Gu's formalization accompanies the preprint and discloses AI
+assistance. The catalog independently replayed it on 24 December 2026.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+The
+\href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/tree/f12e980c1fd85628549db6f8c2ff60e0f7a36424/scholz-conjecture/lean}{pinned
+proof sources} use Lean 4.35.0-rc4 and
+\href{https://github.com/leanprover-community/mathlib4/commit/1f414401f69059aa7eead47b53ee40bd38455eeb}{mathlib
+at \textit{1f414401}}. The
+\href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/f12e980c1fd85628549db6f8c2ff60e0f7a36424/scholz-conjecture/lean/lake-manifest.json}{lockfile}
+pins the remaining dependencies.
+\href{https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/f12e980c1fd85628549db6f8c2ff60e0f7a36424/scholz-conjecture/lean/Solution.lean\#L21}{The
+solution module} proves
+\textit{ScholzConjecture.not\_scholz\_conjecture} and
+\textit{ScholzConjecture.exists\_counterexample}.
+
+The independent
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/arithmetic-and-complexity/AC-07/verification/VerifyAC07.lean}{statement
+check} proves equivalence with the catalog's addition-chain definition.
+Its lists start at 1 and are strictly increasing. Positivity forces both
+summands to be smaller than their sum, so both occur earlier in the
+list. Length is the number of steps, the list size minus one. The check
+derives the strict reverse inequality using the catalog's expression
+\(n+\ell(n)-1\) and assumption \(n\ge1\).
+
+From the pinned source's \textit{scholz-conjecture/lean} directory with
+its Lean toolchain, run these commands. Replace the path in the third
+command with the path to the linked statement-check file.
+
+\begin{verbatim}
+lake exe cache get Mathlib
+lake build +Solution
+lake env lean /path/to/VerifyAC07.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v Solution
+\end{verbatim}
+
+The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/arithmetic-and-complexity/AC-07/verification/replay.log.gz}{replay
+log} records the fresh build of the proof modules on Apple silicon, the
+statement check, and a separate replay of the compiled solution module
+with \textit{leanchecker}. Mathlib dependencies used the published
+cache. The transitive axiom checks for both author theorems and both
+catalog theorems reported only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound}.
 \end{document}

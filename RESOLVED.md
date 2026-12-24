@@ -19,6 +19,15 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 AC-07 — Scholz–Brauer inequality for multiplication chains
+
+**Lean verified, negative resolution, 24 December 2026.** Qiyuan (Alex) Gu's
+[Theorem 1.2](https://hexagonmath.org/2612.02444v1) gives a positive integer
+that violates the original upper bound. The catalog independently built
+the pinned Lean proof and checked a derivation of the original statement
+with only the standard foundational axioms.
+[Canonical entry and verification evidence](arithmetic-and-complexity/AC-07/README.md#lean-proof-and-verification-evidence).
+
 ## 🟠 MF-01 — Optimal sign approximation with a multiplication budget
 
 **Solution claimed, 24 December 2026.** Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ that bounds the infimum error of a single real polynomial on both intervals, for every $`m\ge0`$ and $`0<\delta<1`$. The upper and lower bounds have ratio at most $`2^{(2m+5)/2^{m+1}}`$, which tends to one uniformly in the gap. The author supplies pinned Lean proofs and a replay log. Independent catalog review of the finite formula and the explicit-dependence requirement is pending.
