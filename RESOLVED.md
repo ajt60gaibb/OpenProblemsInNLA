@@ -19,6 +19,11 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 MF-01 — Optimal sign approximation with a multiplication budget
+
+**Solution claimed, 24 December 2026.** Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ that bounds the infimum error of a single real polynomial on both intervals, for every $`m\ge0`$ and $`0<\delta<1`$. The upper and lower bounds have ratio at most $`2^{(2m+5)/2^{m+1}}`$, which tends to one uniformly in the gap. The author supplies pinned Lean proofs and a replay log. Independent catalog review of the finite formula and the explicit-dependence requirement is pending.
+[Original target and evidence](matrix-functions-and-stability/MF-01/README.md) · [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
+
 ## 🏆 IE-24 — RILU conditioning for the Neumann problem on smooth planar domains
 
 **Lean verified, 23 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains) proves the conjecture in the following stronger form: on every bounded connected smooth planar domain and for every fixed $`c>0`$, RILU with $`r=ch^2`$ has positive pivots and $`\kappa_+(M^{-1}A)\le K\,h^{-1}`$ for all small $`h`$, where $`K`$ depends only on $`\Omega`$ and $`c`$. The same theorem holds for PMILU, which proves the two-dimensional case of IE-25. The Lean theorems `bounds_for_parameter` and `planar_bounds` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-24 page.
