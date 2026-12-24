@@ -51,7 +51,7 @@ contained in a circle or a straight line. The second spectrum is
 arbitrary. This extends the earlier case in which each spectrum lies
 on a circle or a line.
 
-Arman Asiryan's [December revision](https://arxiv.org/html/2612.28466v2)
+Valery Asiryan's [December revision](https://arxiv.org/html/2612.28466v2)
 proves the inclusion for every pair of real normal matrices of order
 four. Its proof uses Holden's signed determinant formula recorded
 above. These results cover distinct restrictions on the general
