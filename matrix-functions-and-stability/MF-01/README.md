@@ -7,8 +7,23 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because multiplication complexity and uniform approximation must be optimized together; community impact comes from sign, projector, and polar computations.  
-**Status:** Partially resolved  
-**Last checked:** 2026-12-03  
+**Status:** Solution claimed
+
+**Last checked:** 2026-12-24
+
+## Claimed resolution - uniform matching bounds, 24 December 2026
+
+Minrui Xu's [preprint on sign approximation](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ for every $`m\ge0`$ and $`0<\delta<1`$ such that
+
+```math
+0<\frac{U_m(\delta)}{2^{(2m+5)/2^{m+1}}}\le E_m(\delta)< U_m(\delta).
+```
+
+The bounds have ratio tending to one uniformly in $`\delta`$. The formula substitutes the gap into a finite moment polynomial and uses coefficient comparisons, integer powers, and one radical. It uses the original budget and the same polynomial on both intervals.
+
+Lean proves the [bounds and uniform limit](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/OneRoot.lean#L82-L115) and the [strict upper bound](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Witness.lean#L82-L105). The [author's Lean 4.37.1 replay](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/checks/lean-replay.txt) records only the three standard axioms. Independent review of the finite formula and explicit dependence is pending. [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
+
+Theorem 5 gives $`E_4(1-h)\sim c_4 h^7`$ with $`0.00133669758561\le c_4\le0.00133669758562`$. The fixed-gap growth-rate limit remains open. [Four-product Lean declarations](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/SharpFour.lean).
 
 ## Problem statement
 
@@ -47,7 +62,7 @@ Nima Sahraneshinsamani supplies a partial resolution and zero-float symbolic/int
 3. **Recursive Peeling Tower and $`\mathcal{C}_5 \le 238`$:** For every $`m \ge 4`$, extracting the polynomial part $`S_0 = [x^{2^{m-1}}..x^1]\sqrt{P}`$ yields parameter-free invariants (Theorem 5.1, verified Jacobian rank $`5/5`$ over $`\mathbb{F}_{10^9+7}`$ at $`m=5`$) that exclude all $`12`$ sorted endpoint pairs with $`ab \ge 240`$ over both $`\mathbb{C}`$ and $`\mathbb{R}`$, including zero-gap rational elimination of $`(15,16)`$. The derivative bound $`a+b\le33`$ also excludes $`ab=239`$, since $`239`$ is prime, giving $`\mathcal C_5\le238`$.
 4. **Memory Barrier Theorems (Theorem 6.1):** At both fixed points simultaneously, a one-multiplication recurrence cannot have zero Jacobian, and a stationary $`m`$-multiplication recurrence cannot have uniform one-step order greater than $`2^{m-1}`$ over all sufficiently small initial histories. Here the errors in the history may vary independently and the bound uses their maximum absolute value.
 
-Status remains **Partially resolved**: closing $`\mathcal{C}_5 < 168`$ algebraically and establishing an unconditional $`m\to\infty`$ lower bound separating $`\gamma_{\mathrm{conv}} < 2`$ remain open. Author submission verified by [`verify_all.py`](../../references/sahraneshinsamani-mf01-2026-12-03/verify_all.py) (5/5 checks passing); AI-assisted drafting and auditing was used, with no external human peer review or Lean formalization.
+At the time of this result, the entry was **Partially resolved**. Closing $`\mathcal{C}_5 < 168`$ algebraically and establishing an unconditional $`m\to\infty`$ lower bound separating $`\gamma_{\mathrm{conv}} < 2`$ remain open. Author submission verified by [`verify_all.py`](../../references/sahraneshinsamani-mf01-2026-12-03/verify_all.py) (5/5 checks passing); AI-assisted drafting and auditing was used, with no external human peer review or Lean formalization.
 
 ### Exact minimax reduction for zero through three products
 
@@ -68,8 +83,8 @@ septics gives the required approximation within the budget.
 [Sastre, *Efficient evaluation of matrix polynomials* (2018)](https://doi.org/10.1016/j.laa.2017.11.010).
 
 The note also gives a high-order recursive upper bound at larger
-budgets. Matching bounds with an unrestricted, increasing multiplication
-budget remain open.
+budgets. The note leaves matching bounds for an unrestricted, increasing
+multiplication budget open.
 
 ### Sources
 

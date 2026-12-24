@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-20
+**Last checked:** 2026-12-24
 
 ## Problem statement
 
@@ -86,6 +86,15 @@ Ashhad Khan's [Theorem 1.1](https://github.com/akhan343/Mathematics/blob/1be5447
 The [pinned Lean statements](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/statements.txt) start from the span of $`1,x`$, permit at most $`m`$ product extensions with free linear combinations, and take real Euclidean closure of the exact-degree output set. This matches the catalog model, including cancellations and higher-degree intermediates. The declarations `MF25.equation`, `MF25.upper`, and `MF25.conjecture_false` state the obstruction, upper bound, and negative answer. The [author's axiom report](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/axioms.txt) lists only standard Lean axioms for these declarations. [Reproduction instructions and build records](https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation#run-the-checks) pin Lean 4.37.0-rc1, Mathlib, and Tau Ceti. The submission discloses substantial AI assistance. An independent Linux replay on 20 December 2026 built `+MF25.Main` at the pinned revision and repeated the transitive axiom checks for all three declarations, confirming only `propext`, `Classical.choice`, and `Quot.sound`. That replay did not include the separate directionwise integer certificate.
 
 The same manuscript's Theorem 1.2 gives an exact six-product segment through $`x^{32}`$ in each fixed coefficient direction, with direction-dependent length and a separate exact integer certificate. That does not imply density throughout the degree-32 stratum. The entry remains **Partially resolved**: Conjecture 2 holds as recorded below, while exact $`d(m)`$ and the alternative $`d(6)\in\{30,32\}`$ remain open. [Issue #467](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467).
+
+## Asymptotic deficit and obstruction from ten products - 24 December 2026
+
+Minrui Xu and Zemao Wang's [*Structural Competition in Computation*](https://doi.org/10.5281/zenodo.25578336), v1, Theorems 5.2 and 5.5, gives two results in the real same-degree Euclidean model.
+
+- $`m^2-d(m)\sim m^2/\log_2 m`$, sharpening Hernandez's limit $`d(m)/m^2\to1`$. [Lean theorem `real_limit`](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/Main.lean#L31-L51).
+- For $`m\ge10`$, same-degree outputs are nowhere dense at every $`r\ge m(m-1)`$. Hence $`d(m)\le m(m-1)-1`$, extending Khan's threshold of nineteen. [Lean bound](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Main.lean) · [Closure theorem](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Closure.lean#L23-L35).
+
+The author's Lean 4.37.1 replays use only the standard axioms. The seven- and eight-product dichotomies have coverage and exclusion hypotheses. The exact function and $`d(6)\in\{30,32\}`$ remain open. [Audits for the deficit](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/AUDIT.json) and [obstruction](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/AUDIT.json) · [Conditional statements](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/Legacy4371/Connections/LocalConvexityBridge.lean) · [Submission #475](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/475).
 
 ## Why it matters
 
