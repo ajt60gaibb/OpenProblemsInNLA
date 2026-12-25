@@ -1,0 +1,35 @@
+# Solved-problem Lean verification batch
+
+The four entries were selected by the shortest available route to a full
+formal proof. TR-23 had a complete implementation to replay, AC-12 admits
+an exact finite counterexample, and AV-01 and IV-05 use rational linear
+programming with compact mathematical reductions.
+
+| Entry | Checked scope | Remaining obligation |
+| --- | --- | --- |
+| [TR-23](../../tensor-computations/TR-23/README.md#lean-proof-and-verification-evidence) | Exact full counterexample, with a fresh source build, transitive axiom check and compiled-solution replay | Full target verified |
+| [AC-12](AC12.lean) | Inclusion-exclusion formula for the permanent, normalization of the last row, and the exact signed witness with permanent 2,029,568 | Prove in Lean that no order-eleven triangular-pattern sign matrix attains the witness value. The terminal cofactor profiles require a completeness proof for the pruned enumeration. |
+| [AV-01](AV01.lean) | Uniqueness in each closed orthant under finiteness, the finite upper bound of 2^n, and occupancy of every orthant at the maximum | Prove the polytope criterion and build the rational LP decision procedure in the catalog's binary-time model. |
+| [IV-05](IV05.lean) | Complementarity at an optimum of the proposed LP and the resulting exact split equation | Prove existence and coordinate endpoint attainment under the interval promise, and implement the exact rational-output algorithm with the requested polynomial bit bound. |
+
+The three supporting files were run with Lean 4.35.0-rc4 against mathlib
+`1f414401f69059aa7eead47b53ee40bd38455eeb`. The complete dependency revisions
+are in the [pinned Lake manifest](https://github.com/FireflySentinel/wp-open-math-problem-llm-experiment/blob/f12e980c1fd85628549db6f8c2ff60e0f7a36424/scholz-conjecture/lean/lake-manifest.json).
+The [replay log](supporting-replay.log) records the transitive axiom checks.
+
+Run the following with the pinned toolchain from the directory containing
+that project's Lake manifest. Replace the path with the directory
+containing these three files.
+
+```
+lake exe cache get Mathlib
+lake env lean -Ddebug.skipKernelTC=false -DwarningAsError=true /path/to/AC12.lean
+lake env lean -Ddebug.skipKernelTC=false -DwarningAsError=true /path/to/AV01.lean
+lake env lean -Ddebug.skipKernelTC=false -DwarningAsError=true /path/to/IV05.lean
+```
+
+The mathematical sources are OpenBMB's
+[AC-12 counterexample](https://hexagonmath.org/2611.00424v1) and Matthew J.
+Colbrook's [AV-01 proof](../../references/colbrook-intervals-2026-09-11/manuscripts/AV-01.pdf)
+and [IV-05 proof](../../references/colbrook-intervals-2026-09-11/manuscripts/IV-05.pdf).
+The supporting Lean arguments were authored with Codex.

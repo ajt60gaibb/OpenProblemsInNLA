@@ -589,7 +589,7 @@ paper discloses its use of AI tools. The catalogue did not rerun the Lean or
 exact checks. The original ID, statement, status check and historical ratings
 are retained.
 
-### ✅ TR-23 — a reducible asymptotic tensor-rank sublevel in order four
+### 🏆 TR-23 — a reducible asymptotic tensor-rank sublevel in order four
 
 **Solved negatively, 3 November 2026.** Wenqi Zhu (University of Oxford),
 Qiyuan Chen (Academy of Mathematics and Systems Science, Chinese Academy of
@@ -622,11 +622,15 @@ coauthor, discussed the proof and agreed with it. The [review record](https://gi
 contains the audit reports. A Lean formalization at the same revision covers
 only a finite certificate layer of identities and witness ranks
 ([Lean guide](https://github.com/erenup/asymptotic-rank-sublevels/blob/5e35de12ef4addb8ea26486e365de00146efdfce/lean/README.md));
-asymptotic rank, the spectral and tight-support theorems, the ambient open set
-and the reducibility argument are not formalized, so the status is Solved,
-not Lean verified. The paper discloses its use of AI tools. The catalogue did
-not rerun the Lean or exact checks. The original ID, statement, status check
-and historical ratings are retained.
+that original package checks the finite data supporting the written proof.
+The paper discloses its use of AI tools.
+
+**Lean verified, 25 December 2026.** The catalog's separate full proof of
+`NLA.TR23.counterexample` establishes the actual grouped-power rank limit
+and the cover of the entire sublevel by two proper relatively closed sets.
+The isolated Linux Comparator accepted the pinned project. An independent
+fresh build and replay confirmed the exact statement and three standard
+foundational axioms. [Proof and verification evidence](tensor-computations/TR-23/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
 
