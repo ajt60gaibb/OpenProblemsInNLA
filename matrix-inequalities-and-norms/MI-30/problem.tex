@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-30}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-11}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-25}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,17 +51,31 @@ inequality for disjoint principal minors of Wishart matrices\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Topic:} Random Gram determinants and Gaussian product
 inequalities
 
-\textbf{Rating rationale:} The two-block result does not yield the
-general joint inequality, which couples arbitrarily many determinant
-powers. The main audience studies random Gram matrices, covariance
-determinants, and Gaussian volume inequalities.
+\textbf{Rating rationale:} Historical ratings for a joint inequality
+coupling arbitrarily many determinant powers. The main audience studies
+random Gram matrices, covariance determinants, and Gaussian volume
+inequalities.
+
+\subsection{Resolution (Lean-verified) --- 25 December
+2026}\label{resolution-lean-verified-25-december-2026}
+
+Caius Folkerts proves Conjecture 1.1 in \emph{The Wishart product
+inequality and spectral correlation}, Theorem 1.1, p.~2 (19 November
+2026). The theorem covers every block count and size, the full real
+shape range, and all nonnegative real exponents. It also proves the
+intermediate inequality that splits off any selected factor. Equality
+holds precisely when all off-diagonal covariance blocks between
+positive-exponent factors vanish.
+\href{https://doi.org/10.5281/zenodo.24366419}{Preprint} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-30\#lean-proof-and-verification-evidence}{Verification
+evidence}.
 
 \subsection{Statement}\label{statement}
 
@@ -73,10 +87,8 @@ real symmetric positive definite matrix
 Let \(X\sim W_p(\alpha,\Sigma)\) mean that \(X\) has density
 proportional to
 
-\[
-(\det X)^{(\alpha-p-1)/2}
-\exp\!\left[-\tfrac12\operatorname{tr}(\Sigma^{-1}X)\right]
-\]
+\[(\det X)^{(\alpha-p-1)/2}
+\exp\!\left[-\tfrac12\mathop{\mathrm{tr}}\nolimits(\Sigma^{-1}X)\right]\]
 
 on the cone of real symmetric positive definite matrices, with respect
 to Lebesgue measure on their independent entries. Partition
@@ -85,11 +97,9 @@ to Lebesgue measure on their independent entries. Partition
 \textbf{Conjecture (Genest--Ouimet--Richards).} For every such choice
 and every \(\nu_1,\ldots,\nu_d\ge0\),
 
-\[
-\mathbb E\left[\prod_{i=1}^d(\det X_{ii})^{\nu_i}\right]
+\[\mathbb E\left[\prod_{i=1}^d(\det X_{ii})^{\nu_i}\right]
 \ge
-\prod_{i=1}^d\mathbb E\left[(\det X_{ii})^{\nu_i}\right].
-\]
+\prod_{i=1}^d\mathbb E\left[(\det X_{ii})^{\nu_i}\right].\]
 
 All displayed expectations are finite. Degrees of freedom and exponents
 need not be integers. All block counts and block sizes belong to this
@@ -98,9 +108,9 @@ one conjecture.
 \subsection{Known cases and numerical
 significance}\label{known-cases-and-numerical-significance}
 
-The conjecture is proved for \(d=2\). Block-diagonal \(\Sigma\) makes
-the diagonal blocks independent and gives equality. Results for negative
-determinant powers address a different exponent regime.
+The two-block case was previously proved. Block-diagonal \(\Sigma\)
+makes the diagonal blocks independent and gives equality. Results for
+negative determinant powers address a different exponent regime.
 
 For integer \(\alpha\ge p\), one may write \(X=Y^{\mathsf T}Y\), where
 \(Y\) has \(\alpha\) independent Gaussian rows with covariance
@@ -110,20 +120,19 @@ the corresponding product of marginal moments, linking it to random Gram
 matrices and volume methods.
 
 \newpage
-\subsection{References and status
-check}\label{references-and-status-check}
+\subsection{References}\label{references}
 
 \begin{itemize}
 \tightlist
 \item
   C. Genest, F. Ouimet and D. Richards, \emph{On the Gaussian product
   inequality conjecture for disjoint principal minors of Wishart random
-  matrices}, Electronic Journal of Probability 29 (2024), paper 166.
-  \href{https://doi.org/10.1214/24-EJP1222}{DOI};
-  \href{https://arxiv.org/html/2311.00202v3}{current arXiv v3}, dated
-  2024-10-01. Conjecture 1.1, equation (6), states the target;
-  Definition 2.4 defines the distribution; Remarks 1.2--1.3 record the
-  two-block case and moment finiteness.
+  matrices}, Electronic Journal of Probability 29 (2024), paper 166. In
+  arXiv v3, Conjecture 1.1, equation (1.6), gives the target. Definition
+  2.1 gives the distribution, and Remarks 1.2--1.3 record the two-block
+  case and moment finiteness.
+  \href{https://doi.org/10.1214/24-EJP1222}{DOI} ·
+  \href{https://arxiv.org/abs/2311.00202v3}{arXiv v3}.
 \item
   C. Genest, F. Ouimet and D. Richards, \emph{An explicit Wishart moment
   formula for the product of two disjoint principal minors}, Proceedings
@@ -148,10 +157,58 @@ check}\label{references-and-status-check}
   blocks. This entry does not assess that manuscript's proof.
 \end{itemize}
 
-On 2026-09-11, checked the source's current version, these later papers
-and \href{https://sites.google.com/site/fouimet26/research}{Ouimet's
-publication list}, and searched the exact title, Wishart product
-inequalities, Conjecture 1.1, and 2025--2026 proof/counterexample
-combinations. No full resolution of the displayed determinant-block
-target was found. This is a bounded status check.
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+The
+\href{https://github.com/caiusdfolkerts/research/tree/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart}{pinned
+Lean formalization} uses Lean 4.36.0-rc1 and mathlib at
+\href{https://github.com/leanprover-community/mathlib4/commit/2cabef97b63d3275776b8b060d802de6a6fa1055}{\textit{2cabef97}}.
+The
+\href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/lake-manifest.json}{Lake
+manifest} pins every Lake dependency. The project includes the Tau Ceti
+Wishart definitions and supporting proofs at the same source revision.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/source/wishart/verified/core05.lean\#L856-L861}{\textit{WishartVerification.theorem\_1\_1}}
+  proves
+  \href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/source/wishart/verified/core01.lean\#L2044-L2097}{\textit{PrincipalTheorem}}.
+  A \textit{PrincipalPartition} assigns each index to exactly one
+  nonempty labelled block, including the consecutive blocks of sizes
+  \(p_i\) in MI-30.
+\item
+  \textit{nonsingularWishartMeasure} uses the normalized density in the
+  statement on the positive-definite cone, with product Lebesgue measure
+  on the upper-triangular coordinates. The hypotheses are precisely
+  positive dimensions, \(\alpha>p-1\), positive definite \(\Sigma\), and
+  \(\nu_i\ge0\).
+  \href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/source/tau_ceti/probability/distributions/wishart/nonsingular.lean\#L95-L109}{Density}
+  ·
+  \href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/source/tau_ceti/probability/distributions/wishart/nonsingular.lean\#L299-L325}{Measure}
+  ·
+  \href{https://github.com/caiusdfolkerts/research/blob/4b455f80df437627864bbf3b44ccd44e03a92de8/wishart/source/tau_ceti/measure_theory/measure/symmetric_matrix/lebesgue.lean\#L50-L67}{Lebesgue
+  coordinates}.
+\item
+  \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-30/verification/VerifyMI30.lean}{\textit{MI30.inequality}}
+  derives the displayed inequality and integrability of the joint
+  product and each factor. The integrals use the same principal
+  submatrix determinants and real powers as the catalog statement.
+\end{itemize}
+
+The contributor-side
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-30/verification/VERIFICATION.log}{verification
+log} records the fresh proof build, kernel replay and statement check on
+25 December 2026. The transitive axiom audit for both theorems reports
+only \textit{propext}, \textit{Classical.choice} and
+\textit{Quot.sound}.
+
+To reproduce the check, run these commands in the pinned checkout's
+\textit{wishart/} directory with Git, Elan and Python 3 installed.
+
+\begin{verbatim}
+lake exe cache get
+bash /path/to/verification/verify.sh .
+\end{verbatim}
 \end{document}

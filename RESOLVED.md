@@ -19,6 +19,14 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 MI-30 — Product inequality for disjoint principal minors of Wishart matrices
+
+**Lean verified, 25 December 2026.** Theorem 1.1 of Caius Folkerts's
+[19 November 2026 preprint](https://doi.org/10.5281/zenodo.24366419) proves the
+Genest–Ouimet–Richards conjecture for every principal partition, every
+nonsingular real Wishart shape and all nonnegative real exponents.
+[Canonical entry and verification evidence](matrix-inequalities-and-norms/MI-30/README.md#lean-proof-and-verification-evidence).
+
 ## 🏆 AC-07 — Scholz–Brauer inequality for multiplication chains
 
 **Lean verified, negative resolution, 24 December 2026.** Qiyuan (Alex) Gu's

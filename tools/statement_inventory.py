@@ -96,6 +96,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "Challenge.lean",
         "entry_point": "Solution.lean",
     },
+    "MI-30": {
+        "repository": "https://github.com/caiusdfolkerts/research",
+        "revision": "4b455f80df437627864bbf3b44ccd44e03a92de8",
+        "statement_path": "wishart/source/wishart/verified/core01.lean",
+        "entry_point": "wishart/source/wishart/verified/core05.lean",
+    },
     "RA-01": {
         "repository": "https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count",
         "revision": "c4dbdff1d150b9fba1d2dee1e5541b83b7475078",
