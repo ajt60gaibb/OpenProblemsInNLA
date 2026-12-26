@@ -34,7 +34,7 @@ input},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-10}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-26}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ of joint spectral radii from rational input\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,6 +59,19 @@ to the community\par}
 rational-input growth rates remains a longstanding barrier; community
 impact concerns representability and certification of spectral
 computations.
+
+\subsection{Resolution --- 26 December
+2026}\label{resolution-26-december-2026}
+
+\textbf{Disproved by Zecheng Li.} Theorem 1 constructs two strictly
+positive integer matrices of order 2,239,488 whose joint spectral radius
+is transcendental. They give a positive-dimensional, nonempty finite
+rational family for which no nonzero integer polynomial vanishes at the
+joint spectral radius. The same pair resolves
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-04/README.md}{MF-04}.
+\href{https://doi.org/10.5281/zenodo.25294710}{Preprint} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-10\#lean-proof-and-verification-evidence}{Verification
+evidence}.
 
 \subsection{Context and notation}\label{context-and-notation}
 
@@ -82,6 +95,28 @@ polynomial \(p\in\mathbb Z[t]\) such that
 The claim is about the value being algebraic; it does not assert a
 uniform procedure for finding its minimal polynomial.
 
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\href{https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/PaperProof.lean\#L44}{\textit{JSR.Paper.negative}}
+negates the
+\href{https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/Problem.lean\#L20}{integer-polynomial
+assertion} over every positive dimension and nonempty finite set of
+rational matrices. The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/li-transcendental-jsr-2026-12-16/CatalogJSRAudit.lean}{Lean
+statement check} proves the same negation using the limit of the maximal
+complex Euclidean operator norm roots over all words.
+
+The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/li-transcendental-jsr-2026-12-16/README.md}{verification
+record} pins Lean 4.35.0, Mathlib, the transitive dependencies and the
+proof source. The catalog rebuilt the source, checked the statement
+adapter and replayed the proofs in a fresh Lean kernel. The audited
+declarations use only \textit{propext}, \textit{Classical.choice}, and
+\textit{Quot.sound}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/li-transcendental-jsr-2026-12-16/replay-2026-12-26.log}{Dated
+replay log}.
+
 \subsection{Reference and status
 evidence}\label{reference-and-status-evidence}
 
@@ -94,8 +129,8 @@ obtained by returning to that subspace are simultaneously
 triangularizable or simultaneously similar to normal matrices. If the
 full growth rate exceeds that of the first subfamily, one finite word
 attains it. The range dimension and matrix ranks need not be one. This
-gives an exact subclass. Algebraicity for unrestricted rational families
-remains open.
+gives an exact subclass. The unrestricted rational-family question was
+open when this subclass was recorded.
 
 Jungers,
 \href{https://perso.uclouvain.be/raphael.jungers/sites/default/files/kcfinder/files/book.pdf}{\emph{The

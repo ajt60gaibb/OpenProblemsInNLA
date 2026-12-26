@@ -7,8 +7,19 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Rating rationale:** Extreme because exact arithmetic character of rational-input growth rates remains a longstanding barrier; community impact concerns representability and certification of spectral computations.  
-**Status:** Partially resolved  
-**Last checked:** 2026-11-28  
+**Status:** Lean verified
+
+**Last checked:** 2026-12-26
+
+## Resolution — 26 December 2026
+
+**Disproved by Zecheng Li.** Theorem 1 constructs two strictly positive
+integer matrices of order 2,239,488 whose joint spectral radius is
+transcendental. They give a positive-dimensional, nonempty finite rational
+family for which no nonzero integer polynomial vanishes at the joint
+spectral radius. The same pair resolves [MF-04](../MF-04/README.md).
+[Preprint](https://doi.org/10.5281/zenodo.25294710) ·
+[Verification evidence](#lean-proof-and-verification-evidence).
 
 ## Context and notation
 
@@ -35,6 +46,21 @@ p\bigl(\widehat\rho(\mathcal M)\bigr)=0?
 The claim is about the value being algebraic; it does not assert a uniform
 procedure for finding its minimal polynomial.
 
+## Lean proof and verification evidence
+
+[`JSR.Paper.negative`](https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/PaperProof.lean#L44)
+negates the [integer-polynomial assertion](https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/Problem.lean#L20)
+over every positive dimension and nonempty finite set of rational
+matrices. The [Lean statement check](../../references/li-transcendental-jsr-2026-12-16/CatalogJSRAudit.lean) proves the same negation
+using the limit of the maximal complex Euclidean operator norm roots
+over all words.
+
+The [verification record](../../references/li-transcendental-jsr-2026-12-16/README.md) pins Lean 4.35.0, Mathlib, the
+transitive dependencies and the proof source. The catalog rebuilt the
+source, checked the statement adapter and replayed the proofs in a fresh
+Lean kernel. The audited declarations use only `propext`,
+`Classical.choice`, and `Quot.sound`. [Dated replay log](../../references/li-transcendental-jsr-2026-12-16/replay-2026-12-26.log).
+
 ## Reference and status evidence
 
 The [finite common-range reduction](../MF-09/common-range-reduction.md#algebraicity-consequence)
@@ -44,8 +70,8 @@ rational subspace, and all maps obtained by returning to that subspace are
 simultaneously triangularizable or simultaneously similar to normal
 matrices. If the full growth rate exceeds that of the first subfamily,
 one finite word attains it. The range dimension and matrix ranks need
-not be one. This gives an exact subclass. Algebraicity for unrestricted
-rational families remains open.
+not be one. This gives an exact subclass. The unrestricted rational-family question was open when this subclass
+was recorded.
 
 Jungers,
 [*The Joint Spectral Radius: Theory and Applications*](https://perso.uclouvain.be/raphael.jungers/sites/default/files/kcfinder/files/book.pdf),
