@@ -38,7 +38,7 @@ where $`\mathop{\mathrm{per}}\nolimits(C)=\sum_{\sigma\in S_n}\prod_{i=1}^n c_{i
 
 [`NLA.MI16.exact_permanent_maximum`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/080a18c54dd9e7dadb8a58e6a8275c5fc3f04a20/matrix-inequalities-and-norms/MI-16/verification/NLAProofMI16.lean#L426)
 covers every finite order and every real spectrum, including every nonnegative
-spectrum in the statement. Its orbit is $`U^*\operatorname{diag}(\lambda)U`$,
+spectrum in the statement. Its orbit is $`U^*\mathop{\mathrm{diag}}\nolimits(\lambda)U`$,
 with the exact constraint $`U^*U=I`$ over complex matrices. It proves the
 permanent is real, that one unitary attains the computed value, and that every
 unitary has permanent at most that value.
