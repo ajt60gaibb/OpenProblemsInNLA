@@ -29,7 +29,7 @@
 | [MI-13](MI-13/README.md) | Nobori's spectral-middle-factor commutator conjecture | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-13/problem.pdf) · [TeX](MI-13/problem.tex) |
 | [MI-14](MI-14/README.md) | The complex Lu–Wenzel spectral conjecture | **✅ SOLVED** | extreme | interesting to the community | [PDF](MI-14/problem.pdf) · [TeX](MI-14/problem.tex) |
 | [MI-15](MI-15/README.md) | A sum-of-squares representation for the Toeplitz commutator form | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-15/problem.pdf) · [TeX](MI-15/problem.tex) |
-| [MI-16](MI-16/README.md) | The maximum permanent on a positive-semidefinite unitary orbit | **✅ SOLVED** | extreme | interesting to the community | [PDF](MI-16/problem.pdf) · [TeX](MI-16/problem.tex) |
+| [MI-16](MI-16/README.md) | The maximum permanent on a positive-semidefinite unitary orbit | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](MI-16/problem.pdf) · [TeX](MI-16/problem.tex) |
 | [MI-18](MI-18/README.md) | Bapat's q-permanent monotonicity conjecture | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](MI-18/problem.pdf) · [TeX](MI-18/problem.tex) |
 | [MI-19](MI-19/README.md) | A q-permanent inequality for subset-preserving permutations | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-19/problem.pdf) · [TeX](MI-19/problem.tex) |
 | [MI-21](MI-21/README.md) | Freewan–Hayajneh inequality for sums of weighted geometric means | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-21/problem.pdf) · [TeX](MI-21/problem.tex) |

@@ -84,6 +84,18 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Bapat/Main.lean",
         "entry_point": "lean/Bapat/Main.lean",
     },
+    "MF-04": {
+        "repository": "https://github.com/lang1lang1/transcendental-jsr",
+        "revision": "393c1190f2930321c8235d31f1116fd8f1b495c8",
+        "statement_path": "lean/JSR/OP00161.lean",
+        "entry_point": "lean/JSR/OP00161.lean",
+    },
+    "MF-10": {
+        "repository": "https://github.com/lang1lang1/transcendental-jsr",
+        "revision": "393c1190f2930321c8235d31f1116fd8f1b495c8",
+        "statement_path": "lean/JSR/Problem.lean",
+        "entry_point": "lean/JSR/PaperProof.lean",
+    },
     "MF-23": {
         "repository": "https://github.com/openai/math",
         "revision": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",

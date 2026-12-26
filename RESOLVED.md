@@ -19,6 +19,18 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 MF-04 and MF-10 — joint spectral radius counterexamples
+
+**Lean verified, 26 December 2026.** Zecheng Li constructs two strictly
+positive integer matrices with a transcendental joint spectral radius.
+This refutes rational-input algebraicity and nonnegative-rational
+finiteness. The two target declarations and their correspondence with the
+retained questions passed the catalog’s independent build, axiom audit
+and fresh kernel replay.
+[MF-04](matrix-functions-and-stability/MF-04/README.md#lean-proof-and-verification-evidence) ·
+[MF-10](matrix-functions-and-stability/MF-10/README.md#lean-proof-and-verification-evidence) ·
+[Preprint](https://doi.org/10.5281/zenodo.25294710).
+
 ## 🏆 MI-30 — Product inequality for disjoint principal minors of Wishart matrices
 
 **Lean verified, 25 December 2026.** Theorem 1.1 of Caius Folkerts's
@@ -589,7 +601,7 @@ paper discloses its use of AI tools. The catalogue did not rerun the Lean or
 exact checks. The original ID, statement, status check and historical ratings
 are retained.
 
-### ✅ TR-23 — a reducible asymptotic tensor-rank sublevel in order four
+### 🏆 TR-23 — a reducible asymptotic tensor-rank sublevel in order four
 
 **Solved negatively, 3 November 2026.** Wenqi Zhu (University of Oxford),
 Qiyuan Chen (Academy of Mathematics and Systems Science, Chinese Academy of
@@ -622,11 +634,15 @@ coauthor, discussed the proof and agreed with it. The [review record](https://gi
 contains the audit reports. A Lean formalization at the same revision covers
 only a finite certificate layer of identities and witness ranks
 ([Lean guide](https://github.com/erenup/asymptotic-rank-sublevels/blob/5e35de12ef4addb8ea26486e365de00146efdfce/lean/README.md));
-asymptotic rank, the spectral and tight-support theorems, the ambient open set
-and the reducibility argument are not formalized, so the status is Solved,
-not Lean verified. The paper discloses its use of AI tools. The catalogue did
-not rerun the Lean or exact checks. The original ID, statement, status check
-and historical ratings are retained.
+that original package checks the finite data supporting the written proof.
+The paper discloses its use of AI tools.
+
+**Lean verified, 25 December 2026.** The catalog's separate full proof of
+`NLA.TR23.counterexample` establishes the actual grouped-power rank limit
+and the cover of the entire sublevel by two proper relatively closed sets.
+The isolated Linux Comparator accepted the pinned project. An independent
+fresh build and replay confirmed the exact statement and three standard
+foundational axioms. [Proof and verification evidence](tensor-computations/TR-23/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
 
@@ -1002,9 +1018,16 @@ A separate [independent Codex AI-agent audit](references/holden-ra05-2026-09-13/
 **Earlier partial results, 13 September 2026; superseded by the full resolution below.** [RA-04](randomized-and-low-rank-approximation/RA-04/README.md) retains its original universal target. Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) provides [a continuation](references/holden-ra04-continuation-2026-09-13/README.md): report Sections 3–5 prove the requested order under explicit narrow-band hypotheses; Sections 6–8 establish generic rank and exact recovery with few distinct lower eigenvalues. The [independent AI-agent review](references/holden-ra04-continuation-2026-09-13/verification/independent-review.md) passes these partial results, which alone did not justify Solved. The later unrestricted proof below settles the remaining spectra. Imported convergence and prior all-input results are explicitly credited. No Lean verification was performed; RA-04 is now excluded from the open count.
 
 
-### MI-16 — exact algebraic spectral determination — Sidney Holden
+### 🏆 MI-16 — exact algebraic spectral determination — Sidney Holden
 
-**Solved, 12 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Verified affiliation and submission](references/holden-mi16-2026-09-12/README.md). [Theorem 2.1, Sections 3–5](matrix-inequalities-and-norms/MI-16/solution.pdf) give a finite exact algebraic prescription for the maximum permanent for all nonnegative spectra and every order, using critical-value elimination and an explicit finite spectral-moment selector. This settles the retained [MI-16 exact-value target](matrix-inequalities-and-norms/MI-16/README.md), without claiming a compact structural formula, an efficient general implementation, or general optimizer classification. Theorem 8.1 and Sections 9–10 also sharpen the earlier one-exceptional-eigenvalue partial result to two candidates with thresholds and complete equality cases. Prior partial findings from [PR #186](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/186) retain credit. [Independent Codex AI-agent audit: PASS](references/holden-mi16-2026-09-12/independent-review.md). Informal automated review only; no Lean verification, external human peer review, or historical novelty claim.
+**Solved, 12 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Verified affiliation and submission](references/holden-mi16-2026-09-12/README.md). [Theorem 2.1, Sections 3–5](matrix-inequalities-and-norms/MI-16/solution.pdf) give a finite exact algebraic prescription for the maximum permanent for all nonnegative spectra and every order, using critical-value elimination and an explicit finite spectral-moment selector. This settles the retained [MI-16 exact-value target](matrix-inequalities-and-norms/MI-16/README.md), without claiming a compact structural formula, an efficient general implementation, or general optimizer classification. Theorem 8.1 and Sections 9–10 also sharpen the earlier one-exceptional-eigenvalue partial result to two candidates with thresholds and complete equality cases. Prior partial findings from [PR #186](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/186) retain credit. [Independent Codex AI-agent audit: PASS](references/holden-mi16-2026-09-12/independent-review.md).
+
+**Lean verified, 25 December 2026.** A second exact finite prescription uses
+cylindrical algebraic decomposition and computes the largest feasible
+sampled permanent. The proof covers every prescribed nonnegative spectrum
+and proves attainment and the upper bound over all complex unitaries.
+[Proof and verification evidence](matrix-inequalities-and-norms/MI-16/README.md#lean-proof-and-verification-evidence).
+
 
 ### 🏆 RE-06 — fully nonadaptive finite-family approximation — Sidney Holden
 

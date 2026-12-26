@@ -31,7 +31,7 @@
 | [TR-17](TR-17/README.md) | Frobenius inner products minimize the algebraic complexity of rank-one approximation | **✅ SOLVED** | challenging | interesting to the community | [PDF](TR-17/problem.pdf) · [TeX](TR-17/problem.tex) |
 | [TR-20](TR-20/README.md) | Rayleigh–Ritz discriminant degrees for rank-one matrices | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-20/problem.pdf) · [TeX](TR-20/problem.tex) |
 | [TR-21](TR-21/README.md) | A Seginer theorem for arbitrary independent identically distributed tensor entries | **✅ SOLVED** | challenging | interesting to the community | [PDF](TR-21/problem.pdf) · [TeX](TR-21/problem.tex) |
-| [TR-23](TR-23/README.md) | Irreducibility of asymptotic tensor-rank sublevel varieties | **✅ SOLVED** | extreme | interesting to specialist | [PDF](TR-23/problem.pdf) · [TeX](TR-23/problem.tex) |
+| [TR-23](TR-23/README.md) | Irreducibility of asymptotic tensor-rank sublevel varieties | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](TR-23/problem.pdf) · [TeX](TR-23/problem.tex) |
 | [TR-25](TR-25/README.md) | Cohen–Macaulay coordinate rings for every tensor border-rank variety | **✅ SOLVED** | extreme | interesting to specialist | [PDF](TR-25/problem.pdf) · [TeX](TR-25/problem.tex) |
 | [TR-26](TR-26/README.md) | Degrees of the two Rayleigh–Ritz discriminant parts for rational normal curves | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-26/problem.pdf) · [TeX](TR-26/problem.tex) |
 | [TR-27](TR-27/README.md) | Border-rank deficiency forcing strict submultiplicativity at the tensor square | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](TR-27/problem.pdf) · [TeX](TR-27/problem.tex) |

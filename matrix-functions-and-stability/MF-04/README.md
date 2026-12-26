@@ -7,8 +7,18 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because rational-input finiteness is a longstanding barrier in joint spectral-radius theory; its consequences reach control, combinatorics, and exact computation.  
-**Status:** Partially resolved  
-**Last checked:** 2026-09-10  
+**Status:** Lean verified
+
+**Last checked:** 2026-12-26
+
+## Resolution — 26 December 2026
+
+**Disproved by Zecheng Li.** Theorem 1 and its finiteness consequence in
+Section 1 give a pair of strictly positive integer matrices of order
+2,239,488 for which no nonempty product realizes the joint spectral radius. The same pair has a transcendental joint
+spectral radius, resolving [MF-10](../MF-10/README.md).
+[Preprint](https://doi.org/10.5281/zenodo.25294710) ·
+[Verification evidence](#lean-proof-and-verification-evidence).
 
 ## Context and notation
 
@@ -35,6 +45,24 @@ $`A_1,\ldots,A_k\in\mathcal M`$ such that
 
 The entries must be nonnegative rationals; unrestricted real entries change the
 status. This asks whether a finite product realizes the asymptotic growth rate.
+
+## Lean proof and verification evidence
+
+[`JSR.Paper.op00161`](https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/OP00161.lean#L9) gives
+a positive dimension, a nonempty finite set of rational matrices with
+entrywise nonnegative entries, and excludes every nonempty product whose
+normalized spectral radius equals the joint spectral radius. The
+[Lean statement check](../../references/li-transcendental-jsr-2026-12-16/CatalogJSRAudit.lean) proves that the joint spectral radius in
+this declaration is the limit of the maximal complex Euclidean operator
+norm roots over all words. It also checks that the ordinary radius is the
+largest modulus of a complex eigenvalue. The list order is the application
+order in the retained question.
+
+The [verification record](../../references/li-transcendental-jsr-2026-12-16/README.md) pins Lean 4.35.0, Mathlib, the
+transitive dependencies and the proof source. The catalog rebuilt the
+source, checked the statement adapter and replayed the proofs in a fresh
+Lean kernel. The audited declarations use only `propext`,
+`Classical.choice`, and `Quot.sound`. [Dated replay log](../../references/li-transcendental-jsr-2026-12-16/replay-2026-12-26.log).
 
 ## References and status evidence
 

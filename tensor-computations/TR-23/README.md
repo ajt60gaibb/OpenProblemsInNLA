@@ -6,8 +6,8 @@
 
 **Difficulty:** extreme  
 **Importance:** interesting to specialist  
-**Status:** Solved  
-**Last checked:** 2026-11-03
+**Status:** Lean verified
+**Last checked:** 2026-12-25
 
 **Rating rationale:** Controlling irreducibility for every tensor-power cost sublevel is a foundational geometric question stronger than finiteness of the attainable costs. Its immediate audience is specialists in the algebraic geometry of tensor complexity. These ratings are historical and refer to the original universal question, which is resolved negatively below. They do not rate the remaining order-three question.
 
@@ -122,9 +122,8 @@ asymptotic or border rank, the spectral and tight-support theorems, or the
 passage from entropy to asymptotic subrank. The bound on $`\widetilde R(P)`$,
 the basis change between the paired and diagonal Coppersmith–Winograd
 tensors, the balanced-rank-to-kernel equivalence, the ambient open set, the
-relatively closed cover and every result of Section 6 are proved in the text
-only. No Lean theorem states the reducibility, so this is not a Lean
-verification of the target. The
+relatively closed cover and the results of Section 6 are outside the scope
+of that November formalization. The
 [verification record](https://github.com/erenup/asymptotic-rank-sublevels/blob/5e35de12ef4addb8ea26486e365de00146efdfce/VERIFICATION.md)
 also describes exact checks of finite instances, which do not establish the
 theorem.
@@ -137,9 +136,46 @@ Oxford). Qiyuan Chen (Academy of Mathematics and Systems Science, Chinese
 Academy of Sciences), a coauthor, discussed the proof and agreed with it. The
 [review record](https://github.com/erenup/asymptotic-rank-sublevels/blob/5e35de12ef4addb8ea26486e365de00146efdfce/verification/reviews/README.md)
 contains the audit reports. The paper discloses its use of AI tools. The
-catalogue did not rerun the Lean or exact checks.
+catalogue's December replay of the full proof is recorded below.
 
 The retained status check below predates this resolution.
+
+## Lean proof and verification evidence
+
+The [pinned proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4c27ada36a9d310382b8ee36a3dc558ab44a8962/tensor-computations/TR-23/lean/Solution.lean)
+establishes `NLA.TR23.counterexample` with Lean 4.33.1. The project pins
+mathlib at [`0df444a`](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)
+and LeanCert at [`621a43d`](https://github.com/alerad/leancert/commit/621a43d7cf21f87872392a01e874f2f1dbddc926).
+The [dependency lockfile](lean/lake-manifest.json) records the full revisions.
+
+The target uses arbitrary complex coefficients in the full ordered
+format $`(3,3,3,2)`$. It proves attained finite ranks, convergence of the
+grouped tensor-power rank roots, and a cover of the full sublevel at
+$`62^{1/3}`$ by two proper relatively Zariski-closed sets. This admissible
+instance refutes the original universal statement.
+
+The [isolated Linux Comparator](lean/verification/linux-2026-12-08/README.md)
+accepted the exact theorem. The catalog matched all 81 inputs in the
+pinned proof snapshot to its receipt and independently rebuilt the
+project on 25 December 2026.
+The [audit source](verification/AuditTR23.lean) and
+[dated replay log](verification/independent-replay-2026-12-25.log.gz)
+record the theorem check, the `leanchecker` replay of the compiled
+solution, and the transitive dependencies `propext`, `Classical.choice`
+and `Quot.sound`. See the
+[independent fidelity review](lean/reviews/FINAL_FIDELITY.md) and
+[proof and attribution review](verification/independent-review-2026-12-25.md).
+
+From the pinned source's `lean/` directory with its specified toolchain,
+run these commands. Use the absolute path to the audit file in the
+third command.
+
+```
+lake exe cache get Mathlib
+lake build +Solution
+lake env lean /path/to/AuditTR23.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v Solution
+```
 
 ## Problem statement
 
