@@ -302,3 +302,38 @@ Rechecked the [2025 Landsberg–Michałek paper](https://www.theoryofcomputing.o
 Theorems 2.1–5.3 prove compaction, conditional reductions and a scoped method ceiling. Section 6 supplies finite certificates for dimensions 2–9. A polynomial-time detecting family and all-dimension quadratic lower bound remain missing.
 
 **Status at the time of submission: Open.** [Report](../../references/holden-ac-2026-09-14/AC-06-submission.pdf) · [Independent AI-agent audit and limitations](../../references/holden-ac-2026-09-14/verification/review-ac05-ac06.md). AI assistance disclosed; no external human review, formal verification or Lean checks. Original target and prior-source credit retained.
+
+## Reviewed research submission — 3 December 2026
+
+**Author:** Nima Sahraneshinsamani. [Pinned companion repository (`d810319`)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/tree/d810319abd073e375a5c7ce047107398d9abbbea) · [Segre $`5\times 5\times 5`$ initial-degree paper (`ac06-segre-initial-degree.pdf`)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/blob/d810319abd073e375a5c7ce047107398d9abbbea/ac06-segre5-initial-degree-paper/ac06-segre-initial-degree.pdf) · [Barriers and finite certificates report (`ac06-ac10-barriers.pdf`)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/blob/d810319abd073e375a5c7ce047107398d9abbbea/ac06-ac10-barriers-and-certificates/ac06-ac10-barriers.pdf).
+
+For the $`5\times 5\times 5`$ Segre, the seventh, eighth and ninth secant
+ideals vanish through degrees $`10`$, $`13`$ and $`15`$, respectively.
+In particular, the initial degree of $`I(\sigma_9)`$ is **at least 16**.
+**Vanishing in degree 16 remains conditional.** The proposed extension
+requires verification of all $`147`$ degree-$`12`$ Gram blocks in the
+even-degree calculation. The archived counts alone do not verify their
+ranks. The default script checks transfer assumptions and reserves the
+full computation for `--full-deg16`.
+
+In $`7\times16\times16`$, the affine secants satisfy
+$`\dim\sigma_{48}=1776`$ and $`\sigma_{49}=\mathbb C^{1792}`$.
+The Cauchy-7 tensor of the report has complex border rank between
+$`28`$ and $`49`$. The small Kronecker–Koszul computations give finite
+examples. The modular samples for the triple-syzygy formula give lower
+bounds on the ranks. Equality would also require an upper bound.
+
+The report studies the term count for Lovitz's construction, truncated
+apolarity, square-zero smoothings and commuting arcs. For $`t\ne 0`$ the
+arc has common kernel $`\bigcap_i\ker Z_i(t)=U`$. With first slice
+$`M_1=I_n`$, border rank at most $`n+k`$ implies
+$`\mathop{\mathrm{rank}}\nolimits [M_i,M_j]\le 2k`$.
+The tangency tests measure full rank relative to the smaller map
+dimension. Exterior duality covers all short-mode shifts in the
+seven-slice format. The [audit](../../reviews/2026-12-26-pr422/README.md)
+specifies the growing formats and the long-mode shifts checked.
+Untested intermediate shifts remain open.
+
+The deterministic quadratic target remains open. The author disclosed
+AI assistance. The independent Codex audit was informal, with no external
+human peer review or Lean verification.
