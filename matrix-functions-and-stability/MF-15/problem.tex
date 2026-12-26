@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-15}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-24}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-26}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -107,6 +107,37 @@ in issue \#437}.
 
 The matching upper bound for the unrestricted classes in orders
 \(n\ge6\) remains open.
+
+\subsection{Order-six case (Lean-verified) ---
+2026-12-26}\label{order-six-case-lean-verified-2026-12-26}
+
+Susie Lu proves in Lean that \(\mathrm{CE}_6\le 8\): for every
+\(6\times 6\) matrix \(A\) that is entrywise nonnegative,
+diagonalizable, and only has nonnegative real eigenvalues, the powers
+\(A^t\) are entrywise nonnegative for every real \(t>8\). Combined with
+Colbrook's lower bound (Theorem 1, above), this implies
+\(\mathrm{CE}_6=8\), which solves the order-six case of Question 4.7.
+The previous upper bound was \(\mathrm{CE}_6\le12\)
+(Han--Johnson--Paparella, Theorem 3.3).
+
+Together with \(\mathrm{CE}_3=2\), \(\mathrm{CE}_4=4\), and
+\(\mathrm{CE}_5=6\), the answer to Question 4.7 is now yes for every
+\(3\le n\le6\). The status stays at Partially resolved, since orders
+\(n\ge7\) remain open.
+
+The proof was obtained through interaction between the author and
+GPT-6.2 and GPT-6.3, and is verified in Lean.
+
+\textbf{Lean proof.} Folder
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/1985d1fe88037a8d327cbd30b48b6d32a0d5627c/mf15-ce6}{\textit{mf15-ce6/}}
+of \textit{Susie-Lu/proofs-of-matrix-conjectures-in-lean} (Lean 4.34.1,
+Mathlib \textit{d13f23b7}). Its theorem \textit{mf15\_ce6\_le\_eight} is
+the result above, and \textit{mf15\_CE6\_le\_eight} states
+\(\mathrm{CE}_6\le 8\) for \(\mathrm{CE}_6\) as defined on this page;
+Colbrook's lower bound is cited, not formalized. The folder's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/1985d1fe88037a8d327cbd30b48b6d32a0d5627c/mf15-ce6/LEAN_VERIFICATION.md}{\textit{LEAN\_VERIFICATION.md}}
+compares the Lean statement with this page and gives the reproduction
+log and the axiom report.
 
 \subsection{Problem statement}\label{problem-statement}
 
