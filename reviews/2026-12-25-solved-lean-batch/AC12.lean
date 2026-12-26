@@ -142,4 +142,55 @@ theorem normalize_last_row {n : ℕ} (A : Matrix (Fin (n+1)) (Fin (n+1)) ℤ)
 #print axioms normalize_last_row
 #print axioms witness_permanent
 
+/-- Laplace expansion in the first column, expressed in the permanent convention. -/
+theorem permanent_succ {n : ℕ} (A : Matrix (Fin (n + 2)) (Fin (n + 2)) ℤ) :
+    A.permanent = ∑ j, A j 0 * (A.submatrix j.succAbove Fin.succ).permanent := by
+  classical
+  unfold Matrix.permanent
+  rw [← Equiv.Perm.decomposeFin'.symm.sum_comp (fun σ => ∏ i, A (σ i) i)]
+  rw [Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl ?_
+  intro j hj
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl ?_
+  intro σ hσ
+  rw [Fin.prod_univ_succ, Equiv.Perm.decomposeFin'_symm,
+    Equiv.Perm.decomposeFin'Symm_zero]
+  congr 1
+
+#print axioms permanent_succ
+
+/-- A signed sum takes the prescribed value exactly when the set of negative
+sign choices gives the corresponding subset-sum identity. -/
+theorem signed_sum_eq_target_iff {n : ℕ} (a : Fin n → ℤ) (P : ℤ) :
+    (∃ signs : Fin n → Bool, (∑ i, if signs i then -a i else a i) = P) ↔
+      ∃ S : Finset (Fin n), 2 * (∑ i ∈ S, a i) = (∑ i, a i) - P := by
+  classical
+  have hsplit (S : Finset (Fin n)) :
+      (∑ i, if i ∈ S then -a i else a i) = (∑ i, a i) - 2 * ∑ i ∈ S, a i := by
+    have hfilter : (∑ i ∈ S, 2 * a i) = ∑ i, if i ∈ S then 2 * a i else 0 := by
+      rw [← Finset.sum_filter]
+      simp
+    rw [Finset.mul_sum, hfilter, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases h : i ∈ S
+    · simp [h]; ring
+    · simp [h]
+  constructor
+  · rintro ⟨signs, hs⟩
+    let S := Finset.univ.filter (fun i => signs i = true)
+    refine ⟨S, ?_⟩
+    have hh (i : Fin n) : i ∈ S ↔ signs i = true := by simp [S]
+    have hh' := hsplit S
+    simp only [hh] at hh'
+    linarith
+  · rintro ⟨S, hS⟩
+    refine ⟨fun i => decide (i ∈ S), ?_⟩
+    simp only [decide_eq_true_eq]
+    rw [hsplit]
+    linarith
+
+#print axioms signed_sum_eq_target_iff
+
 end AC12
