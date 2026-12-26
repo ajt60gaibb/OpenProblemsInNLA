@@ -1,6 +1,6 @@
 # All problems and their status
 
-**62 problems with open targets:** 0 open and 62 partially resolved. **156 other retained entries**, excluded from the open count.
+**61 problems with open targets:** 0 open and 61 partially resolved. **157 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 32 solved (published or independently audited); 115 solved with Lean verification.
 
@@ -170,7 +170,6 @@ Retained entries outside the open count:
 | [TR-12](tensor-computations/TR-12/README.md) | Classification of perfect tensor formats with generic unique decomposition | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](tensor-computations/TR-12/problem.pdf) · [TeX](tensor-computations/TR-12/problem.tex) |
 | [TR-16](tensor-computations/TR-16/README.md) | Monotonicity of the average number of critical rank-one approximations | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](tensor-computations/TR-16/problem.pdf) · [TeX](tensor-computations/TR-16/problem.tex) |
 | [TR-18](tensor-computations/TR-18/README.md) | Near-optimal type-2 bound for Gaussian sums of symmetric tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](tensor-computations/TR-18/problem.pdf) · [TeX](tensor-computations/TR-18/problem.tex) |
-| [TR-19](tensor-computations/TR-19/README.md) | Exact best-rank-one approximation ratios for general tensor formats | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](tensor-computations/TR-19/problem.pdf) · [TeX](tensor-computations/TR-19/problem.tex) |
 | [TR-22](tensor-computations/TR-22/README.md) | Discreteness from below of asymptotic tensor rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](tensor-computations/TR-22/problem.pdf) · [TeX](tensor-computations/TR-22/problem.tex) |
 | [TR-24](tensor-computations/TR-24/README.md) | Degree-five, six, and nine generation of the Salmon tensor ideal | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](tensor-computations/TR-24/problem.pdf) · [TeX](tensor-computations/TR-24/problem.tex) |
 | [TR-30](tensor-computations/TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](tensor-computations/TR-30/problem.pdf) · [TeX](tensor-computations/TR-30/problem.tex) |
@@ -187,6 +186,7 @@ Retained entries outside the open count:
 | [TR-14](tensor-computations/TR-14/README.md) | Comon's exact-rank conjecture for Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-14/problem.pdf) · [TeX](tensor-computations/TR-14/problem.tex) |
 | [TR-15](tensor-computations/TR-15/README.md) | Nonnegative H-eigenvalue inheritance from odd-order Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-15/problem.pdf) · [TeX](tensor-computations/TR-15/problem.tex) |
 | [TR-17](tensor-computations/TR-17/README.md) | Frobenius inner products minimize the algebraic complexity of rank-one approximation | **✅ SOLVED** | challenging | interesting to the community | [PDF](tensor-computations/TR-17/problem.pdf) · [TeX](tensor-computations/TR-17/problem.tex) |
+| [TR-19](tensor-computations/TR-19/README.md) | Exact best-rank-one approximation ratios for general tensor formats | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](tensor-computations/TR-19/problem.pdf) · [TeX](tensor-computations/TR-19/problem.tex) |
 | [TR-20](tensor-computations/TR-20/README.md) | Rayleigh–Ritz discriminant degrees for rank-one matrices | **✅ SOLVED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-20/problem.pdf) · [TeX](tensor-computations/TR-20/problem.tex) |
 | [TR-21](tensor-computations/TR-21/README.md) | A Seginer theorem for arbitrary independent identically distributed tensor entries | **✅ SOLVED** | challenging | interesting to the community | [PDF](tensor-computations/TR-21/problem.pdf) · [TeX](tensor-computations/TR-21/problem.tex) |
 | [TR-23](tensor-computations/TR-23/README.md) | Irreducibility of asymptotic tensor-rank sublevel varieties | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](tensor-computations/TR-23/problem.pdf) · [TeX](tensor-computations/TR-23/problem.tex) |
