@@ -4,7 +4,7 @@
 **Importance:** interesting to the community  
 **Topic:** Finite-precision Krylov methods.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-03  
+**Last checked:** 2026-12-26  
 
 **Rating rationale:** Extreme reflects a general finite-precision guarantee for exactly n CG steps, beyond standard exact-arithmetic termination; community impact is a foundational reliability question for Krylov solvers.
 
@@ -142,3 +142,20 @@ m_*(K, \varepsilon) := \min\!\left\{\sqrt{K}\ln\!\left(2 + \frac{1}{\varepsilon 
 4. **Surviving open region.** Outside Holden's boundary cases and the classified subregimes above, the transition region is $`\frac{1}{15}m_*(K,\varepsilon)< n<3m_*(K,\varepsilon)`$. Section 5 gives an exact iterate-norm recurrence and reports a `float64` example of loss of norm accuracy.
 
 AI assistance was used for symbolic exploration, verification, and auditing. All eight suites in `run_all.py` passed. No external human peer review or Lean formalization has been performed.
+
+
+## Full-space transition-band classification and Lean 4 core-engine formalization — 2026-12-26
+
+Nima Sahraneshinsamani supplies a unified 57-page monograph, *Ghostbusters of the Krylov Cliff: Closing the Precision Phase Transition of Conjugate Gradients (IE-20)*, archived at [DOI `10.5281/zenodo.25657909`](https://doi.org/10.5281/zenodo.25657909) and pinned with its LaTeX source, six scientific figures, numerical audit scripts, and Lean 4 core-engine package at revision [`ef658eb5` in snima/ie20-cg-precision](https://github.com/snima/ie20-cg-precision/tree/ef658eb5d40831def75ba4db8dcb1fb94f05c170) ([ghostbusters-of-the-krylov-cliff.pdf](https://github.com/snima/ie20-cg-precision/blob/ef658eb5d40831def75ba4db8dcb1fb94f05c170/ghostbusters-of-the-krylov-cliff.pdf), [ghostbusters-of-the-krylov-cliff.tex](https://github.com/snima/ie20-cg-precision/blob/ef658eb5d40831def75ba4db8dcb1fb94f05c170/ghostbusters-of-the-krylov-cliff.tex), [generate_art_science_figures.py](https://github.com/snima/ie20-cg-precision/blob/ef658eb5d40831def75ba4db8dcb1fb94f05c170/generate_art_science_figures.py), [lean-ie20](https://github.com/snima/ie20-cg-precision/tree/ef658eb5d40831def75ba4db8dcb1fb94f05c170/lean-ie20)).
+
+1. **Full-space transition-band classification (Theorem $`\Pi_{\mathrm{CG}}`$):** Let $`E_{n+1}(K)`$ be the worst-case minimum normwise backward error of exact real-arithmetic CG over steps $`0 \le j \le n`$ at condition bound $`K`$, and set $`\sigma := \ln(E_{n+1}(K)/\varepsilon)`$, $`\sigma_+ := \max(\sigma, 0)`$, $`\nu := n/\sqrt{K}`$, and $`L := \log_2(nK/\varepsilon)`$. Across the transition band $`\frac{1}{15}m_*(K,\varepsilon) < n < 3m_*(K,\varepsilon)`$ and the cliff neighborhood $`|\sigma| \le 1`$ (matching seamlessly into $`\sigma < -1`$ and $`\sigma > 1`$):
+
+```math
+P_{\mathrm{CG}}(n, K, \varepsilon) = \Theta\!\left(L + n\min\!\left\{1,\;\sqrt{\frac{\sigma_+}{1 + \nu}}\right\}\right).
+```
+
+2. **Key mechanisms:** The unified monograph combines (i) a resistance-coordinate Perron-splitting witness (`X-Æ-Split`) eliminating the $`O(1/n)`$ horizon loss on the lower side, (ii) a single-row collapse $`(R^2 U)_{\mathrm{tril}} \simeq 0`$ paired with a Binomial-Sieve spectral filter ($`\Sigma_{\mathrm{bin}}`$) removing the $`(\ln n)^2`$ upper-side loss, (iii) an unconditional Doob–Harnack edge closure ($`\Delta_{\mathrm{edge}}`$) at $`j = n`$, and (iv) dual Bernoulli KL flow ($`\nu \to \infty`$) and homogeneous KKT balance ($`\nu \to 0`$) bridges.
+
+3. **Machine-checked Lean 4 core engines (`lean-ie20/`):** A standalone Mathlib-only Lean 4 (`v4.35.0`) package formally verifies six core algebraic and spectral identities underlying $`\Sigma_{\mathrm{bin}}`$, $`\Delta_{\mathrm{edge}}`$, and `X-Æ-Split` (`binomial_sieve_defect_pow4`, `binomial_sieve_defect_rpow`, `binomial_sieve_l1_bound`, `doob_dirichlet_identity`, `doob_sturm_liouville_telescope`, `xae_split_second_derivative`) with zero `sorry`, only standard axioms `[propext, Classical.choice, Quot.sound]`, and passing boundary and negative-control checks.
+
+AI assistance was used for symbolic exploration, verification, and auditing. Numerical stress-tests (`scripts/audit_*.py`) passed up to $`K = n^4`$. External human peer review and Lean formalization of the full 57-page monograph remain pending.
