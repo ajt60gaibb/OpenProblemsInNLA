@@ -46,6 +46,18 @@ verified implementation of the test-list computation and a binary-tape
 simulation with a step bound are still required. The catalog status
 remains **Solved**. [Pinned rational RAM theorem](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Optimization/LinearProgramming/Feasibility.lean)
 
+## RAM memory bounds
+
+The [memory bounds](RAMMemoryBounds.lean) apply to the rational LP RAM
+instruction set from [OpenAI's pinned source](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Optimization/LinearProgramming/RAM/Basic.lean).
+Every address register value is bounded by the larger of the initial
+address bound and the literal address bound, plus the number of steps.
+An explicit finite prefix of each memory bank therefore contains every
+register written in a run, given a bound on the initial input and
+direct destinations. This proves that bounded RAM traces can use dense
+register storage of polynomial size for the LP inputs. The tape program
+and its transition-time estimate still need proofs.
+
 ## Reproduction
 
 From `lean-statements`, run `lake build NLA.Proofs.AV01.LPCertificates`
@@ -57,3 +69,21 @@ and LeanCert `621a43d7cf21f87872392a01e874f2f1dbddc926`. The final
 geometry, explicit LP list and both certificate directions passed
 the kernel trust assertion with only `propext`, `Classical.choice`
 and `Quot.sound`.
+
+The [26 December replay](kernel-2026-12-26.log) rebuilt the same modules
+from the current catalog base and repeated the axiom checks.
+
+The [RAM memory replay](ram-memory-2026-12-26.log) used the same catalog
+toolchain and the exact pinned `Basic.lean`. To repeat it, place that
+file at `OAI/Optimization/LinearProgramming/RAM/Basic.lean` under a
+checkout path stored in `LP_SOURCE`. From `lean-statements`, run
+
+```sh
+export LP_SOURCE=/path/to/openai/math/lean
+lake env sh -ec '
+  export LEAN_PATH="$LP_SOURCE:$LEAN_PATH"
+  module="$LP_SOURCE/OAI/Optimization/LinearProgramming/RAM/Basic"
+  lean --root="$LP_SOURCE" -o "$module.olean" "$module.lean"
+  lean ../docs/lean/proofs/AV-01/RAMMemoryBounds.lean
+'
+```
