@@ -19,6 +19,18 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 MF-04 and MF-10 — joint spectral radius counterexamples
+
+**Lean verified, 26 December 2026.** Zecheng Li constructs two strictly
+positive integer matrices with a transcendental joint spectral radius.
+This refutes rational-input algebraicity and nonnegative-rational
+finiteness. The two target declarations and their correspondence with the
+retained questions passed the catalog’s independent build, axiom audit
+and fresh kernel replay.
+[MF-04](matrix-functions-and-stability/MF-04/README.md#lean-proof-and-verification-evidence) ·
+[MF-10](matrix-functions-and-stability/MF-10/README.md#lean-proof-and-verification-evidence) ·
+[Preprint](https://doi.org/10.5281/zenodo.25294710).
+
 ## 🏆 MI-30 — Product inequality for disjoint principal minors of Wishart matrices
 
 **Lean verified, 25 December 2026.** Theorem 1.1 of Caius Folkerts's
