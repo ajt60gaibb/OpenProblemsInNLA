@@ -135,7 +135,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MI-13](../../../matrix-inequalities-and-norms/MI-13/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-14](../../../matrix-inequalities-and-norms/MI-14/README.md) | Solved | missing-statement | Not audited here. |
 | [MI-15](../../../matrix-inequalities-and-norms/MI-15/README.md) | Lean verified | external-statement-source | Not audited here. |
-| [MI-16](../../../matrix-inequalities-and-norms/MI-16/README.md) | Solved | shared-statement-source | Not audited here. |
+| [MI-16](../../../matrix-inequalities-and-norms/MI-16/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [MI-17](../../../matrix-inequalities-and-norms/MI-17/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MI-18](../../../matrix-inequalities-and-norms/MI-18/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MI-19](../../../matrix-inequalities-and-norms/MI-19/README.md) | Lean verified | local-statement-source | Not audited here. |
