@@ -746,4 +746,123 @@ theorem exact_hull_of_certificates {a : IntervalInput} (promise : NLA.Statements
 #assert_trust kernel exact_hull_of_certificates
 #print axioms exact_hull_of_certificates
 
+/-- The two blocks of nonnegative variables and four blocks of inequalities. -/
+abbrev LPColumn (n : ℕ) := Sum (Fin n) (Fin n)
+abbrev LPRow (n : ℕ) := Sum (LPColumn n) (LPColumn n)
+
+private def rationalP (a : IntervalInput) (k : Fin a.n) (upper : Bool) :
+    Matrix (Fin a.n) (Fin a.n) ℚ :=
+  fun i j => if lowRow k i upper then a.lowerMatrix i j else a.upperMatrix i j
+
+private def rationalQ (a : IntervalInput) (k : Fin a.n) (upper : Bool) :
+    Matrix (Fin a.n) (Fin a.n) ℚ :=
+  fun i j => if lowRow k i upper then a.upperMatrix i j else a.lowerMatrix i j
+
+private def rationalB (a : IntervalInput) (k : Fin a.n) (upper : Bool) : Fin a.n → ℚ :=
+  fun i => if lowRow k i upper then a.upperRhs i else a.lowerRhs i
+
+def lpMatrix (a : IntervalInput) (k : Fin a.n) (upper : Bool) :
+    Matrix (LPRow a.n) (LPColumn a.n) ℚ :=
+  let P := rationalP a k upper
+  let Q := rationalQ a k upper
+  let balance := fun i => Sum.elim (P i) (fun j => -Q i j)
+  fun row column => match row with
+    | .inl (.inl i) => balance i column
+    | .inl (.inr i) => -balance i column
+    | .inr j => if column = j then -1 else 0
+
+def lpRhs (a : IntervalInput) (k : Fin a.n) (upper : Bool) : LPRow a.n → ℚ
+  | .inl (.inl i) => rationalB a k upper i
+  | .inl (.inr i) => -rationalB a k upper i
+  | .inr _ => 0
+
+/-- The inequality-form LP maximizes its objective, so the cost has a minus sign. -/
+def lpObjective (a : IntervalInput) (k : Fin a.n) (upper : Bool) : LPColumn a.n → ℚ
+  | .inl _ => 0
+  | .inr j => -(∑ i, rationalQ a k upper i j)
+
+private theorem cast_rationalP {a : IntervalInput} {k : Fin a.n} {upper : Bool} (i j : Fin a.n) :
+    (rationalP a k upper i j : ℝ) = pairP (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper i j := by
+  cases h : lowRow k i upper <;> simp [rationalP, pairP, realMatrix, h]
+
+private theorem cast_rationalQ {a : IntervalInput} {k : Fin a.n} {upper : Bool} (i j : Fin a.n) :
+    (rationalQ a k upper i j : ℝ) = pairQ (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper i j := by
+  cases h : lowRow k i upper <;> simp [rationalQ, pairQ, realMatrix, h]
+
+private theorem cast_rationalB {a : IntervalInput} {k : Fin a.n} {upper : Bool} (i : Fin a.n) :
+    (rationalB a k upper i : ℝ) = endpointRhs (realVector a.lowerRhs) (realVector a.upperRhs) k upper i := by
+  cases h : lowRow k i upper <;> simp [rationalB, endpointRhs, realVector, h]
+
+theorem lp_input_feasible_iff {a : IntervalInput} (k : Fin a.n) (upper : Bool)
+    (x : LPColumn a.n → ℝ) :
+    let P := pairP (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper
+    let Q := pairQ (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper
+    let b := endpointRhs (realVector a.lowerRhs) (realVector a.upperRhs) k upper
+    (∀ row, ∑ col, (lpMatrix a k upper row col : ℝ) * x col ≤ (lpRhs a k upper row : ℝ)) ↔
+      SplitFeasible P Q b (x ∘ Sum.inl) (x ∘ Sum.inr) := by
+  dsimp only
+  let P := pairP (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper
+  let Q := pairQ (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper
+  let b := endpointRhs (realVector a.lowerRhs) (realVector a.upperRhs) k upper
+  let balance := P *ᵥ (x ∘ Sum.inl) - Q *ᵥ (x ∘ Sum.inr)
+  have posRow (i : Fin a.n) :
+      (∑ col, (lpMatrix a k upper (.inl (.inl i)) col : ℝ) * x col) = balance i := by
+    simp [lpMatrix, Fintype.sum_sum_type, cast_rationalP, cast_rationalQ, balance, P, Q,
+      Matrix.mulVec, dotProduct, Finset.sum_neg_distrib, sub_eq_add_neg]
+  have negRow (i : Fin a.n) :
+      (∑ col, (lpMatrix a k upper (.inl (.inr i)) col : ℝ) * x col) = -balance i := by
+    simp [lpMatrix, Fintype.sum_sum_type, cast_rationalP, cast_rationalQ, balance, P, Q,
+      Matrix.mulVec, dotProduct, Finset.sum_neg_distrib, sub_eq_add_neg]
+  have nonnegativeRow (j : LPColumn a.n) :
+      (∑ col, (lpMatrix a k upper (.inr j) col : ℝ) * x col) = -x j := by
+    simp [lpMatrix, apply_ite ((↑) : ℚ → ℝ), ite_mul]
+  constructor
+  · intro h
+    have hnonneg (j : LPColumn a.n) : 0 ≤ x j := by
+      have hj := h (.inr j)
+      simpa [nonnegativeRow, lpRhs] using hj
+    refine ⟨fun i => hnonneg (.inl i), fun i => hnonneg (.inr i), funext fun i => ?_⟩
+    have hp := h (.inl (.inl i))
+    have hn := h (.inl (.inr i))
+    rw [posRow] at hp
+    rw [negRow] at hn
+    simp only [lpRhs, cast_rationalB, Rat.cast_neg] at hp hn
+    change balance i = b i
+    change balance i ≤ b i at hp
+    change -balance i ≤ -b i at hn
+    exact le_antisymm hp (neg_le_neg_iff.mp hn)
+  · rintro ⟨hpos, hneg, heq⟩ row
+    cases row with
+    | inl r =>
+      cases r with
+      | inl i =>
+        rw [posRow]
+        simp only [lpRhs, cast_rationalB]
+        exact le_of_eq (congrFun heq i)
+      | inr i =>
+        rw [negRow]
+        simp only [lpRhs, Rat.cast_neg, cast_rationalB]
+        exact le_of_eq (congrArg Neg.neg (congrFun heq i))
+    | inr j =>
+      rw [nonnegativeRow]
+      simp only [lpRhs, Rat.cast_zero, neg_nonpos]
+      cases j with
+      | inl i => exact hpos i
+      | inr i => exact hneg i
+
+theorem lp_input_objective_eq {a : IntervalInput} (k : Fin a.n) (upper : Bool)
+    (x : LPColumn a.n → ℝ) :
+    (∑ col, (lpObjective a k upper col : ℝ) * x col) =
+      -(∑ i, (pairQ (realMatrix a.lowerMatrix) (realMatrix a.upperMatrix) k upper *ᵥ
+        (x ∘ Sum.inr)) i) := by
+  simp only [lpObjective, Matrix.mulVec, dotProduct, Fintype.sum_sum_type, Rat.cast_zero, zero_mul,
+    Finset.sum_const_zero, zero_add, Rat.cast_neg, Rat.cast_sum, cast_rationalQ, neg_mul,
+    Finset.sum_neg_distrib, Finset.sum_mul, Function.comp_apply]
+  rw [Finset.sum_comm]
+
+#assert_trust kernel lp_input_feasible_iff
+#assert_trust kernel lp_input_objective_eq
+#print axioms lp_input_feasible_iff
+#print axioms lp_input_objective_eq
+
 end IV05

@@ -13,6 +13,12 @@ the entries of `Q * v`. Here `P`, `Q`, and `b` select entries directly
 from the rational input endpoints. Matrix inversion appears in the
 correctness proof. The LP construction uses the supplied coefficients.
 
+`IV05.lp_input_feasible_iff` checks that the four row blocks of the
+inequality-form LP encode exactly the balance and nonnegativity
+constraints. `IV05.lp_input_objective_eq` checks the sign and the
+coefficients of the maximization objective. Together they connect
+the endpoint programs to the input form of rational LP solvers.
+
 The proof extends the earlier
 [IV-05 endpoint lemmas](../../../../reviews/2026-12-25-solved-lean-batch/IV05.lean)
 and follows the interval argument of [Matthew J. Colbrook's written resolution](../../../../references/colbrook-intervals-2026-09-11/manuscripts/IV-05.tex).
