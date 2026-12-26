@@ -17,9 +17,9 @@ class StatementInventoryTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.canonical = "randomized-and-low-rank-approximation/RA-01/README.md"
-        self.write(self.canonical, "# RA-01 — Exact original target\n\n**Status:** Solved\n")
-        self.write("problem_ids.json", json.dumps({"RA-01": self.canonical}))
+        self.canonical = "randomized-and-low-rank-approximation/RA-02/README.md"
+        self.write(self.canonical, "# RA-02 — Exact original target\n\n**Status:** Solved\n")
+        self.write("problem_ids.json", json.dumps({"RA-02": self.canonical}))
         self.git("init", "-q")
         self.git("add", ".")
         self.git("-c", "user.name=Inventory test", "-c", "user.email=inventory@example.invalid",
@@ -39,7 +39,7 @@ class StatementInventoryTests(unittest.TestCase):
         return build_inventory(self.root, self.base)
 
     def test_review_and_verification_copies_do_not_count(self):
-        prefix = "randomized-and-low-rank-approximation/RA-01/lean"
+        prefix = "randomized-and-low-rank-approximation/RA-02/lean"
         for archive in ("reviews/old", "verification/source", "statement-history/frozen"):
             self.write(f"{prefix}/{archive}/Challenge.lean", "def Target : Prop := True\n")
         entry = self.inventory()["entries"][0]
@@ -47,7 +47,7 @@ class StatementInventoryTests(unittest.TestCase):
         self.assertEqual(entry["local_sources"], {})
 
     def test_only_live_entry_point_imports_are_followed(self):
-        prefix = "randomized-and-low-rank-approximation/RA-01/lean"
+        prefix = "randomized-and-low-rank-approximation/RA-02/lean"
         self.write(f"{prefix}/Challenge.lean", "import NLA.RA01.Definitions\nimport Mathlib\n")
         self.write(f"{prefix}/NLA/RA01/Definitions.lean", "def Target : Prop := True\n")
         self.write(f"{prefix}/NLA/RA01/Unimported.lean", "def Unused : Prop := False\n")
@@ -57,9 +57,24 @@ class StatementInventoryTests(unittest.TestCase):
         self.assertFalse(entry["solution_source_present"])
         self.assertEqual(entry["proof_verification"], "not-run-by-inventory")
 
+    def test_tr04_inventory_follows_full_comparator_entry_points(self):
+        path = "tensor-computations/TR-04/README.md"
+        self.write(path, "# TR-04 — Tensor approximation\n\n**Status:** Lean verified\n")
+        self.write("problem_ids.json", json.dumps({"RA-02": self.canonical, "TR-04": path}))
+        prefix = "tensor-computations/TR-04/lean"
+        self.write(f"{prefix}/Challenge.lean", "def OldTarget : Prop := True\n")
+        self.write(f"{prefix}/FullChallenge.lean", "import NLA.Statements.TR04\n")
+        self.write(f"{prefix}/FullSolution.lean", "import NLA.Statements.TR04\n")
+        self.write(f"{prefix}/NLA/Statements/TR04.lean", "def Target : Prop := True\n")
+        entry = next(e for e in self.inventory()["entries"] if e["id"] == "TR-04")
+        self.assertEqual(entry["local_statement_path"], f"{prefix}/FullChallenge.lean")
+        self.assertEqual(len(entry["local_sources"]), 3)
+        self.assertTrue(entry["solution_source_present"])
+        self.assertFalse(entry["exactness_concerns"])
+
     def test_published_source_hash_detects_changes_without_moving_base(self):
         old = self.inventory()["entries"][0]
-        self.write(self.canonical, "# RA-01 — Altered target\n\n**Status:** Solved\n")
+        self.write(self.canonical, "# RA-02 — Altered target\n\n**Status:** Solved\n")
         changed = self.inventory()["entries"][0]
         self.assertNotEqual(old["canonical_sha256"], changed["canonical_sha256"])
         self.assertEqual(old["published_sha256"], changed["published_sha256"])
@@ -75,11 +90,11 @@ class StatementInventoryTests(unittest.TestCase):
 
     def test_shared_metadata_is_not_itself_a_statement(self):
         readme_hash = sha256((self.root / self.canonical).read_bytes())
-        record = {"id": "RA-01", "canonical_readme": self.canonical,
+        record = {"id": "RA-02", "canonical_readme": self.canonical,
                   "source_sha256": readme_hash, "scope": "statement-only",
                   "module": "NLA.Statements.RA01", "declaration": "NLA.Statements.RA01.Target",
                   "lean_sha256": "missing", "reviews": [{"phase": "specification"}]}
-        self.write("docs/lean/statements/RA-01/statement.json", json.dumps(record))
+        self.write("docs/lean/statements/RA-02/statement.json", json.dumps(record))
         entry = self.inventory()["entries"][0]
         self.assertEqual(entry["classification"], "missing-statement")
         self.assertIn("shared Lean source is missing", entry["campaign"]["metadata_issues"])
@@ -88,23 +103,23 @@ class StatementInventoryTests(unittest.TestCase):
         self.assertEqual(entry["classification"], "shared-statement-source")
         self.assertIn("lean_sha256 does not match the shared source", entry["campaign"]["metadata_issues"])
         record["lean_sha256"] = sha256(source.read_bytes())
-        self.write("docs/lean/statements/RA-01/statement.json", json.dumps(record))
+        self.write("docs/lean/statements/RA-02/statement.json", json.dumps(record))
         campaign = self.inventory()["entries"][0]["campaign"]
         self.assertEqual(campaign["metadata_issues"], [])
         self.assertEqual(campaign["fidelity_verdict"], "not-established-by-inventory")
 
     def test_status_promotion_retains_reviewed_statement(self):
-        original = b"# RA-01 \xe2\x80\x94 Exact target\n\n**Status:** Solved\n\n## Statement\n\nOriginal target.\n\n## Resolution\n\nOld audit.\n"
+        original = b"# RA-02 \xe2\x80\x94 Exact target\n\n**Status:** Solved\n\n## Statement\n\nOriginal target.\n\n## Resolution\n\nOld audit.\n"
         promoted = original.replace(b"**Status:** Solved", b"**Status:** Lean verified").replace(
             b"## Resolution", b"## Lean proof and verification evidence\n\nVerified proof.\n\n## Resolution")
-        self.assertTrue(reviewed_statement_preserved(original, promoted, "RA-01"))
-        self.assertFalse(reviewed_statement_preserved(original, promoted.replace(b"Original target.", b"Different target."), "RA-01"))
-        self.assertFalse(reviewed_statement_preserved(original, promoted.replace(b"**Status:** Lean verified", b"**Status:** Solved"), "RA-01"))
+        self.assertTrue(reviewed_statement_preserved(original, promoted, "RA-02"))
+        self.assertFalse(reviewed_statement_preserved(original, promoted.replace(b"Original target.", b"Different target."), "RA-02"))
+        self.assertFalse(reviewed_statement_preserved(original, promoted.replace(b"**Status:** Lean verified", b"**Status:** Solved"), "RA-02"))
 
     def test_scope_gap_does_not_become_proof_from_solution_file(self):
         path = "matrix-discrepancy-and-optimization/MD-06/README.md"
         self.write(path, "# MD-06 — Synchronization\n\n**Status:** Solved\n")
-        self.write("problem_ids.json", json.dumps({"RA-01": self.canonical, "MD-06": path}))
+        self.write("problem_ids.json", json.dumps({"RA-02": self.canonical, "MD-06": path}))
         prefix = "matrix-discrepancy-and-optimization/MD-06/lean"
         self.write(f"{prefix}/Challenge.lean", "def Target : Prop := True\n")
         self.write(f"{prefix}/Solution.lean", "theorem placeholder : True := trivial\n")

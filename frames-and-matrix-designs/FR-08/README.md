@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-24
 
 **Rating rationale:** This longstanding all-order sign-design conjecture underlies optimal real transforms and has broad consequences in combinatorics, coding and experiment design.
 
@@ -58,8 +58,8 @@ Charles O’Neill, Max Kirkby and Astra give a bordered Goethals–Seidel
 construction at order $`4792=8\cdot599`$, with explicit input data and
 programs that check the Gram identity. An independent reconstruction
 from the twelve sign masks checked all 11,479,236 distinct row pairs in
-exact arithmetic and matched the published matrix checksum. The release identifies
-$`2396=4\cdot599`$ as the smallest order with no known construction.
+exact arithmetic and matched the published matrix checksum. At the time of that release,
+$`2396=4\cdot599`$ was listed as the smallest order with no known construction.
 Existence at every admissible order remains open.
 [Preprint and verification data](https://charlesponeill.com/maths-releases/hadamard-4792/).
 
@@ -67,6 +67,17 @@ For order 2396, Cinna Davis gives a conditional construction from a
 Legendre pair of length 1197 on an abelian group. Existence of the required
 pair remains open there.
 [Construction and Lean scope](https://itsdavis.com/solved-conjectures/results/hadamard-2396/#actual-legendre-pair-matrix-and-quotient-transport).
+
+## Literature update — 2026-12-24
+
+Robert J. Hanson gives a Hadamard matrix of order 2396 with the full
+matrix and exact verification code. This settles the smallest order
+listed as open in the November survey. The December revision includes
+the new constructions and lists 61 orders up to 10,000 with no known
+Hadamard matrix, with 3452 the smallest on that list. The conjecture
+for every admissible order remains open.
+[Hanson's construction and verification data](https://github.com/roberthansonco/hadamard-2396) ·
+[Egan–Kotsireas–London–Ó Catháin, version 3, §4 and Table 5](https://arxiv.org/html/2610.27175v3#S4.T5).
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

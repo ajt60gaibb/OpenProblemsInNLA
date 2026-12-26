@@ -1,0 +1,56 @@
+--- a/AlgebraicComplexity/Tensor/PartitionedProductRealization.lean
++++ b/AlgebraicComplexity/Tensor/PartitionedProductRealization.lean
+@@ -66,12 +66,9 @@
+     blockInclude, ProductBlockSpace, ProductBlockIndex]
+   convert TensorProduct.directSum_lof_tmul_lof K K
+     (M₁ := fun i ↦ V c i) (M₂ := fun j ↦ W c j) (s c) a (t c) b using 1
+-  · apply congrArg (fun z ↦
+-      (TensorProduct.directSum K K (fun i ↦ V c i) (fun j ↦ W c j)) z)
+-    congr 1
+-  · exact directSum_lof_apply_decidableEq_irrel
+-      (M := fun q : A c × B c ↦ TensorProduct K (V c q.1) (W c q.2))
+-      _ _ (s c, t c) (a ⊗ₜ[K] b)
++  exact directSum_lof_apply_decidableEq_irrel
++    (M := fun q : A c × B c ↦ TensorProduct K (V c q.1) (W c q.2))
++    _ _ (s c, t c) (a ⊗ₜ[K] b)
+ 
+ omit [∀ c, Fintype (A c)] [∀ c, Fintype (B c)] in
+ /-- At tensor level, the distribution equivalence carries an external product of embedded
+--- a/AlgebraicComplexity/Tensor/Polynomial.lean
++++ b/AlgebraicComplexity/Tensor/Polynomial.lean
+@@ -213,7 +213,7 @@
+ theorem dilation_coeff {M : Type*} [AddCommMonoid M]
+     {N : ℕ} (hN : 0 < N) (P : PolynomialVector M) (d : ℕ) :
+     dilation N P (N * d) = P d := by
+-  exact Finsupp.mapDomain_apply (fun _ _ h ↦ Nat.mul_left_cancel hN h) P d
++  exact Finsupp.mapDomain_apply_of_injective (fun _ _ h ↦ Nat.mul_left_cancel hN h) P d
+ 
+ /-- Multiply a polynomial vector by the scalar monomial `ε^n`. -/
+ noncomputable def shift {M : Type*} [AddCommMonoid M]
+@@ -227,7 +227,7 @@
+   by_cases hnk : n ≤ k
+   · have hk : n + (k - n) = k := Nat.add_sub_of_le hnk
+     rw [if_pos hnk, ← hk, shift]
+-    simpa using Finsupp.mapDomain_apply
++    simpa using Finsupp.mapDomain_apply_of_injective
+       (f := fun d ↦ n + d) (fun _ _ h ↦ Nat.add_left_cancel h) P (k - n)
+   · rw [shift]
+     rw [Finsupp.mapDomain_of_not_mem_image_support]
+--- a/AlgebraicComplexity/Tensor/IndexedProduct.lean
++++ b/AlgebraicComplexity/Tensor/IndexedProduct.lean
+@@ -172,12 +172,9 @@
+     indexedInclude, IndexedExternalProductFamily]
+   convert TensorProduct.directSum_lof_tmul_lof K K
+     (M₁ := fun i ↦ V i c) (M₂ := fun j ↦ W j c) i x j y using 1
+-  · apply congrArg (fun z ↦
+-      (TensorProduct.directSum K K (fun i ↦ V i c) (fun j ↦ W j c)) z)
+-    congr 1
+-  · exact directSum_lof_apply_decidableEq_irrel
+-      (M := fun q : ι × κ ↦ TensorProduct K (V q.1 c) (W q.2 c))
+-      _ _ (i, j) (x ⊗ₜ[K] y)
++  exact directSum_lof_apply_decidableEq_irrel
++    (M := fun q : ι × κ ↦ TensorProduct K (V q.1 c) (W q.2 c))
++    _ _ (i, j) (x ⊗ₜ[K] y)
+ 
+ omit [Fintype ι] [Fintype κ] in
+ /-- At tensor level, an external product of two included blocks is carried to the corresponding

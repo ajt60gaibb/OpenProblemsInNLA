@@ -1,0 +1,967 @@
+% RA-01. A linear pivot bound for randomly pivoted Cholesky.
+\documentclass[11pt]{amsart}
+\usepackage{style}
+\usetikzlibrary{decorations.pathreplacing}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\rk}{\operatorname{rank}}
+\DeclareMathOperator{\tr}{tr}
+% \leanplanned{Proof/X.lean}: like \lean, for a statement whose Lean file is planned but not yet
+% written. BLUEPRINT.md lists it as not started.
+\newcommand{\leanplanned}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: planned,
+  \texttt{lean/#1}}\par}
+% A named step inside a long proof.
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\title{A linear pivot bound for randomly pivoted Cholesky}
+\subjclass[2020]{65F55, 68W20, 15A15}
+\keywords{randomly pivoted Cholesky, low-rank approximation, volume sampling, kernel matrices}
+
+\begin{document}
+
+\begin{abstract}
+Randomly pivoted Cholesky picks each pivot with probability proportional to the diagonal of the
+current residual. We show that $\lceil 19r/\varepsilon\rceil$ pivots bring the expected trace of
+the residual within a factor $1+\varepsilon$ of the best rank-$r$ trace error, for every positive
+semidefinite matrix. Earlier general bounds included an extra term growing with the rank.
+Our proof compares the law of the first $r$ pivots with volume sampling through a single
+Gaussian vector shared by all pivot sets.
+\end{abstract}
+
+\maketitle
+
+% Page one: the theorem, the idea of its proof in one paragraph with a picture, and one example
+% worked by hand.
+\section{The question}
+
+Let $A$ be an $n\times n$ complex Hermitian positive semidefinite matrix, with eigenvalues in
+decreasing order $\lambda_1(A)\ge\cdots\ge\lambda_n(A)\ge0$. Randomly pivoted Cholesky
+(RPCholesky) starts at $R_0=A$. At a nonzero residual $R$ it samples $i$ with probability
+$R_{ii}/\tr R$ and replaces $R$ by
+\[
+                 R'=R-Re_i e_i^* R/R_{ii}.
+\]
+It keeps a zero residual zero. For $1\le r\le n$ let $\tau=\tau_r(A)=\sum_{j>r}\lambda_j(A)$.
+
+\begin{question}[RA-01 in \cite{nla-catalog}]\label{q:main}
+Is there a universal constant $C\ge1$ such that, for every $n\ge1$, every such $A$, every integer
+$1\le r\le n$ and every $0<\varepsilon<1$,
+\[
+\E\tr R_k\le(1+\varepsilon)\tau_r(A),\qquad k=\min\{n,\lceil Cr/\varepsilon\rceil\}?
+\]
+The expectation is over the algorithm's adaptive pivots. The constant must be independent of
+dimension, spectrum, rank and tolerance.
+\end{question}
+
+\begin{theorem}\label{thm:main}
+Yes, with $C=19$. Let $A$, $r$ and $\varepsilon$ be as in Question~\ref{q:main}. Then
+\[
+ \boxed{\displaystyle
+   \E\tr R_k\le (1+\varepsilon)\tau,\qquad
+            k=\min\{n,\lceil 19r/\varepsilon\rceil\}.}
+\]
+\lean{Solution.lean}
+\end{theorem}
+
+The question asks only whether some universal constant exists; the proof gives $C=19=10+9$, one term for each of
+its two phases, and does not show that $19$ is the smallest constant that works, which remains open
+(Section~\ref{sec:open}).
+
+\subsection*{The idea}
+Suppose $\rk A>r$. Let $\mu(S)$ be the probability that the first $r$ pivots give the set
+$S$ in any order. Volume sampling assigns it probability $\nu(S)=\det A_{SS}/e_r(A)$,
+where $e_j(A)$ is the $j$th elementary symmetric polynomial of the eigenvalues. We will
+transfer an expectation bound from $\nu$ to $\mu$ by Cauchy--Schwarz.
+
+\smallskip\noindent\textbf{Two orders for one pair.}
+Take $A=\operatorname{diag}(2,1,1)$ and $r=2$. Each pivot erases its diagonal entry.
+For instance, choosing $1$ leaves $(0,1,1)$, so the chance of next choosing $2$ is $1/2$.
+The arrows give the successive pivot probabilities for $\{1,2\}$. For $S=\{i,j\}$, $i<j$,
+add the two path weights in each row. The minors sum to $2+2+1=5$.
+\[
+\begin{tikzpicture}[baseline=-2pt,x=1cm,y=1cm,font=\small]
+\node (root) at (0,0) {$\varnothing$};
+\node (one) at (1.6,.63) {$1$};
+\node (two) at (1.6,-.63) {$2$};
+\node (both) at (3.5,0) {$\{1,2\}$};
+\draw[->] (root) -- node[above,sloped] {$2/4$} (one);
+\draw[->] (root) -- node[below,sloped] {$1/4$} (two);
+\draw[->] (one) -- node[above,sloped] {$1/2$} (both);
+\draw[->] (two) -- node[below,sloped] {$2/3$} (both);
+\end{tikzpicture}
+\qquad
+\renewcommand{\arraystretch}{1.28}
+\begin{array}{c|cc|c|c}
+S & i\ \text{then}\ j & j\ \text{then}\ i & \mu(S) & \nu(S)\\ \hline
+\{1,2\}&\frac24\cdot\frac12&\frac14\cdot\frac23&\frac5{12}&\frac25\\
+\{1,3\}&\frac24\cdot\frac12&\frac14\cdot\frac23&\frac5{12}&\frac25\\
+\{2,3\}&\frac14\cdot\frac13&\frac14\cdot\frac13&\frac16&\frac15
+\end{array}
+\]
+
+For $r=1$ the laws coincide, since $\mu(\{i\})=A_{ii}/\tr A=\nu(\{i\})$.
+For our two pivots, $\mu$ gives slightly more weight to pairs containing label~$1$.
+To measure the difference, sum over $\nu(S)>0$. These sets support $\mu$
+by Lemma~\ref{lem:reduction}. Expanding the square and using that both laws sum to one gives
+\[
+ \sum_S\frac{\mu(S)^2}{\nu(S)}
+ =1+\sum_S\frac{(\mu(S)-\nu(S))^2}{\nu(S)}.
+\]
+The second sum is the chi-square divergence. In our table the left side is
+\[
+  2\,\frac{(5/12)^2}{2/5}+\frac{(1/6)^2}{1/5}
+     =\frac{125}{144}+\frac{5}{36}=\frac{145}{144},
+\]
+so the divergence is $1/144$. For general $A$, why do the weights $\nu(S)$ sum to one?
+In $\det(I+tA)$, take the columns of $tA$ indexed by $S$ and the remaining columns
+from $I$. Expanding along those identity columns deletes matching rows and columns,
+leaving $t^{|S|}\det A_{SS}$. In an eigenbasis the same determinant is
+$\prod_j(1+t\lambda_j(A))$. Comparing coefficients of $t^r$ gives
+$\sum_{|S|=r}\det A_{SS}=e_r(A)$.
+
+For any nonnegative function $F$ of the set, Cauchy--Schwarz gives
+\[
+ \E_\mu F
+  =\sum_{\nu(S)>0}\frac{\mu(S)}{\sqrt{\nu(S)}}\,\sqrt{\nu(S)}F(S)
+  \le\left(\sum_{\nu(S)>0}\frac{\mu(S)^2}{\nu(S)}\right)^{1/2}
+      \bigl(\E_\nu F^2\bigr)^{1/2}.
+\]
+We can bound the second factor for the function needed in Section~\ref{sec:pivot} by
+counting minors. The first depends on all the possible pivot orders.
+
+\begin{proposition}[Likelihood bound]\label{prop:key}
+If $\rk A>r$, then
+\begin{equation}\label{key}
+                \sum_{|S|=r,\ \nu(S)>0}\frac{\mu(S)^2}{\nu(S)}\le e^{7r}.
+\end{equation}
+\leanplanned{Proof/LikelihoodBound.lean}
+\end{proposition}
+
+In the example the right side is $e^{14}\approx1.2\cdot10^6$, far above $145/144$. The proof needs
+only that the bound is exponential in $r$, which Section~\ref{sec:pivot} turns into a number of
+steps linear in $r$. We group the orders by their final set $S$ and form a matrix $M_S$
+of expected accumulated pivot weights. Its determinant is at most $e^r\nu(S)$.
+Thus, when we bound $\mu(S)^2$ by $4^{r-1}\det M_S\prod_{j\in S}(M_S)_{jj}$,
+the determinant cancels the denominator in \eqref{key} at a cost of $e^r$.
+A change of Gaussian covariance bounds each diagonal product. A \emph{single}
+Gaussian on the original coordinates then handles the sum.
+
+\begin{figure}[ht]
+\input{figures/phases.tex}
+\caption{For $\rk A>r$, \eqref{key} controls the expected square root of
+$P(R)=\det(I+tR)$ at step $r$, with $t=r/\tau$. Once $\E\tr R\le9\tau$, we reduce
+$u=\E\tr R/\tau-1$ while it is positive. The last tick marks $m=10r+\lceil9r/\varepsilon\rceil$.}
+\label{fig:phases}
+\end{figure}
+
+% An example with numbers the reader can check by hand.
+\begin{example}\label{ex:two}
+Take $n=2$, $r=1$ and $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, with eigenvalues
+$(3\pm\sqrt5)/2$, so $\tau=(3-\sqrt5)/2\approx0.382$. The first pivot is $1$ with probability
+$2/3$ and $2$ with probability $1/3$, leaving
+\[
+R_1=A-\frac12\begin{pmatrix}2\\1\end{pmatrix}\begin{pmatrix}2&1\end{pmatrix}
+   =\begin{pmatrix}0&0\\0&1/2\end{pmatrix}
+\qquad\text{or}\qquad
+R_1=A-\begin{pmatrix}1\\1\end{pmatrix}\begin{pmatrix}1&1\end{pmatrix}
+   =\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+The pivoted row and column vanish. Thus $\E\tr R_1=\frac23\cdot\frac12+\frac13\cdot1=\frac23$.
+This is $(3+\sqrt5)/3\approx1.75$ times $\tau$, so one pivot falls short for
+$\varepsilon<0.74$. The theorem takes $k=\min\{2,\lceil19/\varepsilon\rceil\}=2$, and $R_2=0$.
+For $r=1$ the pivot law is volume sampling, $\mu(\{i\})=A_{ii}/\tr A=\nu(\{i\})$, so the sum in
+\eqref{key} is $\frac23+\frac13=1$.
+\end{example}
+
+\subsection*{Context}
+% Who posed the question, what was known, and the best result before ours.
+The source is problem RA-01 in Townsend's collection~\cite{nla-catalog}, which records the
+question as a conjecture of Epperly, together with the earlier bounds. We build on
+Heidary~\cite{heidary-2026}, especially Sections 2--5 and 7. The best earlier general bounds
+exceed $r/\varepsilon$ by $r$ times a fourfold iterated logarithm of
+$r$. We include the needed arguments. Section~\ref{sec:occ} below specializes Heidary's
+occupation interpolation to exponent $1/2$ for the actual pivot orders. Section~\ref{sec:mean}
+uses the terminal completion and ridge comparison from that manuscript. The new summation in
+Section~\ref{sec:gauss} replaces the pointwise optimization of its Section 6. We make no priority
+claim.
+
+% Name the reader, and what they need.
+This note is for readers who know Schur complements, the Kullback--Leibler divergence and
+complex Gaussian vectors. No knowledge of Lean is needed. The Lean files state
+Theorem~\ref{thm:main} and derive it from Lemmas~\ref{lem:reduction} and~\ref{lem:tail}, whose
+Lean proofs are still open. Sections~\ref{sec:occ}--\ref{sec:gauss} are not yet formalized.
+
+\section{Reduction}\label{sec:reduction}
+
+Before we condition on a pivot set, we need to know which sets can occur and whether
+conditioning leaves all their orders available.
+
+\begin{lemma}[Reduction]\label{lem:reduction}
+Every nonzero step satisfies $0\preceq R'\preceq R$ and lowers the rank by one. Hence the trace
+is nonincreasing, $R_k=0$ once $k\ge\rk A$, and Theorem~\ref{thm:main} holds when $\rk A\le r$.
+If $\rk A>r$, every $r$-set $S$ with $\mu(S)>0$, a \emph{supported} set, has $A_{SS}\succ0$, and
+every order of such a set has positive probability.
+\lean{Proof/Reduction.lean}
+\end{lemma}
+
+\begin{proof}
+A sampled pivot has $R_{ii}>0$. Write $u=R^{1/2}e_i/\sqrt{R_{ii}}$. Then
+\[
+ \|u\|^2=R_{ii}/R_{ii}=1,\qquad R'=R^{1/2}(I-uu^*)R^{1/2}.
+\]
+The middle factor is an orthogonal projection, so $0\preceq R'\preceq R$. It removes exactly
+one direction from $\operatorname{ran}R^{1/2}$ because $u$ lies in that range. Indeed,
+$R'=L^*L$ for $L=(I-uu^*)R^{1/2}$, and $L^*L$ has the same kernel as $L$. Thus each nonzero
+step lowers the rank by one. If $\rk A\le r$, the $k\ge r$ steps of the theorem exhaust $A$.
+
+Now assume $\rk A>r$. Each pivot zeros its row and column and takes a Schur complement on
+the remaining coordinates. Restrict to $S$ in the order sampled. The successive pivots are
+positive, and their product is $\det A_{SS}$ by the block determinant formula. Since
+$A_{SS}\succeq0$, it is positive definite. Conversely, start with $A_{SS}\succ0$ and choose any
+order. Each successive Schur complement within $S$ stays positive definite. Every required
+pivot therefore has positive conditional probability.
+
+\noindent\textbf{Why only the set matters.} We will also need that the residual is independent
+of the order in which a fixed set of pivots is taken.
+For one pivot, completing the square gives
+\[
+ x^*R'x=\min_{z\in\C}(x+ze_i)^*R(x+ze_i),\qquad
+ z_{\min}=-e_i^*Rx/R_{ii}.
+\]
+For a nonempty prefix with labels $L$, we therefore minimize over all the coordinates
+in $L$. Successive minimizations give the same minimum in any order. With $P_L$ the
+matrix whose columns are the $e_i$ for $i\in L$, the minimizer of
+$(x+P_Lz)^*A(x+P_Lz)$ is $-A_{LL}^{-1}A_{L:}x$, since $A_{LL}\succ0$. Thus
+\[
+ R=A-A_{:L}A_{LL}^{-1}A_{L:}.\qedhere
+\]
+\end{proof}
+
+\section{An inequality on orders of a fixed set}\label{sec:occ}
+
+The probability $\mu(S)$ is a sum over $r!$ orders. How can we bound its square without
+comparing every pair of orders? We follow one order conditioned on ending at $S$ and
+keep track of the pivot weights it encounters.
+
+\smallskip\noindent\textbf{Which pivot comes next?}
+Fix a supported $S$. A node in the tree of orders is a prefix of distinct pivots from $S$.
+At that node let $J$ be the labels still to come and $R$ the current residual. Put
+\[
+                       \Gamma=\frac{R_{JJ}}{\tr R}.
+\]
+Before conditioning, label $i\in J$ has probability $\Gamma_{ii}$. These probabilities need
+not sum to one over $J$. For instance, at the root of the two-pivot example take $S=\{1,2\}$.
+The diagonal of $\Gamma$ is $(1/2,1/4)$, and pivot $3$ takes the remaining $1/4$.
+
+Let $Z$ be the probability of completing $S$ from this prefix. It is the sum, over all orders
+of $J$, of the products of the successive pivot weights. At an empty remainder $Z=1$.
+If $Z_i$ is the completion probability after taking $i$, the orders that start with $i$
+have total weight $\Gamma_{ii}Z_i$. Thus
+\[
+       Z=\sum_{i\in J}\Gamma_{ii}Z_i,\qquad
+       a_i=\frac{\Gamma_{ii}Z_i}{Z}
+       =\Pr(\text{next pivot is }i\mid\text{complete }S,\ \text{given prefix}).
+\]
+When $J\ne\varnothing$ we have $\Gamma\succ0$, since $R_{JJ}$ is a Schur complement in
+$A_{SS}\succ0$. Thus every completion has positive probability, $Z>0$, and $a$ is a
+positive probability vector on $J$.
+
+At the root $Z=\mu(S)$. For our pair, after pivot $1$ we need $2$, and after $2$ we need $1$.
+Hence $Z_1=1/2$ and $Z_2=2/3$. The two paths on page~1 give
+\[
+ Z=\frac12\cdot\frac12+\frac14\cdot\frac23=\frac5{12},\qquad
+ a_1=\frac{1/4}{5/12}=\frac35,\qquad a_2=\frac{1/6}{5/12}=\frac25.
+\]
+
+\smallskip\noindent\textbf{What do we accumulate along this order?}
+Add the matrices $\Gamma$ from the current node through the last pivot, putting zeros in
+positions already deleted. Call the conditional mean of this sum $M$. The present step
+contributes $\Gamma$ regardless of the next pivot. If that pivot is $i$, the future contributes
+the child mean $M_i$ on $J\setminus\{i\}$. Thus
+\[
+             N_i=\Gamma+M_i,\qquad M=\sum_i a_iN_i=\Gamma+\sum_i a_iM_i.
+\]
+For $S=\{1,2\}$, the two children have only one label each. In the parent coordinates,
+\[
+ M=\begin{pmatrix}1/2&0\\0&1/4\end{pmatrix}
+  +\frac35\begin{pmatrix}0&0\\0&1/2\end{pmatrix}
+  +\frac25\begin{pmatrix}2/3&0\\0&0\end{pmatrix}
+  =\begin{pmatrix}23/30&0\\0&11/20\end{pmatrix}.
+\]
+We use this padding for addition only. A child determinant uses the child's own coordinates,
+so here $\det M_1=1/2$. Each child mean is positive semidefinite after padding,
+so $M\succeq\Gamma\succ0$ when $J\ne\varnothing$.
+
+The next bound replaces the square of the total weight $Z=\mu(S)$ by two quantities formed
+from the root mean $M$. Section~\ref{sec:mean} will compare the determinant with volume sampling.
+
+\begin{lemma}[Occupation bound]\label{lem:occ}
+At the root, writing $M_S$ for this mean,
+\begin{equation}\label{occ}
+              \mu(S)^2\le 4^{r-1}\det M_S\prod_{j\in S}(M_S)_{jj}.
+\end{equation}
+\leanplanned{Proof/OccupationBound.lean}
+\end{lemma}
+
+For our pair, $\mu(S)^2=25/144$. The right side of \eqref{occ} is
+$4(253/600)^2$, since the determinant and the product of the diagonal entries
+of $M$ both equal $(23/30)(11/20)=253/600$.
+
+\begin{proof}
+We aim to pay a factor of $4$ each time we remove a label, down to the last label.
+Taking logarithms turns each factor into an additive allowance of $\log 4$.
+
+\smallskip\noindent\textbf{The quantity to follow.}
+At a node with $J\ne\varnothing$ define
+\[
+ I=\sum_{j\in J}\log M_{jj}-\log Z,\qquad
+ C=\sum_{j\in J}\log M_{jj}-\log\det M.
+\]
+The reason for this pair is the identity
+\[
+ C-2I=2\log Z-\log\det M-\sum_{j\in J}\log M_{jj}
+     =\log\frac{Z^2}{\det M\,\prod_{j\in J}M_{jj}} .
+\]
+At the root this is the logarithm of the ratio in \eqref{occ} before the factor $4^{r-1}$.
+We will bound its value at a node minus its average value at the children. Write $I_i,C_i$
+for these quantities at child $i$. We first estimate the change in $I$, which uses $Z$ and
+the diagonal entries. We then recover the determinant through $C-I$.
+
+\smallskip\noindent\textbf{How much of each diagonal comes from the present step?}
+Assume $d=|J|\ge2$. For a fixed label $j$ read the $jj$ entry of the recursion for $M$. The child $i=j$
+has lost that coordinate, so
+\[
+ M_{jj}=\Gamma_{jj}+\sum_{i\ne j}a_i(M_i)_{jj}.
+\]
+Divide by $M_{jj}$. The terms on the right now form a probability vector
+$\theta^{(j)}$ indexed by $i$. Put the present contribution in the vacant slot $i=j$,
+\[
+ x_j=\frac{\Gamma_{jj}}{M_{jj}},\qquad
+ \theta^{(j)}_j=x_j,\qquad
+ \theta^{(j)}_i=\frac{a_i(M_i)_{jj}}{M_{jj}}\quad(i\ne j),\qquad b=\sum_jx_j.
+\]
+Each $x_j$ lies in $(0,1)$, since $\Gamma_{jj}>0$ and at least one child retains $j$.
+For our pair each column below splits one diagonal entry into its two contributions.
+The current contribution occupies the diagonal slot.
+\[
+\begin{array}{c|cc}
+ &j=1&j=2\\ \hline
+ i=1 & 1/2 &(3/5)(1/2)\\
+ i=2 &(2/5)(2/3)&1/4\\ \hline
+ M_{jj}&23/30&11/20
+\end{array}
+\quad\xrightarrow{\ \text{divide each column by }M_{jj}\ }
+\begin{pmatrix}15/23&6/11\\8/23&5/11\end{pmatrix}.
+\]
+The columns of the last matrix are $\theta^{(1)}$ and $\theta^{(2)}$, with
+$b=15/23+5/11=280/253$. Compare these columns with $a=(3/5,2/5)$.
+Why use a different distribution for every $j$? The slot $i=j$ will supply the
+factor $Z_i/Z$, while the other slots will recover all the child diagonals.
+
+\noindent\textbf{The change in $I$.}
+Compare $a$ with each of these probability vectors using
+$\KL(u\|v)=\sum_i u_i\log(u_i/v_i)$. For fixed $i$, the ratio in the slot $j=i$
+uses $a_i=\Gamma_{ii}Z_i/Z$. In every other slot the factor $a_i$ cancels. Thus
+\[
+ \frac{a_i}{\theta^{(j)}_i}
+   =\begin{cases}
+       M_{ii} Z_i/Z,&j=i,\\
+       M_{jj}/(M_i)_{jj},&j\ne i .
+     \end{cases}
+\]
+Taking logs and summing over $j$ accounts for every child term exactly once.
+\[
+ \sum_j\log\frac{a_i}{\theta^{(j)}_i}
+   =\sum_j\log M_{jj}-\log Z
+     -\left(\sum_{j\ne i}\log(M_i)_{jj}-\log Z_i\right)=I-I_i.
+\]
+Multiply by $a_i$ and sum over $i$. This gives
+\[
+ D:=I-\sum_i a_i I_i=\sum_j \KL(a\|\theta^{(j)}).
+\]
+To bound $D$ using only $b$, group the pairs $(i,j)$ according to whether $i=j$.
+Writing $p_{ij}=a_i$ and $q_{ij}=\theta^{(j)}_i$, we get the following two rows.
+\[
+\begin{array}{c|cc}
+ &\sum p_{ij}&\sum q_{ij}\\ \hline
+ i=j &1&b\\
+ i\ne j&d-1&d-b
+\end{array}
+\]
+The diagonal sums are $\sum_i a_i=1$ and $\sum_i x_i=b$.
+Each column sums to one in both arrays, so subtraction from $d$ gives the second row.
+Apply the log-sum inequality
+$\sum p\log(p/q)\ge(\sum p)\log(\sum p/\sum q)$ separately to these two groups. Then
+\begin{align*}
+ D&\ge -\log b+(d-1)\log\frac{d-1}{d-b}\\
+  &=-\log b-(d-1)\log\left(1-\frac{b-1}{d-1}\right)
+   \ \ge\ b-1-\log b .
+\end{align*}
+Use $-\log(1-u)\ge u$ at $u=(b-1)/(d-1)<1$. For our pair, $I_i=0$
+at both children since $M_i=(Z_i)$ there, so $D=I=\log((253/600)/(5/12))=\log(253/250)$.
+
+\smallskip\noindent\textbf{What remains in the change in $C$?}
+The diagonal logarithms in $C$ and $I$ cancel at every node. Thus
+\[
+ C-I=\log Z-\log\det M,\qquad C_i-I_i=\log Z_i-\log\det M_i.
+\]
+Subtract the weighted child identities from the parent identity. Since
+$D=I-\sum_i a_i I_i$ and $\sum_i a_i=1$, this gives
+\[
+ C-\sum_i a_i C_i
+ =D+\sum_i a_i\log\frac{Z}{Z_i}-\log\det M+\sum_i a_i\log\det M_i .
+\]
+Now $a_i=\Gamma_{ii}Z_i/Z$ gives $Z/Z_i=\Gamma_{ii}/a_i$. Hence
+\[
+ \sum_i a_i\log\frac{Z}{Z_i}
+ =\sum_i a_i\log\Gamma_{ii}-\sum_i a_i\log a_i
+ =\sum_i a_i\log\Gamma_{ii}+H(a),
+\]
+where $H(a)=-\sum_i a_i\log a_i$ is the entropy. Group the determinant terms by writing
+\[
+ B=\log\det M-\sum_i a_i\bigl(\log\det M_i+\log\Gamma_{ii}\bigr).
+\]
+We have obtained $C-\sum_i a_i C_i=D+H(a)-B$. We now bound $H(a)-B$ from above.
+
+\smallskip\noindent\textbf{Compare determinants on the same coordinates.}
+Only $\Gamma$ contributes to row and column $i$ of $N_i=\Gamma+M_i$.
+Its Schur complement there is $M_i+\Gamma/i$, where $\Gamma/i\succeq0$
+denotes that of $\Gamma$. Each ordered eigenvalue can only increase, so
+\[
+ \det N_i=\Gamma_{ii}\det(M_i+\Gamma/i)\ \ge\ \Gamma_{ii}\det M_i.
+\]
+In $B$ the logarithm of $\Gamma_{ii}\det M_i$ has coefficient $-a_i$.
+Multiplying the log inequality by this negative coefficient reverses it. Thus
+\begin{align*}
+ B&\ge\log\det M-\sum_i a_i\log\det N_i\\
+  &=-\sum_i a_i\log\frac{\det N_i}{\det M}.
+\end{align*}
+We can read this ratio as a single determinant. Set $X_i=M^{-1/2}N_iM^{-1/2}$. Then
+\[
+ \det X_i=(\det M^{-1/2})^2\det N_i=\frac{\det N_i}{\det M},
+ \qquad B\ge-\sum_i a_i\log\det X_i.
+\]
+This normalization also gives a simple average, since $M=\sum_i a_iN_i$.
+\[
+ \sum_i a_i X_i=M^{-1/2}\Bigl(\sum_i a_iN_i\Bigr)M^{-1/2}
+               =M^{-1/2}MM^{-1/2}=I_d .
+\]
+
+\smallskip\noindent\textbf{Keep one diagonal entry exact.}
+The identity $\sum_i a_iX_i=I_d$ controls the average trace. We also need to retain $x_i$. Choose the
+first vector of an orthonormal basis to be $u_i=M^{1/2}e_i/\sqrt{M_{ii}}$. Indeed,
+\[
+ \|u_i\|^2=\frac{e_i^*Me_i}{M_{ii}}=1,\qquad
+ u_i^*X_i u_i=\frac{e_i^*N_i e_i}{M_{ii}}=\frac{\Gamma_{ii}}{M_{ii}}=x_i .
+\]
+Call the other diagonal entries of $X_i$ in this basis $q_2,\ldots,q_d$.
+Hadamard's inequality bounds the determinant by the product of the diagonal entries.
+Using $\log u\le u-1$ on the last $d-1$ of them gives
+\[
+ \log\det X_i\le\log x_i+\sum_{k=2}^d\log q_k
+ \le\log x_i+\tr X_i-x_i-(d-1).
+\]
+Average with weights $a_i$. The traces average to $d$, so
+\begin{align*}
+ H(a)-B
+ &\le H(a)+\sum_i a_i\log\det X_i\\
+ &\le 1-\sum_i a_ix_i+\sum_i a_i\log(x_i/a_i)\\
+ &\le 1+\sum_i a_i\log(x_i/a_i)
+ \le 1+\log\left(\sum_i a_i\frac{x_i}{a_i}\right)=1+\log b .
+\end{align*}
+Here we dropped a nonpositive term and used concavity of the logarithm.
+
+\smallskip\noindent\textbf{One factor of four per level.}
+Subtract twice the change in $I$ from the change in $C$. The two estimates give
+\begin{align*}
+ (C-2I)-\sum_i a_i(C_i-2I_i)
+    &=H(a)-B-D\\
+    &\le (1+\log b)-(b-1-\log b)\\
+    &=2+2\log b-b\le\log 4 .
+\end{align*}
+The maximum occurs at $b=2$ since the derivative is $2/b-1$.
+At $d=1$ we have $M=\Gamma$ and $Z=\Gamma_{jj}$ for the sole label $j$, so $C=I=0$.
+If each child satisfies $C_i-2I_i\le(d-2)\log4$, then
+\[
+ C-2I\le\log4+\sum_i a_i(C_i-2I_i)\le\log4+(d-2)\log4=(d-1)\log4 .
+\]
+At the root $d=r$ and $Z=\mu(S)$. Exponentiating gives \eqref{occ}.
+\end{proof}
+
+\section{Bounds on the conditional mean}\label{sec:mean}
+
+Divide \eqref{occ} by $\nu(S)$. We want to cancel that denominator against $\det M_S$.
+The product of diagonal entries will still depend on $S$, so we also need a comparison
+with a single matrix $B_0$ that works for every $S$.
+
+\begin{lemma}[Conditional mean]\label{lem:mean}
+For every supported $S$, with $B_0=A(A+(\tau/r)I)^{-1}$,
+\begin{equation}\label{two}
+        \det M_S\le e^r\nu(S),\qquad
+        \tr\big((B_0)_{SS}^{-1}M_S\big)\le r .
+\end{equation}
+\leanplanned{Proof/ConditionalMean.lean}
+\end{lemma}
+
+\begin{proof}
+We first obtain both bounds with a matrix adapted to $S$. We then compare its determinant
+with $\nu(S)$ and the matrix itself with $(B_0)_{SS}$.
+
+\smallskip\noindent\textbf{The part left after pivoting on $S$.}
+Let $G=A_{SS}$, $K=G^{-1}$ and $X=A_{:S}K$, where $A_{:S}$ consists of the columns in $S$.
+Then $X_{S:}=GK=I$. The matrix $XGX^*=A_{:S}K A_{S:}$ agrees with $A$ on these columns.
+Subtracting it leaves the Schur complement of $G$, padded with zeros on $S$. Thus
+\[
+         A=XGX^*+E,\qquad E\succeq0,\quad E_{:S}=0,\qquad c=\tr E\ge\tau .
+\]
+To see the last inequality, let $\Pi$ project onto the orthogonal complement of
+$\operatorname{ran}X$. This projection has rank $n-r$. In an eigenbasis of $A$ let
+$p_j$ be the diagonal entries of $\Pi$. They lie in $[0,1]$ and sum to $n-r$.
+Thus $\tr(\Pi A\Pi)=\sum_jp_j\lambda_j(A)$ is at least the sum of the $n-r$
+smallest eigenvalues, since moving weight to a smaller eigenvalue can only decrease the sum.
+Since $\Pi X=0$, we have $\Pi A\Pi=\Pi E\Pi$. Use $\Pi^2=\Pi$ and cyclicity for
+the trace. As $0\preceq\Pi\preceq I$, we have $E^{1/2}\Pi E^{1/2}\preceq E$, so
+\[
+ \tau\le\tr(\Pi A\Pi)=\tr(\Pi E\Pi)
+       =\tr(E^{1/2}\Pi E^{1/2})\le\tr E=c .
+\]
+In particular $c>0$ since $\rk A>r$.
+
+\smallskip\noindent\textbf{One unit of trace per pivot.}
+We want a single weight $W$ for which $\tr(W_{JJ}\Gamma)\le1$ at every prefix. Put
+\[
+     W=X^*X+(c/r)K,\qquad C_S=W^{-1},\qquad
+     B_0=A(A+(\tau/r)I)^{-1}.
+\]
+Consider a prefix with remaining labels $J\ne\varnothing$.
+Write $L=S\setminus J$ for the pivots already taken. First suppose $L\ne\varnothing$.
+The rows of $X$ indexed by $L$ are the corresponding rows of $I_r$, and $E_{:L}=0$.
+Reading off the blocks of $A=XGX^*+E$ gives
+\[
+ A_{:L}=XG_{:L},\qquad A_{LL}=G_{LL},\qquad A_{L:}=G_{L:}X^* .
+\]
+Substitute these three blocks into the residual formula of Section~\ref{sec:reduction}.
+\begin{align*}
+ R-E&=A-E-A_{:L}A_{LL}^{-1}A_{L:}\\
+    &=XGX^*-(XG_{:L})G_{LL}^{-1}(G_{L:}X^*)\\
+    &=X\bigl(G-G_{:L}G_{LL}^{-1}G_{L:}\bigr)X^* .
+\end{align*}
+The middle matrix vanishes on the rows in $L$ since $G_{L:}-G_{LL}G_{LL}^{-1}G_{L:}=0$,
+and on the columns in $L$ by taking adjoints. Its remaining block is
+\[
+ U=G_{JJ}-G_{JL}G_{LL}^{-1}G_{LJ},\qquad
+ R-E=X_J U X_J^* ,
+\]
+where $X_J$ consists of the columns of $X$ indexed by $J$. The block inverse formula
+gives $K_{JJ}=U^{-1}$. At the root $L$ is empty, $R=A$ and the same identities hold with $U=G$.
+
+Since $(X_J)_{J:}=I_{|J|}$ and $E_{JJ}=0$, we have $R_{JJ}=U$ and $\Gamma=U/\tr R$.
+In the trace against $W_{JJ}$, the first term
+recovers $\tr(R-E)$ and the second uses $K_{JJ}U=I_{|J|}$. In detail,
+\[
+ \tr(W_{JJ}\Gamma)=
+ \frac{\tr(X_J^*X_JU)+(c/r)\tr(K_{JJ}U)}{\tr R}
+ =\frac{\tr(X_J U X_J^*)+(c/r)|J|}{\tr(X_J U X_J^*)+c}\le1 .
+\]
+Add this over the $r$ steps of any order and take the conditional mean. Padding each
+$\Gamma$ with zeros makes its trace against $W$ exactly the trace just computed, giving
+$\tr(WM_S)\le r$. AM--GM on the eigenvalues of $W^{1/2}M_SW^{1/2}$ gives
+\[
+ \det W\det M_S\le\left(\frac{\tr(WM_S)}r\right)^r\le1,
+ \qquad \det M_S\le\det C_S .
+\]
+
+\smallskip\noindent\textbf{The determinant comparison.}
+Let $\xi=c/r$ and $F=XGX^*$. All coefficients of $\det(I+tA)$ are nonnegative, and the
+coefficient of $t^r$ is $e_r(A)$. Evaluate at $t=1/\xi$ and keep that term. For the
+whole determinant, factor out $H=I+F/\xi$ to get
+\[
+ \det(I+A/\xi)=\det H\det(I+H^{-1/2}EH^{-1/2}/\xi).
+\]
+For $Y\succeq0$, summing $\log(1+y)\le y$ over its eigenvalues gives
+$\log\det(I+Y)\le\tr Y$. Here $H\succeq I$, so $H^{-1}\preceq I$.
+Conjugating by $E^{1/2}$ and cycling the trace gives
+\[
+ \tr(H^{-1/2}EH^{-1/2})=\tr(E^{1/2}H^{-1}E^{1/2})\le\tr E=c .
+\]
+Thus the logarithm of the second factor is at most $c/\xi$. For the first factor,
+$\det(I+UV)=\det(I+VU)$ reduces the determinant to size $r$.
+\[
+ \xi^r\det(I+F/\xi)=\det(\xi I_r+GX^*X)
+  =\det G\,\det(\xi K+X^*X)=\det G\det W .
+\]
+Thus
+\[
+ e_r(A)\le \xi^r\det(I+A/\xi)
+ \le e^{c/\xi}\xi^r\det(I+F/\xi)
+ = e^r\det G\det W .
+\]
+Dividing by $e_r(A)\det W$ completes the first comparison in \eqref{two}.
+\[
+ \det M_S\le\frac{1}{\det W}\le e^r\frac{\det G}{e_r(A)}=e^r\nu(S).
+\]
+
+\smallskip\noindent\textbf{The comparison common to all sets.}
+Let $P_S$ select the columns in $S$, so $AP_S=A_{:S}$, and set $Y=A^{1/2}P_S$.
+We have $Y^*Y=G$ and $A^{1/2}Y=XG$. Thus
+\[
+ Y^*(A+\xi I)Y=GX^*XG+\xi G=GWG .
+\]
+This expresses $C_S=W^{-1}$ in terms of $A+\xi I$. To compare the inverses, set
+$L_0=(A+\xi I)^{1/2}Y$. It has full column rank since $Y^*Y=G\succ0$.
+The orthogonal projection $L_0(L_0^*L_0)^{-1}L_0^*$ is at most
+$I$. Multiplying on both sides by $(A+\xi I)^{-1/2}$ gives
+\[
+ Y[Y^*(A+\xi I)Y]^{-1}Y^*\preceq(A+\xi I)^{-1}.
+\]
+Multiply on the left by $Y^*$ and on the right by $Y$. The right side becomes
+$[A(A+\xi I)^{-1}]_{SS}$. Each eigenvalue $\lambda/(\lambda+s)$ of $A(A+sI)^{-1}$
+decreases weakly with $s>0$ in the same eigenbasis. Since $\xi=c/r\ge\tau/r$,
+\[
+ C_S=G[Y^*(A+\xi I)Y]^{-1}G
+       \preceq [A(A+\xi I)^{-1}]_{SS}\preceq (B_0)_{SS}.
+\]
+Both matrices at the ends are positive definite, so inversion gives
+$(B_0)_{SS}^{-1}\preceq C_S^{-1}=W$. To preserve this order, multiply on both sides
+by $M_S^{1/2}$. We obtain
+\[
+ M_S^{1/2}(B_0)_{SS}^{-1}M_S^{1/2}\preceq M_S^{1/2}W M_S^{1/2}.
+\]
+The difference is positive semidefinite, so its trace is nonnegative. Cycling the
+factors inside the two traces gives
+\begin{align*}
+ \tr\big((B_0)_{SS}^{-1}M_S\big)
+ &=\tr\big(M_S^{1/2}(B_0)_{SS}^{-1}M_S^{1/2}\big)\\
+ &\le\tr\big(M_S^{1/2}WM_S^{1/2}\big)=\tr(WM_S)\le r .\qedhere
+\end{align*}
+\end{proof}
+
+\noindent\textit{For our pair,} $G=\operatorname{diag}(2,1)$, $X$ consists of the first
+two columns of $I_3$, and $E=\operatorname{diag}(0,0,1)$, so $c=\tau=1$. Thus
+\[
+ W=(B_0)_{SS}^{-1}=\operatorname{diag}(5/4,3/2),\quad
+ \tr(WM_S)=\tfrac54\cdot\tfrac{23}{30}+\tfrac32\cdot\tfrac{11}{20}
+          =\tfrac{107}{60}\le2.
+\]
+The determinant comparison reads $\det M_S=253/600\le\det C_S=8/15\le e^2(2/5)$.
+
+\section{A Gaussian sum over all terminal sets}\label{sec:gauss}
+
+By \eqref{occ} and \eqref{two}, what remains to sum is a product of $r$ diagonal entries
+for each $S$. We will bound each product by a moment of the \emph{same} random vector.
+This lets us sum first and take one expectation at the end. The algorithm itself
+still pivots on the original coordinates.
+
+\begin{lemma}[Gaussian sum]\label{lem:gauss}
+Let $0\preceq B\preceq I_n$ with $\tr B\le2r$. On any family of $r$-sets $S$ with $B_{SS}\succ0$
+let $M_S\succ0$ satisfy $\tr(B_{SS}^{-1}M_S)\le r$. Then
+\[
+                 \sum_S \prod_{i\in S}(M_S)_{ii}\le (8e^2)^r .
+\]
+\leanplanned{Proof/GaussianSum.lean}
+\end{lemma}
+
+\begin{proof}
+Draw a single circular complex normal $g$ of covariance $B$, obtained by applying $B^{1/2}$
+to independent entries of density $\pi^{-1}e^{-|z|^2}$ on $\C$.
+
+\smallskip\noindent\textbf{Change the covariance on one set.}
+Fix $S$. Write $P$ for the law of $g_S$. To make each variance at least $(M_S)_{ii}$,
+use a second circular complex normal law $Q$ on these coordinates with covariance
+$D=B_{SS}+M_S$. Both covariances on $S$ are positive definite. Under $Q$ the density is
+$(\pi^r\det D)^{-1}e^{-z^*D^{-1}z}$, so
+\[
+ \log\frac{dQ}{dP}(z)=\log\frac{\det B_{SS}}{\det D}
+                     +z^*(B_{SS}^{-1}-D^{-1})z .
+\]
+For any matrix $H$, $\E_Q z^*Hz=\tr(H\E_Q zz^*)=\tr(HD)$.
+Taking $H=B_{SS}^{-1}-D^{-1}$ gives $HD=B_{SS}^{-1}M_S$.
+Factoring $B_{SS}^{1/2}$ from both sides of $D$ gives
+\[
+ \KL(Q\|P)=\tr(B_{SS}^{-1}M_S)
+      -\log\det(I+B_{SS}^{-1/2}M_SB_{SS}^{-1/2})\le r .
+\]
+Indeed, the log determinant is nonnegative and the trace is bounded by hypothesis.
+
+\smallskip\noindent\textbf{Return to the original law.}
+Put $F(z)=\prod_{i\in S}|z_i|^2$. Under $Q$, $w=z_i/\sqrt{D_{ii}}$ is a standard
+circular complex normal. For $x\ge0$, integrating its density in polar coordinates gives
+\[
+ \Pr_Q\{|w|^2>x\}=\int_{\sqrt{x}}^\infty \pi^{-1}e^{-\rho^2}\,2\pi\rho\,d\rho=e^{-x}.
+\]
+Thus $|z_i|^2/D_{ii}$ has exponential law of mean one. Since $D_{ii}\ge(M_S)_{ii}$,
+\[
+ \E_Q\log |z_i|^2=\log D_{ii}+\int_0^\infty e^{-x}\log x\,dx
+ \ge\log(M_S)_{ii}-1 .
+\]
+On $(0,1)$ the integrand is at least $\log x$, whose integral is $-1$, and on $[1,\infty)$
+it is nonnegative. Only the marginals enter this sum of logs. Jensen under $Q$ gives
+\begin{align*}
+ \log\E_P F
+ &=\log\E_Q\!\left[F\,\frac{dP}{dQ}\right]\\
+ &\ge \E_Q\log F+\E_Q\log\frac{dP}{dQ}=\E_Q\log F-\KL(Q\|P)\\
+ &\ge\sum_{i\in S}\log(M_S)_{ii}-r-r
+   =\sum_{i\in S}\log(M_S)_{ii}-2r .
+\end{align*}
+
+\smallskip\noindent\textbf{Sum using the original draw.}
+Exponentiating leaves $\prod_{i\in S}(M_S)_{ii}\le e^{2r}\E\prod_{i\in S}|g_i|^2$.
+The law $Q$ depended on $S$, but the vector $g$ on the right is the same for every $S$.
+Enlarge the sum to all $r$-sets. The resulting polynomial is the degree-$r$ coefficient
+in $\prod_i(1+t|g_i|^2)$. At $t=1/2$ all terms are nonnegative, so
+\[
+ 2^{-r}e_r(|g_1|^2,\ldots,|g_n|^2)
+ \le\prod_i(1+|g_i|^2/2)\le\exp(\|g\|^2/2).
+\]
+To evaluate the expectation, diagonalize $B$, with eigenvalues $\beta_i\in[0,1]$.
+By unitary invariance of the standard Gaussian, $\|g\|^2$ has the law of $\sum_i\beta_i X_i$ for independent
+mean-one exponentials $X_i$. Each factor is
+$\E e^{\beta_i X_i/2}=\int_0^\infty e^{-(1-\beta_i/2)x}\,dx=(1-\beta_i/2)^{-1}$,
+also when $\beta_i=0$. Finally, $-\log(1-x/2)\le x\log2$ on $[0,1]$ by convexity,
+so the log of the product is at most $(\tr B)\log2\le2r\log2$. Together,
+\begin{align*}
+ \sum_S\prod_{i\in S}(M_S)_{ii}
+ &\le e^{2r}\E e_r(|g_1|^2,\ldots,|g_n|^2)\\
+ &\le (2e^2)^r\E\exp(\|g\|^2/2)
+    =(2e^2)^r\det(I-B/2)^{-1}
+    \le (8e^2)^r .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:key}]
+Apply Lemma~\ref{lem:gauss} with the common matrix $B_0$ of Lemma~\ref{lem:mean}.
+Its eigenvalues $\lambda_j(A)/(\lambda_j(A)+\tau/r)$ are in $[0,1]$. Bound each of the first
+$r$ by one and each remaining one by $r\lambda_j(A)/\tau$. Then $0\preceq B_0\preceq I$ and
+$\tr B_0\le r+(r/\tau)\sum_{j>r}\lambda_j(A)=2r$. The comparison with $C_S\succ0$ above
+gives $(B_0)_{SS}\succ0$ on supported sets.
+Sum over supported sets, precisely those with $\nu(S)>0$.
+\begin{align*}
+ \sum_S\frac{\mu(S)^2}{\nu(S)}
+ &\le 4^{r-1}\sum_S\frac{\det M_S}{\nu(S)}\prod_{j\in S}(M_S)_{jj}
+    &&\text{by \eqref{occ}}\\
+ &\le 4^{r-1}e^r\sum_S\prod_{j\in S}(M_S)_{jj}
+    &&\text{by \eqref{two}}\\
+ &\le 4^{r-1}e^r(8e^2)^r\le e^{7r}
+    &&\text{by Lemma~\ref{lem:gauss} and }\log 32<4 .\qedhere
+\end{align*}
+\end{proof}
+
+\section{From the likelihood to the pivot count}\label{sec:pivot}
+
+We now follow Figure~\ref{fig:phases}. The likelihood bound controls the first $r$ pivots.
+A determinant will convert that control into an expected trace of at most $9\tau$ by step
+$10r$. Only the last part of the argument will depend on $\varepsilon$.
+
+\begin{lemma}[Tail bound]\label{lem:tail}
+If $\rk A>r$, then $\E\tr R_{10r+\lceil9r/\varepsilon\rceil}\le(1+\varepsilon)\tau$.
+\lean{Proof/TailBound.lean}
+\end{lemma}
+
+\begin{proof}
+Put $t=r/\tau$ and $P(R)=\det(I+tR)$. The determinant packages the principal
+minors of $R$ into a single sum, $P(R)=\sum_{j=0}^n t^j e_j(R)$, with $e_0(R)=1$.
+
+\step{1. At $r$ pivots, start with volume sampling.}
+Let $R(S)=A-A_{:S}A_{SS}^{-1}A_{S:}$ be the residual after pivoting on a supported $S$.
+By the proof of Lemma~\ref{lem:reduction} it is independent of the order. For $j\ge0$ and a set $J$
+of $j$ additional labels disjoint from $S$, the block determinant formula gives
+\[
+ \det A_{SS}\,\det R(S)_{JJ}=\det A_{S\cup J,S\cup J}.
+\]
+A minor of $R(S)$ meeting $S$ vanishes. Thus multiplying the sum of the $j$-minors by
+the sampling weight completes each surviving minor to one of size $r+j$.
+Every positive principal minor of that size has all its principal subminors positive.
+It therefore appears once for each choice of its $j$ additional labels. For instance,
+a triple contributes three times when $r=2$ and $j=1$. Summing and dividing by $e_r(A)$
+gives the equality below.
+\[
+ \E_{\nu}e_j(R(S))=\binom{r+j}{j}\frac{e_{r+j}(A)}{e_r(A)}
+                 \le \binom{r+j}{j}\frac{\tau^j}{j!}.
+\]
+For the inequality, expand $e_{r+j}(A)$ in eigenvalues. Each index set contains at least
+$j$ indices beyond $r$. Put its $j$ largest indices in the tail and the remaining $r$ in
+$e_r(A)$. The chosen tail indices occur in all $j!$ orders in $\tau^j$. The union of the
+two index sets recovers the original set, so different sets use disjoint terms even when
+eigenvalues coincide. Hence $j!\,e_{r+j}(A)\le e_r(A)\tau^j$. Terms with $r+j>n$ vanish.
+
+\emph{Check the count in the opening example.} For $A=\operatorname{diag}(2,1,1)$, $r=2$ and
+$j=1$, the three sets leave residual traces $1,1,2$ in the order of the table.
+The three completed minors all equal $\det A=2$. On the two sides of the identity we get
+\[
+ \E_\nu\tr R(S)=\frac25\cdot1+\frac25\cdot1+\frac15\cdot2=\frac65,\qquad
+ \binom31\frac{e_3(A)}{e_2(A)}=3\cdot\frac25=\frac65.
+\]
+
+\step{2. Transfer the estimate to the actual pivots.}
+Weight the bound by $t^j$. Since $\binom{r+j}{j}\le2^{r+j}$ and $t\tau=r$,
+\[
+ \E_\nu P(R(S))\le 2^r\sum_{j\ge0}\frac{(2t\tau)^j}{j!}
+                  =2^r e^{2r}\le e^{3r}.
+\]
+Now $R_r=R(S)$ for $S$ drawn from $\mu$. Taking $F(S)=\sqrt{P(R(S))}$ in the Cauchy--Schwarz
+bound preceding Proposition~\ref{prop:key} makes the second moment exactly the
+quantity we just bounded. By \eqref{key},
+\[
+ \E\sqrt{P(R_r)}
+ \le\left(\sum_{\nu(S)>0}\frac{\mu(S)^2}{\nu(S)}\right)^{1/2}
+      \bigl(\E_\nu P(R(S))\bigr)^{1/2}
+ \le e^{7r/2}e^{3r/2}=e^{5r}.
+\]
+
+\step{3. The effect of one pivot.}
+For $T=\tr R>0$ fix a pivot $i$ with $R_{ii}>0$. Set $H=I+tR$ and $u=Re_i$.
+Then $I+tR'=H-(t/R_{ii})uu^*$. Factoring out $H$ and using
+$\det(I+xy^*)=1+y^*x$ gives
+\[
+ \frac{P(R')}{P(R)}
+ =\det\left(I-\frac{t}{R_{ii}}H^{-1}uu^*\right)
+ =1-\frac{t\,e_i^*R(I+tR)^{-1}Re_i}{R_{ii}} .
+\]
+Multiply by $R_{ii}/T$ and sum. If $R_{ii}=0$ then $R^{1/2}e_i=0$ and $Re_i=0$, so the
+corresponding terms in both traces vanish. Using $R-tR(I+tR)^{-1}R=R(I+tR)^{-1}$ gives
+\begin{align*}
+ \E[P(R')\mid R]
+ &=P(R)\frac{\tr R-t\tr(R(I+tR)^{-1}R)}{T}\\
+ &=P(R)\frac{\tr(R(I+tR)^{-1})}{T}
+ \le P(R)\min(1,2\tau/T).
+\end{align*}
+Indeed, each term $\lambda/(1+t\lambda)$ in the trace is at most $\lambda$ and at most
+$1/t$. The first bound gives a total of at most $T$. Using $1/t$ for the first $r$ terms
+costs $r/t=\tau$. The tail costs at most $\tau$ because $R\preceq A$ implies
+$\lambda_j(R)\le\lambda_j(A)$ for every $j$ by the min--max principle.
+
+The factor $1/T$ lets us lower the power of $P$. Apply AM--GM to the first $r$
+factors and $1+u\le e^u$ to the rest. Writing $\lambda_j=\lambda_j(R)$ gives
+\begin{align*}
+ P(R)&=\prod_{j\le r}(1+t\lambda_j)\prod_{j>r}(1+t\lambda_j)\\
+ &\le\left(1+\frac{t}{r}\sum_{j\le r}\lambda_j\right)^r
+     \exp\left(t\sum_{j>r}\lambda_j\right)\le(1+tT/r)^r e^{t\tau}.
+\end{align*}
+Taking the $r$th root and using $t=r/\tau$ gives $P(R)^{1/r}\le e(1+T/\tau)$.
+Write $P=P^{1/r}P^{1-1/r}$. For $0<T\le\tau$, the first factor is at most $2e$.
+For $T>\tau$, multiply it by
+$2\tau/T$ to get at most $2e(1+\tau/T)\le4e$. Therefore, also at $R=0$ where $P=1$,
+\begin{equation}\label{onestep}
+ \E[P(R')\mid R]\le4eP(R)^{1-1/r}.
+\end{equation}
+
+\step{4. From $r$ to $2r$ pivots, remove the square root.}
+Write $\alpha=1-1/r$. For $0\le j<r$, apply \eqref{onestep} at step $r+j$ given
+the pivot history up to that step. Average conditional on $R_r$, using the tower
+property and then concavity of $s^\alpha$ on $[1,\infty)$.
+\begin{align*}
+ \E[P(R_{r+j+1})\mid R_r]
+ &\le4e\,\E[P(R_{r+j})^\alpha\mid R_r]\\
+ &\le4e\bigl(\E[P(R_{r+j})\mid R_r]\bigr)^\alpha .
+\end{align*}
+Write $m_j=\E[P(R_{r+j})\mid R_r]$, so $m_0=P(R_r)$. The first step gives
+$m_1\le4e\,m_0^\alpha$. For $r\ge2$ the next gives
+\[
+ m_2\le4e\,m_1^\alpha\le4e\,(4e\,m_0^\alpha)^\alpha
+      =(4e)^{1+\alpha}m_0^{\alpha^2}.
+\]
+At each step an exponent $b$ on $4e$ becomes $1+\alpha b$, while the exponent on $m_0$
+is multiplied by $\alpha$. Starting with exponents $0$ and $1$, respectively, gives
+\[
+ m_r\le(4e)^{1+\alpha+\cdots+\alpha^{r-1}}m_0^{\alpha^r}
+     \le(4e)^r m_0^{\alpha^r}.
+\]
+For $r=1$ this is just $m_1\le4e$, since $\alpha=0$. In all cases
+$\alpha^r=(1-1/r)^r\le e^{-1}<1/2$. As $m_0\ge1$, we have $m_0^{\alpha^r}\le\sqrt{m_0}$.
+Average over $R_r$ and use Step~2. Since $\log 4<2$,
+\[
+ \E P(R_{2r})=\E m_r\le (4e)^r\E\sqrt{P(R_r)}
+                 \le (4e)^r e^{5r}\le e^{8r}.
+\]
+
+\step{5. From $2r$ to $10r$ pivots, control the trace.}
+While $T>8\tau$, the contraction factor $2\tau/T$ is at most $1/4$.
+Once the trace is at most $8\tau$ it stays there. Thus, writing $T'=\tr R'$,
+\[
+ \E[P(R')\one_{\{T'>8\tau\}}\mid R]\le\one_{\{T>8\tau\}}\E[P(R')\mid R]
+   \le\tfrac14P(R)\one_{\{T>8\tau\}}.
+\]
+Write $T_k=\tr R_k$ and $h_k=\E[P(R_k)\one_{\{T_k>8\tau\}}]$.
+Taking expectations at $R=R_k$ gives $h_{k+1}\le h_k/4$. Apply this $8r$ times,
+then drop the indicator at $2r$ and use Step~4 to obtain
+\[
+ h_{10r}\le4^{-8r}h_{2r}\le4^{-8r}\E P(R_{2r})
+          \le4^{-8r}e^{8r}=(e/4)^{8r}\le1.
+\]
+Since $P(R)\ge tT$ by the linear term in the determinant, the part of the expected trace
+above the cutoff costs at most $1/t$. Indeed,
+\begin{align*}
+ \E T_{10r}
+ &\le 8\tau+\E\big[T_{10r}\one_{\{T_{10r}>8\tau\}}\big]\\
+ &\le 8\tau+t^{-1}\E\big[P(R_{10r})\one_{\{T_{10r}>8\tau\}}\big]\\
+ &\le 8\tau+1/t=8\tau+\tau/r\le9\tau .
+\end{align*}
+
+\step{6. After $10r$ pivots, reduce the excess.}
+For $T>0$ the trace decrease at pivot $i$ is $(R^2)_{ii}/R_{ii}$. Averaging cancels
+the denominator again. The leading $r$ eigenvalues of $R$ sum to at least $(T-\tau)_+$
+because its tail sums to at most $\tau$. Here $z_+=\max(z,0)$. By Cauchy--Schwarz,
+\[
+ \tr(R^2)\ge\sum_{j\le r}\lambda_j(R)^2
+ \ge\frac1r\left(\sum_{j\le r}\lambda_j(R)\right)^2\ge\frac{(T-\tau)_+^2}r.
+\]
+Consequently,
+\[
+ \E[T'\mid R]=T-\frac{\tr(R^2)}{T}\le T-\frac{(T-\tau)_+^2}{rT}.
+\]
+Take the subtracted function to be zero at $T=0$, where the residual stays zero.
+It vanishes up to $\tau$ and equals $(T-2\tau+\tau^2/T)/r$ above $\tau$. The derivative
+$(1-\tau^2/T^2)/r$ starts at zero there and increases, so the function is convex.
+
+Put $u=\E T/\tau-1$. By Step~5 and monotonicity, $u\le8$ from step $10r$ on.
+While $u>0$, apply Jensen's inequality to the subtracted function to get
+\[
+ u_{\rm next}\le u-\frac{(\E T-\tau)^2}{r\tau\,\E T}
+                =u-\frac{u^2}{r(1+u)}\le u-\frac{u^2}{9r}.
+\]
+If the excess becomes nonpositive, the target holds from then on.
+Otherwise $0<u_{\rm next}\le u$, and
+\[
+ \frac{1}{u_{\rm next}}-\frac1u
+ =\frac{u-u_{\rm next}}{u\,u_{\rm next}}
+ \ge\frac{u^2/(9r)}{u^2}=\frac1{9r}.
+\]
+Thus $\lceil9r/\varepsilon\rceil$ further steps raise the reciprocal to at least
+$1/\varepsilon$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\rk A\le r$, this is Lemma~\ref{lem:reduction}. Otherwise
+$10r+\lceil9r/\varepsilon\rceil\le\lceil19r/\varepsilon\rceil$, since $10r$ is an integer and
+$10r\le10r/\varepsilon$. The total is at most $\lceil19r/\varepsilon\rceil$, with exhaustion at
+$n$ always available. As the trace is nonincreasing (Lemma~\ref{lem:reduction}),
+Lemma~\ref{lem:tail} gives the bound.
+\end{proof}
+
+% Say why the punchline works, then what the proof does not give.
+\begin{remark}
+The constant $19$ is $10+9$. The first $10r$ steps bring the expected trace down to at most
+$9\tau$. Another $\lceil9r/\varepsilon\rceil$ steps put it within the prescribed tolerance.
+The proof bounds only the expected trace, in exact arithmetic, and does not show that $19$ is optimal.
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+
+% What remains open, stated as precisely as Question~\ref{q:main}.
+\begin{question}
+What is the smallest constant $C$ for which the bound of Question~\ref{q:main} holds? The proof
+above gives $C\le19$ and says nothing about lower bounds.
+\end{question}
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. Claude Opus~5.5 formalizes it in Lean. The author directs the research,
+verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas
+has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

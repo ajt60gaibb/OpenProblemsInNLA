@@ -1,0 +1,58 @@
+version: v0.4
+project:
+  name: 'NR-02: nonnegative rank of Cartesian-product slack matrices'
+  description: Strict subadditivity for full real slack matrices of two positive-dimensional polytopes.
+  authors:
+  - OpenAI Codex AI (formal implementation)
+  license: See the repository's scoped licensing notice.
+repository:
+  role: substantive-development
+sources:
+- title: 'NR-02 — Additivity for Cartesian-product slack matrices'
+  id: ORIGINAL.md
+  type: web-post
+  location: Problem statement and original rank equality
+  relationship: formalizes
+  author_endorsement: n/a
+- title: Extension complexity is not additive under Cartesian products
+  authors: [Minhao Liu]
+  id: https://arxiv.org/html/2611.33631v1
+  type: manuscript
+  location: Sections 2–5 and Theorem 1
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: NR-02 independent informal proof note
+  authors: [OpenAI Codex AI]
+  id: ../solution.md
+  type: application-note
+  location: Graph rank gap, closure, and exact wedge transfer
+  relationship: adapts
+  author_endorsement: n/a
+  note: The Lean proof uses the qualitative limit argument in the note.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, LeanCert 621a43d7cf21f87872392a01e874f2f1dbddc926.
+status:
+  scope: Strictly subadditive real nonnegative rank for the full facet and vertex presentations of two positive-dimensional real polytopes.
+  whole_problem_verified: true
+  canonical_status: Lean verified
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &axioms [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: NLA.NR02.counterexample_exists
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    verification_status: The fresh pinned build and isolated Linux run 47954839755 passed Comparator, default kernel and LeanCert trust for all 45 project inputs at 5cd55879b4f69036d652e0f323d9c16386723b13.
+fidelity:
+  divergences: Irredundant finite halfspaces and the complete list of extreme points implement the full real slack matrix. The strict inequality supplies the negative answer to the original universal equality.
+review:
+  status: Independent statement and full-source reviews approved. Isolated Linux Comparator and default-kernel verification passed.
+  notes: The reviews are retained in reviews/STATEMENT_BOUNDARY.md and reviews/FULL_SOURCE.md. The Linux receipt is under verification/linux-2026-12-07/.
+acknowledgements: >-
+  Minhao Liu retains mathematical credit for the counterexample, the graph
+  construction, and the wedge transfer method.

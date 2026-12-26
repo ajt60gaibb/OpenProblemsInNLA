@@ -143,11 +143,12 @@ jobs:
           LEAN_PROJECT: ${{ matrix.project }}
         run: |
           ulimit -n 65536
-          if [ "$LEAN_PROJECT" = "matrix-functions-and-stability/MF-23/lean" ]; then
-            profile=mf23
-          else
-            profile=default
-          fi
+          case "$LEAN_PROJECT" in
+            matrix-functions-and-stability/MF-23/lean) profile=mf23 ;;
+            arithmetic-and-complexity/AC-04/lean) profile=ac04 ;;
+            arithmetic-and-complexity/AC-05/lean) profile=ac05 ;;
+            *) profile=default ;;
+          esac
           tools/lean/bootstrap.sh "$RUNNER_TEMP/nla-lean-tools" --profile "$profile"
           tools/lean/verify.sh "$LEAN_PROJECT" "$RUNNER_TEMP/nla-lean-tools" --profile "$profile"
       - name: Retain verification logs

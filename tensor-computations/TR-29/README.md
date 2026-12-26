@@ -6,10 +6,27 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
-**Status:** Solved  
+**Status:** Lean verified  
 **Last checked:** 2026-11-02
 
 **Rating rationale:** Matching constructive upper bounds by sharp lower bounds for arbitrary products requires substantial new decomposition arguments. The exact partially symmetric rank of this particular family chiefly interests specialists in tensor rank and multipartite entanglement. These ratings are historical and refer to the original question, which is resolved below.
+
+## Lean proof and verification evidence
+
+**Lean verified, 7 December 2026.** The Lean theorem
+[`NLA.TR29.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c4408b8bbcdf24494f8fa00330fb42159649274e/tensor-computations/TR-29/lean/Solution.lean) proves the exact fixed-block rank for every
+$`k\ge2`$ and every tuple with $`d_i\ge3`$. It constructs an exact
+complex decomposition with the claimed number of terms and proves the
+matching lower bound for every exact decomposition.
+
+OpenAI Codex formalized the proof using Zhu and Nie's written result and
+six modules from their Lean algebraic core. The independent statement
+reviews evaluated the frozen boundary after proof development. Two
+independent full-source reviews approved the corrected proof. The Linux
+run passed Comparator, raw-kernel replay and LeanCert kernel trust with
+`propext`, `Classical.choice` and `Quot.sound`.
+[Statement review](lean/reviews/STATEMENT_BOUNDARY.md) · [Full-source review](lean/reviews/FULL_SOURCE.md)
+· [Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/47903291200) · [Project and reproduction](lean/README.md).
 
 ## Resolution — 2 November 2026
 
@@ -62,8 +79,8 @@ of binary monomials $`\prod_i x_i^{a_i}y_i^{b_i}`$ with $`a_i\ge b_i\ge1`$,
 with an explicit matching decomposition; with every $`b_i=1`$ it gives the
 displayed formula for all $`k\ge1`$ and $`d_i\ge2`$ (Remark 8.1, p. 13).
 
-**Proof and verification scope.** Both rank formulas are proved in the
-written paper. A Lean formalization at the same revision proves only an
+**Formalization at the paper's November revision.** Both rank formulas are
+proved in the written paper. The Lean companion at the same revision covers an
 algebraic core of seven universal targets, recorded in its
 [formal scope](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/lean/SCOPE.md): the one-coordinate moment lower bound, a
 geometric-series inverse, the formal Laurent leading term with a nonzero
@@ -72,8 +89,7 @@ assembly, the Gram count under explicit hypotheses, and finite parameter
 avoidance. The reduction of an arbitrary decomposition to moment conditions,
 the test functions and their cross-block cancellations, the identification of
 each block with its formal expansion, the multivariate moment theorem and both
-rank formulas are proved in the text only. No Lean theorem states a rank
-formula, so this is not a Lean verification of the target. The
+rank formulas appear in the text at that revision. The
 [verification record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/VERIFICATION.md) also describes exact checks of
 finite instances.
 
@@ -82,7 +98,7 @@ complete written proof, all accepting it with minor corrections, which are
 incorporated in the paper. The complete argument was also checked by coauthor
 Wenqi Zhu (University of Oxford). Haibin Chen (Qufu Normal University), a
 specialist in tensor decompositions who was not involved in the work, reviewed
-the proof and found it correct. The [review record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md) contains the audit reports. The paper discloses its use of AI tools. The catalogue did not rerun the Lean or exact checks.
+the proof and found it correct. The [review record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md) contains the audit reports. The paper discloses its use of AI tools. The checks reported for that release were run by the authors and their reviewers.
 
 The retained partial-result and literature records below predate this
 resolution.

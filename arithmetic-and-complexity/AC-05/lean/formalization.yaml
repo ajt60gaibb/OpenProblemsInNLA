@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: 'AC-05: counterexample to Strassen’s asymptotic rank conjecture'
+  description: >-
+    The two-by-two complex matrix multiplication tensor is concise and tight,
+    with an exact grouped-power rank limit above its mode dimension.
+  authors:
+  - OpenAI mathematics formalization contributors (pinned upstream proof)
+  - OpenAI Codex AI (canonical statement, finite witness and proof bridge)
+  license: Apache-2.0
+repository:
+  role: thin-wrapper
+  substantive_formalization:
+    id: https://github.com/openai/math
+    revision: 92b516ef8e2abf66c3db7aa31438d3010bc7956f
+sources:
+- title: 'AC-05 — Strassen’s asymptotic rank conjecture for tight tensors'
+  id: ../README.md
+  type: web-post
+  location: Problem statement
+  relationship: formalizes
+  author_endorsement: n/a
+- title: 'The matrix multiplication exponent is nine fourths'
+  id: https://github.com/openai/math/tree/92b516ef8e2abf66c3db7aa31438d3010bc7956f
+  type: formal-proof-and-manuscript
+  location: Corollary 1.2; ExactExponent.lean and RankLimit.lean
+  relationship: adapts
+  author_endorsement: not-contacted
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: >-
+      Lean 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612,
+      and LeanCert 7f91b6eb3567437f6cfac03ed279706603ee22f4.
+status:
+  scope: Full negation of the original universal complex concise tight tensor conjecture.
+  whole_problem_verified: true
+  canonical_status: Lean verified
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: NLA.AC05.not_originalConjecture
+    file: Solution.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+    comparator_config: comparator.json
+    verification_status: Isolated Linux Comparator, default kernel and LeanCert kernel trust passed.
+fidelity:
+  divergences: >-
+    The common factor coordinates are indexed by an arbitrary finite type
+    of positive cardinality instead of a fixed enumeration. Grouped tensor
+    powers use three independent word indices of the same length.
+review:
+  status: agent-reviewed-statement
+  reviewers:
+  - /root/spectral
+  - /root/tensor
+  notes: Independent AI-agent statement and upstream correspondence review.
+acknowledgements: The counterexample uses the matrix multiplication rank result of the pinned OpenAI release.

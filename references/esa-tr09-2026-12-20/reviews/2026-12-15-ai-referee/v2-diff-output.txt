@@ -1,0 +1,40 @@
+Original SHA-256: 7c5b5be319e08cf593a3182bbf95b2623a2d4299bac989df87deded1cd5875c2
+V2 SHA-256: 26b1d935302d1bb19c509f22afa0d2aa5c9692c73e5a9dd4d1eb10685ccf6c69
+Original lines: 452 V2 lines: 461
+Changed opcodes, zero-based half-open line indices: [('insert', 1, 1, 1, 6), ('replace', 392, 393, 397, 398), ('replace', 397, 399, 402, 408)]
+Original lines preserved byte for byte: 449
+No changes outside the five-line top note, original line 393, and original lines 398-399.
+
+--- unique-als.md
++++ unique-als-v2.md
+@@ -1,4 +1,9 @@
+ # TR-09 with a unique minimizer at every block
++
++**V2 change list (lines 3–6).** The [independent review](../tr09-review/report.md) identified a witness error.
++- Reviewed line 393 → v2 line 398. Set $C^\top u=\mathbf 1+e$ in the witness.
++- Reviewed lines 398–399 → v2 lines 403–408. Derive $R_0$, $v_0$ and $Y_U$ and check the induction base.
++- All other [reviewed lines](unique-als.md) are unchanged. The correction awaits independent review.
+ 
+ **Status — open pending independent review.** Codex derived this variant in the 15 December 2026
+ catalog check. It changes the algorithm in [the reviewed manuscript][old]. Its two-slice projection
+@@ -390,13 +395,17 @@
+ Take $A$ to consist of the first $r$ coordinate vectors. Choose
+ 
+ $$
+-B=F+fe^\top,\qquad C^\top g=\mathbf 1,\qquad C^\top u=2\mathbf 1,\qquad
++B=F+fe^\top,\qquad C^\top g=\mathbf 1,\qquad C^\top u=\mathbf 1+e,\qquad
+ C^\top h=\delta\mathbf 1
+ $$
+ 
+ with $\delta>0$ sufficiently small for this fixed $r$. The three row prescriptions are
+-compatible by orthogonality. Thus $S=I$, $P=A$, $Q=B$, $\Lambda=\delta I$, $R_0=A$,
+-$v_0=2Ae$. After the first two solves $Y_U$ is $B-2fe^\top$. The auxiliary fits at the start work for every
++compatible by orthogonality. We have $S=B^\top F=I$, $B^\top f=e$, $P=A$, $Q=B$ and $\Lambda=\delta I$.
++Since $\operatorname{diag}(C^\top u)=I+ee^\top$, the first solve gives
++$R_0=A(I+ee^\top)-Aee^\top=A$ and $v_0=A(I+ee^\top)e=2Ae$.
++Thus $R_0a=v_0$ forces $a=2e$, so the second solve gives $Y_U=B-2fe^\top$.
++In particular $X_U=A$ and $Y_U$ agrees with $B$ in columns $2,\ldots,r$.
++The auxiliary fits at the start work for every
+ $\delta>0$ since $T(h)=\delta AB^\top$ has rank $r$.
+ 
+ In the plane computation each principal pair has the form $(s A,t' B)$ with

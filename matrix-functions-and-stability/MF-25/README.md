@@ -4,11 +4,11 @@
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
 
-**Difficulty:** challenging  
+**Difficulty:** extreme  
 **Importance:** interesting to the community  
-**Rating rationale:** Real coefficient-space density and sharp degree exclusions must both be established for arbitrary budgets. The result would give a benchmark for designing low-cost matrix-function approximations.  
+**Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-01
+**Last checked:** 2026-12-24
 
 ## Problem statement
 
@@ -79,6 +79,23 @@ Even if Conjecture 1 does not hold, the following weaker asymptotic statement ma
 ```
 
 
+## Lean-verified obstruction to Conjecture 1 — 20 December 2026
+
+Ashhad Khan's [Theorem 1.1](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/mf25.pdf) disproves Conjecture 1: for every $`m\ge19`$, $`d(m)\le m(m-1)-1`$. In particular, $`d(19)\le341`$, not $`342`$. The obstruction applies to all output degrees $`r\ge m(m-1)`$, so no monotonicity in the covered degree is needed.
+
+The [pinned Lean statements](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/statements.txt) start from the span of $`1,x`$, permit at most $`m`$ product extensions with free linear combinations, and take real Euclidean closure of the exact-degree output set. This matches the catalog model, including cancellations and higher-degree intermediates. The declarations `MF25.equation`, `MF25.upper`, and `MF25.conjecture_false` state the obstruction, upper bound, and negative answer. The [author's axiom report](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation/logs/axioms.txt) lists only standard Lean axioms for these declarations. [Reproduction instructions and build records](https://github.com/akhan343/Mathematics/tree/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/polynomial-evaluation#run-the-checks) pin Lean 4.37.0-rc1, Mathlib, and Tau Ceti. The submission discloses substantial AI assistance. An independent Linux replay on 20 December 2026 built `+MF25.Main` at the pinned revision and repeated the transitive axiom checks for all three declarations, confirming only `propext`, `Classical.choice`, and `Quot.sound`. That replay did not include the separate directionwise integer certificate.
+
+The same manuscript's Theorem 1.2 gives an exact six-product segment through $`x^{32}`$ in each fixed coefficient direction, with direction-dependent length and a separate exact integer certificate. That does not imply density throughout the degree-32 stratum. The entry remains **Partially resolved**: Conjecture 2 holds as recorded below, while exact $`d(m)`$ and the alternative $`d(6)\in\{30,32\}`$ remain open. [Issue #467](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/467).
+
+## Asymptotic deficit and obstruction from ten products - 24 December 2026
+
+Minrui Xu and Zemao Wang's [*Structural Competition in Computation*](https://doi.org/10.5281/zenodo.25578336), v1, Theorems 5.2 and 5.5, gives two results in the real same-degree Euclidean model.
+
+- $`m^2-d(m)\sim m^2/\log_2 m`$, sharpening Hernandez's limit $`d(m)/m^2\to1`$. [Lean theorem `real_limit`](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/Main.lean#L31-L51).
+- For $`m\ge10`$, same-degree outputs are nowhere dense at every $`r\ge m(m-1)`$. Hence $`d(m)\le m(m-1)-1`$, extending Khan's threshold of nineteen. [Lean bound](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Main.lean) · [Closure theorem](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Closure.lean#L23-L35).
+
+The author's Lean 4.37.1 replays use only the standard axioms. The seven- and eight-product dichotomies have coverage and exclusion hypotheses. The exact function and $`d(6)\in\{30,32\}`$ remain open. [Audits for the deficit](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/AUDIT.json) and [obstruction](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/AUDIT.json) · [Conditional statements](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/Legacy4371/Connections/LocalConvexityBridge.lean) · [Submission #475](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/475).
+
 ## Why it matters
 
 Matrix products typically dominate the cost of evaluating a polynomial
@@ -129,11 +146,20 @@ Computing 2(1), 60–66 (1973).
 **Rigorous results.** Theorem 4.2 of Jarlebring and Lorentzon proves
 the dimension formula $`\dim(\Pi_{2^m}^*)=m^2`$ for $`m>2`$.
 Section 5.1 gives an exact four-product construction with real
-coefficients for every real polynomial of degree 12 and identifies
-12 as the optimal degree for coverage in the ambient complex model.
-Together these imply $`d(4)=12`$ in the formulation above.
+coefficients for every real polynomial of degree 12. If a four-product
+output has degree above 12, both factors in its last product must use
+the third product, whose degree is either eight or at most six. Thus
+both factors must have degree eight, giving degree 16. The dimension
+bound excludes density in degree 16 and gives $`d(4)=12`$ here.
+The [MF-14 follow-up](../MF-14/README.md#related-result--other-multiplication-budgets-7-december-2026)
+gives degree 14 for the different complex full-coefficient closure.
 
 ### Five products cover degree 20 exactly
+
+Sastre, Ibáñez, Alonso, and Defez gave an earlier five-product
+construction for degree 20 and demonstrated a real evaluation scheme.
+[Published construction, §4](https://wseas.com/journals/mathematics/2025/b385106-036%282025%29.pdf) ·
+[Coefficient file](https://personales.upv.es/jorsasma/Software/coeffspol_m20.txt).
 
 **Partial result (AI-derived).** Every real degree-20 polynomial has an
 exact five-product evaluation, and no higher degree has real same-degree
@@ -259,7 +285,7 @@ dimension $`m^2`$ and lies in the hyperplane since $`m^2-1<2^m`$.
 ### Six-product bounds
 
 **Partial result (AI-derived).** In the real, same-degree model above,
-$`24\le d(6)\le 32`$. The conjectured value $`d(6)=30`$ remains open.
+$`24\le d(6)\le 32`$. Xu's result below narrows this to $`d(6)\in\{30,32\}`$.
 
 **Exact degree-24 coverage.** Start with a centered monic degree-24
 polynomial $`p`$ near $`x^{24}`$. Let $`q_*`$ be its polynomial quotient
@@ -343,13 +369,31 @@ $`r\ge 36`$, the ambient dimension bound of 36 from Jarlebring and
 Lorentzon's Theorem 4.2 is strictly less than $`r+1`$. Together
 these give $`d(6)\le 32`$.
 
+### Exact costs in degrees 30 and 31 — 7 December 2026
+
+Minrui Xu's [version 2 preprint](https://doi.org/10.5281/zenodo.24690891)
+proves that every real polynomial of degree exactly 30 needs six
+products and every real polynomial of degree exactly 31 needs seven.
+Together with the exclusion of same-degree density above degree 32,
+the pinned Lean theorem gives $`d(6)\in\{30,32\}`$. The remaining
+alternative is decided by real same-degree Euclidean density at degree
+32, which is open.
+
+The exact arithmetic for the degree-30 chart was independently replayed.
+The [external Lean build and axiom log](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/46467245569/job/142038477100)
+cover both cost theorems and the dichotomy at the pinned revision.
+The separate [Palomar verification receipt](https://github.com/nuodeng33/polynomial-cost-independent-verification/actions/runs/47177329753/artifacts/15766065678)
+compares the degree-30 cost theorem. Xu's ambient Euclidean and real
+Zariski closure results address different sets. [Statement and verification index](https://github.com/nuodeng33/open-math-lean-studies/blob/c02acdeff5b1dcde59788b02de752d340f4bae10/MF25-V2-REVIEW.md) ·
+[Issue #406](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/406).
+
 ### Numerical evidence at six products
 
 Jarlebring and Lorentzon obtained a real evaluation scheme for a degree-30
 polynomial using an iteratively regularized Newton method, with a
 combinatorial analysis of zero patterns in the evaluation schemes (§5,
-Conjecture 5.2). This supports the conjectured degree but leaves Euclidean
-density and optimality unresolved. The experiments and evaluation schemes
+Conjecture 5.2). This earlier numerical study supported the conjectured
+degree and left Euclidean density and optimality unresolved. The experiments and evaluation schemes
 are in the [accompanying software repository](https://github.com/GustafLorentzon/polynomial-set-paper).
 
 Earlier five-product work includes the numerical schemes in Jarlebring and
@@ -408,8 +452,9 @@ existence result through the real inverse function theorem.
 The proof also gives $`d(m)\ge m^2-(6+o(1))m^2/\log_2 m`$.
 [Paterson–Stockmeyer, §3.2, Theorem 5](https://doi.org/10.1137/0202007).
 
-Conjecture 1, $`d(m)=m^2-m`$, remains open. This is an
-asymptotic result in the full real same-degree model.
+At the time of this result Conjecture 1 remained open; see the
+20 December 2026 obstruction above. This asymptotic result is in the
+full real same-degree model.
 
 [Written proof](../../references/hernandez-mf25-2026-12-01/SOLUTION.md) ·
 [Submitted Lean source](../../references/hernandez-mf25-2026-12-01/Proof.lean) ·

@@ -19,6 +19,200 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 MF-04 and MF-10 — joint spectral radius counterexamples
+
+**Lean verified, 26 December 2026.** Zecheng Li constructs two strictly
+positive integer matrices with a transcendental joint spectral radius.
+This refutes rational-input algebraicity and nonnegative-rational
+finiteness. The two target declarations and their correspondence with the
+retained questions passed the catalog’s independent build, axiom audit
+and fresh kernel replay.
+[MF-04](matrix-functions-and-stability/MF-04/README.md#lean-proof-and-verification-evidence) ·
+[MF-10](matrix-functions-and-stability/MF-10/README.md#lean-proof-and-verification-evidence) ·
+[Preprint](https://doi.org/10.5281/zenodo.25294710).
+
+## 🏆 MI-30 — Product inequality for disjoint principal minors of Wishart matrices
+
+**Lean verified, 25 December 2026.** Theorem 1.1 of Caius Folkerts's
+[19 November 2026 preprint](https://doi.org/10.5281/zenodo.24366419) proves the
+Genest–Ouimet–Richards conjecture for every principal partition, every
+nonsingular real Wishart shape and all nonnegative real exponents.
+[Canonical entry and verification evidence](matrix-inequalities-and-norms/MI-30/README.md#lean-proof-and-verification-evidence).
+
+## 🏆 AC-07 — Scholz–Brauer inequality for multiplication chains
+
+**Lean verified, negative resolution, 24 December 2026.** Qiyuan (Alex) Gu's
+[Theorem 1.2](https://hexagonmath.org/2612.02444v1) gives a positive integer
+that violates the original upper bound. The catalog independently built
+the pinned Lean proof and checked a derivation of the original statement
+with only the standard foundational axioms.
+[Canonical entry and verification evidence](arithmetic-and-complexity/AC-07/README.md#lean-proof-and-verification-evidence).
+
+## 🟠 MF-01 — Optimal sign approximation with a multiplication budget
+
+**Solution claimed, 24 December 2026.** Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ that bounds the infimum error of a single real polynomial on both intervals, for every $`m\ge0`$ and $`0<\delta<1`$. The upper and lower bounds have ratio at most $`2^{(2m+5)/2^{m+1}}`$, which tends to one uniformly in the gap. The author supplies pinned Lean proofs and a replay log. Independent catalog review of the finite formula and the explicit-dependence requirement is pending.
+[Original target and evidence](matrix-functions-and-stability/MF-01/README.md) · [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
+
+## 🏆 IE-24 — RILU conditioning for the Neumann problem on smooth planar domains
+
+**Lean verified, 23 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie24-smooth-domains) proves the conjecture in the following stronger form: on every bounded connected smooth planar domain and for every fixed $`c>0`$, RILU with $`r=ch^2`$ has positive pivots and $`\kappa_+(M^{-1}A)\le K\,h^{-1}`$ for all small $`h`$, where $`K`$ depends only on $`\Omega`$ and $`c`$. The same theorem holds for PMILU, which proves the two-dimensional case of IE-25. The Lean theorems `bounds_for_parameter` and `planar_bounds` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-24 page.
+[Original target and resolution](linear-systems-and-elimination/IE-24/README.md).
+
+## 🏆 IE-25 — Perturbed MILU conditioning for Neumann problems in two and three dimensions
+
+**Lean verified, negative resolution, 23 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/aca41c04886a5ea92bfa6b517426f96fc61c8316/ie25-3d-counterexample) shows that the conjecture fails for $`d=3`$: specifically, on the open unit ball in $`\mathbb R^3`$, for every fixed $`c>0`$, PMILU with $`\varepsilon=ch^2`$ has $`\kappa_+(M^{-1}A)\ge C\,h^{-11/10}`$ for all small $`h`$, with $`C>0`$ depending only on $`c`$, whenever its pivots are positive, so no constants satisfy the conjecture there. The two-dimensional case holds by the PMILU version of the IE-24 theorem. The Lean theorems `ball_growth` and `conj_ball_false` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-25 page.
+[Original target and resolution](linear-systems-and-elimination/IE-25/README.md).
+
+## 🏆 TR-09 — Subquadratic overparameterization for iterative decomposition of smoothed tensors
+
+**Lean verified, 20 December 2026.** Ezzeri Esa,
+[*Finite termination of block alternating least squares for smoothed tensors at linear width*](references/esa-tr09-2026-12-20/preprint.pdf),
+Theorem 1 (p. 1), specifies a block ALS that, for arbitrary base factors, every $`n\ge r+1`$ and every $`\rho>0`$,
+decomposes the smoothed tensor exactly from a fixed axis frame with random signs: for $`r\ge2`$ at width $`11r`$
+after $`66r-4`$ unique, strictly improving block solves, and for $`r=1`$ at width one after three. One null set of draws serves every sign string, and every run costs at
+most $`10^7(n+1)^5(r+1)^4`$ exact real operations.
+
+The public Lean repository at revision [`c9898e4`](https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition/tree/c9898e4531edc568fda0b044603ca318f0f9f03d)
+proves the theorem as `Result.main_theorem` with only `propext`, `Classical.choice` and `Quot.sound`; its statement
+correspondence and verification record are on the TR-09 page. The written argument passed two informal AI audits;
+there has been no external human peer review.
+[Original target and resolution](tensor-computations/TR-09/README.md) ·
+[Preprint, audits, source and disclosure](references/esa-tr09-2026-12-20/README.md).
+
+In a [preprint of 17 December 2026](https://doi.org/10.5281/zenodo.25313256), Pullagurla reports a separate answer
+with four whole-factor ALS updates at width $`8r-1`$ that choose among tied minimizers.
+
+## 🏆 MI-02 — Bourin's crossed-Heinz inequality
+
+**Lean verified, 20 December 2026.** Ezzeri Esa,
+[*A crossed power inequality for all unitarily invariant norms*](references/esa-mi02-2026-12-20/paper.pdf),
+Theorem 1 (p. 1), proves $`|||A^tB^{1-t}+B^tA^{1-t}|||\le|||A+B|||`$ for positive definite complex matrices of
+every order, every $`t\in[0,1]`$ and every unitarily invariant norm, through a stronger chain of weak
+majorizations with the power mean $`((A^q+B^q)/2)^{1/q}`$, $`q=\max(t,1-t)`$.
+
+The public Lean repository at revision [`da48e53`](https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality/tree/da48e53bc7c28fc2ebb409d1218fc8960aeefd29)
+proves the norm inequality as `Result.main_theorem` with only `propext`, `Classical.choice` and `Quot.sound`; its
+statement correspondence and verification record are on the MI-02 page. Two informal AI audits found no gap in an
+earlier draft of Esa's proof; there has been no external human peer review.
+[Original target and resolution](matrix-inequalities-and-norms/MI-02/README.md) ·
+[Paper, audits, source and disclosure](references/esa-mi02-2026-12-20/README.md).
+
+In [Theorem 1.1 of their earlier preprint](https://arxiv.org/html/2611.35532v3#S1), Tian and Xu give a separate
+proof of the norm inequality for positive semidefinite inputs and every $`0< t<1`$.
+
+## 🟠 SP-03 — The Euclidean distance degree of the real symplectic group
+
+**Solution claimed, 20 December 2026.** A [pinned manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) claims $`D_4=31{,}392`$ for generic complex data under the original bilinear Frobenius objective, against the conjectured $`65{,}664`$. The geometric completeness argument and logarithmic characteristic-class calculation await independent review. The author separately reports certificates for $`D_4\ge31{,}186`$.
+[Original target and evidence](eigenvalues-and-inverse-problems/SP-03/README.md) · [Submission and review discussion](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
+
+## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
+
+**Lean verified, 19 December 2026.** Ezzeri Esa,
+[*Rank-two maximizers of spectral spread on an entry interval*](references/esa-sp08-2026-12-19/paper.pdf),
+Theorem 1 (p. 2), proves the Fallat–Xing conjecture for every $`n\ge2`$ and $`-1\le a<1`$ in one argument: the
+all-ones matrix with a $`k\times k`$ principal block of $`a`$'s, $`k`$ nearest to $`n/(3+a)`$, has rank two and
+the largest spread among real symmetric matrices with every entry in $`[a,1]`$. The comparisons build on S. Holden's
+report and N. Sahraneshinsamani's Perron moment approach, both recorded with SP-08.
+
+The public Lean repository at revision [`bd6e489`](https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers/tree/bd6e489b8948c6218c4b1066911751756d01cc3a)
+proves the existence assertion and the exact maximum as `NLA.SP08.rank_two_maximizer` and `NLA.SP08.exact_maximum`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and verification record are
+on the SP-08 page. The written argument passed an informal AI audit; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-08/README.md) ·
+[Paper, audit, source and disclosure](references/esa-sp08-2026-12-19/README.md).
+
+The resolution recorded on 18 December combined Xingzhi Zhan’s endpoint theorem, the finite-order results of Calkin and collaborators, Oscar López-Alfonso’s finite-order and strip results, and Susie Lu’s Lean proofs on $`(-1,0]`$ and $`(43/50,1)`$. Lu’s [upper-interval proof](eigenvalues-and-inverse-problems/SP-08/README.md#lean-checked-upper-interval--18-december-2026) also classifies every maximizer in that range. See [PR #462](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/462).
+
+## 🏆 IE-28 — Positive diagonal preconditioning with a nilpotent stiff limit
+
+**Lean verified, negative, 16 December 2026.** Minrui Xu's
+[*A twelve-node counterexample to positive diagonal nilpotence for collocation*](https://doi.org/10.5281/zenodo.25223946),
+Theorem 1, proves that for every $`s\ge12`$ there is a nonempty relatively
+open set of normalized positive distinct nodes, with a dyadic member, on
+which $`\rho(I_s-D^{-1}A)`$ is bounded uniformly away from zero over all
+positive real diagonals $`D`$. The smallest failing stage count remains open.
+
+The [pinned Lean source](https://github.com/nuodeng33/open-math-lean-studies/blob/c0b871804a68f450a6ef075e2e92683e7dc317e7/IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean)
+proves `IE28.theorem_one` and `IE28.twelve_node_obstruction` for the actual
+Lagrange collocation matrix. The
+[public replay](https://github.com/nuodeng33/open-math-lean-studies/actions/runs/49884408109/job/153728335258)
+rebuilt its dependencies and reported only the three standard Lean axioms
+for both declarations.
+[Original target and resolution](linear-systems-and-elimination/IE-28/README.md) ·
+[Statement comparison and verification](linear-systems-and-elimination/IE-28/README.md#lean-proof-and-verification-evidence).
+
+## 🏆 SP-09 — Unitary-orbit distance under finite block repetition
+
+**Lean verified, negative, 15 December 2026.** Ezzeri Esa,
+[*Finite repetition can decrease unitary-orbit distance*](references/esa-sp09-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), constructs diagonal complex matrices $`A,B`$ of order 18 with
+$`\delta_{36}(A^{(2)},B^{(2)})<\delta_{18}(A,B)`$, so block repetition need not preserve the unitary-orbit
+distance of normal matrices. The construction builds on the three-point manuscript and S. Holden's report recorded
+with SP-09 on 14 September 2026.
+
+The public Lean repository at revision [`e05a1b8`](https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition/tree/e05a1b8cf34c46e1d86622c4f2db563b08a1aa69)
+proves the counterexample and the negative answer as `NLA.SP09.doubling_decreases_orbit_distance` and
+`NLA.SP09.block_repetition_question_false` with only `propext`, `Classical.choice` and `Quot.sound`; its statement
+correspondence and public verification record are on the SP-09 page. The written argument passed informal AI
+audits; there has been no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-09/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp09-2026-12-15/README.md).
+
+## 🏆 SP-02 — The sharp off-diagonal threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*A uniform angle bound at the off-diagonal perturbation threshold*](references/esa-sp02-2026-12-15/paper.pdf),
+Theorem 1.1 (p. 1), proves that $`\|V\|<\sqrt3 d/2`$ implies $`\|P-Q\|\le\theta`$ for one absolute
+$`\theta<1`$, for every self-adjoint, possibly unbounded operator and bounded self-adjoint off-diagonal
+perturbation, with interlacing spectral sets and no rank restriction. The two-by-two example on p. 1 reaches
+$`\|P-Q\|=1`$ at $`\|V\|=\sqrt3 d/2`$, so Seelmann's conjectured constant $`\sqrt3/2`$ is optimal.
+
+The public Lean repository at revision [`7972a19`](https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/tree/7972a197d4d9aab0d19fbc9789a4655f9c46e21e)
+proves the bound, the uniform constant and sharpness as `NLA.SP02.operator_off_diagonal_threshold`,
+`NLA.SP02.operator_off_diagonal_threshold_uniform` and `NLA.SP02.operator_off_diagonal_threshold_sharp` with
+only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public verification record
+are on the SP-02 page. The written argument passed informal AI audits; there has been no external human peer
+review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-02/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp02-2026-12-15/README.md).
+
+## 🏆 SP-01 — The sharp half-gap threshold for spectral-subspace rotation
+
+**Lean verified, affirmative, 15 December 2026.** Ezzeri Esa,
+[*The half-gap theorem for spectral subspaces*](references/esa-sp01-2026-12-15/paper.pdf),
+Theorem 1.2 (p. 1), proves that $`\|V\|<d/2`$ implies $`\|P-Q\|<1`$ for every self-adjoint, possibly
+unbounded operator and bounded self-adjoint perturbation, with interlacing spectral sets and no rank
+restriction. Example 1.3 (p. 1) shows that the constant $`1/2`$ is optimal.
+
+The public Lean repository at revision [`a793523`](https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/tree/a793523df5c8f0a5e0f06b72fea90dc36701a83b)
+proves both as `NLA.SP01.operator_half_gap_threshold` and `NLA.SP01.operator_half_gap_threshold_sharp`
+with only `propext`, `Classical.choice` and `Quot.sound`; its statement correspondence and public
+verification record are on the SP-01 page. The written argument passed informal AI audits; there has been
+no external human peer review.
+[Original target and resolution](eigenvalues-and-inverse-problems/SP-01/README.md) ·
+[Paper, audits, source and disclosure](references/esa-sp01-2026-12-15/README.md).
+
+## 🏆 RA-01 — A universal pivot count for randomly pivoted Cholesky
+
+**Lean verified, 15 December 2026** (solved, affirmative, 13 December 2026). Ezzeri Esa,
+[*A linear pivot bound for randomly pivoted Cholesky*](references/esa-ra01-2026-12-13/paper.pdf),
+Theorem 1.2 (p. 1), proves the original expected relative trace-error guarantee with
+$`k=\min\{n,\lceil19r/\varepsilon\rceil\}`$ pivots. It covers every complex Hermitian
+positive-semidefinite input, every $`1\le r\le n`$ and every $`0<\varepsilon<1`$ under the
+specified adaptive diagonal sampling rule in exact arithmetic. The zero-tail case
+terminates exactly. No spectral envelope or rank-dependent overhead remains. The least
+constant is a separate question.
+
+The argument passed independent informal reviews by two AI agents,
+[Codex](references/esa-ra01-2026-12-13/review-codex.md) and
+[Claude](references/esa-ra01-2026-12-13/review-claude.md). The public Lean repository at
+revision [`c4dbdff`](https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/tree/c4dbdff1d150b9fba1d2dee1e5541b83b7475078)
+proves this bound as `NLA.RA01.rpcholesky_universal_pivot_count` with only `propext`,
+`Classical.choice` and `Quot.sound`; its statement correspondence and public verification
+record are on the RA-01 page.
+[Original target and resolution](randomized-and-low-rank-approximation/RA-01/README.md) ·
+[Paper, source and disclosure](references/esa-ra01-2026-12-13/README.md).
+
 ## Three partial resolutions by Danilo Hernandez — 1 December 2026
 
 - **MI-09** gives the sharp constant for every unitarily invariant norm
@@ -206,7 +400,7 @@ The passing scopes include AC-01's small-CW upper bound (also relevant to AC-04)
 
 ## Resolved catalog entries
 
-### ✅ NR-02 — Cartesian-product additivity fails for slack matrices
+### 🏆 NR-02 — Cartesian-product additivity fails for slack matrices
 
 **Negative resolution, recorded 27 November 2026.** Minhao Liu,
 [*Extension complexity is not additive under Cartesian products*](https://arxiv.org/html/2611.33631v1),
@@ -219,6 +413,12 @@ checks a counterexample by a compactness argument for Liu's construction
 and verifies the passage to full facet–vertex slack matrices.
 [Canonical entry](nonnegative-and-positive-factorizations/NR-02/README.md#negative-resolution--27-november-2026).
 
+**Lean verified, 7 December 2026.**
+[`NLA.NR02.counterexample_exists`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5cd55879b4f69036d652e0f323d9c16386723b13/nonnegative-and-positive-factorizations/NR-02/lean/Solution.lean)
+proves the strict real nonnegative-rank gap with every facet and vertex.
+The isolated Linux Comparator and default kernel accepted the theorem.
+[Scope and retained evidence](nonnegative-and-positive-factorizations/NR-02/README.md#lean-proof-and-verification-evidence).
+
 ### 🏆 AC-01 — the square matrix multiplication exponent is nine fourths
 
 **Negative resolution, 24 November 2026.** Theorem 1.1 of OpenAI's
@@ -230,19 +430,23 @@ square exponent, including the model with division. [Canonical entry and
 verification evidence](arithmetic-and-complexity/AC-01/README.md#lean-proof-and-verification-evidence) ·
 [Archived audit](https://doi.org/10.5281/zenodo.24537370).
 
-### ✅ AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
+### 🏆 AC-04 — the small Coppersmith–Winograd tensor has asymptotic rank greater than three
 
 **Negative resolution, 24 November 2026.** Equality to three would force
 $`\omega(\mathbb C)=2`$ by [Alman and Li, Theorem 1.2](https://arxiv.org/html/2605.21738v1).
 The flattening lower bound and the verified AC-01 exponent therefore imply
 strict inequality. [Canonical entry and deduction](arithmetic-and-complexity/AC-04/README.md#negative-resolution--24-november-2026).
 
-### ✅ AC-05 — a counterexample to Strassen's tight-tensor conjecture
+**Lean verified, 4 December 2026.** The checked proof gives a rank-root limit strictly greater than three for the exact six-term complex tensor. Both isolated Linux runs checked the same 625 inputs with only the three foundational Lean axioms. [Statement correspondence, proof and retained verification](arithmetic-and-complexity/AC-04/README.md#lean-proof-and-verification-evidence).
+
+### 🏆 AC-05 — a counterexample to Strassen's tight-tensor conjecture
 
 **Negative resolution, 24 November 2026.** The two-by-two matrix multiplication
 tensor is concise and tight in format $`4\times4\times4`$. Its asymptotic
 rank is $`2^{9/4}>4`$ by Corollary 1.2 of the [November preprint](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
 [Canonical entry and counterexample](arithmetic-and-complexity/AC-05/README.md#negative-resolution--24-november-2026).
+
+**Lean verified, 4 December 2026.** The proof refutes the original universal conjecture for concise tight tensors over $`\mathbb C`$. It checks that the two-by-two multiplication tensor has three flattening ranks equal to four and admits injective tight integer labels. Its exact grouped-power rank-root limit is $`2^{9/4}>4`$. [Verification evidence](arithmetic-and-complexity/AC-05/README.md#lean-proof-and-verification-evidence) · [Isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46780321385/job/143150200194).
 
 ### 🟠 FR-06 — no complete set of mutually unbiased bases in dimension six
 
@@ -397,7 +601,7 @@ paper discloses its use of AI tools. The catalogue did not rerun the Lean or
 exact checks. The original ID, statement, status check and historical ratings
 are retained.
 
-### ✅ TR-23 — a reducible asymptotic tensor-rank sublevel in order four
+### 🏆 TR-23 — a reducible asymptotic tensor-rank sublevel in order four
 
 **Solved negatively, 3 November 2026.** Wenqi Zhu (University of Oxford),
 Qiyuan Chen (Academy of Mathematics and Systems Science, Chinese Academy of
@@ -430,13 +634,17 @@ coauthor, discussed the proof and agreed with it. The [review record](https://gi
 contains the audit reports. A Lean formalization at the same revision covers
 only a finite certificate layer of identities and witness ranks
 ([Lean guide](https://github.com/erenup/asymptotic-rank-sublevels/blob/5e35de12ef4addb8ea26486e365de00146efdfce/lean/README.md));
-asymptotic rank, the spectral and tight-support theorems, the ambient open set
-and the reducibility argument are not formalized, so the status is Solved,
-not Lean verified. The paper discloses its use of AI tools. The catalogue did
-not rerun the Lean or exact checks. The original ID, statement, status check
-and historical ratings are retained.
+that original package checks the finite data supporting the written proof.
+The paper discloses its use of AI tools.
 
-### ✅ TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
+**Lean verified, 25 December 2026.** The catalog's separate full proof of
+`NLA.TR23.counterexample` establishes the actual grouped-power rank limit
+and the cover of the entire sublevel by two proper relatively closed sets.
+The isolated Linux Comparator accepted the pinned project. An independent
+fresh build and replay confirmed the exact statement and three standard
+foundational axioms. [Proof and verification evidence](tensor-computations/TR-23/README.md#lean-proof-and-verification-evidence).
+
+### 🏆 TR-28 — the entropy law for the asymptotic subrank of Dicke tensors
 
 **Solved affirmatively, 2 November 2026.** Wenqi Zhu (University of Oxford),
 Chunlin Liu (University of Science and Technology of China), Kai Zou (King's
@@ -467,10 +675,15 @@ Lean formalization at the same revision covers only ten finite algebraic and
 combinatorial targets ([formal scope](https://github.com/erenup/dicke-tensor-subrank/blob/e344c05618a8a76941fc6dc166b22ed54384f6cf/lean/SCOPE.md)); the entropy
 inequality, the average-free sets, the hashing probabilities, the tensor form
 of the isolation step, the asymptotic statements and the slice-rank upper
-bound are proved in the written text, so the status is Solved, not Lean
-verified. The paper discloses its use of AI tools. The catalogue did not rerun
-the Lean or exact checks. The original ID, statement and historical ratings
-are retained.
+bound are proved in the written text at that revision. The paper discloses
+its use of AI tools.
+
+**Lean verified, 7 December 2026.** The full theorem in
+[`NLA.TR28.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/5381208da4453e1de8ae6f49c71f5fa7cd49e05d/tensor-computations/TR-28/lean/Solution.lean)
+checks the greatest finite subrank for every positive power and the exact
+entropy limit using arbitrary independent complex maps. The isolated Linux
+Comparator and default kernel accepted it with only the three standard axioms.
+[Scope and retained evidence](tensor-computations/TR-28/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 IE-03 — Cryer's Hadamard complete-pivoting conjecture — Matias Andia
 
@@ -502,7 +715,7 @@ and the default kernel with only the three standard axioms.
 [Scope, reviews and evidence](linear-systems-and-elimination/IE-03/README.md#lean-proof-and-verification-evidence)
 · [Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/42710286364).
 
-### ✅ TR-29 — exact partially symmetric rank of products of W-states
+### 🏆 TR-29 — exact partially symmetric rank of products of W-states
 
 **Solved affirmatively, 2 November 2026.** Wenqi Zhu (University of Oxford)
 and Ping Nie (University of Waterloo). Theorem 1.1 (p. 2) of
@@ -527,10 +740,17 @@ Haibin Chen (Qufu Normal University), a specialist in tensor decompositions
 who was not involved in the work, reviewed the proof and found it correct. The [review record](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/verification/reviews/README.md) contains the audit reports. A
 Lean formalization at the same revision covers only seven algebraic core
 targets ([formal scope](https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/lean/SCOPE.md)); the reduction to moment
-conditions, the test functions and the rank formula are proved in the written
-text, so the status is Solved, not Lean verified. The paper discloses its use of AI tools. The catalogue did not rerun
-the Lean or exact checks. The original ID, statement, historical ratings and Maximilian
-Behr's two-factor partial result are retained.
+conditions, the test functions and the rank formula appear in the written
+text at that revision. The paper discloses its use of AI tools. The original
+ID, statement, historical ratings and Maximilian Behr's two-factor partial
+result are retained.
+
+**Lean verified, 7 December 2026.** OpenAI Codex formalized the exact
+upper and lower bounds in [`NLA.TR29.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c4408b8bbcdf24494f8fa00330fb42159649274e/tensor-computations/TR-29/lean/Solution.lean).
+Independent statement and proof reviews approved the complete target. The
+[isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/47903291200) passed Comparator, raw-kernel replay and
+LeanCert kernel trust with the standard three axioms.
+[Scope and retained evidence](tensor-computations/TR-29/README.md#lean-proof-and-verification-evidence).
 
 ### 🏆 IV-01 — two-vertex certification of nonsingular sign regularity
 
@@ -735,7 +955,7 @@ The [independent informal Codex AI-agent review](references/holden-ra18-2026-09-
 
 ### RA-01 - tail-envelope pivot-count guarantees - Sidney Holden
 
-**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remains open.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
+**Partially resolved, 13 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Theorems 4.1, 5.1 and 6.1](references/holden-ra01-2026-09-13/report.pdf) prove the original RPCholesky relative trace-error guarantee with $`C=3`$ for half-geometric tails, $`C=4`$ for inverse-square tails, and a finite exponent-dependent $`C_p`$ for fixed summable power tails. Envelopes are normalized at the first eigenvalue after the target rank; the head spread and complex eigenvectors are unrestricted. **General RA-01 remained open at that date.** The auxiliary clock obstruction and determinant-comparison saturation do not refute its target.
 
 The partial results passed a separate [independent informal Codex AI-agent audit](references/holden-ra01-2026-09-13/independent-review.md). Exact and floating checks passed. No Lean verification, external human peer review or historical novelty claim is asserted. [Retained original target](randomized-and-low-rank-approximation/RA-01/README.md) · [Source, authorship, affiliation and provenance](references/holden-ra01-2026-09-13/README.md). Permanent IDs and the open count are unchanged.
 
@@ -798,9 +1018,16 @@ A separate [independent Codex AI-agent audit](references/holden-ra05-2026-09-13/
 **Earlier partial results, 13 September 2026; superseded by the full resolution below.** [RA-04](randomized-and-low-rank-approximation/RA-04/README.md) retains its original universal target. Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foundation) provides [a continuation](references/holden-ra04-continuation-2026-09-13/README.md): report Sections 3–5 prove the requested order under explicit narrow-band hypotheses; Sections 6–8 establish generic rank and exact recovery with few distinct lower eigenvalues. The [independent AI-agent review](references/holden-ra04-continuation-2026-09-13/verification/independent-review.md) passes these partial results, which alone did not justify Solved. The later unrestricted proof below settles the remaining spectra. Imported convergence and prior all-input results are explicitly credited. No Lean verification was performed; RA-04 is now excluded from the open count.
 
 
-### MI-16 — exact algebraic spectral determination — Sidney Holden
+### 🏆 MI-16 — exact algebraic spectral determination — Sidney Holden
 
-**Solved, 12 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Verified affiliation and submission](references/holden-mi16-2026-09-12/README.md). [Theorem 2.1, Sections 3–5](matrix-inequalities-and-norms/MI-16/solution.pdf) give a finite exact algebraic prescription for the maximum permanent for all nonnegative spectra and every order, using critical-value elimination and an explicit finite spectral-moment selector. This settles the retained [MI-16 exact-value target](matrix-inequalities-and-norms/MI-16/README.md), without claiming a compact structural formula, an efficient general implementation, or general optimizer classification. Theorem 8.1 and Sections 9–10 also sharpen the earlier one-exceptional-eigenvalue partial result to two candidates with thresholds and complete equality cases. Prior partial findings from [PR #186](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/186) retain credit. [Independent Codex AI-agent audit: PASS](references/holden-mi16-2026-09-12/independent-review.md). Informal automated review only; no Lean verification, external human peer review, or historical novelty claim.
+**Solved, 12 September 2026.** Sidney Holden, Center for Computational Biology, Flatiron Institute, Simons Foundation. [Verified affiliation and submission](references/holden-mi16-2026-09-12/README.md). [Theorem 2.1, Sections 3–5](matrix-inequalities-and-norms/MI-16/solution.pdf) give a finite exact algebraic prescription for the maximum permanent for all nonnegative spectra and every order, using critical-value elimination and an explicit finite spectral-moment selector. This settles the retained [MI-16 exact-value target](matrix-inequalities-and-norms/MI-16/README.md), without claiming a compact structural formula, an efficient general implementation, or general optimizer classification. Theorem 8.1 and Sections 9–10 also sharpen the earlier one-exceptional-eigenvalue partial result to two candidates with thresholds and complete equality cases. Prior partial findings from [PR #186](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/186) retain credit. [Independent Codex AI-agent audit: PASS](references/holden-mi16-2026-09-12/independent-review.md).
+
+**Lean verified, 25 December 2026.** A second exact finite prescription uses
+cylindrical algebraic decomposition and computes the largest feasible
+sampled permanent. The proof covers every prescribed nonnegative spectrum
+and proves attainment and the upper bound over all complex unitaries.
+[Proof and verification evidence](matrix-inequalities-and-norms/MI-16/README.md#lean-proof-and-verification-evidence).
+
 
 ### 🏆 RE-06 — fully nonadaptive finite-family approximation — Sidney Holden
 
@@ -958,13 +1185,21 @@ The complete argument passed a separate [independent Codex AI-agent audit](refer
 
 The complete argument passed a separate [independent Codex-agent review](references/stepaniants-ra19-2026-09-11/verification/independent-review/review.md), with reviewer-written universal polynomial checks, and a distinct coordinating audit. Substantial AI assistance and automated-review limitations are documented in the [submission record](references/stepaniants-ra19-2026-09-11/README.md). No external human peer review or formal certification is asserted. Kubjas, Sodomaco and Tsigaridas retain attribution for their conjecture and finite evidence. The permanent ID, full original statement, historical ratings and dimension-two scope correction remain unchanged.
 
-### ✅ SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
+### 🏆 SP-13 - trace-norm perturbations preserve Hermitian spectral distributions - George Stepaniants
 
 **Author:** George Stepaniants, Department of Computing and Mathematical Sciences, California Institute of Technology, Pasadena, California, USA.
 
 **Solved affirmatively, 11 September 2026.** The [Theorem in Section 1 and proof in Sections 2-5](eigenvalues-and-inverse-problems/SP-13/solution.md) establish the full Barbarino-Serra-Capizzano conjecture with arbitrary complex perturbations of trace norm $o(n)$. Neither matrix sequence requires a spectral-norm bound; the perturbed matrices need not be normal, and every original compactly supported continuous complex test function is covered. [Proof PDF](eigenvalues-and-inverse-problems/SP-13/solution.pdf) · [Original target](eigenvalues-and-inverse-problems/SP-13/README.md).
 
-The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. Substantial AI assistance and the limits of informal automated review are disclosed; no external human peer review or formal verification is asserted. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+The proof uses the published weak-type triangular-truncation theorem with its original attribution, followed by Schur decomposition and elementary spectral-counting arguments. A separate [independent Codex-agent mathematical review](references/stepaniants-sp13-2026-09-11/verification/SP-13-independent-review.md) returned PASS for the complete target. The written proof and its informal automated review disclose substantial AI assistance. The [submission record](references/stepaniants-sp13-2026-09-11/README.md) preserves source and eligibility evidence. The permanent ID, original target, historical ratings and prior partial results remain unchanged.
+
+**Lean verified, 7 December 2026.** The pinned theorem
+`NLA.Proofs.SP13.target` uses the original nuclear norm and empirical root
+multiset. It proves convergence for every continuous compactly supported
+complex test under trace-norm-small perturbation of a Hermitian sequence.
+The local and isolated Linux checks report only the three standard Lean
+axioms. [Canonical verification and reproduction](eigenvalues-and-inverse-problems/SP-13/README.md#lean-proof-and-verification-evidence) ·
+[Independent source review](eigenvalues-and-inverse-problems/SP-13/lean/reviews/FULL_SOURCE.md).
 
 ### ✅ SP-15 - infinitely many unitary classes with identical shifted singular values - George Stepaniants
 
@@ -1232,6 +1467,8 @@ The original statements, permanent IDs and historical ratings remain retained. T
 
 [Canonical target](tensor-computations/TR-06/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-06.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-review.md) · [Second review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-06-second-review.md). **Theorem and Sections 2–4.** The mean angular condition number is finite for every generically complex-identifiable format and rank in the original volume-Gaussian model. A bounded semialgebraic graph gives finite first-derivative integral on the unit link; conical scaling gives a finite Gaussian radial factor. This does not assert finite regular-condition means or higher moments.
 
+**Lean verified — 1 December 2026.** The exact intrinsic target and ten model and correspondence theorems passed the authoritative [24 October Linux verification](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/40050555644/job/120742137176) at `ba78bccb76fe219b7686cab9bca61b845636ad7a`. All selected declarations use only the three standard Lean axioms. The integration independently replayed the exact-source receipt and retained the formalization and original problem. [Statement correspondence, verification and reproduction](tensor-computations/TR-06/README.md#lean-proof-and-verification-evidence).
+
 #### TR-15 — negative resolution; Lean formalization by George Stepaniants
 
 [Canonical target](tensor-computations/TR-15/README.md) · [Complete proof](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.md) · [PDF](references/colbrook-unclaimed-2026-09-11/manuscripts/TR-15.pdf) · [Independent review](references/colbrook-unclaimed-2026-09-11/verification/reviews/TR-15-review.md). **“Counterexample” and “The premise is not vacuous”.** The common generating vector $(2,0,1,0,2,0,-1)$ gives an order-three, dimension-three Hankel tensor whose real H-eigenvalues are all positive, and an order-six, dimension-two tensor with H-eigenvalue $-1$. This exactly refutes the odd-order inheritance conjecture; it does not contradict results requiring a positive-semidefinite associated Hankel matrix. The included standard-library checker verifies the contractions and positivity identity in exact integer arithmetic.
@@ -1263,6 +1500,8 @@ controls were verified. No external human peer review is claimed.
 #### TR-04 — affirmative resolution
 
 [Canonical target](tensor-computations/TR-04/README.md) · [Complete proof](references/colbrook-recovered-tensors-2026-09-11/manuscripts/TR-04.pdf) · [Independent review](references/colbrook-recovered-tensors-2026-09-11/verification/reviews/TR-04-review.md). **Theorem 3 and Sections 2–4.** A deterministic algorithm tests at most $n_1$ first-cut singular-subspace choices and TT-SVD completions. It returns a tensor within the prescribed ranks with squared error strictly less than $(d-1)E_*$ whenever $E_*>0$, and exactly reconstructs when $E_*=0$, in the canonical idealized arithmetic/SVD model. This settles the displayed pointwise target. It does not give a smaller uniform factor $c<d-1$ or a finite-precision bit-complexity guarantee; the fixed-format limiting example in Section 5 makes this distinction explicit.
+
+**Lean verified.** The formalization proves the unchanged strict approximation and exact reconstruction target using a fixed finite arithmetic and full-SVD program. The proof package matches all 205 inputs in the isolated Linux Comparator and kernel receipt. [Lean theorem](tensor-computations/TR-04/lean/FullSolution.lean) · [Independent reviews and evidence](docs/lean/proofs/TR-04/README.md).
 
 #### TR-13 — affirmative resolution
 
@@ -1691,9 +1930,11 @@ to the existing mathematical resolution. See the
 
 ### IE-21 - Affirmative resolution
 
-[Original statement](linear-systems-and-elimination/IE-21/README.md). **Solved.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
+[Original statement](linear-systems-and-elimination/IE-21/README.md). **Lean verified.** Theorem 1 and Sections 2-5 prove the displayed Gaussian trimmed-second-moment limit in probability along every sequence $n\to\infty$ and $m/n\to\infty$, with exactly $\lfloor\theta m\rfloor$ retained rows and the variational least singular value. Explicit failure-probability and error bounds are included; no faster aspect-ratio growth assumption is added.
 
 [Complete manuscript](references/colbrook-recovered-2026-09-11/manuscripts/IE-21-22.pdf); [independent review](references/colbrook-recovered-2026-09-11/verification/reviews/IE-21-22-review.md).
+
+The full target and explicit finite-size bounds passed independent source review and Linux Comparator and kernel checks. [Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/1eb284b84ecc0d3c958d022b3e020be7fa111391/linear-systems-and-elimination/IE-21/lean) · [Verification evidence](linear-systems-and-elimination/IE-21/README.md#lean-proof-and-verification-evidence--1-december-2026) · [Linux CI](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/35790039208/job/106956180848).
 
 ### IE-22 - Affirmative sharp-constant resolution
 

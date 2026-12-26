@@ -1,0 +1,25 @@
+% The phases of the proof of Theorem 1.2 by step count (Section 6): what is known at each milestone
+% above the axis, which tool gets there below it.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[->] (0,0) -- (12.9,0) node[right] {step};
+  \foreach \x/\l in {0/0, 1.8/r, 3.2/2r, 6.6/10r} {
+    \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+  }
+  \draw (11.5,0.08) -- (11.5,-0.08) node[below] {$10r+\lceil 9r/\varepsilon\rceil$};
+  % what is known at each milestone
+  \draw[densely dotted] (1.8,0.1) -- (1.8,1.0);
+  \node[anchor=south] at (1.8,1.0) {$\E\sqrt{P(R_r)}\le e^{5r}$};
+  \node[anchor=south west] at (3.2,0.1) {$\E P(R_{2r})\le e^{8r}$};
+  \draw[densely dotted] (6.6,0.1) -- (6.6,1.0);
+  \node[anchor=south] at (6.6,1.0) {$\E\tr R_{10r}\le 9\tau$};
+  \node[anchor=south] at (11.5,0.1) {$\E\tr R_m\le(1+\varepsilon)\tau$};
+  % the tool for each phase
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.75) -- (1.8,-0.75)
+    node[midway,below=5pt] {by \eqref{key}};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1.8,-0.75) -- (6.6,-0.75)
+    node[midway,below=5pt] {potential $P(R)=\det(I+tR)$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (6.6,-0.75) -- (11.5,-0.75)
+    node[midway,below=5pt] {trace drift $u\mapsto u-u^2/(9r)$};
+\end{tikzpicture}
+\end{center}

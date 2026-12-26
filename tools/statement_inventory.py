@@ -25,11 +25,15 @@ REPOSITORY = "https://github.com/ajt60gaibb/OpenProblemsInNLA"
 # verdict on Lean syntax.  Adding a new reviewed campaign statement can address
 # a gap; retaining the old project must not silently erase the historical issue.
 SCOPE_GAPS = {
-    "IE-21": "The full target is an axiom and the SphericalRowLaw semantic boundary is unimplemented.",
     "IV-02": "ComplexityContract contains unconstrained propositions, without computational semantics.",
     "IV-04": "The complexity target is absent, and raw coordinate sets are required to be intervals instead of defining their hulls.",
     "MD-06": "Graph probability and local-minimum semantics remain parameters of an abstract Semantics structure.",
-    "TR-04": "Unfolding rank is an arbitrary function and the operation count is an unconstrained natural-number output.",
+}
+
+# TR-04 preserves the historical scaffold alongside the full project. Follow
+# the entry points selected by its Comparator configuration.
+LOCAL_PROJECT_ENTRY_POINTS = {
+    "TR-04": ("FullChallenge.lean", "FullSolution.lean"),
 }
 EXTERNAL_PROJECTS = {
     "AC-01": {
@@ -49,6 +53,12 @@ EXTERNAL_PROJECTS = {
         "revision": "8d1b0c0545a77b40245e84705aa7d273e6c81e62",
         "statement_path": "lean-proof/ProofProject/Definitions.lean",
         "entry_point": "lean-proof/Solution.lean",
+    },
+    "IE-28": {
+        "repository": "https://github.com/nuodeng33/open-math-lean-studies",
+        "revision": "c0b871804a68f450a6ef075e2e92683e7dc317e7",
+        "statement_path": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
+        "entry_point": "IE28/release/lean-2026-12-16/ie28/lean/IE28TheoremOne.lean",
     },
     "TR-01": {
         "repository": "https://github.com/yuningyang19/OpenProblemsInNLA_TR-01",
@@ -74,6 +84,18 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Bapat/Main.lean",
         "entry_point": "lean/Bapat/Main.lean",
     },
+    "MF-04": {
+        "repository": "https://github.com/lang1lang1/transcendental-jsr",
+        "revision": "393c1190f2930321c8235d31f1116fd8f1b495c8",
+        "statement_path": "lean/JSR/OP00161.lean",
+        "entry_point": "lean/JSR/OP00161.lean",
+    },
+    "MF-10": {
+        "repository": "https://github.com/lang1lang1/transcendental-jsr",
+        "revision": "393c1190f2930321c8235d31f1116fd8f1b495c8",
+        "statement_path": "lean/JSR/Problem.lean",
+        "entry_point": "lean/JSR/PaperProof.lean",
+    },
     "MF-23": {
         "repository": "https://github.com/openai/math",
         "revision": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
@@ -85,6 +107,66 @@ EXTERNAL_PROJECTS = {
         "revision": "762bd5ec5050a96f5e6ba3926b6cda4816fcd4b0",
         "statement_path": "Challenge.lean",
         "entry_point": "Solution.lean",
+    },
+    "MI-30": {
+        "repository": "https://github.com/caiusdfolkerts/research",
+        "revision": "4b455f80df437627864bbf3b44ccd44e03a92de8",
+        "statement_path": "wishart/source/wishart/verified/core01.lean",
+        "entry_point": "wishart/source/wishart/verified/core05.lean",
+    },
+    "RA-01": {
+        "repository": "https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count",
+        "revision": "c4dbdff1d150b9fba1d2dee1e5541b83b7475078",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-01": {
+        "repository": "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold",
+        "revision": "a793523df5c8f0a5e0f06b72fea90dc36701a83b",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-02": {
+        "repository": "https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold",
+        "revision": "7972a197d4d9aab0d19fbc9789a4655f9c46e21e",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-08": {
+        "repository": "https://github.com/savarin/NLA-SP-08-rank-two-spread-maximizers",
+        "revision": "bd6e489b8948c6218c4b1066911751756d01cc3a",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "SP-09": {
+        "repository": "https://github.com/savarin/NLA-SP-09-orbit-distance-block-repetition",
+        "revision": "e05a1b8cf34c46e1d86622c4f2db563b08a1aa69",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "MI-02": {
+        "repository": "https://github.com/savarin/NLA-MI-02-crossed-heinz-inequality",
+        "revision": "da48e53bc7c28fc2ebb409d1218fc8960aeefd29",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "TR-09": {
+        "repository": "https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition",
+        "revision": "c9898e4531edc568fda0b044603ca318f0f9f03d",
+        "statement_path": "lean/Challenge.lean",
+        "entry_point": "lean/Solution.lean",
+    },
+    "IE-24": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "aca41c04886a5ea92bfa6b517426f96fc61c8316",
+        "statement_path": "ie24-smooth-domains/IE24Planar/Defs.lean",
+        "entry_point": "ie24-smooth-domains/IE24Planar/Complete.lean",
+    },
+    "IE-25": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "aca41c04886a5ea92bfa6b517426f96fc61c8316",
+        "statement_path": "ie25-3d-counterexample/IE25ThreeD/Defs.lean",
+        "entry_point": "ie25-3d-counterexample/IE25ThreeD/Refute.lean",
     },
 }
 
@@ -98,14 +180,14 @@ def metadata(text, name, default=None):
     return match[1].strip() if match else default
 
 
-def local_imports(project):
-    """Follow only source imports from the live Challenge/Solution entry points.
+def local_imports(project, entry_points):
+    """Follow only source imports from the live project entry points.
 
     Recursive globbing would count thousands of copied review trees.  An import
     that does not resolve inside this project belongs to a dependency and is not
     traversed.  No `.lake` source is discovered by this function.
     """
-    pending = [project / name for name in ("Challenge.lean", "Solution.lean")]
+    pending = list(entry_points)
     visited = set()
     while pending:
         source = pending.pop()
@@ -207,8 +289,8 @@ def build_inventory(root, base_ref):
         source_hash = sha256(data)
         base_hash = sha256(git(root, "show", f"{base}:{path}")) if identifier in published else None
         project = (root / path).parent / "lean"
-        challenge = project / "Challenge.lean"
-        solution = project / "Solution.lean"
+        entry_names = LOCAL_PROJECT_ENTRY_POINTS.get(identifier, ("Challenge.lean", "Solution.lean"))
+        challenge, solution = (project / name for name in entry_names)
         external = EXTERNAL_PROJECTS.get(identifier)
         if external and external["revision"] not in text:
             raise ValueError(f"{identifier}: pinned external source changed; review inventory metadata")
@@ -242,7 +324,7 @@ def build_inventory(root, base_ref):
             "local_project": project.relative_to(root).as_posix() if challenge.is_file() else None,
             "local_statement_path": challenge.relative_to(root).as_posix() if challenge.is_file() else None,
             "solution_source_present": solution.is_file(),
-            "local_sources": {p.relative_to(root).as_posix(): sha256(p.read_bytes()) for p in local_imports(project)},
+            "local_sources": {p.relative_to(root).as_posix(): sha256(p.read_bytes()) for p in local_imports(project, (challenge, solution))},
             "external_project": external,
             "campaign": campaign,
             "exactness_concerns": concerns,
@@ -274,7 +356,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, TR-01, IV-01, MI-15, MI-18, MF-23, and MI-32 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

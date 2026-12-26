@@ -7,8 +7,20 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Rating rationale:** Challenging because generic uniqueness does not supply the integrability estimates needed near degenerate decompositions; specialist importance reflects the particular angular condition number and volume-based input model.  
-**Status:** Solved  
-**Last checked:** 2026-09-11  
+**Status:** Lean verified  
+**Last checked:** 2026-12-01  
+
+## Lean proof and verification evidence
+
+[`NLA.TR06.target`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ba78bccb76fe219b7686cab9bca61b845636ad7a/tensor-computations/TR-06/lean/Solution.lean) proves the unchanged `NLA.Statements.TR06.Target` for every $`d\ge3`$, all $`n_j\ge2`$, and every $`r\ge3`$ under the original generic complex identifiability assumption.
+
+`NLA.TR06.finite_angular_mean_source` gives a positive finite normalizer, a probability measure, and a finite integral for the local inverse derivative after individual summand normalization. The correspondence theorems identify the induced Frobenius volume, Gaussian input law and intrinsic angular derivative on a regular set of full volume. Comparator checks both results and nine further declarations. [Exact statement correspondence and all declarations](../../docs/lean/proofs/TR-06/INTEGRATION_2026-12-01.md).
+
+The successful [Linux verification on 24 October 2026](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/40050555644/job/120742137176) checked the default kernel, Comparator, LeanCert kernel trust, and the negative and sandbox controls. Every selected theorem uses only `propext`, `Classical.choice` and `Quot.sound`. This integration checked the public job and ZIP digest, independently replayed the retained receipt, and matched all 153 package inputs, including 144 Lean files. [Immutable acceptance and transitive axiom checks](../../docs/lean/proofs/TR-06/ACCEPTANCE_2026-10-25.md).
+
+With Lean 4.33.1, Mathlib `0df444a3` and LeanCert `621a43d7`, run `lake build` from the [proof package](lean/README.md). For the isolated Linux check, run `python3 tools/lean/harness.py bootstrap /tmp/nla-lean-tools` and `python3 tools/lean/harness.py verify tensor-computations/TR-06/lean /tmp/nla-lean-tools` from the repository root. [Full dependency pins and receipt replay commands](../../docs/lean/proofs/TR-06/INTEGRATION_2026-12-01.md#reproduction).
+
+Matthew J. Colbrook retains mathematical credit and George Stepaniants retains credit for the 58 original Lean sources. OpenAI Codex agents completed, packaged and independently reviewed the formal proof. The earlier [informal resolution](#resolution--2026-09-11) and [original problem archives](../../docs/lean/proofs/TR-06/originals-c4c7be59/manifest.json) document the mathematical history.
 
 <!-- colbrook-unclaimed -->
 ## Resolution — 2026-09-11

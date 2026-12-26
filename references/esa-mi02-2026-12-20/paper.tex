@@ -1,0 +1,495 @@
+\documentclass[11pt]{amsart}
+\usepackage{style}
+
+% Theorem 1, Lemmas 2-4 and equations (1)-(15) keep the numbers of the reviewed draft; the reviews in reviews/
+% cite that draft by line, and BLUEPRINT.md maps those lines to the Lean files.
+\counterwithout{theorem}{section}
+\counterwithout{equation}{section}
+\newtheorem*{question*}{Question}
+\theoremstyle{definition}
+\newtheorem*{example*}{Example}
+\theoremstyle{plain}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\KF}[2]{\lVert #1\rVert_{(#2)}}
+\newcommand{\mw}{\prec_w}
+\newcommand{\id}{I}
+\allowdisplaybreaks[2]
+
+\title{A crossed power inequality for all unitarily invariant norms}
+\subjclass[2020]{15A42, 15A60, 47A63}
+\keywords{unitarily invariant norm, weak majorization, Heinz inequality, matrix power, crossed-Heinz question}
+
+\begin{document}
+
+\begin{abstract}
+Let $A,B$ be positive definite matrices of the same order and $0\le t\le1$. We prove
+$\|A^tB^{1-t}+B^tA^{1-t}\|\le\|A+B\|$ for every unitarily invariant norm, answering Bourin's crossed-Heinz
+question; it was known for $1/4\le t\le3/4$, for the operator and Frobenius norms, and for $2\times2$
+matrices. More precisely, the singular values of the half-sum are weakly majorized by the eigenvalues of the
+power mean $((A^q+B^q)/2)^{1/q}$, $q=\max(t,1-t)$. The proof reduces to a rational inequality. A dilation
+writes its left side as a product with a Hermitian factor; a convex function whose derivative matches the
+remaining weights turns a trace inequality, proved through a sign symmetry of a logarithm, into every Ky Fan
+sum. Lean checks the norm inequality.
+\end{abstract}
+
+\maketitle
+
+\section*{The question}
+
+\begin{question*}[Bourin]
+Let $A,B$ be positive definite matrices of the same order and $0\le t\le1$. Is
+\[
+ \|A^tB^{1-t}+B^tA^{1-t}\|\le\|A+B\|
+\]
+for every unitarily invariant norm?
+\end{question*}
+
+\subsection*{Context}
+Bourin~\cite{bourin} asked this question. Kittaneh and Ricard~\cite{kittaneh-ricard} answered it for
+$1/4\le t\le3/4$; at $t=0$ and $t=1$ the two sides are equal. On the outer intervals Zhang~\cite{zhang}
+proved the inequality with a constant larger than one. Sababheh and Bourin~\cite{sababheh-bourin} proved it
+for $2\times2$ matrices, and Tian and Xu~\cite{tian-xu} for the operator and Frobenius norms in every order.
+The question is MI-02 of the catalog Open Problems in Numerical Linear Algebra~\cite{catalog}.
+
+Theorem~\ref{thm:main} below answers the question for every order, every $t$ and every unitarily invariant
+norm.
+
+This paper is for readers who know singular values, weak majorization, exterior powers and the polar
+decomposition.
+
+\section*{The result}
+
+We address Bourin's crossed-Heinz question in the finite-dimensional
+complex setting. All eigenvalue lists of Hermitian matrices and all singular
+value lists are in decreasing order, with multiplicities. Write $s$ for
+singular values, $\lambda$ for eigenvalues, and $u\mw v$ for weak
+majorization, meaning that every initial sum of the decreasing rearrangement
+of $u$ is bounded by the corresponding sum for $v$.
+
+\begin{theorem}\label{thm:main}
+Let $A,B$ be positive definite matrices of the same order,
+$0\le t\le1$, and $q=\max(t,1-t)$. Then
+\begin{equation}\label{eq:main}
+ s\!\left(\frac{A^t B^{1-t}+B^t A^{1-t}}2\right)
+ \mw\lambda\!\left(\left(\frac{A^q+B^q}{2}\right)^{1/q}\right)
+ \mw\lambda\!\left(\frac{A+B}{2}\right).
+\end{equation}
+In particular for every unitarily invariant norm,
+\[
+ \|A^t B^{1-t}+B^t A^{1-t}\|\le\|A+B\|.
+\]
+For $0<t<1$ the conclusions extend to positive semidefinite inputs.
+\leanpartial{Solution.lean}
+\end{theorem}
+
+The main step is a rational inequality. A dilation expresses its left
+side as a product $L\Psi L H$, with $\Psi$ Hermitian. A convex function
+whose derivative matches the eigenvalues of $H$ will control the
+multiplication by $H$. Its trace comparison uses a symmetry exchanging
+the signs of an associated logarithm. To obtain all initial sums, we
+raise the small eigenvalues of $|\Psi|$ to a common level before making
+the trace comparison.
+
+\begin{example*}
+For positive numbers $a,b$ the inequality is the weighted arithmetic--geometric mean inequality:
+$a^tb^{1-t}\le ta+(1-t)b$ and $b^ta^{1-t}\le tb+(1-t)a$ add up to $a^tb^{1-t}+b^ta^{1-t}\le a+b$. For
+$a=4$, $b=1$ and $t=1/2$ the two sides are $4$ and $5$. Matrices need not commute, but at $t=1/2$ two lines
+still suffice: with $P=A^{1/2}$ and $Q=B^{1/2}$,
+\[
+ A+B\mp(PQ+QP)=(P\mp Q)^2\ge0,
+\]
+so $-(A+B)\le PQ+QP\le A+B$, and this comparison bounds every Ky Fan norm of $PQ+QP$ by that of $A+B$, as
+in the last paragraph of Section~\ref{sec:traces}. For other $t$ no such square is available.
+\end{example*}
+
+\subsection*{What Lean checks}
+Lean checks the inequality of the question, the second sentence of Theorem~\ref{thm:main}, for every order,
+every positive definite $A,B$, every $0\le t\le1$ and every unitarily invariant norm
+(\texttt{lean/Solution.lean}, using only the three standard axioms). The norm is any function with the norm
+laws and two-sided unitary invariance; nothing else is assumed of it. On the way, the Lean proves both weak
+majorizations of \eqref{eq:main} in Ky Fan form for $0<t<1/2$. As stated, for every $t$, they and the
+extension to positive semidefinite inputs are proved here on paper only. Lemmas~\ref{lem:log},
+\ref{lem:scalar} and~\ref{lem:raised} name their Lean files, and \texttt{BLUEPRINT.md} in the accompanying
+repository maps every step. Two steps are formalized by another route, neither because of a gap in the text:
+the case $t=1/2$ by the identity in the example above rather than by continuity, and the integrals of
+Section~\ref{sec:reduction} against the measures Mathlib provides for $x^r$ and $x^{1+r}$, whose integrands
+are those of \eqref{eq:power} and $x^2/(u+x)$ up to constant factors.
+
+
+\section{Matrix facts}
+
+For clarity we give the inequalities used below. If $u\mw v$ then
+$\sum_i (u_i-a)_+\le\sum_i(v_i-a)_+$ for every real $a$, by maximizing
+the initial sum minus its length times $a$. Conversely, for a decreasing
+list the first $k$ terms sum to
+\[
+ \min_a\left(ka+\sum_i(u_i-a)_+\right),
+\]
+by taking $a=u_k$. Weak majorization persists under an increasing convex
+function applied to both lists. Indeed, on the finitely many values
+in the lists, use piecewise linear interpolation, a sum of a constant,
+a nonnegative multiple of the argument and nonnegative multiples of
+positive parts. This argument works on each initial segment.
+
+The Ky Fan norm $\KF{M}{k}$ is the sum of the first $k$ singular values.
+Weak majorization of singular values gives comparison for every unitarily
+invariant norm. To see this, apply the norm to real diagonal matrices to
+obtain a norm on real vectors invariant under signs and permutations.
+Its dual enjoys the same invariance, so a nonnegative decreasing list
+can be tested against nonnegative decreasing vectors in the dual unit ball,
+by rearrangement. Each such pairing respects weak majorization by summation
+by parts. The singular value decomposition then gives the assertion.
+
+For square matrices of the same size,
+\begin{equation}\label{eq:product}
+ \KF{M N}{k}\le\sum_{i=1}^k s_i(M)s_i(N).
+\end{equation}
+For invertible inputs apply the operator norm inequality for products
+to each exterior power, whose norm is the corresponding initial product
+of singular values by the singular value decomposition. This gives weak
+majorization of logarithms, to which we apply the exponential. Continuity
+removes invertibility.
+
+We also use the following trace comparison. Let $D,E\ge0$ have eigenvalues
+$d_i,e_j$ in respective orthonormal eigenbases $u_i,v_j$. If $\varphi$
+is a convergent sum of nonnegative multiples of powers $x^p$, $p\ge1$,
+on $[0,\|D\|_{\rm op}\|E\|_{\rm op}]$, then
+\begin{equation}\label{eq:trace}
+ \tr\varphi(D^{1/2} E D^{1/2})\le
+ \sum_{i,j}|\langle u_i,v_j\rangle|^2\varphi(d_i e_j).
+\end{equation}
+It suffices to verify the inequality for a single power. For $D,E>0$,
+the implication
+\[
+ D^{p/2} E^p D^{p/2}\le\id\quad\Longrightarrow\quad
+ E^p\le D^{-p}\quad\Longrightarrow\quad E\le D^{-1}
+\]
+uses order preservation of $x^{1/p}$. For $0<r<1$ this property of $x^r$
+follows from inverse order and
+\begin{equation}\label{eq:power}
+ x^r=c_r\int_0^\infty u^{r-1}\frac{x}{u+x}\,du,\qquad
+ c_r^{-1}=\int_0^\infty\frac{u^{r-1}}{1+u}\,du .
+\end{equation}
+Scaling the implication gives
+$\|D^{1/2} E D^{1/2}\|_{\rm op}^p\le\|D^{p/2} E^p D^{p/2}\|_{\rm op}$.
+Exterior powers, which preserve products and positive powers, give this
+comparison for initial products of eigenvalues. Applying the exponential
+as above gives
+$\tr[(D^{1/2} E D^{1/2})^p]\le\tr D^p E^p$,
+as required after expanding in the two bases. Approximation proves the
+single-power assertion with zeros, and summation proves \eqref{eq:trace}.
+
+\section{Reduction to a rational inequality}\label{sec:reduction}
+
+Write
+\[
+ f(x)=\frac{x}{1+x},\qquad d(x)=x f(x).
+\]
+The rational estimate we will prove is
+\begin{equation}\label{eq:rat}
+ s\!\left(\frac{f(P) Q+f(Q) P}{2}\right)\mw\lambda(d(C)),
+ \qquad P,Q\ge0,\qquad C=(P+Q)/2 .
+\end{equation}
+First see why this suffices. Take $0<t<1/2$ and put
+$q=1-t$, $r=t/q$, $P=A^q$ and $Q=B^q$.
+On replacing $P,Q$ by $P/u,Q/u$ and multiplying by $u$, the
+left matrix of \eqref{eq:rat} becomes
+\[
+ \frac{P(u\id+P)^{-1} Q+Q(u\id+Q)^{-1}P}{2},
+\]
+and the right matrix becomes $C^2(u\id+C)^{-1}$.
+Integrate against $c_r u^{r-1}\,du$. By \eqref{eq:power}, the triangle
+inequality for each Ky Fan norm and the common decreasing order on the
+right, the first comparison in \eqref{eq:main} follows. For the second,
+$x^2/(u+x)=x-u+u^2/(u+x)$ is operator convex by inverse convexity.
+The latter follows, for example, by averaging the positive block matrices
+with diagonal blocks $Y,Y^{-1}$ and identity off-diagonal blocks,
+then taking a Schur complement. Integration gives
+$C^{1+r}\le (P^{1+r}+Q^{1+r})/2=(A+B)/2$.
+The case $t=1/2$ follows by continuity, $t>1/2$ by taking adjoints,
+and the endpoints are immediate. Positive semidefinite inputs for
+interior parameters follow by continuity.
+
+To prove \eqref{eq:rat}, put
+\[
+ U=\frac1{\sqrt2}\binom{\sqrt P}{\sqrt Q},\qquad
+ D=U U^*,\qquad Z=\diag(\id,-\id).
+\]
+Then $U^*U=C$, $D+ZDZ=\diag(P,Q)$, and
+$D-ZDZ$ has off-diagonal blocks $\sqrt P\sqrt Q,\sqrt Q\sqrt P$
+and zero diagonal blocks. Thus
+\[
+ U^*(\id+D+ZDZ)^{-1}(D-ZDZ)U=\frac{f(P)Q+f(Q)P}{2}.
+\]
+By polar decomposition $U=\sqrt D\,V$, where $V$ is a partial isometry
+onto the range of $D$. Therefore the nonzero singular values of the last
+display are those of
+\[
+ X=\sqrt D\,(\id+D+ZDZ)^{-1}(D-ZDZ)\sqrt D .
+\]
+Likewise $d(D)$ and $d(C)$ have identical nonzero eigenvalues.
+It remains to prove $s(X)\mw\lambda(d(D))$ for $D\ge0$ and a Hermitian
+involution $Z$.
+
+Introduce
+\begin{equation}\label{eq:defs}
+ H=\id+2D,\quad R=H^{-1},\quad T=f(D),\quad
+ L=(D H^{-1})^{1/2},\quad
+ \Psi=2\sqrt H\,(H+Z H Z)^{-1}\sqrt H-\id .
+\end{equation}
+Then
+\begin{equation}\label{eq:normal}
+ X=L\Psi L H,\qquad L^2=f(T),\qquad d(D)=H d(T),\qquad
+ R=(\id-T)(\id+T)^{-1}.
+\end{equation}
+For the first identity use $D-ZDZ=H-(\id+D+ZDZ)$.
+
+\section{The sign symmetry}
+
+Let $K=\sqrt H\,Z H^{-1/2}$ and use its polar decomposition
+$K=V e^{-G}$, where $G$ is Hermitian. Since $K=K^{-1}$, uniqueness
+of polar decomposition gives $V=V^*$ and $V G V=-G$. Indeed the polar
+decomposition of $K^{-1}$ is $V^*(V e^G V^*)$.
+From $K H K^*=H$ we obtain
+\begin{equation}\label{eq:symmetry}
+ V R V=e^G R e^G,\qquad
+ \Psi=2(\id+K^*K)^{-1}-\id=\tanh G.
+\end{equation}
+
+\begin{lemma}\label{lem:log}
+For any odd nondecreasing real function $b$ on $\mathbb R$,
+\[
+ \tr b(G)(\log R+G)\le0 .
+\]
+\lean{Proof/LogTraceInequality.lean}
+\end{lemma}
+\begin{proof}
+Set $R_s=e^{sG} R e^{sG}$, $0\le s\le1$, and write
+$Q_x=(R_s+x\id)^{-1}$ for a fixed $s$.
+With $[A,B]=AB-BA$, we have
+\[
+ \frac{d}{ds}\log R_s
+ =\int_0^\infty Q_x(G R_s+R_s G)Q_x\,dx
+ =2G+\int_0^\infty x[Q_x,[Q_x,G]]\,dx.
+\]
+The first formula follows by differentiating the integral for the
+logarithm with integrand $(1+x)^{-1}\id-(R_s+x\id)^{-1}$.
+All spectra along the compact path are bounded away from zero and
+the differentiated integrand is $O((1+x)^{-2})$ uniformly.
+For the second formula, substitute $R_s Q_x=\id-xQ_x$.
+The part outside the double commutator is the integral of
+$(Q_x-xQ_x^2)G+G(Q_x-xQ_x^2)$, which equals $2G$ by scalar integration.
+
+In an eigenbasis of $G$ with eigenvalues $g_i$,
+\[
+ \tr b(G)[Q_x,[Q_x,G]]
+ =\sum_{i,j}(b(g_i)-b(g_j))(g_i-g_j)|(Q_x)_{ij}|^2\ge0 .
+\]
+Hence $\tr b(G)(\log R_1-\log R)\ge2\tr b(G)G$.
+By \eqref{eq:symmetry} the left side equals $-2\tr b(G)\log R$,
+which proves the lemma.
+\end{proof}
+
+\section{A scalar convex function}
+
+For $0\le v<1/2$ define $\varphi(0)=0$ and
+\begin{equation}\label{eq:phi}
+ \varphi'(v)=\frac{1+v+\sqrt{v(v+4)}}{1-2v}.
+\end{equation}
+This function is increasing and convex, and it has a series of the
+kind required by \eqref{eq:trace} on any closed subinterval
+$[0,a]$ with $a<1/2$. Indeed the rational part of \eqref{eq:phi}
+has a nonnegative Taylor series and
+\[
+ \frac{\sqrt{1+v/4}}{1-2v}
+ =\sum_{m\ge0} (2v)^m \sum_{j=0}^m \binom{1/2}{j}8^{-j}
+\]
+has strictly positive coefficients since $|\binom{1/2}{j}|\le1$.
+Multiply this last series by $2\sqrt v$ and integrate the two
+series term by term. The reason for \eqref{eq:phi} is the identity
+\begin{equation}\label{eq:match}
+ \varphi'(d(x))=\frac{1+x}{1-x}\qquad(0\le x<1),
+\end{equation}
+which follows by substituting $d(x)=x^2/(1+x)$.
+
+\begin{lemma}\label{lem:scalar}
+For $0\le x,\rho<1$, put
+\[
+ \omega(x)=\log\frac{1+x}{1-x},\qquad
+ \beta(\rho)=\frac{\rho(1+\rho)}2,\qquad
+ F_\rho(x)=\varphi(\rho f(x))-\varphi(d(x)).
+\]
+Then $F_\rho$ satisfies both inequalities
+\begin{align}
+ F_\rho(x)&\le\beta(\rho)(\omega(\rho)-\omega(x)),\label{eq:plus}\\
+ F_\rho(x)&\le\beta(\rho)\omega(x).\label{eq:minus}
+\end{align}
+\lean{Proof/ScalarEstimates.lean}
+\end{lemma}
+\begin{proof}
+Write $F_\rho(x)=\int_x^\rho f(x)\varphi'(s f(x))\,ds$.
+If $s\ge x$, the integrand is at most
+$f(s)\varphi'(d(s))=s/(1-s)=\beta(s)\omega'(s)$.
+The comparison reverses for $s\le x$, so in either orientation
+$F_\rho(x)\le\int_x^\rho\beta(s)\omega'(s)\,ds$.
+Since $\beta$ increases, this implies \eqref{eq:plus}.
+
+For \eqref{eq:minus} only $0<x<\rho$ needs work.
+Put $a=d(x)$, $b=\rho f(x)$ and $v=\sqrt{b(b+4)}/(1+b)$.
+Integrate \eqref{eq:phi} from $a$ to $b$. Bound the numerator by its
+value at $b$, and bound the convex factor $1/(1-2s)$ by its chord.
+This yields
+\begin{align*}
+ F_\rho(x)
+ &\le (b-a)(1+b)(1+v)
+        \frac12\left(\frac{1}{1-2a}+\frac{1}{1-2b}\right)\\
+ &\le \frac{x(\rho-x)}{1-x}(1+v).
+\end{align*}
+Here $b-a=x(\rho-x)/(1+x)$, $1-2a=(1-x)(1+2x)/(1+x)$,
+and in the other factors we used $b\le x/(1+x)$.
+
+We claim that for $u=x/\rho\in(0,1)$,
+\begin{equation}\label{eq:v}
+ v\le \rho+\frac{(1-\rho^2)u}{1-u}.
+\end{equation}
+First let $\rho\le2/3$. Since $b=\rho^2 u/(1+\rho u)$,
+we have $v\le2\sqrt b\le2\rho\sqrt u$.
+If $u\le1/4$ this is at most $\rho$. Otherwise
+$2\sqrt u\le1+u$ and $\rho(1-u)\le1/2\le1-\rho^2$,
+which gives \eqref{eq:v}.
+Next let $\rho\ge2/3$. If $u\ge 1/(2+\rho)$ the right side
+of \eqref{eq:v} is at least one, while $v\le1$ since $b<1/2$.
+Otherwise $b\le\rho^2/(2+2\rho)$. As $v^2=1-(1-2b)/(1+b)^2$
+is increasing in $b$ on $[0,1/2]$, this gives
+\[
+ \frac{v^2}{\rho^2}\le
+ \frac{\rho^2+8\rho+8}{(\rho^2+2\rho+2)^2}\le1.
+\]
+The last inequality is $\rho^4+4\rho^3+7\rho^2-4\ge0$,
+which holds already at $2/3$ and persists by monotonicity.
+This proves \eqref{eq:v}. Equivalently,
+$(\rho-x)(1+v)\le\rho(1+\rho)(1-x)$.
+Consequently $F_\rho(x)\le x\rho(1+\rho)\le\beta(\rho)\omega(x)$,
+using $\omega(x)\ge2x$.
+\end{proof}
+
+\section{From traces to all initial sums}\label{sec:traces}
+
+Use the matrices of \eqref{eq:defs} and \eqref{eq:symmetry}, and put
+\[
+ W=L|\Psi|L,\qquad W_0=d(T)=L^2 T .
+\]
+Their spectra lie in $[0,1/2)$ since $\|L^2\|_{\rm op}<1/2$
+and $\|\Psi\|_{\rm op}<1$. A scalar maximum with a matrix below
+denotes the spectral function raising every eigenvalue below that scalar
+to the scalar.
+
+\begin{lemma}\label{lem:raised}
+For all $0\le\theta<1$,
+\begin{equation}\label{eq:raised}
+ \tr\varphi\!\left(L\max(|\Psi|,\theta\id)L\right)
+ \le \tr\varphi\!\left(L^2\max(T,\theta\id)\right).
+\end{equation}
+\lean{Proof/RaisedMatrix.lean}
+\end{lemma}
+\begin{proof}
+Take orthonormal eigenbases $u_i$ of $T$ and $v_j$ of $G$, with
+respective eigenvalues $x_i$ and $g_j$. Put
+$\rho_j=|\tanh g_j|$ and $p_{ij}=|\langle u_i,v_j\rangle|^2$.
+By \eqref{eq:trace} with $D=L^2$, $E=\max(|\Psi|,\theta\id)$,
+the left side of \eqref{eq:raised} minus the right is at most
+\[
+ \sum_{i,j}p_{ij}
+ \big\{\varphi(f(x_i)\max(\rho_j,\theta))
+          -\varphi(f(x_i)\max(x_i,\theta))\big\}.
+\]
+If $\rho_j\le\theta$ the braces are nonpositive. Otherwise
+they are at most $F_{\rho_j}(x_i)$ from Lemma~\ref{lem:scalar}.
+
+For $\rho_j>\theta$, use \eqref{eq:plus} when $g_j>0$ and
+\eqref{eq:minus} when $g_j<0$. Since $\omega(\rho_j)=2|g_j|$
+and $(\log R)u_i=-\omega(x_i)u_i$, summing over $i$ gives the upper
+bounds
+\[
+ \begin{cases}
+ \beta(\rho_j)\big(2g_j+\langle v_j,(\log R)v_j\rangle\big),
+      &g_j>0,\\[2pt]
+ -\beta(\rho_j)\langle v_j,(\log R)v_j\rangle,
+      &g_j<0 .
+ \end{cases}
+\]
+Define the odd nondecreasing function
+\[
+ b(g)=\sgn(g)\,\beta(|\tanh g|)\,
+                  \mathbf1_{\{|\tanh g|>\theta\}}.
+\]
+The spectrum of $G$ is symmetric with multiplicities by $V G V=-G$.
+Therefore the sum of the terms $2\beta(\rho_j)g_j$ over the retained
+positive eigenvalues is $\tr b(G)G$. The logarithmic terms sum to
+$\tr b(G)\log R$. Lemma~\ref{lem:log} bounds the total by zero.
+\end{proof}
+
+We now obtain
+\begin{equation}\label{eq:major}
+ \lambda(\varphi(W))\mw\lambda(\varphi(W_0)).
+\end{equation}
+Fix $0\le\theta<1$ and write
+\[
+ m=\varphi(d(\theta)),\qquad
+ W_\theta=L\max(|\Psi|,\theta\id)L,\qquad A_\theta=\theta L^2.
+\]
+Both $W$ and $A_\theta$ are dominated in the positive semidefinite
+order by $W_\theta$. Hence
+\begin{align*}
+ \tr(\varphi(W)-m\id)_+
+ &\le \tr(\varphi(A_\theta)-m\id)_+
+                  +\tr\varphi(W_\theta)-\tr\varphi(A_\theta)\\
+ &\le \tr(\varphi(A_\theta)-m\id)_+
+     +\tr\varphi\!\left(L^2\max(T,\theta\id)\right)-\tr\varphi(A_\theta)\\
+ &=\tr(\varphi(W_0)-m\id)_+ .
+\end{align*}
+Indeed, the first step compares decreasing eigenvalues.
+Increasing an argument increases its positive part by at most the
+increase of the argument. The second step uses Lemma~\ref{lem:raised}.
+For the equality, evaluate on an eigenvector of $T$ of eigenvalue $x$.
+When $x\ge\theta$, both $\theta f(x)$ and $d(x)$ are at least $d(\theta)$.
+When $x\le\theta$, both are at most $d(\theta)$ and the last two terms
+cancel there. This proves \eqref{eq:major} by the positive-part criterion,
+since $d$ maps $[0,1)$ onto $[0,1/2)$ and the needed cutoffs are covered.
+
+Finally let $h_i=\lambda_i(H)$, $w_i=\lambda_i(W)$ and
+$w_i^0=\lambda_i(W_0)$ in decreasing order.
+By \eqref{eq:normal} and \eqref{eq:match}, $\varphi'(w_i^0)=h_i$.
+The scalar supporting lines and \eqref{eq:major} give
+\[
+ \sum_{i=1}^k h_i(w_i-w_i^0)
+ \le\sum_{i=1}^k\big(\varphi(w_i)-\varphi(w_i^0)\big)\le0 .
+\]
+Also $-W\le L\Psi L\le W$, so $s(L\Psi L)\mw\lambda(W)$.
+Indeed test on orthonormal eigenvectors for the $k$ largest absolute
+eigenvalues of $L\Psi L$, using the appropriate sign on each vector,
+and bound the resulting trace of a compression of $W$ by its first $k$
+eigenvalues. By \eqref{eq:product} and summation by parts,
+\[
+ \KF{X}{k}
+ \le\sum_{i=1}^k h_i s_i(L\Psi L)
+ \le\sum_{i=1}^k h_i w_i
+ \le\sum_{i=1}^k h_i w_i^0
+ =\KF{d(D)}{k}.
+\]
+The last equality uses the common decreasing order of $H$ and $W_0$
+as functions of $D$. This proves \eqref{eq:rat} and hence
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol and Claude Opus 5.5
+formalize it in Lean. The author directs the research, verification and exposition. The proof has not been
+examined in depth by human experts; the novelty of its ideas has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -4,7 +4,7 @@
 **Importance:** interesting to the community  
 **Provenance:** source-stated extremal-value problem.  
 **Status:** Partially resolved
-**Last checked:** 2026-11-29
+**Last checked:** 2026-12-24
 
 **Rating rationale:** Determining the best constant across all sign matrices and all orders is a longstanding extremal discrepancy barrier; it sharpens a central matrix-balancing theorem.
 
@@ -280,6 +280,117 @@ for n in range(1, 608):
     preprint_bound = b >= 4 and (b - 4) ** 2 >= 9 * n
     assert union_bound or preprint_bound, (n, b)
 ```
+
+## A sign-specific bound from a coupled potential — 2026-12-15
+
+Du's [Lean solution](https://github.com/math-optimization-problems/c10c-spencer-discrepancy-constant/blob/af8d1c489abcba19db9866d7e9a878679e2b49cd/upper-bound-lean/Solution.lean)
+([Palomar record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-12-000035&version=1))
+gives $`C_*\le1157/400`$. The last conjunct of the theorem
+in the linked file supplies a signing for every real
+square matrix with entries of absolute value at most one, hence for
+every sign matrix. This is a source check only. It does not determine
+the supremum.
+
+A further **conditional** bound for sign matrices is
+
+```math
+C_* \le \frac{7081}{2500}=2.8324.
+```
+
+We use the row potential and its analytic inequalities from
+[L. Eriksson, §§2–4](https://github.com/lluiseriksson/spencer-c10c-coupled-pde/blob/2ca392be7447cbe9582c32e127a458e37cb6aa1c/paper/spencer_c10c_coupled_pde.tex#L256-L324).
+The argument below changes the coordinate barrier and uses parity.
+The barrier trades a larger rounding cost for a smaller leading term.
+That trade helps at intermediate orders because the elementary covering
+count already handles the small ones.
+It assumes the hypotheses on $`H,\phi`$ of the variational minimizer
+proposition in §2, including the global two-variable inequalities in
+§4. The [rational certificate](check_sign_bound.py) checks the new
+estimates only. The exact value of $`C_*`$ remains open.
+
+### Coordinate budget and rounding
+
+Write $`r=11/25`$, $`\gamma=13801/50000`$, $`\delta=29/125`$.
+With $`y=u^2`$, take $`\rho(u)=p(y)`$, where
+
+```math
+\begin{aligned}
+10^7p(y)=(1-y)\big(&4400000-528971y+190932y^2\\
+                   &-89841y^3+36101y^4-7574y^5\big).
+\end{aligned}
+```
+
+This even barrier has $`\rho(0)=r`$ and $`\rho(\pm1)=0`$.
+Put $`q(y)=-\rho''(u)/2`$. Both $`q`$ and
+$`(1-p)q-\gamma`$ have strictly positive Bernstein coefficients
+on the unit interval at degrees 5 and 96 respectively. The check uses
+$`\sum_i a_i\binom ji/\binom di`$ for coefficient $`j`$ at degree
+$`d`$ of a polynomial with power coefficients $`a_i`$.
+Thus the barrier is strictly concave and satisfies the coordinate
+budget $`\rho+2\gamma/(-\rho'')\le1`$.
+
+Let $`h(t)=H(\phi(t),\phi(t))`$. For $`nr>1+\delta`$ and
+$`h(t)< r-1/n`$, the master bound at the end of §2 gives
+
+```math
+\min_x\|Ax\|_\infty
+\le t\sqrt{(nr-1)/\gamma}+3-\rho^{-1}(1+\delta-2r)
+     -x_\delta\sqrt{\delta/\gamma}.
+```
+
+Here the inverse is on $`[0,1]`$, $`\lfloor(1+\delta)/r\rfloor=2`$,
+and $`x_\delta=2.2407`$ satisfies $`\phi(x_\delta)>\delta`$.
+Since $`\rho(0.4279)>1+\delta-2r`$, the additive term is below
+$`e=0.518`$. To check potential values, use §3's Gaussian branch
+at arguments at least two. Odd and even Taylor sums of orders 21
+and 22 bound the exponential from below and above by the remainder
+formula. The positive denominator decreases with its argument, so
+the quotient increases, as does $`H(a,a)=2a-74a^2/(100+107a^2)`$.
+
+### Covering all orders
+
+Put $`C=7081/2500`$. For $`n\ge600`$, take $`t=2.2259`$.
+The certificate checks $`h(t)< r-1/600`$,
+$`t\sqrt{r/\gamma}< C-0.0212`$ and $`e/\sqrt{600}<0.0212`$.
+
+For each smaller order let $`k`$ be the first integer above
+$`C\sqrt n`$ of parity $`n`$. If
+
+```math
+2n\sum_{j=0}^{(n-k)/2}\binom nj<2^n,
+```
+
+the row and complement balls miss a signing. Otherwise the certificate
+finds a rational $`t`$ satisfying the initialization condition and
+$`t\sqrt{(nr-1)/\gamma}+e< k`$.
+
+For example, at order 189 the covering count alone fails for
+$`k=39`$. Taking $`t=2.230475`$ gives a bound strictly below 39,
+so parity improves it to 37. Both arguments give a signing with
+discrepancy strictly below $`k`$. Every row sum has parity $`n`$,
+so its absolute value for that signing is at most $`k-2\le C\sqrt n`$.
+
+Run `python3 check_sign_bound.py` in the problem directory with
+assertions enabled.
+
+## Literature update — 2026-12-24
+
+Evan Sinclair Smith's [22 December Lean release](https://github.com/evnsnclr/spencer-10c-p22/tree/492897c118d30a3d674bf654d33f09f3dc0eaa20)
+gives the bound
+
+```math
+C_*\le \frac{269668845}{100000000}=2.69668845.
+```
+
+The release derives a single signing for every real square matrix with
+entries in $`[-1,1]`$, at every order, with no additive error. In particular
+it covers the sign matrices defining $`C_*`$. The author reports Lean
+kernel checks and a transitive axiom audit for the bound. The catalog
+checked the statement and the published verification record.
+
+Smith's separate [large-order result](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000183&version=1)
+gives $`d_n>\sqrt{81/50}`$ for every sufficiently large $`n`$.
+This improves the large-order lower bound. The exact supremum remains open.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

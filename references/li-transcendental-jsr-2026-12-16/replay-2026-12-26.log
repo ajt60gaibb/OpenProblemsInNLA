@@ -1,0 +1,28 @@
+Independent replay completed 2026-12-26 UTC, macOS arm64
+Lean 4.35.0, release commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Zecheng Li's proof source: 393c1190f2930321c8235d31f1116fd8f1b495c8
+Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+SHA-256:
+a9016679c950ddf426f2b444ec0eb6f1ade65aa8faf1f934b7f254fe69fe1795  lean/JSR/OP00161.lean
+37c10a3be214dc4ebcf35538b2843cb3cfee8d6c3a8cfe72e1c4746850f73d82  lean/JSR/PaperProof.lean
+24a28c8b70c6975fb5e486d6bf0e34f9b7e9839bbf227740e63fdd4fa8cd410f  lake-manifest.json
+1ebc332e6b44004e57e8815a2236e301bc3edba5a6e2189128f78399ac5024eb  CatalogJSRAudit.lean
+
+lake build (exit 0)
+Build completed successfully (3381 jobs).
+
+lake env lean -Ddebug.skipKernelTC=false -o .lake/build/lib/lean/Referee.olean lean/Referee.lean (exit 0)
+Checked manuscript dependencies of JSR.Paper.negative.
+Checked manuscript dependencies of JSR.Binary.Ordered.exists_binary_pair.
+Compiler implementations outside logical proofs: 25.
+Checked 3732 declarations (3144 theorems) from 133 JSR modules.
+
+lake env lean -Ddebug.skipKernelTC=false -DwarningAsError=true CatalogJSRAudit.lean (exit 0)
+'JSR.Paper.op00161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSR.Paper.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NLA.CatalogJSR.rational_radius_is_eigenvalue_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NLA.CatalogJSR.mf04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NLA.CatalogJSR.mf10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env leanchecker --fresh -v JSR.OP00161 (exit 0)
+replaying JSR.OP00161 with --fresh

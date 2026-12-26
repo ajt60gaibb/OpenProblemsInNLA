@@ -1,0 +1,1061 @@
+% The paper. Read README.md in this folder first.
+% Expanded to match the completed Lean proof; exact reader revisions are in ../reviews/.
+\documentclass[11pt]{amsart}
+\usepackage{style}
+\usepackage{url}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\dd}{\delta}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Z}{\mathbb Z}
+
+\title{Finite repetition can decrease unitary-orbit distance}
+\subjclass[2020]{15A60, 15A18}
+\keywords{unitary orbit, operator norm, normal matrices, block repetition, matrix amplification}
+
+\begin{document}
+
+\begin{abstract}
+We construct diagonal complex matrices of order $18$ whose unitary-orbit distance in operator
+norm strictly decreases after doubling, answering SP-09 negatively. A fourth-order traced
+commutator distinguishes one copy from two. The reference rigidity theorem is verified with
+our own exact certificate in Lean. A paper-only supplement prescribes which repetition counts
+improve the distance over any fixed finite range.
+\end{abstract}
+
+\maketitle
+
+% Page one: the theorem, the idea of its proof in one paragraph with a picture, and one example
+% worked by hand.
+\section{The question}
+
+For complex matrices of order $n$, put
+\[
+ \dd_n(A,B)=\min_{U\in U(n)}\norm{A-UBU^*},
+\]
+with the operator norm, and write $M^{(k)}=I_k\otimes M$ for $k$ diagonal copies.
+
+% The problem as a numbered Question, with who posed it and the best result before ours.
+\begin{question}[SP-09~\cite{nla-catalog}]\label{q:main}
+Is it true that, for every $n\ge3$, every finite integer $k\ge2$, and every pair of normal
+matrices $A,B\in\C^{n\times n}$,
+\[
+ \dd_{nk}\bigl(A^{(k)},B^{(k)}\bigr)=\dd_n(A,B)\,?
+\]
+\end{question}
+
+\begin{theorem}\label{thm:main}
+For the diagonal matrices $A(t),B(t)$ of order $18$ in \eqref{pair}, every sufficiently
+small $t>0$ gives
+\[
+\boxed{\quad\dd_{36}(A(t)^{(2)},B(t)^{(2)})<\dd_{18}(A(t),B(t)).\quad}
+\]
+Thus the finite-repetition question for normal matrices in SP-09 has a negative answer.
+\lean{Solution.lean}
+\end{theorem}
+
+\paragraph{The idea.}
+A rigid three-point minimum is split at three orders: $t^2$ moves tangentially, $t^3$ forces
+three Hermitian matrices to sum to zero, and $t^4$ charges their squared commutator.
+A commuting solution exists after doubling but not before. The allowed matching graph has
+two choices; one copy of each choice fits the doubled spectra (Figure~\ref{fig:cycle}).
+\begin{center}
+\begin{tikzpicture}[baseline, every node/.style={font=\small}]
+\node[draw,rounded corners] (a) at (0,0) {one copy: either matching fails};
+\node[draw,rounded corners] (b) at (8,0) {two copies: use both};
+\draw[->,thick] (a)--node[above]{repeat}(b);
+\end{tikzpicture}
+\end{center}
+\noindent\emph{A check by hand.} For zero and the identity, every unitary gives
+$0-UIU^*=-I$, so the distance is one, also after repetition. The theorem shows that this
+simple equality fails for some diagonal pairs.
+
+The minimum exists by compactness of $U(n)$. Replacing $U$ by $U^*$ gives the catalog's
+convention. Repeating a minimizing unitary gives
+$\dd_{nk}(A^{(k)},B^{(k)})\le\dd_n(A,B)$: the larger unitary may mix different copies.
+
+The Lean statement records less: that some diagonal pair of order $18$ has this property, and
+that Question~\ref{q:main} therefore has a negative answer. It does not name the family
+$A(t),B(t)$. The formal statements are in \texttt{lean/Challenge.lean} and their proofs in
+\texttt{lean/Solution.lean} in this repository.
+
+\subsection*{Context}
+% Who posed the question, what was known, and the best result before ours.
+Marcoux and Zhang posed the question in their study of unitary orbits in UHF
+C$^*$-algebras~\cite[Question 5.4]{marcoux-zhang}. The catalog entry~\cite{nla-catalog} records it, and the cases where equality was known: normal matrices
+of order two, self-adjoint matrices of every order, and normal pairs in which one spectrum has
+at most two distinct points. It also records strict decreases for some non-normal pairs, so
+normality cannot simply be omitted. The closest earlier result concerns one pair with three
+distinct eigenvalues on each side, $A_0$ and $-A_0$ of Section~\ref{sec:reference}: for it,
+equality holds at every repetition count, and every optimal unitary has an explicit
+form~\cite{rigid}. Its trace-certificate method~\cite{cert} is adapted here, using a new
+certificate generated from the model, not its entries or reconstruction code~\cite{own-cert}.
+Holden~\cite{split} then showed that splitting the eigenvalues of repetitions of this pair
+supplies the reference geometry and local coordinates we adapt here, and proves first-order invariance: for a small splitting parameter $t$, the gain in
+squared distance from repetition is at most a constant times $t^{3/2}$.
+
+% Name the reader, and what they need.
+This note is for readers who know the spectral theorem, Schur complements and the inverse
+function theorem; no knowledge of Lean is needed. Section~\ref{sec:entries} gives the matrices,
+Sections~\ref{sec:reference}--\ref{sec:lower} prove Theorem~\ref{thm:main},
+Section~\ref{sec:input} explains how the certificate enters, and Section~\ref{sec:scale} proves
+Theorem~\ref{thm:scale}.
+
+\begin{figure}[h]
+\input{figures/cycle.tex}
+\caption{The allowed sums of Lemma~\ref{lem:match} form one cycle. Circles are entries of
+$\mathcal X_1$, shaded squares entries of $\mathcal X_2$; each edge carries the sum $x+y$, which
+must lie in $-\mathcal X_3=(-34,0,1,5,10,30)$. Solid edges form one perfect matching, dashed edges
+the other. Each uses three sums twice, so neither fits one copy of $\mathcal X_3$; two copies
+take one of each.}
+\label{fig:cycle}
+\end{figure}
+
+% An example with numbers the reader can check by hand.
+\begin{example}[One copy fails, two succeed]\label{ex:hand}
+Take the lists $x=(0,34,69,60,55,30)$, $y=(0,-34,-68,-59,-50,-25)$ and
+$z=(34,0,-1,-5,-10,-30)$ of Section~\ref{sec:entries}. A zero-sum triple needs $x_i+y_j=-z_l$.
+Pairing $x_i$ with $y_i$ gives the sums $0,0,1,1,5,5$, so $z$ would need $0,-1,-5$ twice each.
+Pairing $x_i$ with $y_{i+1}$, cyclically, gives $-34,-34,10,10,30,30$, so $z$ would need
+$34,-10,-30$ twice each. But $z$ contains each value once. With two copies of every list, one
+copy of each pairing uses every entry of the doubled $z$ exactly once. Lemma~\ref{lem:match}
+shows these two pairings are the only ones.
+\end{example}
+
+For a diagonal pair of order $n$ write
+$\Delta_j=\min_{U\in U(nj)}\norm{I_j\otimes A-U(I_j\otimes B)U^*}$.
+
+\begin{theorem}[Prescribed repetition count]\label{thm:scale}
+For any integers $L\ge k\ge2$ there are explicitly specified diagonal matrices $A,B$ of order
+$9k$ whose combined diagonal entries are pairwise distinct Gaussian integers, with
+\[
+ \boxed{\quad\Delta_u<\Delta_h\quad
+    (1\le u,h\le L,\quad k\mid u,\quad k\nmid h).\quad}
+\]
+In particular $k$ can beat every smaller positive repetition count. For $k=2$ the sequence can
+alternate between lower and higher values for arbitrarily many steps, with a pair chosen for
+the requested length.
+\end{theorem}
+
+Theorem~\ref{thm:scale} is proved in Section~\ref{sec:scale} and is not formalized in Lean.
+
+\section{The diagonal entries}\label{sec:entries}
+Use $s=i\sqrt{3}$ and
+\[
+ (a_1,a_2,a_3)=\left(1,\frac{4+5s}{13},\frac{-1+2s}{13}\right),\qquad
+ \gamma=\frac{27}{13}.
+\]
+Use the following three lists of length six.
+\begin{align*}
+ \mathcal X_1&=(0,34,69,60,55,30),\\
+ \mathcal X_2&=(0,-34,-68,-59,-50,-25),\\
+ \mathcal X_3&=(34,0,-1,-5,-10,-30).
+\end{align*}
+Write $X_j^0=\diag(\mathcal X_j)$. Define the real matrix $K$ and real scalars
+$b_j,d_j,\kappa$ by
+\begin{align*}
+ K&=\frac{39}{98}\begin{pmatrix}1058&50&43\\50&-580&295\\43&295&1058\end{pmatrix},
+ & (b_1,b_2,b_3)&=(295,43,50),\\
+ \kappa&=\frac{39}{98}\,295\cdot43\cdot50,
+ & (d_1,d_2,d_3)&=\tfrac{1}{182}(153,225,153).
+\end{align*}
+In particular $K_{ij}b_ib_j=\kappa$ for $i\ne j$. Put
+\[
+ (\eta_1,\eta_2,\eta_3)=(-15+17s,-9+5s,-15+17s),
+ \qquad e_j=-\kappa-K_{jj}b_j^2.
+\]
+For a Hermitian argument $X$ let
+\[
+ f_j(X)=t^2\eta_j b_jX^2+t^3X/d_j+t^4e_jX^4/d_j .
+\]
+With scalar entries understood to multiply $I_6$, the promised matrices are
+\begin{equation}\label{pair}
+\begin{split}
+ A(t)&=\diag(a_1+f_1(X_1^0),\,a_2+f_2(X_2^0),\,a_3),\\
+ B(t)&=-\diag(a_1+f_3(X_3^0),\,a_2,\,a_3).
+\end{split}
+\end{equation}
+
+The only combinatorial input is which zero sums the three lists allow.
+
+\begin{lemma}[Matching]\label{lem:match}
+Three commuting Hermitian matrices with the indicated spectra cannot sum to zero. If each list
+is repeated twice, they can.
+\lean{Proof/Matching.lean}
+\end{lemma}
+
+\begin{proof}
+Simultaneous diagonalization makes the question a matching problem. Write $x_i,y_j$ for the
+entries of the first two lists. The table retains only sums $x_i+y_j$ lying in
+$-\mathcal X_3$.
+\[
+\begin{array}{c|rrrrrr}
+ &0&-34&-68&-59&-50&-25\\\hline
+0&0&-34& & & &\\
+34& &0&-34& & &\\
+69& & &1&10& &\\
+60& & & &1&10&\\
+55& & & & &5&30\\
+30&30& & & & &5
+\end{array}
+\]
+The table gives a connected graph with twelve vertices, each of degree two, hence one cycle.
+Choosing either edge at one vertex forces alternating edges all the way around. Thus one
+perfect matching uses the diagonal and the only other uses the cyclic superdiagonal. Each produces only three distinct sums. Using both produces exactly two
+occurrences of every prescribed sum.
+\end{proof}
+
+\section{The reference minimum and the linear calculation}\label{sec:reference}
+We give the local calculation in detail. The only prior global result needed is the following
+equality classification from \cite[main theorem, Sections 2--4]{rigid}, also recorded in
+\cite[Section 3]{split}. Set
+\[
+ A_0=\diag(a_1,a_2,a_3),\quad
+ v=(\sqrt{5/8},\,1/2,\,\sqrt{1/8})^T,\quad R=I-2vv^*.
+\]
+
+\begin{theorem}[Rigidity {\cite[main theorem]{rigid}}]\label{thm:rigid}
+For every integer $m\ge1$, for $A_0\otimes I_m$ and its negative the minimum squared distance is $\gamma$. The full set of
+optimizers is
+\begin{equation}\label{rigidity}
+ \{V(R\otimes I_m)W:\ V,W\text{ unitary and block diagonal in three blocks of size }m\}.
+\end{equation}
+\lean{Proof/Rigidity.lean}
+\end{theorem}
+
+The original proof supplies the dimension-independent trace identity method and its equality
+relations. Our new certificate and all steps of this theorem are checked in Lean.
+Section~\ref{sec:input} gives the reduction and identifies the generated data.
+Only $m=6$ is needed in the lower bound; the three-dimensional witness $R$ suffices for the
+upper construction. At $m=0$ the optimizer formula is vacuous and the distance is zero;
+that case is included in the Lean classification, not in the positive value assertion.
+
+Put $C=RA_0R$, $D=A_0+C$ and define
+\[
+ E=\frac{13D^*D-4I}{23},\quad F=I-E,\quad
+ \rho=\frac5{28}vv^*+\frac{23}{28}(E-vv^*),\quad g=\frac{23}{13}.
+\]
+Here $E$ is a rank-two orthogonal projection containing $v$, and $D^*D=\gamma E+(\gamma-g)F$.
+Thus $\rho$ has trace one and is strictly positive on $E\C^3$. For a matrix $M$ and a
+skew-Hermitian $X$, set
+\[
+ h(M)=D^*M+M^*D,\qquad \LL(X)=E h([X,C])E.
+\]
+Use $P_j$ for the diagonal matrix units. Write $L_1=P_1,L_2=P_2,L_3=0$ and
+$N_1=N_2=0,N_3=RP_1R$. The three perturbation positions in \eqref{pair} then have coefficients
+$L_j+N_j$ after moving the right matrix by $R$. Direct calculation yields
+\begin{align}
+ \tr(\rho\LL(X))&=0, \label{lin}\\
+ \tr(\rho h(L_j+N_j))&=d_j,\qquad
+ \tr(\rho h(\eta_j(L_j+N_j)))=0. \label{pert}
+\end{align}
+
+We list coordinates for verifying these and subsequent calculations. Throughout this paragraph
+and the finite tables below, display a matrix $M$ as $\diag(v)^{-1}M\diag(v)$. The adjoint
+becomes $W_0^{-1}\overline M^{\,T} W_0$, with $W_0=\diag(5/8,1/4,1/8)$. Then
+$R=I-2\mathbf1\mathbf1^TW_0$ and
+\[
+ E=\frac1{92}\begin{pmatrix}
+ 82&-2-2s&12+2s\\
+ -5+5s&88&9-5s\\
+ 60-10s&18+10s&14
+ \end{pmatrix}.
+\]
+These are arithmetic coordinates only; all operator norms remain those of the original
+Euclidean space. For example $R^2=I$ follows at once from $\mathbf1^TW_0\mathbf1=1$.
+Let $J_{ij}=w_j E_{ij}-w_i E_{ji}$ and $K_{ij}'=s(w_j E_{ij}+w_i E_{ji})$, with
+$w_i=(W_0)_{ii}$. For \eqref{lin} one can test $sP_i,J_{ij},K_{ij}'$ for $i<j$ (all $i$ for the
+diagonals), a real basis. For \eqref{pert} the three entries $\tr(\rho D^*(L_j+N_j))$ are
+$(153-45s,225-135s,153-45s)/364$.
+
+The kernel of $\LL$ consists of the five-dimensional space
+\[
+ \G=\{J+RKR:\ J,K\text{ diagonal skew-Hermitian}\}
+\]
+and one extra real direction
+\[
+ X_*=-\tfrac35J_{12}+\tfrac25J_{13}+J_{23}.
+\]
+For diagonal skew $J$, $[J,C]=[J,D]$ and
+$h([J,D])=[J,D^*D]$, whose $E$-compression is zero because $D^*D$ is scalar on $E$.
+For diagonal skew $K$, $[RKR,C]=R[K,A_0]R=0$. Thus $\G$ is killed by $\LL$;
+substitution gives $\LL(X_*)=0$. The two diagonal algebras meet only in the scalars after
+reflection since all entries of $R$ are nonzero. The weighted matrices in $\G$ are purely
+imaginary, whereas $X_*$ is real. For the three directions $J_{12},J_{13},K_{12}'$, the real
+parts of the first rows of $\LL$, as columns, form the invertible matrix
+\[
+ \frac1{55016}
+ \begin{pmatrix}
+ 10395&16605&3105\\
+ 8289&6426&-2484\\
+ 2637&3258&1863
+ \end{pmatrix}.
+\]
+This proves the kernel description and the rank three assertion. Denote the span of these last
+three inputs by $\mathcal S$.
+
+For size $3m$ tensor the fixed matrices with $I_m$, suppressing this factor. A real basis of
+skew-Hermitian three-by-three matrices tensored with a real basis of Hermitian $m$-by-$m$
+matrices spans all skew-Hermitian matrices of size $3m$. To see independence, first choose
+orthogonal real bases for the Hilbert--Schmidt inner products on these two spaces.
+The tensor products are orthogonal and nonzero, since the traces of products in each factor
+are real and factor under tensor product. There are $9m^2$ of them, the full real dimension.
+Changing back to any real bases preserves independence.
+Subscripts $m$ on spaces denote precisely this lifting. Define the partial trace
+$\Phi(Y)=\tr_3((\rho\otimes I_m)Y)$ and the real functional
+$\varphi(Y)=\operatorname{Re}\tr(\Phi(Y))$, with
+ordinary unnormalized traces. Equation \eqref{lin} and dimension give
+\begin{equation}\label{invert}
+ \LL:\mathcal S_m\xrightarrow{\ \sim\ }\ker\Phi
+ \quad\text{on the Hermitian matrices supported on }E.
+\end{equation}
+Here $\Phi(E\otimes H)=H$, so the kernel on this face has dimension $3m^2$.
+The map is positive: if $Z\ge0$, then for every $z\in\C^m$,
+\[
+ z^*\Phi(Z)z=\sum_{a=1}^3
+ ((\rho^{1/2}e_a)\otimes z)^*Z((\rho^{1/2}e_a)\otimes z)\ge0.
+\]
+Also $\Phi(\LL(B\otimes H))=\tr(\rho\LL(B))H=0$ for skew-Hermitian $B$ and Hermitian $H$;
+the tensor basis extends this to every skew-Hermitian input. Thus \eqref{invert} is a
+matrix-valued identity, not just a scalar trace identity.
+
+\paragraph{Coordinates for nearby competitors.}
+All unitaries close enough to the set \eqref{rigidity} have the form
+\begin{equation}\label{slice}
+ U=V e^X R W,\qquad X=X_*\otimes T+S,\quad T=T^*,\quad S\in\mathcal S_m,
+\end{equation}
+with $V,W$ block diagonal and $X$ small. In fact the differential in the two outer factors,
+right translated by $R$ at $(I,0,I)$, has image $\G_m$. Restrict those factors'
+skew-Hermitian parameters to a complement of the kernel of that differential. The two block-group tangent spaces have total dimension $6m^2$. To identify their common
+stabilizer, write $\diag(J_i)R=R\diag(K_j)$ in blocks. Then $R_{ij}J_i=R_{ij}K_j$;
+every scalar $R_{ij}$ is nonzero, so all blocks coincide. The common stabilizer is therefore
+$I_3\otimes\mathfrak u(m)$ of dimension $m^2$. Their image therefore has dimension $5m^2$.
+The flat and transverse directions add $m^2+3m^2$, so the full derivative is an isomorphism
+onto the $9m^2$-dimensional tangent space by the decomposition just proved. Apply the inverse function
+theorem and translate by block diagonal unitaries. In particular on any sequence converging to
+a member of \eqref{rigidity}, one can take $X\to0$. No rate of approach is assumed.
+
+\section{The second variation}\label{sec:second}
+Conjugating the residual on the outside of \eqref{slice} allows independent unitary
+conjugation of the three lists in \eqref{pair}. More explicitly, if $V_i,W_i$ are the diagonal
+blocks of the two outer unitaries, then
+\[
+ Y_1=V_1^*X_1^0V_1,\qquad Y_2=V_2^*X_2^0V_2,\qquad Y_3=W_1X_3^0W_1^*.
+\]
+The three blocks $V_1,V_2,W_1$ are independent; the complex centres commute with the outer
+block unitaries. This gives three independent Hermitian orbit representatives. In this notation the residual is
+\begin{equation}\label{res}
+ D_t=A_0+\sum L_j\otimes f_j(Y_j)
+       +e^X\left(C+\sum N_j\otimes f_j(Y_j)\right)e^{-X}.
+\end{equation}
+For arbitrary small perturbations $L,N$ on the left and inside the exponential, respectively,
+put
+\begin{align*}
+ M&=L+N+[X,C], & J&=[X,N]+\tfrac12[X,[X,C]],\\
+ \mathcal Q(X,L,N)
+ &= E\big(M^*M+h(J)+g^{-1}h(M)Fh(M)\big)E .
+\end{align*}
+The displayed $\mathcal Q$ is a homogeneous quadratic form in real coordinates. If
+$H=D_t^*D_t$, $\lambda\to\gamma$ and $u=\norm X+\norm L+\norm N\to0$, then $H\le\lambda I$ is
+equivalent to the following Schur complement bound on $E$:
+\begin{align}
+ EHE+EHF(\lambda F-FHF)^{-1}FHE
+ &=\gamma E+Eh(M)E+\mathcal Q(X,L,N)\notag\\
+ &\quad+R_\lambda\ \le\ \lambda E,\qquad
+ \norm{R_\lambda}=O(u^3+|\lambda-\gamma|u^2).
+ \label{schur}
+\end{align}
+For sufficiently small inputs the operator $\lambda F-FHF$ is strictly positive on $F$,
+where the inverse is taken. Indeed $D_t=D+M+J+O(u^3)$, hence
+$H=D^*D+h(M)+M^*M+h(J)+O(u^3)$. Also $EHF=Eh(M)F+O(u^2)$, and the inverse is
+$g^{-1}F+O(u+|\lambda-\gamma|)$. These estimates hold in operator norm, uniformly for the fixed
+compact orbits used here. Both sides of the equivalence use the actual Schur complement, with
+its actual remainder.
+
+\subsection*{An exact small-matrix calculation}
+Use the following three skew-Hermitian matrices in $\mathcal S$, in the same weighted
+coordinates.
+\[
+ X_1=26J_{13},\quad
+ X_2=\tfrac{156}5 J_{12}-\tfrac{104}5 J_{13},\quad X_3=26J_{12}.
+\]
+For inputs $p_j=(X_j,\eta_j L_j,\eta_j N_j)$, $j=1,2,3$, and $p_4=(X_*,0,0)$, the linear term
+$Eh(M)E$ is zero for each. The matrix of $\tr(\rho\mathcal Q)$ on these four inputs is
+\begin{equation}\label{gram}
+ G=\begin{pmatrix}
+ 11791/28&403/28&897/56&1/28\\
+ 403/28&6331/28&11661/56&-83/28\\
+ 897/56&11661/56&49179/112&-33/56\\
+ 1/28&-83/28&-33/56&1/52
+ \end{pmatrix}.
+\end{equation}
+For explicit reproduction, for $p_i=(U_i,V_i,W_i)$ set $M_i=V_i+W_i+[U_i,C]$ and form
+\[
+ J_{ij}^{(2)}=[U_i,W_j]+[U_j,W_i]
+       +\tfrac12([U_i,[U_j,C]]+[U_j,[U_i,C]]).
+\]
+Compute each $2G_{ij}$ as the trace against $\rho$ of
+\[
+ M_i^*M_j+M_j^*M_i+h(J_{ij}^{(2)})
+ +\tfrac{13}{23}\big(h(M_i)Fh(M_j)+h(M_j)Fh(M_i)\big).
+\]
+These formulas use only three-by-three products with $s^2=-3$ and $\bar s=-s$ in the
+coordinates above. Eliminating entry four gives
+\[
+ G_{ij}-52G_{i4}G_{4j}=K_{ij}\qquad(1\le i,j\le3).
+\]
+
+Scalar polarization must still be justified for noncommuting matrix coefficients. The next
+lemma supplies the ordered expansion that makes that passage valid.
+
+\begin{lemma}[Traced Gram lift]\label{lem:gram-lift}
+For arbitrary Hermitian $Z_1,Z_2,Z_3,T$, put $Z_4=T$ and take input
+$\sum_{j=1}^4p_j\otimes Z_j$. Then
+\begin{align}
+ \varphi(\mathcal Q)
+ &=\sum_{i,j=1}^4G_{ij}\tr(Z_iZ_j)\notag\\
+ &=\sum_{i,j=1}^3K_{ij}\tr(Z_iZ_j)
+ +\tfrac1{52}\tr\left(T+52\sum_{j=1}^3G_{4j}Z_j\right)^2.\label{square}
+\end{align}
+The last term is nonnegative.
+\lean{Proof/LowerCompletedSquare.lean}
+\end{lemma}
+\begin{proof}
+For $p_i=(X_i,L_i',N_i')$, set $C_i=[X_i,C]$, $M_i=L_i'+N_i'+C_i$, $H_i=h(M_i)$, and
+\[
+ U_{ij}=X_iN_j'-N_i'X_j+\tfrac12(X_iC_j-C_iX_j).
+\]
+Expanding in the displayed order gives $M=\sum_iM_i\otimes Z_i$ and
+$J=\sum_{i,j}U_{ij}\otimes Z_iZ_j$. The adjoint of the latter has coefficient $U_{ji}^*$
+at the same word $Z_iZ_j$. Since $\rho E=E\rho=\rho$, the weighted trace of $\mathcal Q$ is
+$\sum_{i,j}q_{ij}\tr(Z_iZ_j)$, where
+\[
+ q_{ij}=\tr\big(\rho(M_i^*M_j+D^*U_{ij}+U_{ji}^*D+g^{-1}H_iFH_j)\big).
+\]
+Cyclicity gives $\tr(Z_iZ_j)=\tr(Z_jZ_i)$, a real number for Hermitian inputs.
+Reindexing therefore replaces $q_{ij}$ by $(q_{ij}+q_{ji})/2=G_{ij}$, whose sixteen
+entries are given by the preceding small-matrix formula. No equality between the matrix words
+$Z_iZ_j$ and $Z_jZ_i$ is used. Complete the square using $G_{44}=1/52$ and
+$K_{ij}=G_{ij}-52G_{i4}G_{4j}$. Its argument is Hermitian, so its squared trace is nonnegative.
+The ordered expansion and table are checked in \texttt{LowerGramLift.lean} and
+\texttt{LowerGramTable.lean}.
+\end{proof}
+
+\section{The doubled upper bound}\label{sec:upper}
+The commuting solution of Lemma~\ref{lem:match} now gives an upper bound after doubling.
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+There is a constant $C_0$ such that every sufficiently small $t>0$ gives
+$\dd_{36}(A(t)^{(2)},B(t)^{(2)})^2\le\gamma+C_0t^5$.
+\lean{Proof/UpperBound.lean}
+\end{proposition}
+
+\begin{proof}
+In the commuting solution of Lemma~\ref{lem:match}, reorder the blocks to group each triple
+$x=(x_1,x_2,x_3)$ with $x_1+x_2+x_3=0$. It suffices to produce one unitary per triple. In
+\eqref{res} take $m=1$, $Y_j=x_j$ and
+\[
+ z_j=b_jx_j^2,\qquad
+ X=t^2\left(\sum_{j=1}^3 X_j z_j+X_* z_4\right)+t^3 U_3+t^4 U_4,
+ \qquad z_4=-52\sum_{j=1}^3 G_{4j}z_j .
+\]
+Write $p^{[2]}=\sum_{j\le3}p_jz_j+p_4z_4$, and put
+\[
+ A_3=Eh\left(\sum_j(L_j+N_j)x_j/d_j\right)E,\qquad
+ A_4=Eh\left(\sum_je_j(L_j+N_j)x_j^4/d_j\right)E+\mathcal Q(p^{[2]}).
+\]
+The order-two coefficient in \eqref{schur} vanishes by construction. The order-three and
+order-four coefficients are exactly $\LL(U_3)+A_3$ and $\LL(U_4)+A_4$.
+Cross terms with $U_3$ in the quadratic form start at order five. The order-three coefficient has $\rho$-trace $\sum_j x_j=0$ by \eqref{pert}. Choose $U_3$ in $\mathcal S$ to cancel it using
+\eqref{invert}. At order four, only the order-two inputs enter the quadratic term. By
+\eqref{square} and \eqref{pert} the $\rho$-trace is
+\[
+ \sum_{i,j\le3} K_{ij} b_i b_j x_i^2x_j^2+\sum_j e_j x_j^4
+ =\kappa\left(2\sum_{i<j}x_i^2x_j^2-\sum_i x_i^4\right)=0.
+\]
+The last equality follows by substituting $x_3=-x_1-x_2$. Choose $U_4$ in $\mathcal S$ to cancel
+this coefficient as well. With $\lambda=\gamma$ the left side of \eqref{schur} is now
+$\gamma E+O(t^5)$. Increasing $\lambda$ decreases the inverse term, so $\lambda=\gamma+C_0t^5$
+suffices for large enough fixed $C_0$ and small positive $t$. The finite direct sum gives
+\begin{equation}\label{upper}
+ \dd_{36}(A(t)^{(2)},B(t)^{(2)})^2\le\gamma+C_0t^5 .
+\end{equation}
+\end{proof}
+
+\section{Excluding that bound in the original dimension}\label{sec:lower}
+The noncommuting side of Lemma~\ref{lem:match} now forbids the same bound in order $18$.
+We derive the quadratic rate before using any fourth-order limit. In this section $m=6$;
+all constants may depend on this fixed size. Big-$O$ estimates refer to the competitor
+sequence under discussion and are uniform over the compact orbits of the $Y_j$.
+
+First we need a genuine necessary inequality whose error is controlled even before the rate.
+\begin{lemma}[Tested Schur inequality]\label{lem:test}
+For the residual \eqref{res}, let $L=\sum L_j\otimes f_j(Y_j)$,
+$N=\sum N_j\otimes f_j(Y_j)$, $u=\norm X+t^2$, and
+$\Theta=E+g^{-1}Fh(M)E$. The Hermitian matrix
+\[
+ R_t=\Theta^*(D_t^*D_t-\gamma I)\Theta-Eh(M)E-\mathcal Q(X,L,N)
+\]
+satisfies $\norm{R_t}=O(u^3)$. If $\norm{D_t}^2\le\gamma+C_0t^5$, then
+\begin{equation}\label{necessary}
+ \LL(X)+Eh(L+N)E+\mathcal Q(X,L,N)\le B_t,
+ \quad B_t=C_0t^5\Theta^*\Theta+\norm{R_t}I,
+ \quad \norm{B_t}=O(t^5+u^3).
+\end{equation}
+\lean{Proof/LowerSchurFamily.lean}
+\end{lemma}
+\begin{proof}
+Compactness of the list orbits gives $L,N=O(t^2)$. Taylor's formula for the exponential gives
+$D_t=D+M+J+O(u^3)$, with $M=O(u)$ and $J=O(u^2)$. Expanding the test matrix, the constant
+term $D^*D-\gamma I=-gF$ contributes $-g^{-1}Eh(M)Fh(M)E$, and its two linear cross terms
+contribute $2g^{-1}Eh(M)Fh(M)E$. The remaining terms of degree at most two are
+$Eh(M)E+E(M^*M+h(J))E$. Every omitted product has norm $O(u^3)$, giving the stated actual
+remainder. Testing $D_t^*D_t\le(\gamma+C_0t^5)I$ by $\Theta$ and using
+$-R_t\le\norm{R_t}I$ gives \eqref{necessary}. Finally $\Theta\to E$, so it is bounded.
+For example when $X=L=N=0$, $\Theta=E$ and $R_t=0$.
+\end{proof}
+
+The one-sided bound must control both signs. The following observation also explains why
+matrix-valued transverse inversion is valid.
+\begin{lemma}[One-sided control]\label{lem:one-sided}
+If $H=H^*=EHE$, $\varphi(H)=0$ and $H\le aI$ for $a\ge0$, then
+$\norm H\le(1+28m/5)a$. There is a fixed $K_m$ such that
+$\norm S\le K_m\norm{\LL(S)}$ for $S\in\mathcal S_m$.
+\lean{Proof/LowerTransverse.lean}
+\end{lemma}
+\begin{proof}
+Compress the order bound to get $H\le aE$. Put $P=aE-H\ge0$.
+Then $\varphi(P)=ma$ and $\rho\otimes I_m\ge(5/28)E$ imply
+$\tr P\le(28m/5)a$. The spectral theorem gives $\norm P\le\tr P$, hence
+$\norm H\le a+\norm P\le(1+28m/5)a$.
+For the second assertion write $S=\sum_{i=1}^3B_i\otimes H_i$ in the three displayed
+transverse basis directions, with each $H_i$ Hermitian. Take the coefficient blocks in the
+fixed similarity coordinates of the table; conversion to physical operator norms costs only
+fixed norm-equivalence constants. The Hermitian part
+$(A+A^*)/2$ of block $A=(\LL(S))_{1a}$ is
+$\sum_i\operatorname{Re}(\LL(B_i)_{1a})H_i$. The invertible real matrix in
+Section~\ref{sec:reference} therefore recovers all three full coefficient matrices $H_i$.
+Its fixed inverse is bounded in any norm in this finite dimension. This proves the estimate;
+it does not take entrywise real parts of the $H_i$. The weighted order estimate is also in
+\texttt{LowerWeighted.lean}.
+\end{proof}
+
+The exact perturbation jets will remove the lower-order scalar traces. Put
+\begin{align*}
+ L^{[2]}&=\sum_j\eta_j L_j\otimes b_jY_j^2,&
+ L^{[3]}&=\sum_j L_j\otimes Y_j/d_j,&
+ L^{[4]}&=\sum_j e_jL_j\otimes Y_j^4/d_j,
+\end{align*}
+and define $N^{[q]}$ by replacing $L_j$ with $N_j$. Thus, exactly,
+$L=t^2L^{[2]}+t^3L^{[3]}+t^4L^{[4]}$, and likewise for $N$.
+For instance the third list appears only in $N$. Define $W_4(Y)=\sum_je_jY_j^4$.
+Real linearity of $h$ and \eqref{pert} give
+\begin{equation}\label{jets}
+ \Phi(Eh(L+N)E)=t^3\sum_jY_j+t^4W_4(Y),\qquad
+ \varphi(Eh(L+N)E)=t^4\tr W_4(Y).
+\end{equation}
+The second equality uses $\sum_j\tr Y_j=0$, which holds on the prescribed orbits.
+These identities are checked in \texttt{Proof/LowerFamilyJets.lean}.
+
+We next derive the rate that cannot be assumed from the slice.
+\begin{lemma}[Rate from the actual energy]\label{lem:rate}
+Along a sequence of competitors satisfying \eqref{necessary} with $t\downarrow0$ and slice
+parameters $T,S\to0$, one has $T,S,X=O(t^2)$.
+\lean{Proof/LowerActualEnergy.lean}
+\end{lemma}
+\begin{proof}
+Write $r=\norm T$, $s=\norm S$. Since $\LL(X)=\LL(S)$, the right side after moving
+$Eh(L+N)E+\mathcal Q$ in \eqref{necessary} has norm $O(t^2+\norm X^2)$:
+$\mathcal Q=O((\norm X+t^2)^2)$ and $B_t=O(t^5+(\norm X+t^2)^3)$.
+Lemma~\ref{lem:one-sided} gives
+\[
+ s\le C(t^2+r^2+s^2),\qquad\text{hence }s=O(t^2+r^2),
+\]
+absorbing $Cs^2\le s/2$ since $s\to0$. This step uses no rate for $r$.
+
+To isolate the energy in $T$, put $A=X_*\otimes T$, $M_0=[A,C]$,
+$J_0=\tfrac12[A,[A,C]]$, and
+\begin{align*}
+ \Delta M&=L+N+[S,C],\\
+ \Delta J&=[A,N]+[S,N]
+ +\tfrac12\big([A,[S,C]]+[S,[A,C]]+[S,[S,C]]\big).
+\end{align*}
+The exact difference of the quadratic terms is
+\begin{align*}
+ \mathcal Q(X,L,N)-\mathcal Q(A,0,0)
+ =E\big(&M_0^*\Delta M+\Delta M^*M_0+\Delta M^*\Delta M+h(\Delta J)\\
+ &+g^{-1}h(M_0)Fh(\Delta M)+g^{-1}h(\Delta M)Fh(M_0)\\
+ &+g^{-1}h(\Delta M)Fh(\Delta M)\big)E.
+\end{align*}
+Use $\norm{[U,V]}\le2\norm U\norm V$ and $\norm{h(V)}\le2\norm D\norm V$.
+Then $M_0=O(r)$, $\Delta M=O(s+t^2)$ and
+\[
+ \norm{\Delta J}\le2\norm A\norm N+2s\norm N
+                 +4\norm C\norm A s+2\norm C s^2.
+\]
+Thus the displayed quadratic difference, also after applying the bounded functional
+$\varphi$, is $O(r(s+t^2)+(s+t^2)^2)$.
+The pure-flat table entry is
+$\varphi(\mathcal Q(A,0,0))=\tfrac1{52}\tr T^2$.
+Put $f=t^2+r^2$. Eventually $t,r\le1$, and
+\[
+ rf+f^2=t^2r+r^3+t^4+2t^2r^2+r^4\le t^4+3t^2r+2r^3.
+\]
+Also $X=O(r+t^2)$, so $u^3=O(r^3+t^6)$ by $(a+b)^3\le4(a^3+b^3)$ for $a,b\ge0$.
+Apply the positive functional $\varphi$ to \eqref{necessary}, using \eqref{jets} and bounded
+$W_4$. This proves the actual energy inequality
+\begin{equation}\label{energy}
+ \tr T^2\le C(t^4+t^2r+r^3)
+\end{equation}
+before the rate is invoked. The spectral theorem gives $r^2\le\tr T^2$.
+Eventually $Cr^3\le r^2/4$, and Young's inequality gives
+$Ct^2r\le r^2/4+C^2t^4$. Hence $r^2\le2(C+C^2)t^4$, so $r=O(t^2)$.
+The transverse estimate then gives $s=O(t^2)$ and $X=O(t^2)$.
+The final absorption is \texttt{LowerRate.rate\_of\_trace\_energy}; its hypothesis
+\eqref{energy} was derived above.
+\end{proof}
+
+We can now improve the transverse error by one order and extract all normalized limits together.
+\begin{lemma}[Correction and forced sum]\label{lem:limits}
+For such a competitor sequence, put $P(Y)=\sum_jX_j\otimes b_jY_j^2$.
+Then $S-t^2P(Y)=O(t^3)$. After passage to a common subsequence there are limits
+$Y_j^\infty$ in the prescribed orbits and a Hermitian $T^\infty$, with $\sum_jY_j^\infty=0$, and
+\begin{align*}
+ T/t^2&\longrightarrow T^\infty,&
+ X/t^2&\longrightarrow X_*\otimes T^\infty+P(Y^\infty),\\
+ L/t^2&\longrightarrow L^{[2]}(Y^\infty),&
+ N/t^2&\longrightarrow N^{[2]}(Y^\infty).
+\end{align*}
+\lean{Proof/LowerCompactInputs.lean}
+\end{lemma}
+\begin{proof}
+Let $D_c=S-t^2P(Y)\in\mathcal S_m$. Each of the three small inputs cancels its linear term,
+so $\LL(P)+Eh(L^{[2]}+N^{[2]})E=0$. Substitution into \eqref{necessary} gives
+\[
+ \LL(D_c)\le B_t-\mathcal Q-t^3Eh(L^{[3]}+N^{[3]})E
+                         -t^4Eh(L^{[4]}+N^{[4]})E.
+\]
+All jets are bounded, $\mathcal Q=O(t^4)$, and now $u=O(t^2)$, $R_t=O(t^6)$ and
+$B_t=O(t^5)$. The right side has norm $O(t^3)$. Lemma~\ref{lem:one-sided} gives
+$D_c=O(t^3)$; no cubic correction coefficient is chosen or required to converge.
+For example $P=X_1\otimes Z_1+X_2\otimes Z_2+X_3\otimes Z_3$ belongs to $\mathcal S_m$
+because every $X_j$ does and every $Z_j=b_jY_j^2$ is Hermitian.
+
+Apply the positive map $\Phi$ to \eqref{necessary}, using \eqref{jets} and $\Phi\LL=0$:
+\[
+ t^3\sum_jY_j\le\Phi(B_t)-\Phi(\mathcal Q)-t^4W_4(Y)=O(t^4)
+\]
+in norm on the right. Division by positive $t^3$ preserves order and makes the right side
+tend to zero. The three compact orbits supply simultaneous limits $Y_j^\infty$; their sum
+is negative semidefinite and has zero trace, so the spectral theorem makes it zero.
+The rate makes $T/t^2$ eventually bounded. Discard finitely many terms, place it in a fixed
+closed ball in the finite-dimensional Hermitian space, and extract a further convergent
+subsequence, retaining all $Y_j$ limits. Finally $D_c/t^2=O(t)\to0$ and the exact jets give
+the other displayed limits by continuity. Here the normalization rule is simply
+$F=O(t^{p+q})\Rightarrow t^{-p}F=O(t^q)$ for $t>0$, proved by multiplying the norm bound
+by $t^{-p}$. No lower positive bound on $t$ is needed.
+The cubic estimate is also in \texttt{LowerCorrection.lean}.
+\end{proof}
+
+Only now is it legitimate to divide the scalar inequality by $t^4$.
+\begin{lemma}[Fourth-order limit]\label{lem:fourth}
+For the limits in Lemma~\ref{lem:limits}, put $Z_j=b_j(Y_j^\infty)^2$. Then
+\[
+ \kappa\left(2\sum_{i<j}\tr((Y_i^\infty)^2(Y_j^\infty)^2)
+                  -\sum_j\tr((Y_j^\infty)^4)\right)
+ +\tfrac1{52}\tr\left(T^\infty+52\sum_{j=1}^3G_{4j}Z_j\right)^2\le0.
+\]
+\lean{Proof/LowerFourthLimit.lean}
+\end{lemma}
+\begin{proof}
+Apply $\varphi$ to \eqref{necessary}. The skew linear term vanishes identically, including
+any unknown correction, and \eqref{jets} gives
+\[
+ \varphi(\mathcal Q(X,L,N))+t^4\tr W_4(Y)\le\varphi(B_t).
+\]
+The right side is $O(t^5)$, not merely $O(t^4)$; its quotient by $t^4$ tends to zero.
+The continuous real quadratic form satisfies the exact homogeneity identity
+\[
+ t^{-4}\mathcal Q(X,L,N)=\mathcal Q(t^{-2}X,t^{-2}L,t^{-2}N).
+\]
+Thus Lemma~\ref{lem:limits} supplies its limit without any new Taylor remainder.
+Apply Lemma~\ref{lem:gram-lift} to the limiting four inputs. The identities
+$K_{ij}b_ib_j=\kappa$ for $i\ne j$ and $K_{jj}b_j^2+e_j=-\kappa$ give precisely the stated
+inequality. No commutation of the limiting matrices has been assumed.
+\end{proof}
+
+\begin{proposition}[Lower bound]\label{prop:lower}
+Fix $C_0>0$. Then every sufficiently small $t>0$ gives
+$\dd_{18}(A(t),B(t))^2>\gamma+C_0t^5$.
+\lean{Proof/LowerBound.lean}
+\end{proposition}
+\begin{proof}
+Otherwise choose positive $t_n\to0$ and minimizing unitaries attaining the opposite weak
+inequality. Compactness gives a convergent subsequence. At $t=0$, continuity and
+Theorem~\ref{thm:rigid} make its limit an optimizer. The local slice \eqref{slice} with
+$m=6$ therefore gives $X,T,S\to0$ and the exact residual \eqref{res}; its independent
+$Y_j$ stay in their compact prescribed orbits. Lemmas~\ref{lem:test}--\ref{lem:fourth}
+now apply, in that order.
+For brevity write $Y_j$ for the limiting matrices. Their sum is zero. For $A=Y_1,B=Y_2$,
+expanding the sixteen words and cyclically grouping them gives
+\[
+ \tr((A+B)^4)=\tr A^4+\tr B^4+4\tr(A^3B)+4\tr(AB^3)
+                          +4\tr(A^2B^2)+2\tr(ABAB).
+\]
+Substitute $Y_3=-A-B$ and use this identity to cancel the cubic mixed traces:
+\begin{align*}
+ 2\sum_{i<j}\tr(Y_i^2Y_j^2)-\sum_j\tr(Y_j^4)
+ &=2\tr(Y_1^2Y_2^2)-2\tr(Y_1Y_2Y_1Y_2)\\
+ &=\tr([Y_1,Y_2]^*[Y_1,Y_2])\ge0.
+\end{align*}
+The square in Lemma~\ref{lem:fourth} is also nonnegative and $\kappa>0$, so the commutator
+has zero squared trace, hence is zero. The sum identity then makes all three matrices commute.
+Simultaneous diagonalization contradicts Lemma~\ref{lem:match}, since their spectra persist
+in the closed orbits. This excludes every such sequence and proves the punctured-neighborhood
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose $C_0\ge\max(1,C_{\rm upper})$, where $C_{\rm upper}$ is the constant in
+Proposition~\ref{prop:upper}. In the intersection of the two right neighborhoods,
+$\dd_{18}^2>\gamma+C_0t^5\ge\dd_{36}^2$. Distances are nonnegative, so taking square roots
+preserves the strict inequality.
+\end{proof}
+
+\begin{remark}[Scope]\label{rem:scope}
+The example is an explicit one-parameter family. Compactness proves strict inequality in a
+punctured right neighborhood, without a decimal radius or numerical optimization over
+unitaries. The certificate, its relation forcing and all steps of the order-$18$ existence
+proof are checked in Lean. The selected Lean statements assert existence and the negative
+answer; they do not assert the stronger prescribed-count supplement below.
+\end{remark}
+
+\section{The input from the three-point theorem}\label{sec:input}
+We adapt the moment and relation-kernel method of \cite{rigid,cert}, but use the independently
+generated data \texttt{certificates/own\_certificate.json}~\cite{own-cert}.
+Its generator \texttt{generate\_own.py} computes exact model kernels, finds a strictly feasible
+numerical point, rounds and projects onto the exact trace equations, then supplies exact
+positivity witnesses. No entry of the original certificate and no original reconstruction
+script is an input. Numerical feasibility is only a discovery tool. The integer checker and
+the Lean proofs verify the resulting artifact.
+
+Here is the algebraic reduction for each fixed $m\ge1$. Take the two projections $P_1,P_2$
+in size $3m$, their unitary conjugates $Q_i=UP_iU^*$, and normalized trace
+$\tau=\tr/(3m)$. All four projections have trace $1/3$. Put $D'=A_0+UA_0U^*$.
+There are $61$ reduced projection words of length at most four and $29$ of length at most
+three. The new certificate gives positive semidefinite Gram matrices $B_j$ with
+\[
+ \sum_{j=0}^2\tr(B_jM_j)=0,\quad
+ M_j=[\tau(u^*h_jv)]_{u,v},\qquad
+ (h_0,h_1,h_2)=(I,\gamma I-D'^*D',\gamma I-D'D'^*).
+\]
+Words have length at most four for $j=0$, at most three otherwise. To match the integer
+checker, write
+\[
+ 13D'=(-2+4s)I+(14-2s)(P_1+Q_1)+(5+3s)(P_2+Q_2).
+\]
+Its three localizers are $169I$, $351I-(13D')^*(13D')$ and
+$351I-(13D')(13D')^*$: all are $169h_j$, since $169\gamma=351$.
+Thus clearing this common positive factor gives exactly the displayed moment identity.
+The exact trace identity
+reduces to $109$ cyclic trace groups, checked with integer coefficients in $\Z[i\sqrt3]$.
+The model relation kernels have dimensions $52,26,26$; the first is the full kernel of
+word evaluation at $m=1,U=R$. With their basis matrices $K_j$, the certificate uses
+\[
+ B_0=K_0Z_0K_0^*,\quad B_1=K_1Z_1K_1^*+qq^*,\quad B_2=K_2Z_2K_2^*,
+\]
+up to an irrelevant common positive factor. Each $Z_j$ is strictly positive: integer
+congruences yield strictly diagonally dominant Hermitian matrices with positive diagonal.
+Indeed, for such a matrix $F$,
+\[
+ z^*Fz\ge\sum_i\left(F_{ii}-\sum_{j\ne i}|F_{ij}|\right)|z_i|^2>0\quad(z\ne0).
+\]
+The integer test bounds $|a+bs|$ by $|a|+2|b|$, so its positive row margins imply this inequality.
+In particular the congruence matrices are invertible (a singular congruence could not give a
+positive definite matrix), and $\operatorname{range}B_0=\operatorname{range}K_0$.
+The distinguished column $q$ and its nonzero model trace are checked as well. The contract and
+normalizations are in \texttt{certificates/OWN\_FORMAT.md}; the kernel-checked positivity,
+trace identity and relation forcing are in \texttt{Proof/Rigidity.lean} and its imports.
+
+If $\norm{D'}^2\le\gamma$, both localizers are positive, since $D'^*D'$ and $D'D'^*$
+have the same largest eigenvalue. For a coefficient vector $c$ and $p_c=\sum_uc_uu$,
+$c^*M_jc=\tau(p_c^*h_jp_c)\ge0$, so all three moment matrices are positive semidefinite. Hence each
+nonnegative trace $\tr(B_jM_j)$ is zero. In particular $M_0$ annihilates
+$\operatorname{range}B_0$: for positive matrices, $\tr(BM)=\norm{M^{1/2}B^{1/2}}_{\rm HS}^2$,
+so zero trace gives $MB=0$. Faithfulness of $\tau$ then gives every degree-four model relation
+in the competitor. The nine words $1,P_1,P_2,Q_1,Q_2,P_1Q_1,P_1Q_2,P_2Q_1,P_2Q_2$
+evaluate to a basis of $M_3(\C)$ at the model, as exact elimination verifies.
+Define the complex linear map $F$ by sending each model basis word to its competitor evaluation.
+If $w_iw_j=\sum_kc_{ijk}w_k$ at the model, their difference is a degree-four relation, so
+$F(w_i)F(w_j)=\sum_kc_{ijk}F(w_k)=F(w_iw_j)$ in the competitor. This proves multiplicativity
+on basis pairs and hence everywhere by bilinearity. The adjoint relations have degree at most
+two, and the empty word maps to the identity; these prove star preservation and unitality.
+Thus this map is a unital $*$-homomorphism $M_3(\C)\to M_{3m}(\C)$.
+
+For completeness, if $F_{ij}$ are its matrix-unit images, choose an orthonormal basis of
+$\operatorname{range}F_{11}$. The maps $F_{i1}$ carry it isometrically to orthogonal bases
+of $\operatorname{range}F_{ii}$, since $F_{1i}F_{j1}=\delta_{ij}F_{11}$.
+Their direct sum is the whole space, and the three ranks coincide, so each rank is $m$.
+The resulting unitary $V$ identifies the homomorphism with $M\mapsto V(M\otimes I_m)V^*$.
+It fixes the $P_i$, so $V$ is block diagonal. Its values on $Q_i$ are
+$V(RP_iR\otimes I_m)V^*=UP_iU^*$, so $W=(R\otimes I_m)V^*U$ is also block diagonal.
+Thus $U=V(R\otimes I_m)W$. Conversely every such $U$ has residual norm squared $\gamma$.
+The minimum is attained and no greater than the value at $R$; the classification for all
+competitors of value at most $\gamma$ therefore proves both the value and the optimizer
+formula. No stability rate for near minimizers is used.
+
+\section{Strict improvement at a prescribed repetition count}\label{sec:scale}
+This section proves Theorem~\ref{thm:scale}. It uses the perturbation argument of
+Sections~\ref{sec:entries}--\ref{sec:input}, including the kernel-checked rigidity
+input of Theorem~\ref{thm:rigid}. The large integers below make the construction exact. No
+enumeration of orbit minimizers or numerical precision assumption is required.
+
+\subsection{A cycle with a prescribed divisibility test}
+Set $m=3k$, $P=100k$ and take six integer labels
+\[
+ (\alpha_1,\alpha_2,\alpha_3)=(1,P,P^2),\qquad
+ (\beta_1,\beta_2,\beta_3)=(P^3,P^4,1+P+P^2-P^3-P^4).
+\]
+They are distinct and $\sum\alpha_j=\sum\beta_j$. Every integer relation on the six with
+coefficients of absolute value at most $4k$ is a multiple of this one. Indeed after
+substitution the coefficients of $1,P,\ldots,P^4$ have absolute value at most $8k<P$.
+More explicitly, if the relation coefficients are $c_i$ on $\alpha_i$ and $d_i$ on $\beta_i$,
+these five coefficients are $c_1+d_3,c_2+d_3,c_3+d_3,d_1-d_3,d_2-d_3$.
+Successive reduction modulo $P$ forces all to vanish. Thus $c_i=-d_3$ and $d_1=d_2=d_3$,
+precisely a multiple of the stated sum relation.
+
+Index cyclically by $1,\ldots,m$. Put $a_i=\alpha_{\lceil i/k\rceil}$ and
+$b_i'=\beta_{\lceil i/k\rceil}$, with primes to distinguish the edge labels from the constants
+$b_j$ of Section~\ref{sec:entries}. Define
+\[
+ y_1=0,\qquad y_{i+1}=y_i+b_i'-a_i,\qquad x_i=a_i-y_i.
+\]
+The recursion closes since $\sum_i(b_i'-a_i)=0$. Take as three lists $\mathcal X_1=(x_i)$,
+$\mathcal X_2=(y_i)$ and $\mathcal X_3$ consisting of $k-1$ copies of each $-\alpha_j$ and one
+copy of each $-\beta_j$. Their combined sum is zero. The allowed sums $x_i+y_j$ are those in
+$-\mathcal X_3$. By construction the diagonal edges have label $a_i$ and the cyclic next edges
+have label $b_i'$.
+
+\subsection{The only allowed edges and the analytic consequence}
+For $2\le d<m$ we have
+\[
+ x_i+y_{i+d}=\sum_{\ell=0}^{d-1} b'_{i+\ell}
+                  -\sum_{\ell=1}^{d-1} a_{i+\ell}.
+\]
+Each label count in either segment is at most $k$. Subtracting the target label changes one
+coefficient by one, so every coefficient has absolute value at most $k+1\le4k$ and the
+short-relation test applies. If the sum equals an $\alpha_j$, it forces the three $\beta$ labels in the
+first sum to have equal counts. If it equals a $\beta_j$, it forces the three $\alpha$ labels in
+the second sum to have equal counts. Both segments are proper and nonempty. Any cyclic segment
+of three successive constant runs of length $k$ that meets all three labels contains at least
+one full run. Equal positive counts would thus require the whole cycle. This proves there are
+no other edges.
+
+Repeat each of the three lists $h$ times. In a matching with zero sums, let $c_i$ be the number
+of copies at vertex $i$ using the next edge. Column $i$ receives $h-c_i+c_{i-1}=h$, so all
+$c_i=c$. Each $\beta_j$ then occurs $kc$ times and must occur $h$ times. Conversely if $k\mid h$,
+take $h/k$ copies of the next-edge matching and the remaining copies of the diagonal matching.
+Each $\alpha_j$ occurs $k(h-h/k)=(k-1)h$ times. Thus a zero-sum matching exists exactly when
+$k\mid h$.
+
+\paragraph{Passing to matrices.}
+Insert these lists into \eqref{pair}, replacing the scalar identity $I_6$ there by $I_m$. In
+that formula retain all three original complex centres and all original coefficients. The edge
+labels $a_i$ are used only to form the lists. Call the resulting pair $A(t),B(t)$ and its
+repeated distances $\Delta_h(t)$. For fixed $u$ divisible by $k$, Section~\ref{sec:upper}
+constructs one three-dimensional unitary per matched triple. Taking their direct sum gives
+$\Delta_u(t)^2\le\gamma+C_u t^5$, $\gamma=27/13$, for all sufficiently small $t>0$.
+
+For fixed $h$ indivisible by $k$, Section~\ref{sec:lower} excludes $\Delta_h(t)^2\le\gamma+C t^5$
+along any sequence tending to zero from the right, for any fixed $C>0$. Indeed the rigidity
+theorem holds at every multiplicity, here $mh$. All local linear inversions and the weighted
+trace estimate work at this fixed size. Compactness of the three Hermitian orbits and zero
+combined trace give $Y_1+Y_2+Y_3=0$ in the limit. The order-four obstruction then forces
+$[Y_1,Y_2]=0$. Simultaneous diagonalization gives the impossible matching. The excess $Ct^5$
+vanishes after division by $t^4$ for every fixed $C$. Neither distinct entries nor simple
+spectra are used in this argument.
+
+Taking $C>C_u+1$ and intersecting finitely many neighborhoods gives
+\begin{equation}\label{strict}
+ \Delta_h(t)^2>\Delta_u(t)^2+t^5
+\end{equation}
+for all comparisons in the theorem. The very same estimate holds for the original lists of
+Section~\ref{sec:entries} at $(k,L)=(2,2)$ by the two-matchings argument of
+Lemma~\ref{lem:match}.
+
+\subsection{An explicit common parameter}
+Put $M=9kL$ and define integers
+\[
+ N=4M^2+2,\qquad H_0=10^6M^2,\qquad H_{j+1}=32H_j^3.
+\]
+We will show that every $0<t\le t_*:=2^{-(H_N+2)}$ satisfies \eqref{strict}. This also
+specifies a parameter for the original order-$18$ example using $M=36$.
+
+\paragraph{A polynomial test.}
+Introduce real variables $w,z$ with $w>0$, $w^2=3$, replacing $i\sqrt3$ by $iw$. Write
+$D_j(U)=I_j\otimes A(t)-U(I_j\otimes B(t))U^*$ and $F_j(U,z)$ for the condition that all
+principal minors of $zI-D_j(U)^*D_j(U)$ are nonnegative. This tests positive semidefiniteness.
+Indeed for a Hermitian matrix $H$,
+$\det(xI+H)=\sum_I\det H[I]x^{n-|I|}$, summing over principal index sets, with empty minor one.
+If every principal minor is nonnegative, this monic polynomial is positive for $x>0$.
+A negative eigenvalue of $H$ would give a positive root, a contradiction.
+The converse follows by restriction of a positive semidefinite quadratic form. With real and imaginary parts as variables
+the test for \eqref{strict} is
+\[
+ \exists w,z,V\ \forall U:\quad
+ w>0,\ w^2=3,\ V^*V=I,\ F_u(V,z),\
+ \big(U^*U\ne I\ \text{or}\ \neg F_h(U,z+t^5)\big).
+\]
+All conditions separated by commas are conjoined. Both minima are attained by compactness,
+proving equivalence, with $z=\Delta_u(t)^2$ in the forward construction. There are at most $N$
+quantified real coordinates. We apply the argument to each comparison separately.
+
+\paragraph{Input bounds.}
+For a polynomial use the sum of the absolute values of its coefficients, with $|a+ib|$ bounded
+by $|a|+|b|$. The resulting coefficient norm is submultiplicative. Every scalar list entry has
+absolute value at most $2^{40}k^5$, by summing at most $3k$ differences of labels bounded by
+$5(100k)^4$. This covers the original lists too. In \eqref{pair},
+$13\cdot98\cdot153\cdot225<2^{26}$ is a common denominator $Q$ after substitution. The centres,
+$\eta_j$, $b_j$, $1/d_j$ and $e_j$ individually have coefficient norm at most $2^{40}$ by their
+displayed definitions. More specifically $\norm{\eta_j}_1\le32$, $b_j\le295$, $1/d_j<2$. Thus
+entries of $QA,QB$ have degree at most five and norm at most $2^{256}k^{20}$, using
+$Q|e_j|\,2(2^{40}k^5)^4$ for the largest term.
+
+Entries of $QD_j$ have degree at most seven and norm at most $(1+4M)2^{256}k^{20}$. Clear the
+minor matrices by $Q^2$. Their entries then have degree at most $14$ and norm at most
+$2^{540}M^{44}$ by the $M$-term inner product bound. Conjugation fixes their determinants, so
+the resulting polynomials have integer coefficients. Every minor has degree at most $14M$ and
+norm at most $M!(2^{540}M^{44})^M$. Thus all polynomials, including the unitary tests, have
+degree at most $H_0$ and norm at most $2^{H_0}$.
+
+\subsection{Why the parameter works}
+Suppose a finite family of integer polynomials has total degrees at most $H\ge2$ and
+coefficient norms at most $2^H$. Project off the last variable $x$ by retaining all
+coefficients in $x$ and all square minors of the Sylvester matrices for both types of pairs
+below.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item every pair of polynomials with all truncations to possible positive degrees in $x$,
+independently for the two polynomials,
+\item every such truncation of degree at least two paired with its $x$-derivative.
+\end{itemize}
+Use the indicated truncation degrees as formal degrees. Matrix orders are at most $2H$, entry
+degrees at most $H$, and entry norms at most $H2^H$. Thus degrees are at most $2H^2$ and norms
+at most $(2H)!(H2^H)^{2H}$. Both bounds fit the same convention with $32H^3$ in place of $H$,
+using $\log_2((2H)!)\le2H\log_2(2H)$.
+
+On a connected base where the projected signs are constant, each original polynomial is
+identically zero in $x$ throughout the base or has fixed degree and leading sign. For positive
+degrees the relevant Sylvester ranks are constant. Their nullities give the degrees of common
+divisors, since the solutions to $pf+qg=0$ with $\deg p<\deg g,\ \deg q<\deg f$ are the
+multiples of $(g,-f)/\gcd(f,g)$ by polynomials of degree below the gcd degree. With the
+derivative this fixes the number of distinct complex roots of each polynomial, also automatic
+in degree one.
+
+We use the elementary continuity of roots with multiplicity at fixed degree and nonzero leading
+coefficient. Here is a proof. For $a_dz^d+\cdots+a_0$ with $a_d\ne0$, every root obeys
+$|z|\le1+\max_{j<d}|a_j/a_d|$: for a larger modulus the leading term exceeds the sum of the
+others by the geometric-series bound. Nearby coefficients therefore bound all roots in one disk.
+For any convergent sequence of polynomials, list their roots in any order and extract a convergent
+subsequence of the finite root tuples. Passing to their product factorizations identifies the
+limiting multiset with the roots of the limiting polynomial, by the fundamental theorem of algebra.
+Consequently small disjoint disks about its distinct roots contain exactly the corresponding
+multiplicity counts for every sufficiently nearby polynomial; otherwise a violating sequence
+would contradict that subsequence argument.
+
+Omit the polynomials identically zero in the fiber. Locally take small disjoint disks around
+all distinct roots of the remaining family at one base point, conjugation invariant as a
+collection. By continuity of roots with multiplicity, each polynomial keeps the same
+multiplicity count in every disk. Its distinct-root count prevents splitting inside any disk.
+A shared root cannot separate either. A disk with multiplicities $a,b$ for a pair can contribute
+at most $\min(a,b)$ to its gcd degree, exactly its original contribution. A formerly unshared
+disk cannot acquire the absent polynomial, since every disk retains each polynomial's
+multiplicity count. Thus no disk can compensate a loss caused by separating a shared root;
+the constant pairwise gcd degree excludes that loss. Reality and order of the real roots therefore persist.
+The ordered distinct real roots are continuous on the base with constant labels and
+multiplicities. Their graphs and the intervening open strips (including the two ends) are
+connected and project onto the base. This follows by interpolation between continuous
+endpoints, or translation at an unbounded end. The entire line is used if there are no real
+roots. On each such set all original signs are constant by continuity and fixed root incidence.
+
+Project from the innermost quantifier outwards. After at most $N$ steps each remaining
+univariate polynomial has coefficient norm at most $2^{H_N}$. Discard zero polynomials. After
+removing the lowest power of $t$, the constant term has absolute value at least one and the
+tail is at most $t\,2^{H_N}\le1/4$ on $(0,t_*]$. All signs there are constant. Lifting the
+connected sets just described preserves constant truth as quantifiers are evaluated back down.
+For one quantified coordinate over a connected base, the finitely many graphs and strips give
+all the cells of each fiber, and each meets every fiber. By induction the inner formula has
+one constant truth value on each cell. An existential quantifier is true precisely when one
+of these cell values is true; a universal quantifier precisely when all are. These tests do
+not depend on the base point. Repeating this argument restores every quantified coordinate. Thus the known truth near zero proves
+\eqref{strict} on the entire interval.
+
+\subsection{Distinct Gaussian integer entries}
+Use $t=t_*$ and $S=t^{-6}$, a positive integer. Enumerate the entries of $A(t)$ followed by
+those of $B(t)$ as $z_0,\ldots,z_{18k-1}$. With $D=32k$ replace the entry $z_j$ by
+\[
+ Z_j=D\big(\lfloor S\operatorname{Re} z_j\rfloor
+        +i\lfloor S\operatorname{Im} z_j\rfloor\big)+j.
+\]
+This specifies all entries by integer operations and the floor of a real algebraic number. They
+are Gaussian integers. The real parts have distinct residues modulo $D$, so the spectra are
+simple and disjoint.
+
+To compare norms, divide both new matrices by $DS$. Each entry then changes from its original
+value by less than $2/S$, since $j/D<1$ and both real and imaginary errors have absolute value
+at most $1/S$. The perturbation norm of either diagonal matrix is at most $2t^6$, unchanged by
+repetition. The triangle inequality for every fixed unitary in either direction shows that each
+$\Delta_j$ changes by at most $4t^6$. At the selected $t\le1$ the input norm bounds above give
+$\Delta_j\le 2^{257}k^{20}$. Indeed substituting $w=\sqrt3$ costs at most a factor $\sqrt3$ for
+these affine entries, absorbed by dividing by $Q\ge2$. Hence the change in any squared distance
+is bounded by
+\[
+ 4t^6\big(2^{258}k^{20}+4t^6\big)\le 2^{261}k^{20}t^6.
+\]
+Twice this error is smaller than $t^5$ since $H_N\ge H_0>262+20\log_2 k$. Now \eqref{strict}
+preserves each strict comparison. Multiplication by $DS$ rescales the distances by the same
+positive factor. This proves Theorem~\ref{thm:scale}. \hfill$\square$
+
+\paragraph{Reading the quantifiers.}
+Taking $L=k$ gives a strict record at any prescribed $k$. Taking instead $k=2$ and $L=2s+1$
+gives
+\[
+ \Delta_1>\Delta_2<\Delta_3>\Delta_4<\cdots>\Delta_{2s}<\Delta_{2s+1}.
+\]
+There is no uniform claim as $L\to\infty$ for one pair. For $k>2$ the theorem compares each
+multiple with each nonmultiple in range. We make no comparison between two nonmultiples. The
+size of the integer entries is deliberately unrestricted.
+
+\paragraph{Dependency.}
+The analytic step uses Sections~\ref{sec:entries}--\ref{sec:input}. In particular the
+equality classification of Theorem~\ref{thm:rigid} applies for each finite multiplicity. The
+preceding elementary polynomial argument is only used to specify an effective scale. It
+supplies no new assumption on the minimizing unitaries.
+
+\section{Open questions}\label{sec:open}
+
+% What remains open, stated as precisely as Question~\ref{q:main}.
+\begin{question}
+Is there one pair of normal matrices $A,B$ whose repeated distances alternate,
+$\Delta_1>\Delta_2<\Delta_3>\Delta_4<\cdots$, for every length? Theorem~\ref{thm:scale} gives
+such a pair for each finite length, but the pair depends on the length.
+\end{question}
+
+\begin{question}
+What is the smallest order $n\ge3$ for which some normal pair $A,B$ of order $n$
+and some $k\ge2$ give $\dd_{nk}(A^{(k)},B^{(k)})<\dd_n(A,B)$? Theorem~\ref{thm:main} shows that it
+is at most $18$.
+\end{question}
+
+\section*{AI disclosure}
+
+GPT 6.3 Astra constructs the proof. Claude Opus 5.5 and GPT 6.1 Sol formalize it in Lean. The author directs
+the research, verification and exposition. The proof has not been examined in depth by human experts;
+the novelty of its ideas has not been established.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

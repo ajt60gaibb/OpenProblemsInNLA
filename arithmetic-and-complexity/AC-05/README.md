@@ -8,8 +8,9 @@
 **Importance:** broadly interesting  
 **Rating rationale:** Extreme because it predicts minimal asymptotic complexity for every concise tight tensor; broad importance follows from consequences for matrix multiplication and exponential-time combinatorial algorithms.  
 **Topic:** complexity of structured tensor powers  
-**Last checked:** 2026-11-26  
-**Status:** Solved  
+**Last checked:** 2026-12-04
+
+**Status:** Lean verified
 
 ## Negative resolution — 24 November 2026
 
@@ -29,6 +30,12 @@ side length $`n`$. The independent audit checked this rank formula in Lean
 against a separately written definition. This catalog checked the
 counterexample's hypotheses above directly.
 [Audit, row G3c](https://carlostoledo.co/omega/).
+
+## Lean proof and verification evidence
+
+The proof refutes the original universal conjecture for concise tight tensors over $`\mathbb C`$. It checks that the two-by-two multiplication tensor has three flattening ranks equal to four and admits injective tight integer labels. Its exact grouped-power rank-root limit is $`2^{9/4}>4`$. Comparator checked `NLA.AC05.not_originalConjecture`. [Pinned Lean proof](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/05df4f859294f16a617b54ca8ba5c8255c36d57a/arithmetic-and-complexity/AC-05/lean/Solution.lean) · [Independent statement and source reviews](lean/reviews/STATEMENT-AND-SOURCE-REVIEWS.md).
+
+The isolated Linux run accepted the reviewed challenge, replayed the proof in Lean’s default kernel, and passed LeanCert’s kernel-trust check. The theorem uses only `propext`, `Classical.choice` and `Quot.sound`. The project pins Lean 4.34.1, Mathlib `d13f23b7` and LeanCert `7f91b6eb`. [Isolated Linux run](https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/46780321385/job/143150200194) · [Receipt and reproduction](../../docs/lean/proofs/AC-05/LINUX_CI_RECEIPT.md).
 
 ## Context and notation
 

@@ -1,0 +1,172 @@
+% Compile with Tectonic or with XeLaTeX (two passes).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=22pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype,graphicx,array,booktabs,xcolor,fancyhdr,needspace}
+\usepackage{titlesec,caption}
+\usepackage[unicode,bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{body}{HTML}{18242B}
+\definecolor{teal}{HTML}{006464}
+\definecolor{slate}{HTML}{445F6C}
+\definecolor{rulegray}{HTML}{A8C0C7}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Marcio Díaz (Space Research AI)},
+ pdftitle={Sharp Lee constants for matrix sums in the subquadratic range},
+ pdfsubject={An effective series for MI-20 with a uniform order bound and a Lean 4 proof},
+ pdfkeywords={MI-20, Schatten norms, matrix inequalities, Hermitian pencils, Lean 4}}
+\newcommand{\runningfont}{\sffamily\fontsize{9}{11}\selectfont\color{slate}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\runningfont Sharp subquadratic Lee constants}
+\fancyhead[R]{\runningfont Marcio Díaz}
+\fancyfoot[L]{\runningfont MI-20\hspace{8pt}\textcolor{rulegray}{/}\hspace{8pt}Preprint\hspace{8pt}\textcolor{rulegray}{/}\hspace{8pt}12 December 2026}
+\fancyfoot[R]{\runningfont\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.72em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{teal}{\thesubsection}}{.66em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 1pt minus 2pt}{6pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=teal},labelsep=period,skip=6pt}
+\newtheoremstyle{result}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sub}[1]{\par\addvspace{6pt}\needspace{3\baselineskip}\noindent\textbf{\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\strong}[1]{{\bfseries\color{ink}#1}}
+\newcommand{\code}[1]{{\ttfamily\small\color{teal}#1}}
+\newcommand{\citeref}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\entry}[3]{\par\phantomsection\label{ref:#1}\hangindent=23pt\hangafter=1
+ \noindent\makebox[23pt][l]{\textbf{\textcolor{teal}{[#1]}}}#2\enspace #3\par}
+\setlength{\parskip}{3pt plus .6pt minus .5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\jot}{4pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\color{body}
+\thispagestyle{opening}
+\pdfbookmark[1]{Abstract and main result}{start}
+\noindent{\color{teal}\rule{\linewidth}{1.1pt}}\par
+\vspace{5pt}
+{\centering\bfseries\fontsize{21}{25}\selectfont\color{ink}Sharp Lee constants for matrix sums\\in the subquadratic range\par}
+\vspace{6pt}
+{\centering\fontsize{14}{17}\selectfont\bfseries Marcio Díaz\par}
+{\centering\sffamily\color{slate}\small\href{https://spaceresearch.ai}{Space Research AI}\par}
+\vspace{10pt}
+{\small\setlength{\leftskip}{10pt}\setlength{\rightskip}{10pt}\noindent
+\strong{Abstract.} We determine the least constant $C_p(m)$ in the Schatten norm inequality $\|\sum_i A_i\|_p\le C_p(m)\|\sum_i|A_i|\|_p$ for all finite complex square matrices, $m\ge2$ and $1<p<2$. Our main estimate bounds the difference between the $p$th powers of the unrestricted and order-$N$ optima by $10^{12}m^2/\log N$. The proof approximates the spectra of all real linear combinations of two Hermitian contractions by one pair of bounded order. Overlapping spectral windows convert this approximation into a relative trace estimate. Rounding the entries of finite matrices then yields an absolutely convergent series of explicit finite sums with a uniform truncation error. The order estimate and the characterization of the least coefficient are formalized in Lean~4.\par}
+\vspace{4pt}
+\noindent{\small\strong{Keywords.} Schatten norms, matrix moduli, optimal constants, Hermitian pencils, Lean~4.}\par
+\section{Introduction and main theorem}
+For $A=(A_1,\ldots,A_m)$ with $A_i\in\mathbb C^{N\times N}$, define
+\[
+ |A_i|=(A_i^*A_i)^{1/2},\qquad \|B\|_p=\bigl(\operatorname{tr}|B|^p\bigr)^{1/p},\qquad
+ R_p(A)=\frac{\|\sum_i A_i\|_p}{\|\sum_i|A_i|\|_p}.
+\]
+Take \(c_N=c_p(m,N)\) to be the supremum of \(R_p(A)\) over tuples with
+\(\sum_i|A_i|\ne0\). Problem MI-20 \citeref{1} asks for \(C=C_p(m)=\sup_{N\ge1}c_N\).
+The trace is unnormalized. All logarithms are natural.
+Zero padding gives $c_N\le c_{N+1}$. A quantitative bound on $C^p-c_N^p$ allows the order in a finite approximation to be chosen before the optimum is known.
+
+\begin{theorem}[Uniform order bound and exact series]\label{thm:main}
+Let $m\ge2$ be an integer and $1<p<2$. For every integer $N\ge2$,
+\[
+ 0\le C^p-c_N^p\le \frac{10^{12}m^2}{\log N}. \tag{1}
+\]
+With $T_j$ as defined in \S\ref{p:formula}, the following series converges absolutely and the indicated bounds hold for each integer $j\ge0$.
+\[
+ C=T_0+\sum_{j=0}^{\infty}(T_{j+1}-T_j),\qquad
+ T_j\le C\le T_j+\frac{3}{2^{j+2}}. \tag{2}
+\]
+The value $C$ is the least real coefficient in the inequality
+\[
+ \left\|\sum_{i=1}^{m} A_i\right\|_p\le C\left\|\sum_{i=1}^{m}|A_i|\right\|_p.
+\]
+Every smaller coefficient fails on a tuple with rational real and imaginary parts.
+\end{theorem}
+\noindent Each $T_j$ uses only $m,p,j$ and contains no optimization over unknown matrices. The prescribed orders are very large. The result gives a theoretical error guarantee.
+
+\noindent Sections~\ref{p:pairs}--\ref{p:rate} prove (1). Section~\ref{p:mean} deduces (2) and the rational witness assertion.
+
+\clearpage
+\begingroup\fontsize{10.55}{12.55}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\parskip}{2pt}
+\subsection{The finite sums}\label{p:formula}
+Fix \(m,p\) in the theorem and choose an integer \(j\ge0\). Write
+\[
+ \varepsilon_j=2^{-j-2},\qquad
+ N_j=\left\lceil\exp\!\left(\frac{10^{12}m^2}{\varepsilon_j}\right)\right\rceil+2 .
+\]
+For any positive integer order \(n\), define the mesh denominator \(k\) and power \(D\) by
+\[
+ k=\left\lceil\frac{2mn^2(1+2m)}{\varepsilon_j}\right\rceil,\qquad
+ D=\left\lceil\frac{6m^2n^2(k+1)}{\varepsilon_j}\right\rceil .
+\]
+Form the finite set of real coordinates
+\[
+ \mathcal R_k=\left\{\frac{a-b}{c+1}:a,b,c\in\{0,1,\ldots,k\}\right\}.
+\]
+Let \(\mathcal G_{n,j}\) consist of all \(m\)-tuples of \(n\times n\) matrices with entries in \(\mathcal R_k+i\mathcal R_k\). Each distinct tuple appears once, regardless of how its coordinates were encoded. For this sum set \(R_p(0)=0\). A zero denominator forces every \(|A_i|=0\) by positivity, so this is the only exceptional tuple.
+Define the power mean and the prescribed term by
+\[
+ V_{n,j}=\left(\frac{1}{|\mathcal G_{n,j}|}
+       \sum_{A\in\mathcal G_{n,j}} R_p(A)^D\right)^{1/D},
+ \hspace{12pt} T_j=V_{N_j,j}.
+\]
+
+At \(n=N_j\), each of the three contributions to \(C-T_j\) is at most \(\varepsilon_j\).
+
+\begin{center}
+\small
+{\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}p{.18\linewidth} p{.472\linewidth} p{.266\linewidth}@{}}
+\toprule
+\strong{Source} & \strong{What is controlled} & \strong{Upper bound}\\ \midrule
+Order & Replacing the unrestricted optimum by \(c_n\) & \(10^{12}m^2/\log n\)\\
+Rounding & Approximating a normalized maximizing tuple by one grid tuple & \(2mn^2(1+2m)/k\)\\
+Power mean & Replacing that witness by the finite power mean & \(m\log|\mathcal G_{n,j}|/D\)\\
+\bottomrule
+\end{tabular}}\par
+\end{center}
+\noindent For \(m=2\) and \(j=8\), the certified error is at most \(3/1024\) and \(\log N_j\ge4.096\times10^{15}\). This sufficient order illustrates the computational cost of a uniform guarantee.
+\subsection{A two-matrix example}\label{p:example}
+Let \(e_1=(1,0)^{\mathsf T}\), \(u=e_1\) and \(v=(t,\sqrt{1-t^2})^{\mathsf T}\) for \(0\le t\le1\).
+Set \(A_1=e_1u^*\) and \(A_2=e_1v^*\). Their sum has a single nonzero singular value \(\sqrt{2+2t}\). Their moduli are \(uu^*\) and \(vv^*\), whose sum has eigenvalues \(1+t\) and \(1-t\). Thus
+\[
+ R_p(A)=\frac{\sqrt{2+2t}}{\big((1+t)^p+(1-t)^p\big)^{1/p}}.
+\]
+At \(p=3/2\), the rational choice \(t=4/5\) gives \(R_p(A)=3\sqrt{10}/28^{2/3}>1\), since \(90^3>28^4\). Appending zero summands extends this lower bound to every \(m\ge2\).
+\begin{center}
+\includegraphics[width=.71\linewidth]{figures/example.pdf}
+\captionof{figure}{The rank-one example at $p=3/2$. The marked point gives a lower bound for $C_{3/2}(m)$.}
+\end{center}
+
+\clearpage
+\endgroup\subsection{Relation to earlier work}
+Tang and Zhang \citeref{3} studied a generalization of Lee's two-matrix problem. Qiu \citeref{4} obtained sharp two-matrix results for $p\ge2$ and exhibited the obstruction to extrapolating the proposed formula below two. Li \citeref{5} related the optimal linear coefficient to its analogue for concave functions. The linear question in Problem~4.2 of \citeref{5} is the one treated here.
+
+The interpolation inequality in \citeref{9}, formalized for finite matrices in \citeref{8}, bounds $C_p(m)$ independently of the order. The earlier finite-order analysis \citeref{10} addresses strict growth and the $2\times2$ case. The accuracy of $c_N$ at a chosen order $N$ requires a further estimate. The new ingredient in Theorem~\ref{thm:main} is an explicit bound for that error throughout the subquadratic interval.
+
+The approach here uses a grid of complex matrix tuples. The separate proposal in \citeref{2} seeks particular spectral formulas and describes candidate extremizers. Our proof requires no such identification. We make no claim of an efficient evaluation algorithm or a classification of extremizers.
+
+\subsection{Structure of the proof}\label{p:map}
+For $0<e<1$ we will exhibit an integer $M$ with
+\[
+  C^p\le c_M^p+2e,\qquad \log M\le 5\cdot10^{11}m^{3/2}/e .
+\]
+The two estimates are linked. A reduction to positive pairs preserves the unrestricted optimum but changes matrix order. A taper across tensor products limits the loss from that change to order $L^{-2}$ for $L$ layers. A common scalar multiplier then allows us to test smaller blocks separately.
+\begin{center}
+\includegraphics[width=.91\linewidth]{figures/argument.pdf}
+\captionof{figure}{Proof of the order estimate. The pencil approximation controls three traces simultaneously. The spectral decomposition makes the errors summable across scales.}
+\end{center}
+\noindent Sections~5--6 give the common pencil construction. Section~7 converts its spectral bounds into trace estimates. The spectral windows of \S8 absorb the dependence on the dimension of each input. Combining both estimates in \S9 gives the asserted order bound.
+
+\sub{Notation}
+Write $\|\cdot\|_{\mathrm{op}}$ for the operator norm. We use $\operatorname{tr} B_+^p$ for the trace of the $p$th power of the positive part of $B$. Throughout the proof, a matrix order is the dimension of the matrix, and positive pairs consist of positive semidefinite matrices.
+\clearpage
+\input{argument.tex}
+\input{review.tex}
+\end{document}

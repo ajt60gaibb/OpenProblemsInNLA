@@ -51,7 +51,7 @@ pivot count for RPCholesky trace approximation\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,6 +59,115 @@ to the community\par}
 pivot count must exploit adaptive residual structure; community impact
 is efficient kernel and PSD matrix approximation.\\
 \textbf{Topic:} randomized low-rank approximation; kernel matrices
+
+\subsection{Resolution --- 13 December
+2026}\label{resolution-13-december-2026}
+
+\textbf{Solved, affirmative.} Ezzeri Esa,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-ra01-2026-12-13/paper.pdf}{\emph{A
+linear pivot bound for randomly pivoted Cholesky}}, Theorem 1.2 (p.~1),
+gives the universal constant \(C=19\). For every complex Hermitian
+positive-semidefinite input, every \(1\le r\le n\) and every
+\(0<\varepsilon<1\), the original exact-arithmetic pivot rule satisfies
+
+\[\mathbb E\mathop{\mathrm{tr}}\nolimits(R_k)\le (1+\varepsilon)\tau_r(A),
+\qquad k=\min\{n,\lceil 19r/\varepsilon\rceil\}.\]
+
+The expectation is over the adaptive pivots. No restrictions on spectral
+decay or eigenvectors are needed. A zero tail gives exact termination.
+This settles the full question. Optimality of 19 is not claimed.
+
+Two independent informal AI-agent reviews
+(\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-ra01-2026-12-13/review-codex.md}{Codex}
+and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-ra01-2026-12-13/review-claude.md}{Claude})
+found no gap in the argument. A complete Lean proof of the displayed
+bound is public; see
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-01\#lean-proof-and-verification-evidence}{Lean
+proof and verification evidence}. There has been no external human peer
+review. The ratings shown are historical.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-ra01-2026-12-13/README.md}{Source,
+review history and AI disclosure}.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+Added 15 December 2026. The public Lean repository is
+\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/tree/c4dbdff1d150b9fba1d2dee1e5541b83b7475078}{NLA-RA-01-rpcholesky-pivot-count@c4dbdff},
+with toolchain \textit{leanprover/lean4:v4.37.0-rc1}
+(\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean-toolchain}{lean-toolchain})
+and mathlib commit \textit{31ce06ea}, pinned in full in
+(\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lake-manifest.json}{lake-manifest.json}).
+
+The trusted statement is
+\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean/Challenge.lean}{\textit{lean/Challenge.lean}}:
+it defines one exact-arithmetic pivot update, the expected residual
+trace and the eigenvalue tail, then states the theorem. The result
+declaration is
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{NLA.RA01.rpcholesky\_universal\_pivot\_count}
+\end{itemize}
+
+proved in
+\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/blob/c4dbdff1d150b9fba1d2dee1e5541b83b7475078/lean/Solution.lean}{\textit{lean/Solution.lean}}.
+For every \(n\), every complex positive-semidefinite
+\(A\in\mathbb C^{n\times n}\), every \(1\le r\le n\) and every
+\(0<\varepsilon<1\), it states the bound displayed in the resolution
+above, with \(k=\min\{n,\lceil 19r/\varepsilon\rceil\}\). Its
+correspondence with the original target:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Constant.} The theorem names \(C=19\). The existential form,
+  some universal \(C\), is also proved in the same repository:
+  \textit{Proof.exists\_universal\_pivot\_count}.
+\item
+  \textbf{Expectation.} The expectation over the adaptive pivots is a
+  finite recursion over pivot choices: while the residual is nonzero,
+  pivot \(j\) has probability \((R_t)_{jj}/\mathop{\mathrm{tr}}R_t\),
+  computed from real parts (both are real for a Hermitian residual), and
+  a zero residual stays zero, which is the exact-termination convention.
+\item
+  \textbf{Tail.} \(\tau_r(A)\) sums mathlib's decreasingly ordered
+  eigenvalues after the \(r\) largest.
+\item
+  \textbf{Steps.} The ceiling is the natural-number ceiling, which
+  equals the real ceiling of the positive number \(19r/\varepsilon\).
+\end{itemize}
+
+No assumption beyond the original target's is added.
+
+Reproduction, from the repository root:
+
+\begin{itemize}
+\tightlist
+\item
+  \textit{lake exe cache get \&\& lake build}
+\item
+  \textit{python3 scripts/check\_boundary.py}
+\item
+  \textit{bash scripts/negative\_control.sh} (must reject
+  \(\lceil 19r\rceil\) steps in place of
+  \(\lceil 19r/\varepsilon\rceil\))
+\end{itemize}
+
+The public verification record is GitHub Actions run
+\href{https://github.com/savarin/NLA-RA-01-rpcholesky-pivot-count/actions/runs/49464279983}{49464279983}
+on revision \textit{c4dbdff}, 15 December 2026, 04:35--04:37 UTC: the
+build completed (6,295 jobs), the package preflight passed all five
+checks, and the transitive axiom check reports only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for
+\textit{NLA.RA01.rpcholesky\_universal\_pivot\_count}. No
+\textit{sorry}, custom axiom or native execution supports the theorem.
+This update relies on that public record; the catalog did not rerun the
+checks. The repository has been submitted to the Palomar registry, where
+its review is in progress.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/esa-ra01-2026-12-13/README.md}{AI
+disclosure}.
 
 \subsection{Further partial result - 29 September
 2026}\label{further-partial-result---29-september-2026}
@@ -94,10 +203,10 @@ notation.
 
 Proposition 8.1 (pp.~19-21) also gives explicit robustness bounds for
 two-sided multiplicative approximations to the pivot probabilities, with
-exact Schur updates. \textbf{The unrestricted \(O(r/\varepsilon)\)
-target remains open:} the fourfold iterated-logarithmic rank term is
-still unbounded. The prior tail-envelope result below addresses a
-different, restricted spectral scope.
+exact Schur updates. This result left the unrestricted
+\(O(r/\varepsilon)\) target open because the fourfold
+iterated-logarithmic rank term is unbounded. The prior tail-envelope
+result below addresses a different, restricted spectral scope.
 
 The manuscript discloses assistance from OpenAI Codex/ChatGPT and Claude
 in the mathematical development, exposition, experiments and proof
@@ -134,12 +243,12 @@ assumptions. With \(a=\lambda_{r+1}(A)>0\), for every tail index
 Leading eigenvalues and complex eigenvectors are unrestricted; zero
 tails and the dimension cap are handled by exact termination. These are
 tail-normalized hypotheses after rank \(r\), not automatic consequences
-of global spectral decay. \textbf{The unrestricted RA-01 target remains
-open:} no universal constant for all PSD inputs, or counterexample to
-all such constants, is established. Theorem 7.1 rules out an auxiliary
-continuous-time count bound with unit tail-rate coefficient; Proposition
-8.1 shows a limitation of the determinant upper comparison. Neither is a
-counterexample to RA-01.
+of global spectral decay. This result left the unrestricted target open.
+It established neither a universal constant for all PSD inputs nor a
+counterexample to every such constant. Theorem 7.1 rules out an
+auxiliary continuous-time count bound with unit tail-rate coefficient;
+Proposition 8.1 shows a limitation of the determinant upper comparison.
+Neither is a counterexample to RA-01.
 
 The stated partial results passed a separate
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ra01-2026-09-13/independent-review.md}{independent

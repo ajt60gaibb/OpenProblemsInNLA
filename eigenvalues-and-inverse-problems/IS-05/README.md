@@ -7,7 +7,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-27  
+**Last checked:** 2026-12-17  
 
 **Rating rationale:** Extreme reflects a sharp asymptotic rate tied to longstanding gaps in Hadamard constructions; community impact is a quantitative limit on nearly orthogonal sign matrices.
 
@@ -80,6 +80,39 @@ order. For $`n\ge3`$ one example is $`\mathbf1\mathbf1^T-2I_n`$,
 and orders one and two admit Hadamard matrices. Thus the uniform
 definition in this entry gives $`1/4\le\alpha_*\le1/2`$, using
 Colbrook's upper bound. The exact exponent remains open.
+
+## Logarithmic loss at exponent one quarter — 2026-12-07
+
+Yuhui Zhang's [3 December preprint](https://github.com/Sun-setSilhouette/sign-matrix-asymptotics/blob/89d7a44193f9849866cd91700de4c04e1998fb82/Draft.pdf)
+gives $`h(n)-1=O(n^{-1/4}\log n)`$ for all sufficiently large orders.
+The structured Hadamard construction retains signed permutation blocks
+under Walsh conjugation. Aligned dyadic blocks then give a uniform
+variance bound for the independent rounding step. The manuscript's
+padding, orthogonal repair and variance estimates passed an independent
+informal review. [Author's detailed estimates](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/426#issuecomment-7430760453).
+
+This improves the factor in Mark's estimate recorded above. The bounds
+$`1/4\le\alpha_*\le1/2`$ still leave the exact exponent open.
+
+## Logarithm-free rate at exponent one quarter — 10 December 2026
+
+Theorem 1 of Yuhui Zhang's [revised preprint](https://github.com/Sun-setSilhouette/sign-matrix-asymptotics/blob/712f11eb9eff6c2d2144c1d260dd618a8d32bda6/Logarithm-Free-Asymptotics.pdf)
+proves, through all positive integer orders,
+
+```math
+\limsup_{n\to\infty} n^{1/4}\bigl(h(n)-1\bigr)\le8\sqrt{3}.
+```
+
+The construction uses two Hadamard orders and a rectangular sign border.
+Control of both the row and column variance sums allows the
+Marcus–Spielman–Srivastava interlacing bound to give the stated constant.
+An independent informal Codex review checked the size choice, rectangular
+border estimates and both variance bounds.
+[Author's submission](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/426#issuecomment-7593423917) ·
+[Review](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/426#issuecomment-7782810477).
+
+This attains the uniform rate $`h(n)-1=O(n^{-1/4})`$.
+The exact exponent remains open in $`[1/4,1/2]`$.
 
 ## Earlier status check — 2026-09-08
 

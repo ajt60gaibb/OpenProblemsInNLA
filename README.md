@@ -13,13 +13,13 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 [NLA, explained](https://nla-explained.com/) welcomes papers and videos that explain proofs from this repository, with credit to the original authors and sources. If you would like to help make these results easier to understand, consider contributing an explanation.
 
 <!-- catalog-summary -->
-**78 problems with open targets:** 0 open and 78 partially resolved. **140 other retained entries**, excluded from the open count.
+**62 problems with open targets:** 0 open and 62 partially resolved. **156 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 43 solved (published or independently audited); 90 solved with Lean verification.
+**Resolution evidence:** 32 solved (published or independently audited); 115 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
-**[Browse all 78 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
+**[Browse all 62 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
 <!-- /catalog-summary -->
 
 ## Special thanks
@@ -34,16 +34,16 @@ If you would like to get involved but don't know how, please email [townsend@cor
 
 | Category | Problems |
 | --- | ---: |
-| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 6 |
-| [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 9 |
-| [Matrix functions and stability](matrix-functions-and-stability/README.md) | 8 |
-| [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 11 |
-| [Tensor computations](tensor-computations/README.md) | 12 |
+| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 3 |
+| [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 4 |
+| [Matrix functions and stability](matrix-functions-and-stability/README.md) | 5 |
+| [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 10 |
+| [Tensor computations](tensor-computations/README.md) | 11 |
 | [Nonnegative and positive factorizations](nonnegative-and-positive-factorizations/README.md) | 3 |
-| [Matrix inequalities and norms](matrix-inequalities-and-norms/README.md) | 11 |
+| [Matrix inequalities and norms](matrix-inequalities-and-norms/README.md) | 9 |
 | [Frames and matrix designs](frames-and-matrix-designs/README.md) | 7 |
 | [Matrix discrepancy and optimization](matrix-discrepancy-and-optimization/README.md) | 1 |
-| [Arithmetic and complexity](arithmetic-and-complexity/README.md) | 9 |
+| [Arithmetic and complexity](arithmetic-and-complexity/README.md) | 8 |
 | [Intervals and absolute value equations](intervals-and-absolute-value-equations/README.md) | 1 |
 
 Open a category, then a problem folder. Every problem has three files:
@@ -136,6 +136,10 @@ Every pair of ratings has a short rationale.
 ## Contributing
 
 Suggestions, references and corrections are welcome through [GitHub issues](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues) and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for admission criteria, editing and PDF generation, and the [correction or resolution template](.github/ISSUE_TEMPLATE/correction_or_resolution.md) for reporting a solution. A closed issue is not a mathematical status label; the canonical entry and indexes show whether a problem is solved.
+
+## Licensing
+
+See the [licensing guide](docs/licensing/README.md) for Apache 2.0 coverage of specified Lean sources and project tooling, and for existing component license notices.
 
 ## Citing this collection
 

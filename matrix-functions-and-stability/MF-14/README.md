@@ -6,7 +6,7 @@
 
 **Rating rationale:** Historical ratings for the original conjecture: challenging because numerical evidence for coefficient-space coverage needs exact algebraic justification; community impact comes from multiplication budgets for practical matrix-function evaluation.
 
-**Last checked:** 2026-09-19
+**Last checked:** 2026-12-20
 
 **Status:** Lean verified
 
@@ -36,6 +36,35 @@ Every complex polynomial of degree at most 47 belongs to the Zariski closure of 
 A self-contained available-space dimension count gives $`\dim\overline{\mathcal P_7}^{\,Z}\le49`$. Irreducibility and the seven-product polynomial $`x^{128}`$ then exclude coverage of the entire degree-at-most-48 space. The new proof does not depend on the earlier border construction or on an external dimension theorem. Exact representation of every degree-47 polynomial and numerically stable coefficient recovery are not asserted.
 
 [Standalone proof source](../../references/webb-mf14-degree47-2026-09-17/proof.tex) · [Exact certificates and reproduction](../../references/webb-mf14-degree47-2026-09-17/README.md) · [Independent review](../../references/webb-mf14-degree47-2026-09-17/verification/packaging-review.md). The original equality $`d_7=42`$, permanent ID and canonical path remain unchanged. The earlier degree-42 and degree-44 results below retain their attribution and archived evidence.
+
+## Related result — other multiplication budgets, 20 December 2026
+
+Nima Sahraneshinsamani studies the same complex full-coefficient Zariski
+closure with $`m`$ products in place of seven. The reviewed result gives
+
+```math
+d_m=m^2-2\quad(4\le m\le13),\qquad d_m\le m^2-2\quad(m\ge4).
+```
+
+The upper bound uses irreducibility and the dimension bound $`m^2`$.
+If the entire degree-at-most-$`(m^2-1)`$ subspace were contained in the
+closure, the equal dimensions would force equality, excluding the
+repeated-squaring output $`x^{2^m}`$. This is the mechanism used in
+Webb's seven-product proof above. The lower bounds use exact contact
+certificates and a coefficient scaling argument. At $`m=4`$ the
+closure is also described by an explicit degree-nine hypersurface,
+giving ambient coverage through degree 14. Jarlebring and Lorentzon's
+degree-12 exact construction remains valid.
+
+The catalog replayed the earlier symbolic verifier and eight untruncated
+checks. It matched the four new certificate hashes and replayed their
+reverse-mode interval checks for $`d_{10}=98`$, $`d_{11}=119`$,
+$`d_{12}=142`$, and $`d_{13}=167`$. The matching lower bound remains open for $`m\ge14`$.
+[Manuscript](https://github.com/snima/mf14-dm-m2-minus-2/blob/2949ea164e6afb712e214a5f02af11f910d00287/paper/mf14-polynomial-coverage.pdf) ·
+[Earlier certificates](https://github.com/snima/mf14-dm-m2-minus-2/tree/2949ea164e6afb712e214a5f02af11f910d00287) ·
+[New certificates and replay](https://github.com/snima/mf14-dm-m2-minus-2/blob/fe2de4077d0837d46eda4db40cda3b4b5921b9db/README_m13_v2.md) ·
+[#425](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/425) ·
+[#458](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/458).
 
 ## Earlier negative resolution — degree 44, 17 September 2026
 

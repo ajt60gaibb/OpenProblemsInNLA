@@ -34,7 +34,7 @@ decomposition},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-06}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-11}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ mean angular condition number for identifiable tensor decomposition\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Solved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,6 +59,54 @@ to specialist\par}
 not supply the integrability estimates needed near degenerate
 decompositions; specialist importance reflects the particular angular
 condition number and volume-based input model.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/ba78bccb76fe219b7686cab9bca61b845636ad7a/tensor-computations/TR-06/lean/Solution.lean}{\textit{NLA.TR06.target}}
+proves the unchanged \textit{NLA.Statements.TR06.Target} for every
+\(d\ge3\), all \(n_j\ge2\), and every \(r\ge3\) under the original
+generic complex identifiability assumption.
+
+\textit{NLA.TR06.finite\_angular\_mean\_source} gives a positive finite
+normalizer, a probability measure, and a finite integral for the local
+inverse derivative after individual summand normalization. The
+correspondence theorems identify the induced Frobenius volume, Gaussian
+input law and intrinsic angular derivative on a regular set of full
+volume. Comparator checks both results and nine further declarations.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/docs/lean/proofs/TR-06/INTEGRATION_2026-12-01.md}{Exact
+statement correspondence and all declarations}.
+
+The successful
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/actions/runs/40050555644/job/120742137176}{Linux
+verification on 24 October 2026} checked the default kernel, Comparator,
+LeanCert kernel trust, and the negative and sandbox controls. Every
+selected theorem uses only \textit{propext}, \textit{Classical.choice}
+and \textit{Quot.sound}. This integration checked the public job and ZIP
+digest, independently replayed the retained receipt, and matched all 153
+package inputs, including 144 Lean files.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/docs/lean/proofs/TR-06/ACCEPTANCE_2026-10-25.md}{Immutable
+acceptance and transitive axiom checks}.
+
+With Lean 4.33.1, Mathlib \textit{0df444a3} and LeanCert
+\textit{621a43d7}, run \textit{lake build} from the
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-06/lean/README.md}{proof
+package}. For the isolated Linux check, run
+\textit{python3 tools/lean/harness.py bootstrap /tmp/nla-lean-tools}
+and
+\textit{python3 tools/lean/harness.py verify tensor-computations/TR-06/lean /tmp/nla-lean-tools}
+from the repository root.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/docs/lean/proofs/TR-06/INTEGRATION_2026-12-01.md\#reproduction}{Full
+dependency pins and receipt replay commands}.
+
+Matthew J. Colbrook retains mathematical credit and George Stepaniants
+retains credit for the 58 original Lean sources. OpenAI Codex agents
+completed, packaged and independently reviewed the formal proof. The
+earlier
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-06\#resolution--2026-09-11}{informal
+resolution} and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/docs/lean/proofs/TR-06/originals-c4c7be59/manifest.json}{original
+problem archives} document the mathematical history.
 
 \subsection{Resolution --- 2026-09-11}\label{resolution-2026-09-11}
 
@@ -96,19 +144,15 @@ tensor of rank \(r\) in this format has a unique unordered collection of
 real rank-\(r\) tensors, with induced Euclidean volume \(dV\). The
 random input has density
 
-\[
-d\mu(A)=Z^{-1}e^{-\|A\|_F^2/2}\,dV(A).
-\]
+\[d\mu(A)=Z^{-1}e^{-\|A\|_F^2/2}\,dV(A).\]
 
 For the addition map \(\Phi(a_1,\ldots,a_r)=\sum_i a_i\) on rank-one
 tensors, let \(\Psi\) be a local inverse at \(A\). Use Frobenius norms
 and their product norm. Define
 
-\[
-\kappa(A)=\|D\Psi(A)\|_2,\qquad
+\[\kappa(A)=\|D\Psi(A)\|_2,\qquad
 \kappa_{\rm ang}(A)=\|D(p^{\times r}\circ\Psi)(A)\|_2,
-\quad p(a)=a/\|a\|_F.
-\]
+\quad p(a)=a/\|a\|_F.\]
 
 Values on measure-zero exceptional sets do not affect the expectations.
 This samples tensors by volume, not independent Gaussian summands.
@@ -117,9 +161,7 @@ This samples tensors by volume, not independent Gaussian summands.
 
 Under this probability model, prove or disprove
 
-\[
-\mathbb E_\mu\kappa_{\rm ang}(A)<\infty
-\]
+\[\mathbb E_\mu\kappa_{\rm ang}(A)<\infty\]
 
 for every admissible format and \(r\ge3\). The rank-two case is a
 theorem. Normalizing each recovered summand inside the derivative is
