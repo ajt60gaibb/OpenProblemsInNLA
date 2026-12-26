@@ -11,7 +11,7 @@ the linear-programming reductions for AV-01 and IV-05.
 | [MI-16](../../matrix-inequalities-and-norms/MI-16/README.md#lean-proof-and-verification-evidence) | Exact permanent maximum computed for every prescribed spectrum, with a source build and an exported-proof kernel replay | Full target verified |
 | [AC-12](AC12.lean) | Inclusion-exclusion formula for the permanent, normalization of the last row, the exact signed witness with permanent 2,029,568, first-column expansion, and the terminal signed-sum equivalence | Prove in Lean that no order-eleven triangular-pattern sign matrix attains the witness value. The terminal cofactor profiles require a completeness proof for the pruned enumeration. |
 | [AV-01](AV01.lean) | Uniqueness in each closed orthant under finiteness, the finite upper bound of 2^n, and occupancy of every orthant at the maximum | Prove the polytope criterion and build the rational LP decision procedure in the catalog's binary-time model. |
-| [IV-05](IV05.lean) | Complementarity at an optimum of the proposed LP and the resulting exact split equation | Prove existence and coordinate endpoint attainment under the interval promise, and implement the exact rational-output algorithm with the requested polynomial bit bound. |
+| [IV-05](IV05.lean) | LP feasibility and attainment under the inverse-M interval promise, with complementarity and exact coordinate endpoint bounds for the full real interval | Verify rational LP execution, encoding, and endpoint computations in the requested polynomial binary machine model. |
 
 The three supporting files were run with Lean 4.35.0-rc4 against mathlib
 `1f414401f69059aa7eead47b53ee40bd38455eeb`. The complete dependency revisions
