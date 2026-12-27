@@ -42,10 +42,13 @@ and RA-10 were subsequently merged into published main; SP-11 and SP-12 are prom
 | TR-28 | [`Solution.lean`](../../../tensor-computations/TR-28/lean/Solution.lean) | Verifies the greatest finite subrank for arbitrary independent complex maps and the original Dicke entropy limit. [Independent source review](../../../tensor-computations/TR-28/lean/reviews/FULL_SOURCE.md) and [isolated Linux checks](../../../tensor-computations/TR-28/lean/verification/linux-2026-12-07/README.md). |
 | NR-02 | [`Solution.lean`](../../../nonnegative-and-positive-factorizations/NR-02/lean/Solution.lean) | Proves strict subadditivity for full real slack matrices of a Cartesian square. [Independent source review](../../../nonnegative-and-positive-factorizations/NR-02/lean/reviews/FULL_SOURCE.md) and [isolated Linux checks](../../../nonnegative-and-positive-factorizations/NR-02/lean/verification/linux-2026-12-07/README.md). |
 
-## Local partial solution projects (8)
+## Local partial solution projects (11)
 
 | ID | Live source | What is actually proved |
 | --- | --- | --- |
+| AC-12 | [Indexed replay](AC-12/NLA/AC12/IndexedTerminal.lean) | Checks all transitions through suffix layer six and excludes the target for all 34,099 enumerated terminal profiles. Full transition coverage for layers seven through ten remains pending. [Replay instructions and evidence](AC-12/README.md). |
+| AV-01 | [LP certificates](../../../lean-statements/NLA/Proofs/AV01/LPCertificates.lean) | Reduces the exact solution count to rational LP feasibility tests and proves primal and Farkas certificate soundness. The polynomial binary-tape implementation remains pending. [Proof scope and reproduction](AV-01/README.md). |
+| IV-05 | [Hull certificates](../../../lean-statements/NLA/Proofs/IV05/Certificates.lean) | Derives the exact hull from rational endpoint LP certificates and proves the correspondence with inequality-form LP inputs. A uniformly polynomial binary-tape implementation remains pending. [Proof scope and reproduction](IV-05/README.md). |
 | RA-05 | [`SupportMinimum.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/SupportMinimum.lean) and [`HyperplaneBridge.lean`](../../../randomized-and-low-rank-approximation/RA-05/lean/NLA/Proofs/RA05/HyperplaneBridge.lean) | Eleven independently reviewed kernel-checked support results establish exact minimum attainment and the all-dimensional arbitrary-weight hyperplane reduction. Neither the full rate classification nor the negative additive answer is proved; [scope/evidence](RA-05/README.md). |
 | IE-22 | [`Solution.lean`](../../../linear-systems-and-elimination/IE-22/lean/Solution.lean) | Zero vector and empty row-energy lemmas. The full target is an axiom; complete semantics and proof remain. |
 | IV-02 | [`Solution.lean`](../../../intervals-and-absolute-value-equations/IV-02/lean/Solution.lean) | Rotation identity and positive even layer count. The original complexity claim remains absent from the implemented semantics. |
@@ -595,7 +598,7 @@ symmetric terms under actual nonzero least-apolar hypotheses. Its
 give one normalized-chart upper bound, including repeated roots. The
 original-coordinate projective root count, other width bounds, and full Target remain open.
 
-## Shared statement only; no live proof source (28)
+## Shared statement only; no live proof source (25)
 
 The following files define a `Target : Prop` and pass statement-boundary checks.
 They have no full live proof. The source-path pattern is
@@ -603,11 +606,11 @@ They have no full live proof. The source-path pattern is
 
 | ID | Statement source | ID | Statement source |
 | --- | --- | --- | --- |
-| AA-01 | [`AA01.lean`](../../../lean-statements/NLA/Statements/AA01.lean) | AV-01 | [`AV01.lean`](../../../lean-statements/NLA/Statements/AV01.lean) |
+| AA-01 | [`AA01.lean`](../../../lean-statements/NLA/Statements/AA01.lean) | | |
 | AV-02 | [`AV02.lean`](../../../lean-statements/NLA/Statements/AV02.lean) | FR-10 | [`FR10.lean`](../../../lean-statements/NLA/Statements/FR10.lean) |
 | IE-08 | [`IE08.lean`](../../../lean-statements/NLA/Statements/IE08.lean) | IE-10 | [`IE10.lean`](../../../lean-statements/NLA/Statements/IE10.lean) |
 | IE-12 | [`IE12.lean`](../../../lean-statements/NLA/Statements/IE12.lean) | IE-26 | [`IE26.lean`](../../../lean-statements/NLA/Statements/IE26.lean) |
-| IV-05 | [`IV05.lean`](../../../lean-statements/NLA/Statements/IV05.lean) | MF-08 | [`MF08.lean`](../../../lean-statements/NLA/Statements/MF08.lean) |
+| | | MF-08 | [`MF08.lean`](../../../lean-statements/NLA/Statements/MF08.lean) |
 | MI-16 | [`MI16.lean`](../../../lean-statements/NLA/Statements/MI16.lean) | MI-31 | [`MI31.lean`](../../../lean-statements/NLA/Statements/MI31.lean) |
 | NM-03 | [`NM03.lean`](../../../lean-statements/NLA/Statements/NM03.lean) | PF-04 | [`PF04.lean`](../../../lean-statements/NLA/Statements/PF04.lean) |
 | PF-05 | [`PF05.lean`](../../../lean-statements/NLA/Statements/PF05.lean) | RA-04 | [`RA04.lean`](../../../lean-statements/NLA/Statements/RA04.lean) |
@@ -620,6 +623,6 @@ They have no full live proof. The source-path pattern is
 
 LeanCert `#assert_statement`, `#assert_trust kernel`, frozen identity checks,
 and the shared Comparator certificates check statement definitions and their
-trust closure. They do not prove any of the 29 statement-only propositions or
-upgrade the eight partial projects to full proofs. Complete-target wrappers
+trust closure. They do not prove any of the 25 statement-only propositions or
+upgrade the eleven partial projects to full proofs. Complete-target wrappers
 still require their own reviewed exact-revision verification and promotion.
