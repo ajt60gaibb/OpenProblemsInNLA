@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-07}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-27}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -146,6 +146,26 @@ Equivalently, find the smallest \(C\) for which
 \(d_\infty(A,B)\le C\|A-B\|_2\) for all such pairs, with matching
 sharpness evidence. The conjectured value \(C=1\) has already been
 refuted; it is not the question being posed.
+
+\subsection{Dimension-independent upper bound (27 December
+2026)}\label{dimension-independent-upper-bound-27-december-2026}
+
+\href{https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/68c96db80ca7e10cc40dab957fd1fd8387423a6c/results/normal-spectral-matching-below-one-point-four-nine/PROOF.md}{Theorem
+4} gives the following bound for every pair of complex normal matrices
+of the same finite order.
+
+\[d_\infty(A,B)\le \frac{148999}{100000}\,\|A-B\|_2.\]
+
+The
+\href{https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/68c96db80ca7e10cc40dab957fd1fd8387423a6c/formalization/sp07/Sp07.lean}{Lean
+proof} (\textit{Sp07.theorem4\_normal\_matching\_opNorm}) constructs
+unitary diagonalizations and a permutation of the diagonal indices. This
+counts repeated eigenvalues with multiplicity. The norm is the Euclidean
+operator norm. The
+\href{https://github.com/Zer0codestuff/fast-matrix-multiplication/tree/68c96db80ca7e10cc40dab957fd1fd8387423a6c/formalization/sp07}{certificate
+and verification record} include the pinned dependencies, build commands
+and transitive axiom checks. This proves \(C_{\rm normal}\le 1.48999\)
+without establishing sharpness. The exact constant remains open.
 
 \subsection{Improved singular-value bound ---
 2026-11-28}\label{improved-singular-value-bound-2026-11-28}
