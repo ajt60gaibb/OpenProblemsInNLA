@@ -34,7 +34,7 @@ numbers},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-10}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-27}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ Comon's conjecture over the complex numbers\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -63,9 +63,11 @@ without an approximation-rank penalty.
 \subsection{Statement}\label{statement}
 
 For every integer order \(d\ge3\), dimension \(n\ge2\), and symmetric
-tensor \(T\in\operatorname{Sym}^d(\mathbb C^n)\), is \[
-\underline R(T)=\underline R_{\mathrm{sym}}(T)?
-\] Here \(R(T)\) is the least number of summands in a decomposition
+tensor \(T\in\mathop{\mathrm{Sym}}\nolimits^d(\mathbb C^n)\), is
+
+\[\underline R(T)=\underline R_{\mathrm{sym}}(T)?\]
+
+Here \(R(T)\) is the least number of summands in a decomposition
 \(T=\sum_{j=1}^r v_{j,1}\otimes\cdots\otimes v_{j,d}\), with complex
 vectors. Symmetric rank restricts each summand to
 \(c_jv_j^{\otimes d}\). The border rank \(\underline R(T)\) is the least
@@ -97,6 +99,63 @@ concerns the attainable accuracy of symmetric low-rank tensor models.
   \href{https://people.tamu.edu/~jml/simonsclass.pdf}{Author text},
   Conjecture 5.6.1.5, a three-factor formulation.
 \end{enumerate}
+
+\subsection{Lean proof and verification evidence ---
+2026-12-27}\label{lean-proof-and-verification-evidence-2026-12-27}
+
+\textbf{Negative resolution.} Minrui Xu constructs a concise symmetric
+cubic with rational entries in each dimension \(m\ge9215\). Its ordinary
+complex border rank equals \(m\), and its symmetric complex border rank
+is strictly greater than \(m\) and at most \(4m\). The example at
+\(m=9215\) refutes the original equality and the minimal-border-rank
+specialization. Pullagurla's earlier preprint reports counterexamples
+with ordinary border rank one above the flattening rank.
+\href{https://doi.org/10.5281/zenodo.25659580}{Xu, Theorem 1.1} ·
+\href{https://doi.org/10.5281/zenodo.25287230}{Pullagurla, Theorems 1
+and 27} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484}{Submission
+\#484}.
+
+\textit{TensorFrontiers.TR10.answer} negates the displayed universal
+equality. It takes the least natural budgets for entrywise convergence
+over the complex numbers. The ordinary factors vary by slot, and the
+symmetric approximants have arbitrary complex coefficients multiplying
+symmetric powers. Each sequence must converge in every coordinate.
+\textit{TensorFrontiers.TR10.Concrete.ranks} gives the fixed rational
+example, and \textit{TensorFrontiers.TR10.Stability.every\_dimension}
+extends the separation to all the stated dimensions.
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Lean/TensorFrontiers/TR10/Entrywise.lean}{Pinned
+statement} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification/scope.md}{Scope
+review}.
+
+The catalog reviewed the statement and the public verification record.
+The Zenodo archive's 223 source-file hashes match its manifest, and its
+target source and replay records match the pinned GitHub files. The
+author's 26 December 2026 checks used Lean 4.37.1 and Mathlib
+\textit{58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}. All 206 project
+modules passed the regular and fresh kernel replays. The three
+declarations above use only \textit{propext}, \textit{Classical.choice},
+and \textit{Quot.sound}.
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers}{Pinned
+project} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification/build.txt}{Build}
+·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification/replay.txt}{Kernel
+replay} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification/fresh.txt}{Fresh
+replay} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5426d63df8a6c18c9a47e2b3f93296ef161102e6/TensorFrontiers/Verification/axioms.txt}{Axioms}.
+
+To reproduce, start at the root of the pinned checkout with Python 3.11
+or later and run
+
+\begin{verbatim}
+python3 -B TensorFrontiers/Verification/check_record.py
+cd TensorFrontiers/Lean
+lake exe cache get
+python3 -B verify.py --fresh
+\end{verbatim}
 
 \subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}
 

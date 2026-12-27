@@ -26,7 +26,7 @@
 | [KE-04](KE-04/README.md) | Strict interlacing across block Lanczos iterations | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](KE-04/problem.pdf) · [TeX](KE-04/problem.tex) |
 | [SP-01](SP-01/README.md) | The sharp generic threshold for spectral-subspace rotation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-01/problem.pdf) · [TeX](SP-01/problem.tex) |
 | [SP-02](SP-02/README.md) | The sharp off-diagonal threshold for spectral-subspace rotation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-02/problem.pdf) · [TeX](SP-02/problem.tex) |
-| [SP-03](SP-03/README.md) | The Euclidean distance degree of the real symplectic group | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](SP-03/problem.pdf) · [TeX](SP-03/problem.tex) |
+| [SP-03](SP-03/README.md) | The Euclidean distance degree of the real symplectic group | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-03/problem.pdf) · [TeX](SP-03/problem.tex) |
 | [SP-04](SP-04/README.md) | The smallest-multiplier rule for nearest unit-absolute-determinant matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SP-04/problem.pdf) · [TeX](SP-04/problem.tex) |
 | [SP-05](SP-05/README.md) | Symmetric minimizer for a positive definite Jordan–Kronecker product | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-05/problem.pdf) · [TeX](SP-05/problem.tex) |
 | [SP-06](SP-06/README.md) | A real-valued symbol on a Jordan curve and real Toeplitz spectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-06/problem.pdf) · [TeX](SP-06/problem.tex) |

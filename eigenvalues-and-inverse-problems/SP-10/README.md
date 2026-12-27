@@ -7,10 +7,45 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-09-14
+**Last checked:** 2026-12-27
 
 **Rating rationale:** Extreme reflects a longstanding bound over all symmetric sparsity patterns, still beyond the available general rank estimates. Community impact comes from its central role in graph inverse eigenvalue problems and complementary low-rank realizations.
 
+
+## A degree-five extension beyond bipartite graphs, 27 December 2026
+
+Suppose $`V(G)=A\sqcup B`$, where $`B`$ is independent and each of its vertices has degree at most five. Allow edges inside $`A`$, subject only to the condition that $`G[A]`$ contains none of $`K_{1,5},K_{2,4},K_{3,3}`$ as a subgraph, induced or otherwise. Then
+
+```math
+\nu(G^c)\ge n-6,\qquad
+\xi(G)+\nu(G^c)\ge n-2.
+```
+
+Here $`\xi`$ is the largest nullity of a real symmetric matrix with the prescribed graph and the Strong Arnold Property (SAP), and $`\nu`$ imposes positive semidefiniteness as well. Thus the second inequality gives SP-10, even with positive semidefiniteness required on the complement side. In the bipartite case compare [Holden, Theorem 2.1](../../references/holden-further-2026-09-14/SP-10/manuscript.md) and the [one-sided bound with SAP, Theorem 2](https://github.com/continuable-intelligence/continuable-intelligence-mathematical-results/blob/main/problems/graph-complement-nu/README.md). The point here is to accommodate edges within the other part.
+
+**A five-dimensional starting point.** Add six auxiliary isolated vertices to $`G[A]`$ to form $`H`$ of order $`m`$. Its complement is $`(m-5)`$-connected. Otherwise deleting fewer than $`m-5`$ vertices leaves at least six vertices split into two nonempty parts with all cross edges in $`H`$, giving a forbidden subgraph. By [Lovász, Saks and Schrijver, corrected Theorem 1, p. 102](https://ir.cwi.nl/pub/53/0053D.pdf#page=2) applied to $`H^c`$, there are vectors $`x_i\in\mathbb R^5`$ with every five independent and with $`x_i^\top x_j=0`$ on the edges of $`H`$.
+
+**A faithful lift.** In a fixed order, project $`(x_i,t_i)`$ orthogonally onto the orthogonal complement of the earlier neighbours' lifted vectors in $`H`$, obtaining $`y_i`$. For a matrix $`Q`$ of those earlier columns the projection is
+
+```math
+I-Q(Q^\top Q)^{-1}Q^\top,
+```
+
+with the identity used for no columns. At zero parameters we recover $`(x_i,0)`$. There are at most four neighbours, so the inverses exist near zero and the vectors are rational functions of the parameters there.
+
+If the nonzero parameters are supported on an independent set of $`H`$, no projection changes its input. For any six vertices, turning on just one of their parameters makes their determinant nonzero by independence of the other five original vectors. For each nonedge $`ij`$ of $`H`$, varying just $`t_i,t_j`$ gives inner product $`x_i^\top x_j+t_it_j`$. Thus all the required determinants and nonedge inner products have nonzero polynomial numerators. Their product is nonzero as a polynomial, so all can be made nonzero simultaneously arbitrarily close to the origin.
+
+**Adding the independent set.** For each $`b\in B`$, pad its neighbourhood to five with distinct auxiliary vertices, reusing them across neighbourhoods as needed. Project the sixth coordinate vector onto the orthogonal complement of those five lifted columns. This gives a vector $`z_b`$ tending to the sixth coordinate vector as the parameters tend to zero. Hence all mutual products within $`B`$ are positive for sufficiently small parameters. By six-column independence, no other vertex of $`A`$ is orthogonal to $`z_b`$.
+
+Discard the auxiliary columns and let $`U`$ collect the remaining vectors. The Gram matrix $`M=U^\top U`$ has graph $`G^c`$ and rank at most six. For SAP let $`X`$ be symmetric, supported only on the edges of $`G`$, with $`MX=0`$. Then $`UX=0`$. Each column indexed by $`B`$ gives a relation on at most five independent vectors, so these columns and, by symmetry, rows vanish. Each remaining column involves at most four independent vectors. Thus $`X=0`$.
+
+**Finishing the rank sum.** At tree-width at most three, [Sinkovic and van der Holst, Theorem 7, p. 1473](https://doi.org/10.1016/j.laa.2010.11.013) gives the bound with $`\nu`$ on both sides. Otherwise $`\xi(G)\ge4`$ by the forbidden minors in [Barioli et al., Proposition 2.9 and proof of Corollary 2.10](https://doi.org/10.1016/j.laa.2010.12.024). Adding the complement bound proves the claim. The high tree-width argument gives no corresponding two-sided positive-semidefinite claim.
+
+**Sharpness of the complement bound.** Take $`G[A]=K_5\sqcup K_3`$ on eight cyclically numbered vertices, the first five forming the larger clique. Give each of eight independent vertices five consecutive neighbours in $`A`$, one starting at each position. The hypotheses hold and $`G`$ contains a six-clique. Those six vertices are non-isolated in $`G^c`$, so any positive-semidefinite realization of $`G^c`$ requires six mutually orthogonal nonzero vectors. Hence $`\nu(G^c)=n-6`$.
+
+**Why the three exclusions are exact.** Fix $`G[A]`$ and ask for the six-dimensional complement bound for *every* such extension by $`B`$. If a forbidden subgraph occurs on $`a_1,\ldots,a_6`$, add six independent vertices $`b_i`$ with neighbourhoods $`\{a_j:j\ne i\}`$ among these six and no further neighbours. In any faithful complement Gram representation the cross inner-product matrix on these two lists is diagonal and invertible. In dimension six the $`a_i`$ vectors therefore form a basis, with the $`b_i`$ vectors a rescaled dual basis. The two parts of the forbidden subgraph span orthogonal subspaces, so the dual vectors in opposite parts are also orthogonal. This contradicts the clique on $`B`$ in $`G^c`$. So this extension needs more than six dimensions even without SAP. This obstruction gives no counterexample to the rank sum.
+
+This AI-assisted argument concerns a special case. The literature check included the cited papers, the bipartite results and later searches for a resolution of the graph complement conjecture. The unrestricted problem remains open in the sources checked. No priority or formal verification is claimed.
 
 ## Further partial resolution — bipartite degree-four class, 14 September 2026
 

@@ -34,7 +34,7 @@ group},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-03}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-20}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-27}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,64 @@ Euclidean distance degree of the real symplectic group\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Challenging reflects an all-ranks algebraic
 critical-point count with only low-rank computations; specialist impact
 concerns the algebraic complexity of symplectic matrix nearness.
+
+\subsection{Lean proof and verification evidence ---
+2026-12-27}\label{lean-proof-and-verification-evidence-2026-12-27}
+
+\textbf{Negative resolution.} Ashhad Khan proves that the generic degree
+at rank four is \(D_4=31{,}392\). The displayed formula predicts
+\(2^{16}+2^7=65{,}664\). The upper bound uses a symmetric algebraic
+specialization, and the lower bound counts 30,976 regular critical
+points and 416 escaping critical points on a common deformation.
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/symplectic.pdf}{Pinned
+manuscript} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461}{Submission
+\#461}.
+
+\textit{SP03.critical\_count\_four} gives a nonempty principal
+Zariski-open subset of the full complex eight-by-eight data space. On
+that subset it exhibits a bijection between the critical matrices and
+\textit{Fin 31392}. Its equations use the standard block \(J\) and
+ordinary transpose, with the tangent-space condition in the displayed
+target. \textit{SP03.generic\_count\_four} states the same count in the
+project's predicate, and \textit{SP03.sp03\_counterexample} refutes the
+all-rank conjecture.
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/lean/SP03/SymExact.lean}{Pinned
+declarations}.
+
+The catalog reviewed the source statement and the author's public
+verification record accompanying the 26 December 2026 report. The
+recorded kernel replay of \textit{SP03.SymExact} and \textit{SP03.Main}
+exited successfully. The target declarations use only \textit{propext},
+\textit{Classical.choice}, and \textit{Quot.sound}. The project pins
+Lean 4.37.0-rc1, Mathlib
+\textit{31ce06eaadf4a200c0e1407c5f10953cf606b8f8}, and Tau Ceti
+\textit{e0e414ce57522ba17560057ad0d7f2edab91bf0c}.
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/lean-toolchain}{Toolchain}
+·
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/lake-manifest.json}{Dependency
+manifest} ·
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/logs/sym-exact-replay.txt}{Kernel
+replay} ·
+\href{https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/logs/axioms.txt}{Axiom
+report}.
+
+From the root of the pinned checkout, run
+
+\begin{verbatim}
+lake exe cache get
+lake build SP03
+lake env lean symplectic-ed/lean/SP03/SymExact.lean
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose \
+  SP03.Main SP03.SymExact
+\end{verbatim}
 
 \subsection{Proposed negative resolution --- 20 December
 2026}\label{proposed-negative-resolution-20-december-2026}
