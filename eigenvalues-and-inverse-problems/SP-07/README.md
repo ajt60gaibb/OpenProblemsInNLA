@@ -7,7 +7,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-11-28  
+**Last checked:** 2026-12-27
 
 **Rating rationale:** Extreme reflects a longstanding sharp-constant problem beyond the false constant-one conjecture; community impact is eigenvalue matching and perturbation theory for normal matrices.
 
@@ -53,6 +53,25 @@ The target is a single sharp constant valid in every dimension. Equivalently,
 find the smallest $`C`$ for which $`d_\infty(A,B)\le C\|A-B\|_2`$ for all such
 pairs, with matching sharpness evidence. The conjectured value $`C=1`$ has
 already been refuted; it is not the question being posed.
+
+## Dimension-independent upper bound (27 December 2026)
+
+[Theorem 4](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/68c96db80ca7e10cc40dab957fd1fd8387423a6c/results/normal-spectral-matching-below-one-point-four-nine/PROOF.md)
+gives the following bound for every pair of complex normal matrices of the
+same finite order.
+
+```math
+d_\infty(A,B)\le \frac{148999}{100000}\,\|A-B\|_2.
+```
+
+The [Lean proof](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/68c96db80ca7e10cc40dab957fd1fd8387423a6c/formalization/sp07/Sp07.lean)
+(`Sp07.theorem4_normal_matching_opNorm`) constructs unitary diagonalizations
+and a permutation of the diagonal indices. This counts repeated eigenvalues
+with multiplicity. The norm is the Euclidean operator norm. The
+[certificate and verification record](https://github.com/Zer0codestuff/fast-matrix-multiplication/tree/68c96db80ca7e10cc40dab957fd1fd8387423a6c/formalization/sp07)
+include the pinned dependencies, build commands and transitive axiom checks.
+This proves $`C_{\rm normal}\le 1.48999`$ without establishing sharpness.
+The exact constant remains open.
 
 ## Improved singular-value bound — 2026-11-28
 
