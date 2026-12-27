@@ -34,7 +34,7 @@ formats},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-19}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-26}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ best-rank-one approximation ratios for general tensor formats\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -64,21 +64,15 @@ its role in iterative decomposition.\\
 For integers \(d\ge3\) and \(2\le n_1\le\cdots\le n_d\), let
 \(V=\mathbb R^{n_1\times\cdots\times n_d}\). For \(T\in V\), define
 
-\[
-\|T\|_F^2=\sum_{i_1=1}^{n_1}\cdots\sum_{i_d=1}^{n_d}T_{i_1\ldots i_d}^2,
-\]
+\[\|T\|_F^2=\sum_{i_1=1}^{n_1}\cdots\sum_{i_d=1}^{n_d}T_{i_1\ldots i_d}^2,\]
 
-\[
-\|T\|_\sigma=\max_{\substack{x_j\in\mathbb R^{n_j}\\\|x_j\|_2=1,\ 1\le j\le d}}
+\[\|T\|_\sigma=\max_{\substack{x_j\in\mathbb R^{n_j}\\\|x_j\|_2=1,\ 1\le j\le d}}
 \left|\sum_{i_1=1}^{n_1}\cdots\sum_{i_d=1}^{n_d}
-T_{i_1\ldots i_d}\prod_{j=1}^d(x_j)_{i_j}\right|.
-\]
+T_{i_1\ldots i_d}\prod_{j=1}^d(x_j)_{i_j}\right|.\]
 
 Determine, as a function of the dimensions, the exact value
 
-\[
-\tau(n_1,\ldots,n_d)=\min_{T\in V\setminus\{0\}}\frac{\|T\|_\sigma}{\|T\|_F}.
-\]
+\[\tau(n_1,\ldots,n_d)=\min_{T\in V\setminus\{0\}}\frac{\|T\|_\sigma}{\|T\|_F}.\]
 
 Equivalently, determine the largest constant \(\tau\) for which
 \(\tau\|T\|_F\le\|T\|_\sigma\) holds for every tensor in that format.
@@ -113,6 +107,40 @@ successive rank-one approximation methods.
   rank-one approximation ratio}, arXiv v2 (2022-09-23), abstract and
   bounds for general and partially symmetric tensors.
 \end{enumerate}
+
+\subsection{Solution claim ---
+2026-12-26}\label{solution-claim-2026-12-26}
+
+Minrui Xu's \href{https://doi.org/10.5281/zenodo.25659620}{\emph{Exact
+best rank-one approximation ratios for real tensors}, v1}, Theorem 1.1
+and Sections 13--15, gives an exact finite rule for every format in the
+displayed question. From the dimensions alone the rule computes a
+nonzero integer polynomial and a positive rational interval containing
+exactly one real root \(s\). The claimed value is \(\tau=\sqrt{s}\). The
+theorem gives the inequality for every real tensor and a Frobenius-unit
+tensor that attains equality.
+
+The general computation has very large bounds. Sections 10--11 give
+direct counting formulas for all 84 sorted triples and 206 of the 210
+sorted quadruples with dimensions from two to eight. The other four
+quadruples use the general rule, whose enumeration the author did not
+execute for those examples.
+
+The
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers}{pinned
+Lean source} contains \textit{TensorFrontiers.TR19.answer} and
+\textit{TensorFrontiers.TR19.entrywise}. The declarations match the real
+dimensions, normalized inputs, absolute contraction, and attainment in
+the catalog statement. The author reports a successful full build with
+Lean 4.37.1 and standard foundational axioms only. The catalog reviewed
+the statement correspondence and the reported evidence. An independent
+kernel replay is pending.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/485}{Submission
+\#485} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers/Verification/scope.md}{Statement
+review} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/5a64c8609e4ea1d3e6c877152539b670daa7e941/TensorFrontiers/Verification/axioms.txt}{Axiom
+report}.
 
 \subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}
 

@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**11 problems with open targets.** 15 retained entries are excluded from the open count.
+**10 problems with open targets.** 16 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,6 @@
 | [TR-12](TR-12/README.md) | Classification of perfect tensor formats with generic unique decomposition | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-12/problem.pdf) · [TeX](TR-12/problem.tex) |
 | [TR-16](TR-16/README.md) | Monotonicity of the average number of critical rank-one approximations | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](TR-16/problem.pdf) · [TeX](TR-16/problem.tex) |
 | [TR-18](TR-18/README.md) | Near-optimal type-2 bound for Gaussian sums of symmetric tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](TR-18/problem.pdf) · [TeX](TR-18/problem.tex) |
-| [TR-19](TR-19/README.md) | Exact best-rank-one approximation ratios for general tensor formats | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-19/problem.pdf) · [TeX](TR-19/problem.tex) |
 | [TR-22](TR-22/README.md) | Discreteness from below of asymptotic tensor rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-22/problem.pdf) · [TeX](TR-22/problem.tex) |
 | [TR-24](TR-24/README.md) | Degree-five, six, and nine generation of the Salmon tensor ideal | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](TR-24/problem.pdf) · [TeX](TR-24/problem.tex) |
 | [TR-30](TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](TR-30/problem.pdf) · [TeX](TR-30/problem.tex) |
@@ -29,6 +28,7 @@
 | [TR-14](TR-14/README.md) | Comon's exact-rank conjecture for Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-14/problem.pdf) · [TeX](TR-14/problem.tex) |
 | [TR-15](TR-15/README.md) | Nonnegative H-eigenvalue inheritance from odd-order Hankel tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-15/problem.pdf) · [TeX](TR-15/problem.tex) |
 | [TR-17](TR-17/README.md) | Frobenius inner products minimize the algebraic complexity of rank-one approximation | **✅ SOLVED** | challenging | interesting to the community | [PDF](TR-17/problem.pdf) · [TeX](TR-17/problem.tex) |
+| [TR-19](TR-19/README.md) | Exact best-rank-one approximation ratios for general tensor formats | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](TR-19/problem.pdf) · [TeX](TR-19/problem.tex) |
 | [TR-20](TR-20/README.md) | Rayleigh–Ritz discriminant degrees for rank-one matrices | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-20/problem.pdf) · [TeX](TR-20/problem.tex) |
 | [TR-21](TR-21/README.md) | A Seginer theorem for arbitrary independent identically distributed tensor entries | **✅ SOLVED** | challenging | interesting to the community | [PDF](TR-21/problem.pdf) · [TeX](TR-21/problem.tex) |
 | [TR-23](TR-23/README.md) | Irreducibility of asymptotic tensor-rank sublevel varieties | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](TR-23/problem.pdf) · [TeX](TR-23/problem.tex) |

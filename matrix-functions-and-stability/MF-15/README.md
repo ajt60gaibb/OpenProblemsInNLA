@@ -4,7 +4,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because nonsymmetric spectral powers require a sharp dimension-uniform positivity threshold; community impact concerns matrix functions and positive matrix dynamics.  
-**Last checked:** 2026-12-24
+**Last checked:** 2026-12-26
 **Status:** Partially resolved  
 
 <!-- colbrook-matrix-functions -->
@@ -27,6 +27,16 @@ Zi-Ning Ye’s [versioned manuscript](https://doi.org/10.5281/zenodo.25258963) g
 Zengchao Li’s [order-five results](https://doi.org/10.5281/zenodo.25029612) give sharp exponents 5 for the 4+1 block split and 4 for the 3+2 split (Theorems 1.1 and 2.3). Corollary 5.1 gives the sharp exponent 6 for matrices with at most six off-diagonal arcs, including a reciprocal pair. [Review in issue #437](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/437).
 
 The matching upper bound for the unrestricted classes in orders $`n\ge6`$ remains open.
+
+## Order-six case (Lean-verified) — 2026-12-26
+
+Susie Lu proves in Lean that $`\mathrm{CE}_6\le 8`$: for every $`6\times 6`$ matrix $`A`$ that is entrywise nonnegative, diagonalizable, and only has nonnegative real eigenvalues, the powers $`A^t`$ are entrywise nonnegative for every real $`t>8`$. Combined with Colbrook's lower bound (Theorem 1, above), this implies $`\mathrm{CE}_6=8`$, which solves the order-six case of Question 4.7. The previous upper bound was $`\mathrm{CE}_6\le12`$ (Han–Johnson–Paparella, Theorem 3.3).
+
+Together with $`\mathrm{CE}_3=2`$, $`\mathrm{CE}_4=4`$, and $`\mathrm{CE}_5=6`$, the answer to Question 4.7 is now yes for every $`3\le n\le6`$. The status stays at Partially resolved, since orders $`n\ge7`$ remain open.
+
+The proof was obtained through interaction between the author and GPT-6.2 and GPT-6.3, and is verified in Lean.
+
+**Lean proof.** Folder [`mf15-ce6/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/1985d1fe88037a8d327cbd30b48b6d32a0d5627c/mf15-ce6) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` (Lean 4.34.1, Mathlib `d13f23b7`). Its theorem `mf15_ce6_le_eight` is the result above, and `mf15_CE6_le_eight` states $`\mathrm{CE}_6\le 8`$ for $`\mathrm{CE}_6`$ as defined on this page; Colbrook's lower bound is cited, not formalized. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/1985d1fe88037a8d327cbd30b48b6d32a0d5627c/mf15-ce6/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction log and the axiom report.
 
 ## Problem statement
 

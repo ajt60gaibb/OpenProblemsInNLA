@@ -19,6 +19,10 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 TR-19 — Exact best-rank-one approximation ratios for general tensor formats
+
+**Solution claimed, 26 December 2026.** Theorem 1.1 of Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25659620) gives a finite rule for the exact ratio in every real format in TR-19. The rule isolates the square of the ratio as a unique real root and proves attainment. The author supplies a pinned Lean proof and verification logs. Independent kernel replay is pending. [Original target and evidence](tensor-computations/TR-19/README.md#solution-claim--2026-12-26) · [Submission #485](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/485).
+
 ## 🏆 MF-04 and MF-10 — joint spectral radius counterexamples
 
 **Lean verified, 26 December 2026.** Zecheng Li constructs two strictly

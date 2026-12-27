@@ -129,6 +129,37 @@ count as in Rónyai–Babai–Ganapathy.
 
 Rechecked [Alman–Liang, §1](https://arxiv.org/html/2502.19580v1) and the [ICALP 2026 spiky-rank paper](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2026.106), and searched for explicit rational Valiant-rigid constructions. The former’s low-rank bounds and conditional amplification do not meet the displayed n/log-log-n rank scale. No polynomial-time rational family meeting the target was located. The conclusion concerns rigidity over the rationals; results in other fields or for random matrices require a separate comparison.
 
+## Reviewed research submission — 3 December 2026
+
+**Author:** Nima Sahraneshinsamani. [Pinned companion repository (`d810319`)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/tree/d810319abd073e375a5c7ce047107398d9abbbea) · [Barriers and finite certificates report (`ac06-ac10-barriers.pdf`, §4)](https://github.com/snima/ac06-ac10-explicit-lower-bounds/blob/d810319abd073e375a5c7ce047107398d9abbbea/ac06-ac10-barriers-and-certificates/ac06-ac10-barriers.pdf).
+
+For group matrices over $`G=H^k`$ with $`H`$ fixed, Fourier decomposition,
+[Kivva's Kronecker-product bound](https://arxiv.org/abs/2103.05631) and
+descent to $`\mathbb Q`$ rule out exponents $`\delta>\theta_H`$.
+Here $`\theta_{S_3}\approx 0.257902`$ and
+$`\theta_{D_4}=\theta_{Q_8}=1/6`$. All $`\delta>0`$ are excluded for
+class functions on $`H^k`$ and for group matrices when $`G`$ has an
+abelian subgroup of bounded exponent and index $`N^{o(1)}`$, where
+$`N=|G|`$.
+
+For the `DistinctPrimes` matrices, the cycle criterion gives rank-one
+rigidity $`9`$ and $`16`$ at orders $`4`$ and $`5`$. At order $`4`$,
+checking all $`\binom{16}{3}=560`$ three-entry supports gives rank-two
+rigidity $`4`$ for `Circulant_sq_4` and $`3`$ for `Cauchy_arith_4`,
+`Vandermonde_4`, `ExpQuad_4` and `DistinctPrimes_4`.
+The companion's `ac10_rigidity_explorer.py` covers these small cases.
+
+For the $`6\times 6`$ group matrix of $`S_3`$ with prime weights
+$`(2,3,5,7,11,13)`$, the bounds are
+$`10\le R_A^{\mathbb Q}(2)\le16`$ and $`7\le R_A^{\mathbb Q}(3)\le9`$.
+The [independent audit and replay code](../../reviews/2026-12-26-pr422/README.md)
+supply the support enumeration for these bounds and the derivation of
+$`\theta_H`$.
+
+The deterministic asymptotic target remains open. The author disclosed
+AI assistance. The independent Codex audit was informal, with no external
+human peer review or Lean verification.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
