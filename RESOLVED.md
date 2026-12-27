@@ -19,6 +19,14 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 TR-10 — Border Comon’s conjecture over the complex numbers
+
+**Lean verified, negative resolution, 27 December 2026.** Minrui Xu constructs rational symmetric cubics whose ordinary complex border rank equals the dimension and whose symmetric complex border rank is strictly larger. The case of dimension 9215 refutes the original equality. The catalog reviewed the pinned statement and the public kernel replay and axiom reports. [Canonical entry and verification evidence](tensor-computations/TR-10/README.md#lean-proof-and-verification-evidence--2026-12-27) · [Submission #484](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484).
+
+## 🏆 SP-03 — The Euclidean distance degree of the real symplectic group
+
+**Lean verified, negative resolution, 27 December 2026.** Ashhad Khan’s rank-four count is $`D_4=31{,}392`$ for generic complex data under the bilinear Frobenius objective. The conjectured count is $`65{,}664`$. The catalog reviewed the expanded critical-point statement and the public kernel replay and axiom reports. [Canonical entry and verification evidence](eigenvalues-and-inverse-problems/SP-03/README.md#lean-proof-and-verification-evidence--2026-12-27) · [Submission #461](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
+
 ## 🟠 TR-19 — Exact best-rank-one approximation ratios for general tensor formats
 
 **Solution claimed, 26 December 2026.** Theorem 1.1 of Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25659620) gives a finite rule for the exact ratio in every real format in TR-19. The rule isolates the square of the ratio as a unique real root and proves attainment. The author supplies a pinned Lean proof and verification logs. Independent kernel replay is pending. [Original target and evidence](tensor-computations/TR-19/README.md#solution-claim--2026-12-26) · [Submission #485](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/485).
@@ -103,11 +111,6 @@ earlier draft of Esa's proof; there has been no external human peer review.
 
 In [Theorem 1.1 of their earlier preprint](https://arxiv.org/html/2611.35532v3#S1), Tian and Xu give a separate
 proof of the norm inequality for positive semidefinite inputs and every $`0< t<1`$.
-
-## 🟠 SP-03 — The Euclidean distance degree of the real symplectic group
-
-**Solution claimed, 20 December 2026.** A [pinned manuscript](https://github.com/akhan343/Mathematics/blob/1be5447aa3b07a81f5e4d00fcbb6f60aa54524fd/symplectic-ed/symplectic.pdf) claims $`D_4=31{,}392`$ for generic complex data under the original bilinear Frobenius objective, against the conjectured $`65{,}664`$. The geometric completeness argument and logarithmic characteristic-class calculation await independent review. The author separately reports certificates for $`D_4\ge31{,}186`$.
-[Original target and evidence](eigenvalues-and-inverse-problems/SP-03/README.md) · [Submission and review discussion](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
 
 ## 🏆 SP-08 — Rank-two maximizers of spectral spread on an entry interval
 
