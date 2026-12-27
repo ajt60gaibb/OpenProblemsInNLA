@@ -2,10 +2,28 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
-**Status:** Solution claimed  
-**Last checked:** 2026-12-20  
+**Status:** Lean verified  
+**Last checked:** 2026-12-27  
 
 **Rating rationale:** Challenging reflects an all-ranks algebraic critical-point count with only low-rank computations; specialist impact concerns the algebraic complexity of symplectic matrix nearness.
+
+## Lean proof and verification evidence — 2026-12-27
+
+**Negative resolution.** Ashhad Khan proves that the generic degree at rank four is $`D_4=31{,}392`$. The displayed formula predicts $`2^{16}+2^7=65{,}664`$. The upper bound uses a symmetric algebraic specialization, and the lower bound counts 30,976 regular critical points and 416 escaping critical points on a common deformation. [Pinned manuscript](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/symplectic.pdf) · [Submission #461](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/461).
+
+`SP03.critical_count_four` gives a nonempty principal Zariski-open subset of the full complex eight-by-eight data space. On that subset it exhibits a bijection between the critical matrices and `Fin 31392`. Its equations use the standard block $`J`$ and ordinary transpose, with the tangent-space condition in the displayed target. `SP03.generic_count_four` states the same count in the project’s predicate, and `SP03.sp03_counterexample` refutes the all-rank conjecture. [Pinned declarations](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/lean/SP03/SymExact.lean).
+
+The catalog reviewed the source statement and the author’s public verification record accompanying the 26 December 2026 report. The recorded kernel replay of `SP03.SymExact` and `SP03.Main` exited successfully. The target declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The project pins Lean 4.37.0-rc1, Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`, and Tau Ceti `e0e414ce57522ba17560057ad0d7f2edab91bf0c`. [Toolchain](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/lean-toolchain) · [Dependency manifest](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/lake-manifest.json) · [Kernel replay](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/logs/sym-exact-replay.txt) · [Axiom report](https://github.com/akhan343/Mathematics/blob/dfcee5b7f6af44f223fcdf7bd21cbfec016ef69c/symplectic-ed/logs/axioms.txt).
+
+From the root of the pinned checkout, run
+
+```
+lake exe cache get
+lake build SP03
+lake env lean symplectic-ed/lean/SP03/SymExact.lean
+LEAN_NUM_THREADS=1 lake env leanchecker --verbose \
+  SP03.Main SP03.SymExact
+```
 
 ## Proposed negative resolution — 20 December 2026
 
