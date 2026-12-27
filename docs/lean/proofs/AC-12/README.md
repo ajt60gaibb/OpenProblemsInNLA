@@ -41,8 +41,8 @@ and pruning bound agree with the corresponding mathematical operations for
 every bounded mask. The Lean kernel checked all 2,492 extensions from the
 normalized initial row through the fifth suffix layer. It proved that
 every putative triangular matrix attaining the target has its size-five
-suffix state represented among the 697 checked entries. Later layers and
-full terminal coverage are pending. AC-12 remains Solved.
+suffix state represented among the 697 checked entries. The December 26
+replay below extends this proof through layer six.
 
 `NLA.AC12.refute_of_checkedReplay` proves the original negative answer from
 a successful check of the concrete replay data. The terminal checker sorts
@@ -85,18 +85,24 @@ coordinates with a bit shift and a mask. The `sparseDenseUpdate_sound`
 theorem proves that comparisons for infeasible masks can be omitted when
 the stored profile is zero there. Both use only the standard Lean axioms.
 
+The indexed replay checks every transition from the normalized initial row
+through suffix layer six. Its largest step checks 44,608 sign transitions
+from the 697 size-five parents, yielding 12,335 size-six representatives.
+The coverage theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
 Two further samples use the shifted reader and recorded states from the
 enumeration. `MiddleLayerSample.lean` checks coverage of all 128 sign
 assignments for one size-six parent. `AdditionalTerminalSample.lean` checks
 all 1,024 sign assignments for a different size-nine parent. The full
-coverage certificates for layers six through ten are still pending.
-The indexed generator accepts `--through 6` for the larger replay.
+coverage certificates for layers seven through ten are still pending.
+AC-12 remains **Solved**.
 
 [Enumeration replay](verification/local-2026-12-26/enumeration.log) ·
 [Terminal exclusions](verification/local-2026-12-26/exclusion.log) ·
 [Original sample and controls](verification/local-2026-12-26/terminal-sample.log) ·
 [Sparse comparison check](verification/local-2026-12-26/sparse-agreement.log) ·
-[Additional samples](verification/local-2026-12-26/additional-samples.log)
+[Additional samples](verification/local-2026-12-26/additional-samples.log) ·
+[Indexed replay through layer six](verification/local-2026-12-26/indexed-through6.log)
 
 ## Reproduce
 
@@ -106,7 +112,7 @@ modules in NLA and the reviewed Challenge. The challenge uses its expected
 placeholder, and the proof modules build separately.
 
 Run the C++17 listing from Appendix A with arguments 11 and 2029568, as
-described in the [catalog audit](../solution.md). Pass its profile output
+described in the [catalog audit](../../../../arithmetic-and-complexity/AC-12/solution.md). Pass its profile output
 to verification/replay_profiles.py within the built Lean environment.
 The script checks the exact file hash, then generates and runs the bounded
 kernel checks. The outputs below are local macOS checks with the pinned
@@ -114,10 +120,18 @@ Lean toolchain.
 
 Run `lake env python3 verification/replay_early_layers.py` after building
 `NLA.AC12.DenseCertificate` to check the initial layers with the same kernel.
-Build `NLA.AC12.IndexedTerminal`, then run
-`lake env python3 verification/replay_indexed_early.py` for the joint proof
-through layer five, or `lake env lean verification/IndexedTerminalSample.lean`
-for the terminal sample and its controls. To check the two additional
+Build `NLA.AC12.IndexedTerminal`, then use the following command to check
+the joint proof through layer six. The full replay can take several hours.
+
+```sh
+lake env python3 verification/replay_indexed_early.py --through 6
+```
+
+The generated `IndexedThrough6.lean` has SHA-256
+`b03b7517861019814a49da3e899650cc1a23432a8cef7cfbd83b6bdf6e97d6d9`.
+To retain the source without replaying it, add `--generate-only --output DIR`.
+Run `lake env lean verification/IndexedTerminalSample.lean` for the terminal
+sample and its controls. To check the two additional
 samples, build `NLA.AC12.SparseAgreement` and run
 
 ```sh
