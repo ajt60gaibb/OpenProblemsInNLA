@@ -1,0 +1,43 @@
+name: AC-12 Lean checkpoint
+
+on:
+  pull_request:
+    paths:
+      - 'docs/lean/proofs/AC-12/**'
+      - '.github/workflows/ac12-checkpoint.yml'
+  push:
+    paths:
+      - 'docs/lean/proofs/AC-12/**'
+      - '.github/workflows/ac12-checkpoint.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ac12-checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: docs/lean/proofs/AC-12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@96e06131c0e9943c780388fd166f55d1e2fa0433
+        with:
+          lake-package-directory: docs/lean/proofs/AC-12
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Load pinned Mathlib cache
+        run: lake exe cache get
+      - name: Build AC-12 support proofs
+        run: lake build NLA
+      - name: Check initial coverage and terminal rejection controls
+        run: |
+          lake env python3 verification/replay_indexed_early.py --through 3
+          lake env lean verification/IndexedTerminalSample.lean

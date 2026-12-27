@@ -106,10 +106,13 @@ AC-12 remains **Solved**.
 
 ## Reproduce
 
+From this directory, run `lake exe cache get` and `lake build NLA`.
 The project pins Lean 4.33.1, Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474
-and LeanCert at 621a43d7cf21f87872392a01e874f2f1dbddc926. Build the proof
-modules in NLA and the reviewed Challenge. The challenge uses its expected
-placeholder, and the proof modules build separately.
+and LeanCert at 621a43d7cf21f87872392a01e874f2f1dbddc926. The proof build
+is separate from the reviewed `Challenge.lean`, which uses a placeholder
+for the original target. The [Linux checkpoint workflow](../../../../.github/workflows/ac12-checkpoint.yml)
+builds the support proofs and runs the indexed replay through layer three
+and the terminal sample with its rejection controls.
 
 Run the C++17 listing from Appendix A with arguments 11 and 2029568, as
 described in the [catalog audit](../../../../arithmetic-and-complexity/AC-12/solution.md). Pass its profile output
