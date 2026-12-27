@@ -34,7 +34,7 @@ steps},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-20}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-03}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-26}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -303,4 +303,50 @@ the critical horizon
 AI assistance was used for symbolic exploration, verification, and
 auditing. All eight suites in \textit{run\_all.py} passed. No external
 human peer review or Lean formalization has been performed.
+
+\subsection{Proposed proof of the global precision bound ---
+2026-12-26}\label{proposed-proof-of-the-global-precision-bound-2026-12-26}
+
+Nima Sahraneshinsamani proposes a classification in
+\href{https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.pdf}{\emph{Ghostbusters
+of the Krylov Cliff}}
+(\href{https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.tex}{source},
+\href{https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/verification}{finite
+checks}). The \href{https://doi.org/10.5281/zenodo.25657909}{earlier
+Zenodo deposit} predates the scope correction in Theorem 1.1.
+
+For \(n\ge 2\), let \(E_{n+1}(K)\) be the supremum of the minimum true
+backward error in exact real-arithmetic CG over steps \(0\le j\le n\),
+with dimension at least \(n+1\) and condition bound \(K\). This minimum
+includes the final tested iterate. Define
+
+\[k=\sqrt K,\quad \nu=n/k,\quad L=\log_2(nK/\varepsilon),\quad
+z=(\varepsilon k^{3/2})^{-1},\quad
+\sigma=\ln(E_{n+1}(K)/\varepsilon).\]
+
+Set \(\sigma_+=\max(0,\sigma)\), taking \(\sigma=-\infty\) and
+\(\sigma_+=0\) if the horizon value is zero. Write
+
+\[C_\sigma=\min\{1,\sqrt{\sigma_+/(1+\nu)}\},\qquad
+U_{\mathrm{out}}=\min\{z/\nu^{3/2},\nu^{-2}\ln^2(3+z\sqrt\nu)\}.\]
+
+Subject to the external results listed in Section 1, Theorem 1.1
+proposes
+
+\[P_{\mathrm{CG}}(n,K,\varepsilon)
+=\Theta\!\left(L+nC_\sigma+n\max\{0,\ln(U_{\mathrm{out}}/900)\}\right).\]
+
+The last term vanishes for \(m_*/15< n<3m_*\). For \(|\sigma|\le 1\) the
+proposed order is \(\Theta(L+n\sqrt{\sigma_+/(1+\nu)})\) regardless of
+band membership. The shorter expression cannot hold globally. At
+\(K=n^3\), \(\varepsilon=n^{-2}\), the established outer result gives
+order \(n\log n\). The scalar case \(n=1\) has order
+\(\log_2(1/\varepsilon)\).
+
+The
+\href{https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/lean-ie20}{Lean
+companion} covers six supporting algebraic and spectral identities.
+Independent human peer review and formal verification of the full
+classification are pending. The problem retains its partially resolved
+status.
 \end{document}

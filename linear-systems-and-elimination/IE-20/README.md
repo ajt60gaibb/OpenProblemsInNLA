@@ -4,7 +4,7 @@
 **Importance:** interesting to the community  
 **Topic:** Finite-precision Krylov methods.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-03  
+**Last checked:** 2026-12-26  
 
 **Rating rationale:** Extreme reflects a general finite-precision guarantee for exactly n CG steps, beyond standard exact-arithmetic termination; community impact is a foundational reliability question for Krylov solvers.
 
@@ -142,3 +142,34 @@ m_*(K, \varepsilon) := \min\!\left\{\sqrt{K}\ln\!\left(2 + \frac{1}{\varepsilon 
 4. **Surviving open region.** Outside Holden's boundary cases and the classified subregimes above, the transition region is $`\frac{1}{15}m_*(K,\varepsilon)< n<3m_*(K,\varepsilon)`$. Section 5 gives an exact iterate-norm recurrence and reports a `float64` example of loss of norm accuracy.
 
 AI assistance was used for symbolic exploration, verification, and auditing. All eight suites in `run_all.py` passed. No external human peer review or Lean formalization has been performed.
+
+
+## Proposed proof of the global precision bound — 2026-12-26
+
+Nima Sahraneshinsamani proposes a classification in [*Ghostbusters of the Krylov Cliff*](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.pdf) ([source](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.tex), [finite checks](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/verification)). The [earlier Zenodo deposit](https://doi.org/10.5281/zenodo.25657909) predates the scope correction in Theorem 1.1.
+
+For $`n\ge 2`$, let $`E_{n+1}(K)`$ be the supremum of the minimum true backward error in exact real-arithmetic CG over steps $`0\le j\le n`$, with dimension at least $`n+1`$ and condition bound $`K`$. This minimum includes the final tested iterate. Define
+
+```math
+k=\sqrt K,\quad \nu=n/k,\quad L=\log_2(nK/\varepsilon),\quad
+z=(\varepsilon k^{3/2})^{-1},\quad
+\sigma=\ln(E_{n+1}(K)/\varepsilon).
+```
+
+Set $`\sigma_+=\max(0,\sigma)`$, taking $`\sigma=-\infty`$ and $`\sigma_+=0`$ if the horizon value is zero. Write
+
+```math
+C_\sigma=\min\{1,\sqrt{\sigma_+/(1+\nu)}\},\qquad
+U_{\mathrm{out}}=\min\{z/\nu^{3/2},\nu^{-2}\ln^2(3+z\sqrt\nu)\}.
+```
+
+Subject to the external results listed in Section 1, Theorem 1.1 proposes
+
+```math
+P_{\mathrm{CG}}(n,K,\varepsilon)
+=\Theta\!\left(L+nC_\sigma+n\max\{0,\ln(U_{\mathrm{out}}/900)\}\right).
+```
+
+The last term vanishes for $`m_*/15< n<3m_*`$. For $`|\sigma|\le 1`$ the proposed order is $`\Theta(L+n\sqrt{\sigma_+/(1+\nu)})`$ regardless of band membership. The shorter expression cannot hold globally. At $`K=n^3`$, $`\varepsilon=n^{-2}`$, the established outer result gives order $`n\log n`$. The scalar case $`n=1`$ has order $`\log_2(1/\varepsilon)`$.
+
+The [Lean companion](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/lean-ie20) covers six supporting algebraic and spectral identities. Independent human peer review and formal verification of the full classification are pending. The problem retains its partially resolved status.
