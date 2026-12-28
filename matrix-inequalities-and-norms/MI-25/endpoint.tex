@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=27mm,headheight=14pt}
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,colorlinks=true,urlcolor=[rgb]{0.06,0.29,0.46},linkcolor=[rgb]{0.06,0.29,0.46},citecolor=[rgb]{0.06,0.29,0.46},pdfauthor={lcjy24000, ChatGPT, Gemini},pdftitle={Endpoint growth of the Schatten--Hlawka constant}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+\pagestyle{myheadings}
+\markright{\small\scshape Schatten--Hlawka constants\hfill\textnormal{MI-25}\quad}
+\begin{document}
+\begin{center}
+{\Large\bfseries Endpoint growth of the Schatten--Hlawka constant\par}
+\vspace{7pt}
+{\normalsize\href{https://github.com/lcjy24000}{lcjy24000} \quad$\cdot$\quad ChatGPT \quad$\cdot$\quad Gemini\par}
+\vspace{4pt}
+{\small December 2026}
+\end{center}
+\begin{abstract}
+We give a dimension-independent upper bound for the ratio of the triangle deficit of a triple of complex matrices to the sum of its pairwise deficits. At $p=1+\varepsilon$ the bound has order $1/(\varepsilon\log(1/\varepsilon))$, matching the order of an obstruction in dimension two. The proof lifts the inputs to positive matrices and rounds spectral projections at the boundaries of a common logarithmic partition. One averaged estimate controls all boundary errors. A separate trace-norm comparison treats pairs within each cell without a rank factor. We do not determine the sharp leading coefficient.
+\end{abstract}
+
+\section{Introduction}
+Audenaert and Kittaneh \cite{AK} asked about dimension-independent Hlawka inequalities for Schatten norms. A finite constant fails at the trace endpoint \cite{Col,Esa}, while Esa \cite{Esa} established finiteness for each fixed $1<p<\infty$; see also Lee \cite{Lee}. We study how the optimal constant diverges as $p$ decreases to one. Lee explicitly asks for quantitative control of the comparison constants \cite{Lee}. The lower coefficient $2/3$ has already been stated in \cite{EP,Er}. We include a direct calculation to make the comparison independent of any remainder estimates in those accounts.
+
+For a finite complex matrix $A$, write $|A|=(A^*A)^{1/2}$ and $\|A\|_p=(\Tr |A|^p)^{1/p}$.
+For three finite complex rectangular matrices $A_1,A_2,A_3$ of the same shape and a nonempty index set $I\subseteq\{1,2,3\}$ put
+$A_I=\sum_{i\in I}A_i$, $d_I=\sum_{i\in I}\|A_i\|_p-\|A_I\|_p$,
+$N=d_{123}$ and $D=\sum_{i<j}d_{ij}$, with concatenated indices denoting subsets. Let $C_p$ be the least nonnegative constant in $N\le C_p D$ over all sizes. Padding with zeros preserves all singular values that matter, so square and rectangular formulations have the same constant.
+
+\begin{theorem}\label{thm}
+Let $0<e\le 1/4096$, $p=1+e$ and $z=e\log(1/e)$, using natural logarithms. For every triple as above,
+\[
+ zN\le 5\,000\,000D.
+\]
+Moreover,
+\[
+ 2/3\le\liminf_{e\downarrow0}zC_{1+e}
+ \le\limsup_{e\downarrow0}zC_{1+e}\le5\,000\,000 .
+\]
+\end{theorem}
+
+\noindent\textbf{Improved bound.} Appendix~\ref{improved} (p.~\pageref{improved}) reduces the constant in Theorem~\ref{thm} to $5\,700$ on the same interval. See the \hyperref[guide]{guide to the estimates} on p.~\pageref{guide}.
+
+\paragraph{Strategy.}
+A positive lift isolates the part of the deficit due to cancellation. A spectral kernel measures this loss for one sum. The difficulty is to compare the kernel of the total lift with those of the separate lifts. Spectral cuts of a sum need not preserve its summands. We therefore round a compression of each cut on the column domain. The width of the resulting uncertainty region is bounded on the logarithmic axis, even when the number of spectral levels diverges. The average over a period of length $\log W$ supplies the logarithm in the denominator.
+
+\section{Positive lifts and the Jensen budget}
+In the rest of the proof $\|\cdot\|_F$ denotes the Frobenius norm, $\|\cdot\|_{\rm op}$ the operator norm and $1_{X<t}$ the spectral projection of a Hermitian matrix $X$ on $(-\infty,t)$. Bars denote conjugation by a fixed unitary involution, not entrywise complex conjugation.
+
+If one input vanishes then $N=D$. Otherwise rescale the triple by a common positive scalar so that $w_i=\|A_i\|_p$ sum to one. Factor $A_i=X_i Z_i^*$ by splitting the singular values equally between the two factors. Put $T_i=[X_i;Z_i][X_i;Z_i]^*/2$ (vertical stacking), $U=\mathrm{diag}(I,-I)$ and $\bar B=UBU$. Here both factors use only nonzero singular values. The common Gram matrix of the two factors is the diagonal of singular values. Thus $\|T_i\|_p=w_i$ and $T_i\bar T_i=0$. Set $T_I=\sum_{i\in I}T_i$, $T=T_{123}$. The off-diagonal dilation $T_I-\bar T_I$ has positive eigenvalues the nonzero singular values of $A_I$. By $T_I-\bar T_I\le T_I$ and min-max, $L_I=\|T_I\|_p-\|A_I\|_p\ge0$.
+Write $E=\sum_{i<j}L_{ij}$ and $H=D-E$, the sum of the three PSD pair deficits.
+
+\begin{lemma}\label{jensen}
+The normalized lifts satisfy
+\[
+ 1-\|T\|_p\le J:=1-\mathrm{Tr}\,T^p\le pH,\qquad N\le pH+L_{123}. \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+We recall the matrix entropy argument for this power case; see \cite{V} for the general Jensen framework. For $f(X)=\mathrm{Tr}\,X^p$, the Jensen gap $j_s(X,Y)=sf(X)+(1-s)f(Y)-f(sX+(1-s)Y)$ is jointly convex. Indeed on positive definite matrices its underlying Hessian is
+\[
+ f''(X)[B,B]=pe\int_0^1\langle B,(uL_X+(1-u)R_X)^{e-1}B\rangle_F\,du
+\]
+for Hermitian $B$, with left and right multiplication on Hilbert–Schmidt space. Differentiate $p\mathrm{Tr}(X^e B)$ in an eigenbasis. The derivative of $X^e$ multiplies each entry by the divided difference of $x^e$ (differentiate the resolvent in Cauchy's formula), equal to the displayed scalar integral times $e$, also at coincident levels. Since $\lambda^{e-1}$ is a positive constant times $\int_0^\infty r^{e-1}/(\lambda+r)\,dr$ by scaling, joint convexity in $(X,B)$ follows from
+$\langle B,M^{-1}B\rangle=\sup_Z(2\Re\langle B,Z\rangle-\langle Z,MZ\rangle)$ for $M>0$. Integrate along $Y+v(X-Y)$ with direction $X-Y$ and weight $\min(s,v)-sv$, then extend by continuity.
+
+For $(X,Y,Z)=(T_1/w_1,T_2/w_2,T_3/w_3)$, with weights $a,b,c$, write $w=a+b$, $m=(aX+bY)/w$. Then $J=w j_{a/w}(X,Y)+j_w(m,Z)$. Convexity bounds the last term by $(a j_w(X,Z)+b j_w(Y,Z))/w$. Concavity in the weight and $a/(a+c)\le w$ give $(a/w)j_w(X,Z)\le(a+c)j_{a/(a+c)}(X,Z)$, likewise for $b$. For example, with $r=\|T_1+T_2\|_p/w\in[0,1]$ the first weighted pair gap is $w(1-r^p)\le pw(1-r)$. Summing gives $J\le pH$. Finally $\|T\|_p\le1$ implies $1-\|T\|_p\le J$, and $N=1-\|T\|_p+L_{123}$.
+\end{proof}
+
+\section{Spectral overlap and cancellation}
+At $p=1$, $\Delta_1/2$ below is the minimum binary testing cost with unnormalized weights. Pairwise comparisons in quantum testing are studied in \cite{CL,LL}. Here we need a power-weighted comparison for the difference of two positive matrices and prove it directly.
+
+For positive semidefinite (PSD) $A,B$ with orthonormal eigenlists $(x,u),(y,v)$ define
+\[
+ K_p(A,B)=\sum\min(x,y)\max(x,y)^{p-1}|\langle u,v\rangle|^2,\]
+\[
+ \Delta_p=\mathrm{Tr}(A^p+B^p-|A-B|^p).
+\]
+The kernel is basis independent since the sum of squared overlaps of two eigenspaces is the trace of the product of their projections. Zero levels contribute zero. \begin{lemma}\label{overlap}
+For $1\le p<2$ one has
+\[
+ K_p/2\le\Delta_p\le8pK_p. \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+For the lower estimate take $P=1_{A-B>t}$, $t\ge0$. Then
+$\mathrm{Tr}(A-tI)_+-\mathrm{Tr}(A-B-tI)_+\ge\mathrm{Tr}((I-P)(A-tI)_+)+\mathrm{Tr}(PB)$.
+Insert both bases and split each overlap through $I-P,P$. In detail, for $a=(x-t)_+$, the two terms contribute
+$a|\langle u,(I-P)v\rangle|^2+y|\langle u,Pv\rangle|^2$.
+Weighted Cauchy gives a lower bound with weight $(x-t)_+y/((x-t)_++y)$ (zero at zero denominator). For $x\ge y>0$ and $0\le t\le x$ this is at least $y(1-t/x)/2$. Integrate against $pe\,t^{e-1}dt$ and use the reversed difference for $y>x$. Indeed $\int_0^x pe\,t^{e-1}(1-t/x)\,dt=x^e$ and the corresponding integral of $(x-t)_+$ equals $x^p$. At $p=1$ evaluate the hinge bound at $t=0$.
+
+For the upper estimate merge the positive lists in decreasing order $d_j$, with vectors $u_j$ and signs $\sigma_j$ according to origin. Let $R$ be the strict upper triangle of their Gram matrix, $b_j=\|R e_j\|^2$. The vectors $(u_j,\sqrt2 R e_j)$ have Gram matrix $I/2+2(R+I/2)^*(R+I/2)$. Gram–Schmidt gives $q_i$ and prefix projections $P_i$. With $h_j=(u_j,0)$,
+\[
+ \|P_i h_j\|^2\le2\sum_{\ell\le i}|\langle u_\ell,u_j\rangle|^2\ (i<j),
+ \qquad \|(I-P_j)h_j\|^2\le2b_j .
+\]
+In fact for the matrix $M$ of the first $i$ augmented columns, $P_i=M(M^*M)^{-1}M^*$ and $\|(M^*M)^{-1}\|_{\rm op}\le2$. This proves the first bound. The second follows by distance to the augmented vector. Extend $A-B$ by zero. Scalar Jensen on each diagonal in the $q_i$ directions and the supporting line of $|s|^p$ at $\sigma_i d_i$ give
+\[
+ \Delta_p\le p\sum_j d_j^p(1-|\langle q_j,h_j\rangle|^2)
+ +p\sum_j d_j\sum_{i\ne j}d_i^{p-1}|\langle q_i,h_j\rangle|^2 .
+\]
+The first parenthesis is at most $4b_j$. Terms $i>j$ in the inner sum cost at most $2d_j^{p-1}b_j$. For $i<j$ sum the prefix inequality by parts with decreasing weights $d_i^{p-1}$. Explicitly, for $\alpha_i=d_i^{p-1}$ and $s_i=|\langle q_i,h_j\rangle|^2$,
+\[
+ \sum_{i<j}\alpha_i s_i =
+ \alpha_{j-1}\sum_{i<j}s_i+
+ \sum_{i<j-1}(\alpha_i-\alpha_{i+1})\sum_{\ell\le i}s_\ell
+ \qquad(j>1).
+\] This costs at most twice the corresponding weighted original overlaps. Since same-list overlaps vanish and $K_p=\sum_{i<j}d_i^{p-1}d_j|\langle u_i,u_j\rangle|^2$, (2) follows.
+\end{proof}
+
+\paragraph{From overlap to the lift.}
+For $1<p<2$ replacing either PSD argument by a larger one can decrease the kernel by at most a factor two. Indeed $xy/(x+y)^{1-e}$ lies between half and all of the weight and is operator monotone in $x$ for fixed $y>0$ by the inverse integral above and monotonicity of $x/(x+c)$, $c>0$. Explicitly, with $y>0$ fixed, the integral is a positive mixture of $y x/(x+y+r)$, with density proportional to $r^{e-1}$, so only order reversal of the inverse is required. Sum over the other eigenbasis. Thus with $K=K_p(T,\bar T)$,
+\[
+ Q=\sum_{i,j} K_p(T_i,\bar T_j)\le32pE,\qquad L_{123}\le4p\cdot 3^e K. \tag{3}
+\]
+For $I=\{i,j\}$ the exact estimates behind the first assertion are
+\[
+ \begin{aligned}
+ K_p(T_i,\bar T_j)+K_p(T_j,\bar T_i)
+ &\le 8 K_p(T_I,\bar T_I)\\
+ &\le16\Delta_p(T_I,\bar T_I)\le32p L_I .
+ \end{aligned}
+\]
+Indeed $T_i\bar T_i=0$ removes the diagonal terms. Enlarging each of the two arguments to the respective pair sum costs at most four, and there are two orders per unordered pair. Use $\Delta_p(T_I,\bar T_I)=2(\|T_I\|_p^p-\|A_I\|_p^p)$ and (2). For pairs the scalar upper slope is at most $p$ because $\|T_I\|_p\le1$. For the total use $v^p-u^p\ge v^e(v-u)$ for $v\ge u\ge0$ and $\|T\|_p\ge\max w_i\ge1/3$.
+
+\section{Rounding all prefixes with one shift}
+
+Let $W=1/\sqrt e\ge64$, $t=W^{j+\theta}$ for $j\in\mathbb Z$, $0\le\theta<1$. Write $V$ for the horizontal concatenation of $\sqrt{w_i}\sqrt{Y}$ with $Y=T_i/w_i$ in each summand, so $VV^*=T$. At a cut set $P=1_{T<t}$ and on each domain set
+\[
+ C=1_{t/2\le Y<2t},\quad F=1_{[1/2,1]}(CPC),\quad
+ R_t=1_{0<Y<t/2}+F
+\]
+using direct sums for $R_t$. Since $W\ge64$, collars are disjoint and the domain projections are nested. Also $\|VR_t\|_{\rm op}^2\le2t$ by summing the three squared block bounds $2tw_i$. \begin{lemma}\label{cut}
+There exists a single shift $\theta$ such that
+\[
+ L_0=\sum_t t^e\|PV-VR_t\|_F^2\le192J/(e\log W). \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+For eigenvalues $x$ of $T$, $y$ of $Y$, write $b_{xy}$ for squared overlaps including multiplicities. Then
+\[
+ d(y,x)=y^p-px^e y+ex^p,\qquad
+ \sum_i w_i\sum_{x,y} b_{xy}d(y,x)=J,\]
+\[
+ d(y,x)\ge(pe/2)\max(x,y)^{e-1}(x-y)^2
+\]
+where the last right-hand side is zero at the origin. The identity uses $\sum_i w_i Y_i=T$, $\Tr Y_i^p=1$ for $Y_i=T_i/w_i$ and completeness of both bases. The inequality follows by integrating the second derivative $pe\,s^{e-1}$ on the segment from $x$ to $y$, using continuity at zero. Average over $\theta$, thus integrating with $dt/(t\log W)$. More explicitly, for every nonnegative measurable cost $f$,
+\[
+ \int_0^1\sum_{j\in\mathbb Z} f(W^{j+\theta})\,d\theta
+ =\frac1{\log W}\int_0^\infty f(t)\frac{dt}{t}.
+\]
+The projections are piecewise constant in $t$ in finite dimension, and the error is zero for all sufficiently small and all sufficiently large positive cuts: $T\ge w_iY_i$ implies $\ker T\subseteq\ker Y_i$. Suppress $w_i$ and $1/\log W$ temporarily.
+
+Outside the collar a mismatch for $y>0$ requires $x/y\notin(1/2,2)$ and $t$ between $x,y$. Its integrated cost per squared overlap is at most $y|x^e-y^e|/e\le16d(y,x)/e$. Indeed for $r=x/y\le1/2$ integrate $pe s^{e-1}(1-s)$ from $r$ to one, keeping the part up to $3/4$ which carries at least half the $s^{e-1}$ mass. For $r\ge2$ integrate $pe s^{e-1}(s-1)$ from one to $r$, keeping $[3/2,r]$ which carries at least a third of that mass by comparison on $[1,2]$. Zero columns cost nothing.
+
+On the collar the exact squared cost is
+$\|(I-P)\sqrt Y F\|_F^2+\|P\sqrt Y(C-F)\|_F^2$ by orthogonality on the domain. Replace $\sqrt Y C$ by $b_t(T)C$, $b_t(x)=\sqrt{\min(4t,\max(t/4,x))}$. The two squared replacement errors sum to at most $\sum_{x,y:\,t/2\le y<2t} b_{xy}(\sqrt y-b_t(x))^2$. After multiplying by $t^e$ the scalar square costs at most $8d(y,x)/e$: clipping $x$ decreases $d$ by its derivative $pe x^{e-1}(x-y)$, the square of the sum of the two roots is at least $t$, and the clipped maximum is at most $4t$. The squared triangle inequality and the collar length give coefficient $16\log4$.
+
+The retained terms including the triangle factor cost at most
+\[
+ 8t(\|(I-P)F\|_F^2+\|P(C-F)\|_F^2)
+ \le16t\|(I-C)PC\|_F^2
+\]
+because $b_t(T)$ commutes with $P$, $\|b_t(T)\|_{\rm op}^2\le4t$, and the two squared norms in parentheses sum to $\sum_\lambda\min(\lambda,1-\lambda)$ on the range of $C$. Furthermore $\|(I-C)PC\|_F^2=\Tr(CPC-(CPC)^2)$, and $\min(\lambda,1-\lambda)\le2\lambda(1-\lambda)$ on the compressed spectrum. Split $I-C$ into $y<t/2$ and $y\ge2t$. On the first block replace $P$ by $-(I-P)$ between the disjoint projections, then drop the rightmost $C$ in both norm bounds. Explicitly the leakage is at most
+\[
+ \sum_{y<t/2,\,x\ge t} b_{xy}+\sum_{y\ge 2t,\,x<t} b_{xy}.
+\]
+Thus $\max(x,y)\ge t$ and $d\ge e\max(x,y)^p/8$, even for zero levels. Integrating $t^p$ in logarithmic measure up to the maximum costs at most its $p$-th power. The two cases are disjoint for each pair. Hence $16+16\log4+128<192$ proves (4) by averaging nonnegative sums.
+\end{proof}
+
+\section{Transfer of the overlap}
+\begin{proposition}
+With the notation of (1)--(4),
+\[
+ K\le576WQ+\frac{120000\,pH}{e\log W}.
+\]
+\end{proposition}
+\begin{proof}
+
+Fix a shift as in Lemma~\ref{cut}. For $g=[t,Wt)$ put $P_g=1_{T\in g}$, $D_g=R_{Wt}-R_t$, $V_g=VD_g$, $E_g=P_g V-V_g$. Subtracting consecutive prefix errors gives $L_1=\sum_g t^e\|E_g\|_F^2\le4L_0$. In fact $E_g$ is the error at $Wt$ minus that at $t$, so the coefficient is $2(1+W^{-e})$. The projections $D_g$ sum to the domain support since the $R_t$ increase from zero to that support. The kernel of $T$ has zero projection on $V$. Only finitely many cells have nonzero rows or columns.
+
+\paragraph{Changing the column basis.}
+Choose bases separately within each input collar adapted to its $F$ and leave other eigenvectors unchanged. Ignore null columns. Give the rotated columns $v_j$ the old labels $a_j=w_i y$ in any bijection inside that collar. These labels need not be squared lengths. A collar at $t$ is split between the two adjacent cells by $F$ and $C-F$. All other cuts act as zero or identity there, so the chosen basis works simultaneously. For the cell $[t,Wt)$ the only possible original levels are in $[t/2,2Wt)$ and $w_i\le1$. Each column belongs to one cell and has label at most $2Wt$ there. Put
+\[
+ Q'=\sum_{j,k}\max(a_j,a_k)^{e-1}|v_j^*U v_k|^2\le4Q .
+\]
+Before rotation each nonzero column has the form $\sqrt{a_j}u_j$ for a unit eigenvector of its input lift. Thus the initial sum is exactly $Q$ by $ab\max(a,b)^{e-1}=\min(a,b)\max(a,b)^e$. On every pair of rotation blocks the unweighted sum is invariant under unitary changes of basis and the weights vary by at most four. This proves the bound without any entrywise comparison. Write $Q'_{gh}$ for restrictions to cells.
+
+\paragraph{Different cells.}
+Count first the larger level in $g$ and the smaller below $t$. Since $PVV^*P=PTP$, the cost is bounded by
+\[
+ (Wt)^e\sum_{y\in g,\,x<t}x|\langle u_y,Uu_x\rangle|^2
+ =(Wt)^e\|P_g U PV\|_F^2,
+\]
+where $u_x,u_y$ denote eigenvectors of $T$ with multiplicity. Replace $PV$ by $VR_t$, then use $P_g\le P_gTP_g/t$ and replace $P_gV$ by $V_g$. Two applications of the squared triangle inequality bound the squared norm by
+\[
+ 2\|PV-VR_t\|_F^2+8\|E_g\|_F^2+4t^{-1}\|V_g^*U VR_t\|_F^2
+\]
+since
+$\|E_g^*U VR_t\|_F^2\le\|E_g\|_F^2\|VR_t\|_{\rm op}^2\le2t\|E_g\|_F^2$. The columns of $VR_t$ are precisely the columns assigned below the cell, with the others set to zero. Thus every retained ordered pair occurs at most once and both labels are bounded by $2Wt$. The conversion uses $W^e t^{e-1}(2Wt)^{1-e}\le 2W$. Since $U=U^*$ the reverse orientation has the same cost. The two together give at most
+$4W^e(L_0+4L_1+4W^{1-e}Q')$.
+
+\paragraph{One cell.}
+Within a cell put $B=P_g V$, $C=V_g$, $A=BB^*$, $G=CC^*$. For any projection $P'$ splitting overlaps through $P'$ and its complement gives
+$K_1(X,Y)\le2[\mathrm{Tr}((I-P')X)+\mathrm{Tr}(P'Y)]$
+by the squared triangle inequality and Bessel. At $P'=1_{G-\bar G>0}$ the bracket for $G,\bar G$ is $\Delta_1/2\le4K_1(G,\bar G)$ by (2). For $A,\bar A$ the squared triangle inequality on $B=C+E_g$ and its flip gives at most twice this bracket plus $4\|E_g\|_F^2$. Hence
+\[
+ K_p(A,\bar A)\le(Wt)^e(16K_1(G,\bar G)+8\|E_g\|_F^2).
+\]
+The sum of the eigenvalues of $G$ below $t/4$ is at most $\|E_g\|_F^2$. Indeed every singular value of $B$ is zero or at least $\sqrt t$, so every singular value of $C$ below $\sqrt t/2$ is bounded by its distance to its ordered counterpart. The sum of squared distances is bounded by the squared Frobenius difference by applying spectral rearrangement to the Hermitian dilations (squared eigenbasis overlaps form a doubly stochastic matrix). Thus low rows and columns cost at most $2\|E_g\|_F^2$ in $K_1$. Elsewhere $\min(x,y)\le4xy/t$, giving at most $4\|C^*UC\|_F^2/t\le4(2Wt)^{1-e}Q'_{gg}/t$.
+Thus a cell costs at most $128W Q'_{gg}+40(Wt)^e\|E_g\|_F^2$. This estimate also covers empty cells. Summing both parts,
+\[
+ K\le144WQ'+W^e(4L_0+56L_1)
+ \le576WQ+120000\,pH/(e\log W),
+\]
+where the last step uses (4), $L_1\le4L_0$, $J\le pH$ and $Q'\le4Q$. Indeed $W^e\le\exp(1)$ and $192(4+56\cdot4)\exp(1)<120000$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm}]
+We have $\log W=\tfrac12\log(1/e)$, $zW\le1$, $z<1$, $p\le3/2$, $3^e\le2$. For example $zW=s\exp(-s/2)$ with $s=\log(1/e)>2$, which is decreasing there. By (3), $Q\le48E$ and $L_{123}\le12K$. The proposition and (1) now give
+\[
+ \begin{aligned}
+ zN&\le pzH+12(576\cdot48 E+360000H)\\
+ &\le 4\,320\,002 H +331\,776 E\le5\,000\,000D .
+ \end{aligned}
+\]
+Here $D=H+E$ with $H,E\ge0$. No division by a deficit was used.
+\end{proof}
+
+\section{The lower bound}
+\begin{proof}[Completion of Theorem~\ref{thm}]
+
+Following the two-dimensional obstruction in \cite{Esa,EP}, take $t=e$, $A_\pm=(1,\pm\sqrt t)^T(1,\pm\sqrt t)$ and $A_3=\mathrm{diag}(0,-2t)$. Then $N=4t$. For $x$ bounded above and away from zero and $y\asymp t$,
+\[
+ x+y-\|(x,y)\|_{1+e}=ey\log(x/y)+O(ey+e^2y\log^2 t).
+\]
+Indeed expand $(1+r^{1+e})^{1/(1+e)}$ in $r^{1+e}$ with remainder $O(er^2)$ for $r=y/x$, then expand $r^e$. The first pair has spectrum $2,2t$. Either mixed pair has determinant $-2t$, trace $1-t$, singular sum $\sqrt{1+6t+t^2}=1+3t+O(t^2)$ and smaller singular value $2t+O(t^2)$. For each mixed pair the trace-norm deficit is $O(t^2)=o(et\log(1/t))$. All three individual matrices have rank one. Each deficit is therefore asymptotic to $2et\log(1/t)$, so $D\sim6et\log(1/t)$ and $zN/D\to2/3$.
+\end{proof}
+
+
+\pdfbookmark[1]{Scope}{scope}
+\section*{Scope}
+The constants in the upper bound apply simultaneously to all finite sizes. The proof uses a single average of a nonnegative cost and no limiting assumption on the spectra. The example only supplies a lower bound. In particular, these estimates do not assert that the scaled optimal constant has a limit.
+
+\noindent For detailed proofs, see the \hyperref[guide]{appendix guide} on p.~\pageref{guide}. The stronger bound appears in \hyperref[improved]{Appendix F} on p.~\pageref{improved}.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AK} K.~M.~R. Audenaert and F. Kittaneh.
+Problems and conjectures in matrix and operator inequalities.
+\emph{Banach Center Publications} \textbf{112} (2017), 15--31.
+\href{https://doi.org/10.4064/bc112-0-2}{doi:10.4064/bc112-0-2}.
+\bibitem{Col} M.~J. Colbrook. Trace-norm counterexample, MI-25, 2026.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-25/solution.tex}{Open Problems in Numerical Linear Algebra, solution file}.
+\bibitem{Esa} E. Esa. Dimension-independent Hlawka constants for Schatten $p$-norms and sharp diagonal bounds. Research repository (2026).
+\href{https://github.com/savarin/hlawka-schatten}{savarin/hlawka-schatten}.
+\bibitem{Lee} S. Lee. The Hlawka--Schatten inequality: an exposition of recent progress. \href{https://arxiv.org/abs/2611.30356}{arXiv:2611.30356}.
+\bibitem{EP} Evidence Press. \href{https://www.evidencepress.org/releases/schatten-hlawka-endpoint/}{An endpoint lower bound for Schatten--Hlawka constants}. Public release (2026).
+\bibitem{Er} L. Eriksson. Sharp phase transitions, zero-pair-deficit rigidity, quantum Holevo Hlawka, and the dimensional blowup trichotomy for noncommutative Schatten-$p$ Hlawka inequalities. \href{https://airr.science/papers/ARR-2026-5ECQ232XSV82B96S/versions/v1/}{AIRR.SCIENCE, ARR-2026-5ECQ232XSV82B96S, v1} (2026), Theorem 5.1.
+\bibitem{V} D. Virosztek. Jointly convex quantum Jensen divergences. \href{https://arxiv.org/abs/1712.05324}{arXiv:1712.05324}.
+\bibitem{CL} H.-C. Cheng and P.-C. Liu. Multiple quantum hypothesis testing: one-shot pairwise bounds and sharp asymptotics. \href{https://arxiv.org/abs/2606.06246}{arXiv:2606.06246}.
+\bibitem{LL} K.-Y. Lee and L. Lami. Sharp pairwise reduction for quantum hypothesis testing. \href{https://arxiv.org/abs/2609.28440}{arXiv:2609.28440}.
+\end{thebibliography}
+\clearpage
+\appendix
+\markright{\small\scshape Technical appendices\hfill\textnormal{MI-25}\quad}
+\numberwithin{equation}{section}
+\newcommand{\opn}{\mathrm{op}}
+\newcommand{\hs}[1]{\left\|#1\right\|_F}
+\phantomsection\label{guide}
+\pdfbookmark[1]{Guide to the estimates}{appguide}
+\noindent{\large\bfseries Guide to the estimates}\par
+\noindent Appendices A--E detail the proof in Sections 2--6. Appendix F gives the improved upper bound under the same hypotheses. Select an estimate to open its appendix.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll r@{}}
+\hline
+\textbf{Part} & \textbf{Estimate} & \textbf{Sections} & \textbf{Page}\\
+\hline
+\hyperref[apA]{A} & \hyperref[apA]{Positive lifts and Jensen's inequality} & A.1--A.2 & \pageref{apA}\\
+\hyperref[apB]{B} & \hyperref[apB]{Spectral overlap and Gram matrices} & B.1--B.4 & \pageref{apB}\\
+\hyperref[apC]{C} & \hyperref[apC]{Common shift and rounding costs} & C.1--C.4 & \pageref{apC}\\
+\hyperref[apD]{D} & \hyperref[apD]{Column rotation and transfer between cells} & D.1--D.6 & \pageref{apD}\\
+\hyperref[apE]{E} & \hyperref[apE]{Constants in Theorem 1 and the lower bound} & E.1--E.2 & \pageref{apE}\\
+\hyperref[improved]{F} & \hyperref[improved]{Improved upper constant of $5\,700$} & F.1--F.5 & \pageref{improved}\\
+\hline
+\end{tabular*}
+\end{center}
+\section{Positive lifts and the Jensen bound in Lemma~\ref{jensen}}\label{apA}
+Throughout, $e=p-1$ and $\exp(1)$ denotes Euler's number.
+All traces are unnormalized. A spectral list repeats each eigenvalue according to multiplicity.
+
+\subsection{The two spaces and the loss decomposition}
+Let $A_i:\mathbb C^n\to\mathbb C^m$. If one input vanishes then the other two contribute the only possibly nonzero pair deficit, and $N=D$. Otherwise divide all inputs by $\sum_i\|A_i\|_p$. In a thin singular value decomposition
+$A_i=M_i\Sigma_i N_i^*$ the columns of both isometries correspond only to positive singular values. Define
+\[
+ X_i=M_i\Sigma_i^{1/2},\qquad Z_i=N_i\Sigma_i^{1/2},\qquad
+ B_i=2^{-1/2}\binom{X_i}{Z_i}.
+\]
+Thus $B_i^*B_i=\Sigma_i$ and $B_i^*UB_i=0$ for $U=I_m\oplus(-I_n)$.
+With $T_i=B_iB_i^*$, $\bar T_i=UT_iU$ we obtain
+\begin{equation}
+ \|T_i\|_p=\|A_i\|_p=w_i,\quad T_i\bar T_i=0,\quad
+ T_I-\bar T_I=\begin{pmatrix}0&A_I\\A_I^*&0\end{pmatrix}.
+\end{equation}
+The last matrix has nonzero eigenvalues $\pm s_j(A_I)$, by restricting it to each left and right singular-vector pair. Since $\bar T_I\ge0$, the positive eigenvalues in descending order are bounded by the corresponding eigenvalues of $T_I$. Summing their $p$-th powers gives $L_I=\|T_I\|_p-\|A_I\|_p\ge0$.
+
+Set $H_{ij}=w_i+w_j-\|T_i+T_j\|_p\ge0$ by the triangle inequality. The identities
+\begin{equation}
+ H=\sum_{i<j}H_{ij},\qquad E=\sum_{i<j}L_{ij},\qquad
+ D=H+E,\qquad N=1-\|T\|_p+L_{123}
+\end{equation}
+follow by addition. In particular $H,E$ are actual parts of the original denominator. We next prove that $J=1-\Tr T^p$ is bounded by $pH$.
+
+\clearpage
+\subsection{Joint convexity and the three weights}
+For $F(X)=\Tr X^p$ and $X>0$ the resolvent derivative is
+$(\zeta I-X)^{-1}B(\zeta I-X)^{-1}$. Integrate against $\zeta^p/(2\pi i)$ on a counterclockwise contour around the spectrum in the right half-plane and take the trace. The diagonal entries give $DF(X)[B]=p\Tr X^eB$. For $X^e$ the same calculation in an eigenbasis multiplies $B_{ij}$ by
+\[
+ \frac{1}{2\pi i}\oint\frac{\zeta^e\,d\zeta}{(\zeta-x_i)(\zeta-x_j)}
+ =e\int_0^1(ux_i+(1-u)x_j)^{e-1}\,du .
+\]
+For distinct levels use partial fractions, and for equal levels use the derivative. Thus for Hermitian $B$,
+\begin{equation}
+ D^2F(X)[B,B]=pe\int_0^1
+ \langle B,(uL_X+(1-u)R_X)^{e-1}B\rangle_F\,du .
+\end{equation}
+Here $\langle B,C\rangle_F=\Tr B^*C$, and $L_X,R_X$ act by left and right multiplication. The matrix units in that eigenbasis diagonalize both maps.
+
+For $0<e<1$ write $c_e^{-1}=\int_0^\infty r^{e-1}/(1+r)\,dr$. The integral converges at both ends. Substitution $r=\lambda s$ gives
+$\lambda^{e-1}=c_e\int_0^\infty r^{e-1}/(\lambda+r)\,dr$.
+For $M=uL_X+(1-u)R_X+rI$ the formula
+\[
+ \langle B,M^{-1}B\rangle_F
+ =\sup_Z\{2\Re\langle B,Z\rangle_F-\langle Z,MZ\rangle_F\}
+\]
+follows by subtracting $\|M^{1/2}(Z-M^{-1}B)\|_F^2$ from the left side. Each expression inside the supremum is affine in $(X,B)$ over the reals. Positive integration proves joint convexity of the Hessian expression.
+
+For $\phi(v)=F(Y+v(X-Y))$, integration by parts on $[0,s]$ and $[s,1]$ gives
+$j_s(X,Y)=\int_0^1(\min(s,v)-sv)\phi''(v)\,dv$.
+The weight is nonnegative and both Hessian arguments are affine in $(X,Y)$. Replace $X,Y$ by $X+\delta I,Y+\delta I$ and use continuity of $F$ as $\delta\downarrow0$ to include singular matrices.
+
+Let $X,Y,Z$ be $T_i/w_i$ in order, with weights $a,b,c$. Write $w=a+b$, $m=(aX+bY)/w$. Since $F(X)=F(Y)=F(Z)=1$,
+\[
+ J=w j_{a/w}(X,Y)+j_w(m,Z),\qquad
+ j_w(m,Z)\le (a/w)j_w(X,Z)+(b/w)j_w(Y,Z).
+\]
+The weight function $s\mapsto j_s(X,Z)$ is concave by convexity of $F$ and vanishes at zero. Since $w(a+c)-a=bc\ge0$, take $s=a/(a+c)\le w$ to get $j_s\ge(s/w)j_w$. Thus $(a/w)j_w\le(a+c)j_s$. The same reasoning with $b$ gives the third pair. Each weighted gap is $w'(1-r^p)$ with $w'=w_i+w_j$, $r=\|T_i+T_j\|_p/w'\le1$, hence at most $pH_{ij}$. This proves (1) since $\|T\|_p\le1$.
+
+\clearpage
+\section{The spectral comparison in Lemma~\ref{overlap}}\label{apB}
+\subsection{A hinge inequality with both orientations}
+
+Fix PSD matrices $A,B$ on the same finite Hilbert space. Use complete orthonormal eigenlists $(x,u)$ and $(y,v)$, including the kernels. Write $b_{xy}=|\langle u,v\rangle|^2$ with vector indices understood. For $t\ge0$ set $P=1_{A-B>t}$ and
+\[
+ h_t(A,B)=\Tr(A-tI)_+-\Tr(A-B-tI)_+ .
+\]
+Since $\Tr(A-B-tI)_+=\Tr P(A-tI)-\Tr PB$, separating the positive and negative parts of $A-tI$ gives
+\begin{align}
+ h_t(A,B)
+ &=\Tr (I-P)(A-tI)_++\Tr P(A-tI)_-+\Tr PB \notag\\
+ &\ge\sum_{x,y}\left((x-t)_+|\langle u,(I-P)v\rangle|^2
+       +y|\langle u,Pv\rangle|^2\right). \label{hinge}
+\end{align}
+The omitted trace is nonnegative by inserting square roots. To get the sum, insert the opposite basis and use $P^2=P$, $(I-P)^2=I-P$. No joint eigenbasis of $A,B$ is used.
+
+For $\alpha,\beta>0$, the difference between
+$\alpha|s|^2+\beta|r|^2$ and $\alpha\beta|s+r|^2/(\alpha+\beta)$ is
+$|\alpha s-\beta r|^2/(\alpha+\beta)$. The lower estimate extends with zero right side if either weight vanishes. Apply it in \eqref{hinge} with $\alpha=(x-t)_+$ and $\beta=y$. If $x\ge y>0$ and $0\le t\le x$ then
+\[
+ \frac{(x-t)y}{x-t+y}\ge\frac{y}{2}(1-t/x)
+\]
+because $x-t+y\le2x$. Keep just these pairs. In $h_t(B,A)$ keep $y>x>0$, so ties are counted once.
+
+For $p=1+e>1$ the required scalar integrals are
+\begin{align*}
+ pe\int_0^x t^{e-1}(x-t)\,dt
+ &=pe\,x^{1+e}\left(\frac1e-\frac1{e+1}\right)=x^p,\\
+ pe\int_0^x t^{e-1}(1-t/x)\,dt&=x^e .
+\end{align*}
+The positive parts of $A-B$ and $B-A$ account for the two signs of its spectrum. Integrating $h_t(A,B)+h_t(B,A)$ thus gives $\Delta_p$ on the left and at least $K_p/2$ on the right. For $p=1$, adding the inequalities at $t=0$ gives the same conclusion directly. In particular no singular integral at exponent zero is required.
+
+\clearpage
+\subsection{An ordered family with a uniformly invertible Gram matrix}
+Merge only the positive eigenvalues and order them as $d_1\ge\cdots\ge d_m>0$. The associated vectors $u_j$ have signs $\sigma_j=1$ for $A$ and $-1$ for $B$. If the list is empty the assertion is trivial. With $R_{ij}=\langle u_i,u_j\rangle$ for $i<j$ and zero otherwise, put $b_j=\sum_{i<j}|R_{ij}|^2$. Each list alone is orthonormal, hence
+\begin{equation}
+ K_p=\sum_j d_j\sum_{i<j} d_i^{p-1}|R_{ij}|^2,\qquad
+ \sum_j d_j^p b_j\le K_p . \label{orderedK}
+\end{equation}
+Every cross pair occurs once. Either order of a tie gives the same weight.
+
+On the orthogonal direct sum with $\mathbb C^m$, let
+$h_j=(u_j,0)$ and $g_j=(u_j,\sqrt2 R e_j)$, where $e_j$ are standard coordinate vectors. Write $M_i$ for the matrix with columns $g_1,\ldots,g_i$. Direct multiplication gives
+\begin{equation}
+ M_m^*M_m=I+R+R^*+2R^*R
+ =\tfrac12 I+2(R+\tfrac12 I)^*(R+\tfrac12 I).
+\end{equation}
+Every prefix has Gram matrix at least $I/2$ by compression, even when the original vectors were linearly dependent. Gram--Schmidt in this order therefore produces unit vectors $q_i$ with the same prefix spans. For their projections $P_i$, with $P_0=0$,
+\[
+ P_i=M_i(M_i^*M_i)^{-1}M_i^*=\sum_{\ell\le i}q_\ell q_\ell^* .
+\]
+The first expression is self-adjoint, fixes the range of $M_i$ and vanishes on its orthogonal complement. For $i<j$ we obtain
+\begin{equation}
+ \sum_{\ell\le i}|\langle q_\ell,h_j\rangle|^2
+ \le 2\|M_i^*h_j\|^2=2\sum_{\ell\le i}|R_{\ell j}|^2. \label{prefixGS}
+\end{equation}
+Indeed the auxiliary component of $h_j$ is zero. In the other direction, $g_j$ belongs to the $j$-th span, so
+\[
+ \|(I-P_j)h_j\|^2\le\|h_j-g_j\|^2=2b_j .
+\]
+Set $s_{ij}=|\langle q_i,h_j\rangle|^2$. From $P_j-P_{j-1}=q_jq_j^*$, the two estimates give
+\begin{equation}
+ 1-s_{jj}=\|P_{j-1}h_j\|^2+\|(I-P_j)h_j\|^2\le4b_j,\qquad
+ \sum_{i>j}s_{ij}\le2b_j. \label{diagGS}
+\end{equation}
+The last inequality is Bessel's inequality on the complement of the prefix. It does not require the $q_i$ to span the augmented space.
+
+\clearpage
+\subsection{From diagonal entries to the factor eight}
+Let $D_0=(A-B)\oplus0=\sum_j\sigma_j d_j h_jh_j^*$ and
+$m_i=\langle q_i,D_0q_i\rangle=\sum_j\sigma_jd_js_{ij}$.
+Complete the $q_i$ to an orthonormal basis. Scalar Jensen in an eigenbasis of $D_0$, followed by dropping nonnegative terms from the completion, gives
+$\Tr|D_0|^p\ge\sum_i|m_i|^p$. The tangent inequality at $\sigma_i d_i$ is
+\[
+ |m_i|^p\ge d_i^p+p\sigma_i d_i^{p-1}(m_i-\sigma_i d_i).
+\]
+It holds at $p=1$ because $d_i>0$. Subtracting and using $-\sigma_i\sigma_j\le1$ only for $i\ne j$ gives
+\begin{equation}
+ \frac{\Delta_p}{p}\le
+ \sum_j d_j^p(1-s_{jj})+
+ \sum_j d_j\sum_{i<j}d_i^{p-1}s_{ij}+
+ \sum_j d_j\sum_{i>j}d_i^{p-1}s_{ij}. \label{threeGS}
+\end{equation}
+The first and last sums are bounded by $4K_p$ and $2K_p$ by
+\eqref{orderedK} and \eqref{diagGS}, using $d_i^{p-1}\le d_j^{p-1}$ for $i>j$.
+For the middle sum fix $j>1$, put $\alpha_i=d_i^{p-1}$ and $S_i=\sum_{\ell\le i}s_{\ell j}$. Then
+\[
+ \sum_{i<j}\alpha_i s_{ij}
+ =\alpha_{j-1}S_{j-1}+
+   \sum_{i=1}^{j-2}(\alpha_i-\alpha_{i+1})S_i .
+\]
+All coefficients are nonnegative. Substitute \eqref{prefixGS} and reverse this identity for the partial sums of $|R_{\ell j}|^2$. The result is at most $2\sum_{i<j}\alpha_i|R_{ij}|^2$. Multiplying by $d_j$ and summing gives $2K_p$. This proves $\Delta_p\le(4+2+2)pK_p$.
+
+\subsection{Why enlarging the two arguments costs at most four}
+For $x\ge y>0$, $xy/(x+y)^{1-e}=yx^e(1+y/x)^{e-1}$ lies between $yx^e/2$ and $yx^e$ for $0<e<1$. Symmetry treats $x<y$. At fixed $y>0$ its functional calculus at $A$ equals
+\[
+ c_e y\int_0^\infty r^{e-1}
+ \big[I-(y+r)(A+(y+r)I)^{-1}\big]\,dr .
+\]
+The inverse reverses order, as follows by conjugation with the inverse square root of the smaller positive definite matrix. Thus this expression increases with $A$. Sum its quadratic forms over the eigenvectors of $B$, ignoring $y=0$. The scalar sandwich costs at most two per enlargement. Apply this twice and count two orientations. For $I=\{i,j\}$ this gives $8K_p(T_I,\bar T_I)\le16\Delta_p(T_I,\bar T_I)\le32p L_I$, as in (3).
+
+\clearpage
+\section{The common shift in Lemma~\ref{cut}}\label{apC}
+\subsection{Domains, projections and the scalar budget}
+Let $\mathcal K=\mathbb C^m\oplus\mathbb C^n$ be the lift space and $Y_i=T_i/w_i$. The map $V:\mathcal K^{\oplus3}\to\mathcal K$ has blocks $\sqrt{w_i}\sqrt{Y_i}$. The projection $P=1_{T<t}$ acts on the output. On input $i$ write $Y=Y_i$ and define
+\[
+ A_-=1_{0<Y<t/2},\quad C=1_{t/2\le Y<2t},\quad
+ A_+=1_{Y\ge2t},\quad F=1_{[1/2,1]}(CPC).
+\]
+Identify this copy of $\mathcal K$ with the output only in forming the compression. Since $0\le CPC\le C$, $F\le C$ and $R_{i,t}=A_-+F$ is a projection. Put $R_t=\bigoplus_i R_{i,t}$. No commutation between $F$ and $Y$ is required.
+
+For $t'=Wt$, $2t<t'/2$, so $R_{i,t}\le1_{0<Y<t'/2}\le R_{i,t'}$. Further,
+\begin{align}
+ \|VR_t\|_{\opn}^2
+ &=\left\|\sum_i w_i\sqrt{Y_i}R_{i,t}\sqrt{Y_i}\right\|_{\opn}
+ \le\sum_i w_i\|R_{i,t}Y_iR_{i,t}\|_{\opn}\le2t. \label{vr}
+\end{align}
+The last bound holds by the spectral support of the range of $R_{i,t}$. It does not use a lower bound on $w_i$.
+
+For an eigenbasis of $T$ and one of $Y_i$ let $b^{(i)}_{xy}$ be their squared overlaps. The rows and columns sum to one. Define
+\[
+ d(y,x)=y^p-x^p-px^e(y-x)=y^p-px^ey+ex^p .
+\]
+The mixed moment is $\sum_{x,y}x^ey b^{(i)}_{xy}=\Tr T^e Y_i$. Hence
+\begin{equation}
+ \sum_i w_i\sum_{x,y}d(y,x)b^{(i)}_{xy}
+ =1-p\Tr T^p+e\Tr T^p=J. \label{budget}
+\end{equation}
+For $m_0=\max(x,y)>0$, the curvature of $s^p$ on $(0,m_0]$ is at least $pe\,m_0^{e-1}$. Subtract the quadratic with this curvature and apply convexity at $x$, extending to zero by continuity. This gives
+\begin{equation}
+ d(y,x)\ge\tfrac12 pe\,m_0^{e-1}(x-y)^2.
+ \qquad \min(x,y)\le m_0/2\ \Longrightarrow\ 
+ d(y,x)\ge e m_0^p/8. \label{curv}
+\end{equation}
+When $m_0=0$ both the cost and $d$ vanish. The scalar budget can thus be applied even in directions in the kernel of a summand.
+
+\clearpage
+\subsection{Integrating the errors outside a collar}
+Suppress $i$ and write $R=R_{i,t}$. In the following calculations the measure is $dt/t$, and the integrand includes $t^e$. The exact decomposition
+\begin{equation}
+ \hs{P\sqrt Y-\sqrt Y R}^2
+ =\hs{(I-P)\sqrt YR}^2+\hs{P\sqrt Y(I-R)}^2 \label{domain}
+\end{equation}
+follows by multiplying on the right by $R$ and $I-R$. Split these domain projections further as $A_-+F$ and $A_++(C-F)+1_{Y=0}$.
+There are no mixed terms in the squared Frobenius norm because the domain summands are orthogonal. The zero part is killed by $\sqrt Y$.
+
+The $A_-,A_+$ terms in \eqref{domain} have sum
+\[
+ \sum_{x,y} y b_{xy}
+ \left(1_{\{0<y<t/2,\ x\ge t\}}+
+       1_{\{y\ge2t,\ x<t\}}\right).
+\]
+In either event $t$ lies between $x$ and $y$. For fixed $y>0$ one has $r=x/y\ge2$ or $r\le1/2$. The integrated coefficient of $b_{xy}$ is at most
+\[
+ y\left|\int_y^x t^{e-1}\,dt\right|
+ =\frac{y^p}{e}|1-r^e|.
+\]
+To compare with \eqref{budget}, let $g(r)=1-pr^e+er^p=d(y,x)/y^p$.
+Then $g(1)=0$ and $g'(s)=pe s^{e-1}(s-1)$. We detail both directions.
+
+\paragraph{If $0\le r\le1/2$.}
+The decreasing density $s^{e-1}$ gives at least as much mass to $[1/2,3/4]$ as to $[3/4,1]$. Hence
+\[
+ g(r)\ge \tfrac14 pe\int_r^{3/4}s^{e-1}\,ds
+ \ge \tfrac18 pe\int_r^1s^{e-1}\,ds
+ =\tfrac p8(1-r^e).
+\]
+At zero the integral is improper and finite since $e>0$.
+
+\paragraph{If $r\ge2$.}
+For $1\le s\le3/2$ the ratio $s^{e-1}/(s+1/2)^{e-1}$ is at most $3/2$. Thus the mass of $[1,3/2]$ is at most twice that of $[3/2,r]$, and
+\[
+ g(r)\ge\tfrac12 pe\int_{3/2}^r s^{e-1}\,ds
+ \ge\tfrac16 pe\int_1^r s^{e-1}\,ds=\tfrac p6(r^e-1).
+\]
+Both estimates imply $|1-r^e|\le16g(r)$. The two events are mutually exclusive for a fixed pair over all cuts. The off-collar integral therefore costs at most $16d(y,x)/e$ per squared overlap.
+
+\clearpage
+\subsection{Clipping the output and rounding the compression}
+Put $b=b_t(T)$ with $b_t(x)=\sqrt{\min(4t,\max(t/4,x))}$. Define $D_t=(\sqrt Y-b)C$. The part of \eqref{domain} on $C$ is
+\[
+ \hs{(I-P)\sqrt YF}^2+\hs{P\sqrt Y(C-F)}^2 .
+\]
+Use $\sqrt YF=bF+D_tF$ and the corresponding identity for $C-F$. In each square use $\|S+Z\|_F^2\le2\|S\|_F^2+2\|Z\|_F^2$. The two error terms together cost at most
+\begin{equation}
+ 2\left(\hs{D_t F}^2+\hs{D_t(C-F)}^2\right)
+ =2\hs{D_t}^2
+ =2\sum_{x,\,t/2\le y<2t}(\sqrt y-b_t(x))^2 b_{xy}. \label{clip}
+\end{equation}
+Here $x$ runs over the full output spectrum. The last equality expands between the two eigenbases, without diagonalizing $F$ in a basis of $Y$.
+
+Let $x'$ be $x$ clipped to $[t/4,4t]$. Since
+$\partial_x d(y,x)=pe x^{e-1}(x-y)$ for $x>0$, clipping toward $y$ gives $d(y,x')\le d(y,x)$, also at zero by continuity. By \eqref{curv},
+\begin{align*}
+ t^e(\sqrt y-\sqrt{x'})^2
+ &\le t^{e-1}(y-x')^2\\
+ &\le \frac{2\cdot4^{1-e}}{pe}\,d(y,x')
+ \le \frac8e\,d(y,x).
+\end{align*}
+Indeed both square roots are at least $\sqrt t/2$, and $\max(x',y)\le4t$.
+For fixed $y>0$ the collar condition is $y/2<t\le2y$. Thus \eqref{clip} costs $16\log(4)\,d(y,x)/e$ after integration.
+
+For the retained part $bP=Pb$ and $\|b\|_{\opn}^2\le4t$. Including the factor two from the squared triangle inequality, its cost before weighting is at most
+\[
+ 8t\left(\hs{(I-P)F}^2+\hs{P(C-F)}^2\right)
+ =8t\sum_{\lambda}\min(\lambda,1-\lambda),
+\]
+where the sum is over the compression $CPC$ on $\operatorname{ran} C$. A retained unit vector contributes $1-\lambda$, a discarded one $\lambda$. Both choices agree at the tie. Since $\min(\lambda,1-\lambda)\le2\lambda(1-\lambda)$ and
+\[
+ \Tr(CPC-(CPC)^2)=\Tr(CP(I-C)PC)=\hs{(I-C)PC}^2 ,
+\]
+the remaining cost is at most $16t\hs{(I-C)PC}^2$.
+
+\clearpage
+\subsection{Paying for leakage and choosing one shift}
+Write $C_-=1_{Y<t/2}$, including the kernel, and $C_+=1_{Y\ge2t}$. The ranges are orthogonal. Use $C_-C=0$ before dropping the right projection:
+\begin{align}
+ \hs{(I-C)PC}^2
+ &=\hs{C_-(I-P)C}^2+\hs{C_+PC}^2\notag\\
+ &\le\hs{C_-(I-P)}^2+\hs{C_+P}^2\notag\\
+ &=\sum_{y<t/2,\ x\ge t} b_{xy}+
+   \sum_{y\ge2t,\ x<t} b_{xy}. \label{leakage}
+\end{align}
+The sign change uses $C_-PC=-C_-(I-P)C$. Dropping $C$ first would lose the separation. In the first sum $x>2y$ and in the second $y>2x$. In either case $t\le m_0=\max(x,y)$, and a pair can occur in at most one of the two sums as $t$ varies. Thus its integrated coefficient is at most
+\[
+ 16\int_0^{m_0}t^{1+e}\frac{dt}{t}
+ =\frac{16 m_0^p}{p}\le\frac{128}{e}d(y,x)
+\]
+by \eqref{curv}. The use of the full interval is an upper bound, not a separate charge for every cell.
+
+Let $f(t)=t^e\hs{1_{T<t}V-VR_t}^2$. Frobenius squares add across the input blocks, with weights $w_i$. Combining the three estimates and \eqref{budget} yields
+\begin{equation}
+ \int_0^\infty f(t)\frac{dt}{t}
+ \le (16+16\log4+128)\frac Je\le192\frac Je . \label{integrated}
+\end{equation}
+Here $\log4<3$. All integrands are measurable: the projections are constant between the finitely many spectral breakpoints. In particular the compression is constant there even if it has repeated eigenvalues.
+
+For $W=1/\sqrt e$ let $t_j=W^{j+\theta}$. The substitution $dt/t=(\log W)d\theta$ on each interval $[W^j,W^{j+1})$ and nonnegative summation give
+\[
+ \int_0^1\sum_{j\in\mathbb Z} f(t_j)\,d\theta
+ =\frac1{\log W}\int_0^\infty f(t)\frac{dt}{t}.
+\]
+Consequently some $\theta$ satisfies $L_0=\sum_j f(t_j)\le192J/(e\log W)$. If $J=0$ the sum vanishes almost everywhere. The choice is made after summing all inputs and all cuts. Fix it once for the rest of the argument.
+
+\clearpage
+\section{The two transfer estimates in Proposition 5}\label{apD}
+\subsection{Domain cells and the difference of two errors}
+Use the shift fixed in Appendix~\ref{apC}. Index a cell $g=[t,Wt)$ by its lower endpoint $t$. Define
+\[
+ P_g=1_{t\le T<Wt},\qquad D_g=R_{Wt}-R_t,\qquad
+ V_g=VD_g,\qquad E_g=P_gV-V_g .
+\]
+The $P_g$ are mutually orthogonal output projections. By nesting, $D_g$ are mutually orthogonal domain projections. Their sums are respectively $1_{T>0}$ and $\bigoplus_i1_{Y_i>0}$. Indeed each family telescopes between a cutoff below all positive levels and one above twice the largest level. Neither missing kernel contributes: $\ker T=\ker V^*$ and the kernel of each $Y_i$ is killed by the corresponding block of $V$.
+
+Write $Z_t=1_{T<t}V-VR_t$. Then $E_g=Z_{Wt}-Z_t$. Hence
+\begin{align}
+ L_1=\sum_g t^e\hs{E_g}^2
+ &\le2\sum_t t^e\big(\hs{Z_{Wt}}^2+\hs{Z_t}^2\big)\notag\\
+ &=2(1+W^{-e})L_0\le4L_0. \label{Lone}
+\end{align}
+This reindexing is exact and contains no factor equal to the number of populated cells. Only finitely many summands can be nonzero for a given triple. In particular cells with no output vectors but with nonzero input columns are included.
+
+\subsection{Which coordinates may be rotated?}
+Work separately on each domain summand. Disjoint collars give an orthogonal decomposition into the collar spaces and the residual eigenspaces of $Y_i$. On a collar at $s$, choose orthonormal bases of the ranges of $F_s$ and $C_s-F_s$ and concatenate them. Every other cut acts on this collar by zero or identity. Thus this one basis makes every $R_t$ diagonal. Keep the original eigenbasis outside the collars. This construction uses only unitary changes of coordinates within a collar of a single input.
+
+At the lower boundary $t$ of $g$ the domain retains the part $C_t-F_t$ for $g$. At the upper boundary it retains $F_{Wt}$. Between these collars all positive levels in $[2t,Wt/2)$ go to $g$. In particular the original labels available to columns assigned to $g$ satisfy
+\begin{equation}
+ t/2\le y<2Wt,\qquad 0<a=w_i y\le2Wt. \label{labelsize}
+\end{equation}
+A column in the strict prefix $R_t$ has label at most $2t$. We need no lower bound on $w_i$. An eigenvalue exactly at a collar endpoint follows the half-open convention in Appendix~\ref{apC}.
+
+\clearpage
+\subsection{The old labels pay for a rotated block}
+In the original basis the nonzero columns of $V$ are $v_j^0=\sqrt{a_j}u_j$, where $u_j$ is a unit eigenvector of $T_i$ and $a_j=w_i y_j$. For a column from a different input use its own weight. The identity
+\[
+ \max(a,b)^{e-1}ab=\min(a,b)\max(a,b)^e
+\]
+shows that
+\[
+ Q=\sum_{j,k}\max(a_j,a_k)^{e-1}|(v_j^0)^*U v_k^0|^2 .
+\]
+The left and right indices are ordered. This sum includes same-input blocks, which vanish since $T_i\bar T_i=0$ and their positive spectral subspaces are orthogonal after the flip.
+
+Take one whole rotation block $\alpha$ for each nonempty collar of each input, and singleton blocks on all other positive coordinates. Inside $\alpha$, assign the old labels bijectively to the rotated columns $v_j$ in any order. The labels stay in the block. In general they are neither the eigenvalues of the new cell matrix nor the squared lengths of the rotated columns. In particular, no spectral formula is being applied to a nonorthogonal list.
+
+For a pair of blocks $\alpha,\beta$ let $V_\alpha^0,V_\beta^0$ be the original submatrices and $S_\alpha,S_\beta$ their coordinate unitaries. The new interaction matrix is
+\[
+ M'=S_\alpha^* M S_\beta,\qquad M=(V_\alpha^0)^*UV_\beta^0 .
+\]
+Write $a_\alpha^-,a_\alpha^+$ for the minimum and maximum positive labels in the block, and likewise for $\beta$. Then $a_\alpha^+\le4a_\alpha^-$, including singletons. The two numbers $m_\pm=\max(a_\alpha^\pm,a_\beta^\pm)$ satisfy $m_+\le4m_-$. Since $e-1<0$,
+\begin{align*}
+ \sum_{j\in\alpha,k\in\beta}\max(a_j,a_k)^{e-1}|M'_{jk}|^2
+ &\le m_-^{e-1}\hs{M'}^2\\
+ &\le4^{1-e}m_+^{e-1}\hs{M}^2\\
+ &\le4^{1-e}\sum_{j\in\alpha,k\in\beta}
+       \max(a_j,a_k)^{e-1}|M_{jk}|^2.
+\end{align*}
+The middle line uses equality of the unweighted squared norms. The last line uses the old weights on the original coordinates. Sum first over entire blocks to obtain
+\begin{equation}
+ Q'=\sum_{j,k}\max(a_j,a_k)^{e-1}|v_j^*U v_k|^2\le4Q. \label{Qchange}
+\end{equation}
+Only now restrict the nonnegative sum to cell pairs, writing the restrictions as $Q'_{gh}$. A rotation block can straddle a cut. Its individual subblocks need not satisfy the unitary invariance just used.
+
+\clearpage
+\subsection{Different cells and the strict lower prefix}
+Let $u_x$ be an eigenvector of $T$ at positive level $x$. Then $Uu_x$ belongs to the flipped eigenlist at $x$. For each $g$ define
+\[
+ S_g=\sum_{y\in g,\,0<x<t}xy^e|\langle u_y,Uu_x\rangle|^2 .
+\]
+If two levels lie in different cells, exactly one of the cells is higher. Its lower boundary $t$ exceeds the smaller level, irrespective of the gap. Since $U^*=U$, the total different-cell part of $K$ is $2\sum_g S_g$.
+
+Set $P=1_{T<t}$. In a basis diagonalizing $T$ we have
+\[
+ \hs{P_g UPV}^2=\Tr P_g UPTPU P_g
+ =\sum_{y\in g,\,0<x<t}x|\langle u_y,Uu_x\rangle|^2.
+\]
+Thus $S_g\le(Wt)^e\hs{P_g UPV}^2$. The passage to the domain proceeds in this order:
+\begin{align}
+ \hs{P_g UPV}^2
+ &\le2\hs{Z_t}^2+2\hs{P_g U VR_t}^2 \notag\\
+ &\le2\hs{Z_t}^2+\frac2t\hs{(P_g V)^*U VR_t}^2 \notag\\
+ &\le2\hs{Z_t}^2+\frac4t\hs{E_g^*U VR_t}^2
+                    +\frac4t\hs{V_g^*U VR_t}^2 \notag\\
+ &\le2\hs{Z_t}^2+8\hs{E_g}^2+\frac4t\hs{V_g^*U VR_t}^2. \label{offraw}
+\end{align}
+For the second line apply $P_g\le t^{-1}P_gTP_g$ to every column of $U VR_t$. For the last line use $\hs{E_g^*U VR_t}\le\hs{E_g}\|VR_t\|_{\opn}$ and \eqref{vr}. The division by $t$ is thereby canceled in the error term.
+
+Let $Q'_{g,<g}=\sum_{h<g}Q'_{gh}$. The last square in \eqref{offraw} is the sum of $|v_j^*U v_k|^2$ over $j$ assigned to $g$ and $k$ assigned strictly below $g$, because $D_g,R_t$ are diagonal in the chosen coordinates. By \eqref{labelsize},
+\[
+ W^e t^{e-1}\hs{V_g^*U VR_t}^2
+ \le W^e t^{e-1}(2Wt)^{1-e} Q'_{g,<g}\le2W Q'_{g,<g}.
+\]
+The sets of ordered pairs are disjoint as $g$ varies. In particular $\sum_g Q'_{g,<g}\le Q'$ without a multiplicity factor. The three coefficients are respectively $2\cdot2=4$, $2\cdot8=16$ and $2\cdot4\cdot2=16$, where the initial two counts orientations. Multiplying \eqref{offraw} by $2(Wt)^e$ and summing gives
+\begin{equation}
+ K_{\rm diff}\le W^e(4L_0+16L_1)+16W Q'. \label{offfinal}
+\end{equation}
+
+\clearpage
+\subsection{One cell: converting the spectral cut to a trace cost}
+Fix $g$ and abbreviate $B=P_gV$, $C=V_g$, $A=BB^*=P_gTP_g$ and $G=CC^*$. Here $C$ denotes a column map, not the collar projection in Appendix~\ref{apC}. The difference $B-C$ is $E_g$. The positive eigenvalues of $A$ are exactly the levels of $T$ in $g$. In particular the same-cell contribution is $K_p(A,\bar A)$, and
+\begin{equation}
+ K_p(A,\bar A)\le(Wt)^e K_1(A,\bar A). \label{toone}
+\end{equation}
+
+For a projection $P'$ put
+$\mathcal E_{P'}(X,Y)=\Tr (I-P')X+\Tr P'Y$.
+For unit eigenvectors $u,v$ of PSD $X,Y$ at $x,y$, respectively,
+\begin{align*}
+ \min(x,y)|\langle u,v\rangle|^2
+ &\le 2x|\langle u,(I-P')v\rangle|^2
+       +2y|\langle u,P'v\rangle|^2 .
+\end{align*}
+Sum over the opposite basis in each term to obtain $K_1(X,Y)\le2\mathcal E_{P'}(X,Y)$. Use $P'=1_{G-\bar G>0}$ for both pairs. Then
+\begin{align*}
+ \mathcal E_{P'}(G,\bar G)
+ &=\Tr G-\Tr(G-\bar G)_+\\
+ &=\tfrac12\Tr(G+\bar G-|G-\bar G|)
+ =\tfrac12\Delta_1(G,\bar G)\le4K_1(G,\bar G).
+\end{align*}
+The last inequality is the upper estimate of Appendix~\ref{apB} at one. The zero eigenspace of the difference contributes nothing to its positive part.
+
+With that same projection, expand the trace cost by columns:
+\begin{align*}
+ \mathcal E_{P'}(A,\bar A)
+ &=\hs{(I-P')B}^2+\hs{P'UB}^2\\
+ &\le2\mathcal E_{P'}(G,\bar G)
+       +2\hs{(I-P')E_g}^2+2\hs{P'UE_g}^2\\
+ &\le2\mathcal E_{P'}(G,\bar G)+4\hs{E_g}^2 .
+\end{align*}
+Both error norms are bounded separately since the second contains $U$. Combining the factors $2\cdot2\cdot4$ and $2\cdot4$ gives
+\begin{equation}
+ K_p(A,\bar A)\le(Wt)^e
+       \big(16K_1(G,\bar G)+8\hs{E_g}^2\big). \label{onecell}
+\end{equation}
+This argument compares two column maps. It does not assert an operator order between their range projections.
+
+\clearpage
+\subsection{Small singular values and the rest of one cell}
+Let $b_j,c_j$ be the singular values of $B,C$ in decreasing order, with zeros included. We first justify
+\begin{equation}
+ \sum_j(b_j-c_j)^2\le\hs{B-C}^2. \label{sv}
+\end{equation}
+For Hermitian $X,Y$ with decreasing eigenvalue lists $\lambda,\mu$, put $S_{ij}=|\langle u_i,v_j\rangle|^2$ for their orthonormal eigenbases. Each row and column sums to one. For any $k$, the first $k$ entries of $S\mu$ sum to $\sum_j a_j\mu_j$ with $0\le a_j\le1$, $\sum a_j=k$. This is at most $\sum_{j\le k}\mu_j$ by moving mass to the largest entries. The full sums agree, so summation by parts against decreasing $\lambda$ gives
+$\Tr XY=\lambda^T S\mu\le\sum_j\lambda_j\mu_j$.
+Expansion of the square gives $\sum_j(\lambda_j-\mu_j)^2\le\hs{X-Y}^2$.
+Apply this to the Hermitian dilations of $B,C$. Their spectra consist of the signed singular values with the same zero padding. Both sides acquire a factor two, proving \eqref{sv}.
+
+Each $b_j$ is zero or at least $\sqrt t$. For $c_j<\sqrt t/2$ this implies $|b_j-c_j|\ge c_j$ in either case. Consequently
+\[
+ \sum_{0<x<t/4,\ x\in\operatorname{spec}G}x
+ =\sum_{0<c_j<\sqrt t/2}c_j^2\le\hs{E_g}^2 ,
+\]
+with multiplicities. In $K_1(G,\bar G)$ the low rows cost at most this sum since $\min(x,y)\le x$ and squared overlaps have row sums one. Low columns cost the same. Double counting their intersection is harmless. For $x,y\ge t/4$ one has $\min(x,y)\le4xy/t$. Therefore
+\begin{align}
+ K_1(G,\bar G)
+ &\le2\hs{E_g}^2+\frac4t\Tr(GUGU)\notag\\
+ &=2\hs{E_g}^2+\frac4t\hs{C^*UC}^2
+ \le2\hs{E_g}^2+\frac4t(2Wt)^{1-e}Q'_{gg}. \label{smallG}
+\end{align}
+The equality follows by cyclicity and $U=U^*$. The last step uses the column entries of $C^*UC$ and their labels, not the spectrum of $G$.
+
+Substitution into \eqref{onecell} gives $16\cdot2+8=40$ on the error and
+$16\cdot4(Wt)^e(2Wt)^{1-e}/t=64\cdot2^{1-e}W\le128W$
+on the pair cost. Since $\sum_g Q'_{gg}\le Q'$ we conclude
+\begin{equation}
+ K_{\rm same}\le40W^e L_1+128WQ'. \label{samefinal}
+\end{equation}
+
+\clearpage
+\section{Constants and endpoint checks}\label{apE}
+\subsection{Assembling Proposition 5 and Theorem~\ref{thm}}
+Every positive pair in the spectral sum for $K$ belongs to exactly one of the two cases in Appendix~\ref{apD}. The table lists upper coefficients, with column headings including their weights. Each row bounds a nonnegative quantity.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Contribution & $WQ'$ & $W^e L_0$ & $W^e L_1$\\
+\hline
+Different cells, \eqref{offfinal} & 16 & 4 & 16\\
+Same cell, \eqref{samefinal} & 128 & 0 & 40\\
+Sum & 144 & 4 & 56\\
+After \eqref{Lone} & 144 & 228 & 0\\
+\hline
+\end{tabular}
+\end{center}
+Both rows use the full $Q'$ as a convenient upper bound. The coefficients are added only once. By \eqref{Qchange}, $144Q'\le576Q$.
+Since $\log W=\tfrac12\log(1/e)$, $W^e=\exp(z/2)\le\exp(1)$ for $z=e\log(1/e)<1$. Using (4) and (1),
+\begin{align*}
+ 228 W^e L_0
+ &\le 228\cdot192\exp(1)\frac{J}{e\log W}\\
+ &\le120000\frac{pH}{e\log W}.
+\end{align*}
+For an exact check, the exponential series through degree four sums to $65/24$. Terms starting at degree five sum to at most $(1/120)/(1-1/6)=1/100$. Thus $\exp(1)<68/25$ and $228\cdot192\cdot68<120000\cdot25$.
+
+For $0<e\le1/4096$, $p\le3/2$, $3^e\le\sqrt3<2$. Put $s=\log(1/e)$, so $zW=s\exp(-s/2)\le2/\exp(1)<1$ by differentiation. Also $z\le1-e$ by $\log u\le u-1$. The scalar bound
+$v^p-u^p\ge v^e(v-u)$ follows from $u^p\le uv^e$ when $0\le u\le v$. Taking $v=\|T\|_p\ge1/3$, $u=\|A_{123}\|_p$ in (2) gives
+$L_{123}\le4p\cdot 3^e K\le12K$. Hence
+\begin{align*}
+ zN&\le pzH+12\left(576zWQ+120000\,pH\,\frac{z}{e\log W}\right)\\
+ &\le\tfrac32 H+12(576\cdot48 E+360000H)\\
+ &\le4\,320\,002H+331\,776E\le5\,000\,000D .
+\end{align*}
+Here $Q\le32pE$ and $z/(e\log W)=2$. If $D=0$, then $H=E=0$ and the same proof gives $N=0$. No limiting division by $D$ occurs.
+
+\clearpage
+\subsection{The lower example and the order statement}
+Set $t=e$, and denote the three inputs in Section 6 by $A_+,A_-,A_3$. Their individual norms are $1+t,1+t,2t$ for every $p\ge1$ since each has rank one. Their sum is $\operatorname{diag}(2,0)$, so $N=4t$ exactly. For a two-level list $x\ge y>0$ write
+$\ell_p(x,y)=x+y-(x^p+y^p)^{1/p}$.
+With $r=y/x$, $q=1/(1+e)$ and $h=r^{1+e}$,
+\[
+ \ell_p(x,y)=x\big(1+r-(1+h)^q\big).
+\]
+For $u\ge0$ the absolute second derivative of $(1+u)^q$ is
+$q(1-q)(1+u)^{q-2}\le e$. Thus the error after $1+qh$ is at most $eh^2/2$. Moreover $0\le1-q\le e$ and
+\[
+ 0\le r^e-1-e\log r\le\tfrac12 e^2\log^2 r
+\]
+by Taylor's theorem on the nonpositive half-line for the exponential. Since
+$r-qh=r(1-r^e)+(1-q)r^{1+e}$, we obtain
+\begin{equation}
+ |\ell_p(x,y)-ey\log(x/y)|
+ \le \tfrac12 e^2 y\log^2 r+ey+\tfrac12 exr^2.
+\end{equation}
+If $x$ stays bounded above and away from zero and $y/t\to2$, then $\log(x/y)=\log(1/t)+O(1)$. All errors are $o(et\log(1/t))$ because $e=t$ and $t\log(1/t)\to0$.
+
+For the first pair the singular values are $2,2t$, and the trace deficit is zero. For either mixed pair the eigenvalues have opposite signs and satisfy
+$\lambda^2-(1-t)\lambda-2t=0$. Write $v=\sqrt{1+6t+t^2}$.
+The singular values are $x=(v+1-t)/2$ and $y=(v-1+t)/2$. Thus $x\to1$ and $xy=2t$, giving $y/t\to2$. The trace deficit is
+\[
+ 1+3t-v=\frac{8t^2}{1+3t+v}=o(et\log(1/t)).
+\]
+Each mixed deficit equals this trace deficit plus $\ell_p(x,y)$. Summing all three yields $D\sim6et\log(1/t)>0$ for sufficiently small $t$, so $zN/D\to2/3$.
+
+At every sufficiently small $e$ this ratio is a lower bound on $zC_{1+e}$. The upper estimate in Section E.1 holds simultaneously over all finite sizes. Taking lower and upper limits proves Theorem~\ref{thm}. No maximizer for $C_p$ is assumed, and the computation for this particular triple does not prove optimality of its coefficient.
+
+\clearpage
+\section{Improved upper bound for Theorem 1}\label{improved}
+We retain all hypotheses of Theorem~\ref{thm}, including $0<e\le1/4096$.
+This appendix refines the estimates in Appendices C--E. The resulting bound is
+\begin{equation}
+ zN\le 5\,700 D,\qquad z=e\log(1/e).
+\end{equation}
+We keep $W=1/\sqrt e$. The shift in this appendix is chosen using the improved average, not fixed in advance.
+
+\subsection{A tighter integral for the same rounded cut}
+Use the notation of Appendix~\ref{apC}. Section F.2 treats the two off-collar events separately. We improve the other terms by separating the two output sides before estimating their weights.
+
+In \eqref{clip} use $b_t(x)=\sqrt{\min(2t,\max(t/2,x))}$.
+Clipping still moves $x$ toward $y$ in the collar and decreases $d(y,x)$. For $m=\max(y,x')$ the smaller level is at least $m/4$, so
+$(\sqrt y+\sqrt{x'})^2\ge9m/4$. By \eqref{curv},
+\[
+ t^e(\sqrt y-\sqrt{x'})^2
+ \le\frac{8}{9pe}(t/m)^e d(y,x')\le d(y,x)/e.
+\]
+Here $t/m\le2$ and $2^e\le\exp(e)\le1/(1-e)<9/8$.
+Thus before the squared triangle inequality the integrated replacement cost is at most $\log4$ times the scalar budget divided by $e$.
+
+For the retained terms, use $\|b_t(T)\|_{\opn}^2\le2t$. Rounding as in C.3 costs at most $4t\hs{(I-C)PC}^2$ before the squared triangle inequality. In \eqref{leakage}, retain the actual range of $t$ instead of integrating up to $\max(x,y)$ in both cases.
+
+For the first event $2y<t\le x$, let $r=y/x\in[0,1/2)$. The weighted integral without the factor four is
+\[
+ \int_{2y}^x t^p\,\frac{dt}{t}
+ =\frac{x^p}{p}(1-(2r)^p)
+ \le x^p(1-2r)\le x^p(1-r)^2\le 2d(y,x)/e.
+\]
+Here $1-u^p\le p(1-u)$ on $[0,1]$, and the last step uses \eqref{curv}.
+For the second event $x<t\le y/2$, take $r=x/y\in[0,1/2)$. The same computation gives
+\[
+ \int_x^{y/2}t^p\,\frac{dt}{t}
+ \le y^p(1/2-r)\le y^p(1-r)^2\le2d(y,x)/e.
+\]
+The events are disjoint for a fixed pair. Thus the retained integrated cost is at most eight times the budget divided by $e$.
+
+\clearpage
+\subsection{Sharing the off-collar and leakage budgets}
+We now combine the preceding estimates more carefully. Use the ordinary squared triangle inequality, so the retained cost carries a factor two, whereas the off-collar cost carries none. On the first event the off-collar coefficient for $y>0$ is
+\[
+ y\int_{2y}^x t^e\,\frac{dt}{t}
+ \le x^p r\log(1/(2r))\le x^p(1/2-r).
+\]
+At $y=0$ it is zero. To bound the sum, use the integral remainder in $y$:
+\[
+ \frac{d(y,x)}{ex^p}=p\int_r^1 (s-r)s^{e-1}\,ds
+ \ge\frac{p(1-r)^2}{2}\left(\frac{2+r}{3}\right)^{e-1}.
+\]
+Indeed the density $2(s-r)/(1-r)^2$ has mean $(2+r)/3$, and $s^{e-1}$ is convex. At $r=0$ use continuity. Adding the retained bound including its factor $2\cdot4$ gives at most
+\[
+ x^p\big[8(1-2r)+(1/2-r)\big]\le 12d(y,x)/e.
+\]
+In fact the coefficient relative to $d/e$ is bounded by
+\[
+ \frac{17\cdot3^e}{3p}\frac{(2+r)(1-2r)}{(1-r)^2}
+ \le\frac{17\cdot1.001\cdot25}{36}<12
+\]
+since $25(1-r)^2-12(2+r)(1-2r)=(1-7r)^2$ and $3^e<1.001$.
+On the second event the off-collar term is at most $2d(y,x)/e$, since
+\[
+ y^p\int_r^{1/2}s^{e-1}\,ds
+ \le 2p y^p\int_r^1 s^{e-1}(1-s)\,ds=2d(y,x)/e.
+\]
+The retained term costs at most $8y^p(1/2-r)\le4y^p(1-r)^2\le8d(y,x)/e$. Thus the two types together cost at most $12d/e$ uniformly. With the replacement error, $12+2\log4<15$. By \eqref{budget} and the averaging step of C.4, choose one shift with
+\begin{equation}
+ L_0\le\frac{15J}{e\log W},\qquad L_1\le2L_0. \label{betterprefix}
+\end{equation}
+To see the second inequality use the common domain basis of D.2 and the output eigenbasis of $T$. In a fixed entry of $Z_t$ the multiplier of the corresponding entry of $V$ is the difference of two indicators nondecreasing along the partition cuts $t=W^{j+\theta}$. All nonzero differences for this entry have the same sign. Thus the squared difference of consecutive entries is at most the sum of their squares, also for complex entries. Reindex as in \eqref{Lone} to get $L_1\le(1+W^{-e})L_0$.
+
+\subsection{Different cells}
+Take square roots before summing in \eqref{offraw}. In the notation of D.4, the ordinary triangle inequality and \eqref{vr} give
+\[
+ \hs{P_g UPV}\le
+ \hs{Z_t}+\sqrt2\hs{E_g}+t^{-1/2}\hs{V_g^*U VR_t}.
+\]
+Multiply by $\sqrt{2(Wt)^e}$ and take the Euclidean norm over cells. Since $Q'_{gh}=Q'_{hg}$ by self-adjointness of $U$, the strict prefix counts half the off-diagonal sum $Q'_{\rm diff}=\sum_{g\ne h}Q'_{gh}$. D.4 and \eqref{betterprefix} now give
+\[
+ \sqrt{K_{\rm diff}}\le
+ 3\sqrt{2W^eL_0}+\sqrt{2WQ'_{\rm diff}} .
+\]
+
+\clearpage
+\subsection{A direct estimate in one cell}
+Use $B,C,A,G$ from D.5. Put $R=1_{G\ge t/4}$. By D.6,
+$\hs{(I-R)C}\le\hs{E_g}$, hence $\hs{(I-R)B}\le2\hs{E_g}$. In the projection comparison of D.5 choose $P'=R$ instead of the positive spectral projection of $G-\bar G$. Since $R\le4G/t$,
+\[
+ \hs{RUB}\le\hs{E_g}+\hs{RUC}
+ \le\hs{E_g}+2t^{-1/2}\hs{C^*UC}.
+\]
+The second step follows by applying the order inequality to each column of $UC$. Thus, by \eqref{toone} and the projection comparison,
+\begin{align*}
+ \sqrt{K_p(A,\bar A)}
+ &\le\sqrt{2(Wt)^e}
+   \left(\hs{(I-R)B}^2+\hs{RUB}^2\right)^{1/2}\\
+ &\le\sqrt{2(Wt)^e}
+   \left(\sqrt5\hs{E_g}+2t^{-1/2}\hs{C^*UC}\right).
+\end{align*}
+By \eqref{smallG} or directly from the labels,
+$\hs{C^*UC}^2\le(2Wt)^{1-e}Q'_{gg}$. Taking the Euclidean norm over $g$ and using \eqref{betterprefix} gives
+\[
+ \sqrt{K_{\rm same}}\le
+ \sqrt{20W^eL_0}+\sqrt{16WQ'_{\rm same}},
+ \qquad Q'_{\rm same}=\sum_g Q'_{gg}.
+\]
+Apply the triangle inequality once more to the vector with components $\sqrt{K_{\rm diff}}$ and $\sqrt{K_{\rm same}}$. Since $Q'_{\rm diff}+Q'_{\rm same}=Q'\le4Q$, this yields
+\begin{equation}
+ \sqrt K\le\sqrt{38W^e L_0}+\sqrt{64WQ}.
+\end{equation}
+
+\subsection{Final upper bound}
+For $s=\log(1/e)\ge12\log2$, both $s\exp(-s)$ and $s\exp(-s/2)$ decrease. Since $\log2<0.7$, $z<0.0021$, $zW<0.132$. Thus $W^e=\exp(z/2)<1.002$, $p<1.001$ and $3^e<1.001$ by $\log3<2$ and $\exp(u)\le1/(1-u)$ for $0\le u<1$. By (1), (3), and \eqref{betterprefix},
+\[
+ \sqrt{zK}\le\sqrt{38\cdot1.002\cdot30\cdot1.001 H}
+ +\sqrt{64\cdot0.132\cdot32\cdot1.001 E}
+ \le\sqrt{1144H}+\sqrt{271E}.
+\]
+Cauchy gives $zK\le1415(H+E)$. Hence
+$zN\le pzH+4p\cdot 3^e zK\le(0.003+4.01\cdot1415)D< 5\,700 D$
+when $D>0$. If $D=0$, the same non-strict estimates give $N=0$.
+\end{document}

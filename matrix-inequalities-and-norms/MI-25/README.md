@@ -21,6 +21,22 @@ The trace-norm endpoint has $`C_1=\infty`$: a real $`2\times3`$ rank-one family 
 
 **Primary manuscript:** [complete proof PDF](solution.pdf), [standalone TeX](solution.tex), Theorem 1.1 and its proof; [authorship and scope](solution.md). The [independent review](../../references/colbrook-matrix-2026-09-11/verification/reviews/MI-25-review.md) checks the full original argument and records its hash. The draft was AI-assisted; this is independent agent verification, not external human peer review or formal certification. [Submission record](../../references/colbrook-matrix-2026-09-11/README.md).
 
+## Partial result — Growth at the trace endpoint (2026-12-28)
+
+[Paper with technical appendices (PDF)](endpoint.pdf) · [Standalone TeX](endpoint.tex) · [Review and scope](endpoint-review.md)
+
+Appendix F sharpens the upper bound in Theorem 1 for the optimal dimension-independent Schatten–Hlawka constant for arbitrary finite complex rectangular matrices. For $`0<\varepsilon\le 1/4096`$ it gives
+
+```math
+\varepsilon\log(1/\varepsilon)\, C_{1+\varepsilon}\le 5\,700 .
+```
+
+Together with the known two-dimensional lower bound, this gives growth of order $`1/(\varepsilon\log(1/\varepsilon))`$ as the exponent decreases to one. The sharp leading coefficient and the general optimal constants remain open.
+
+**Contributions.** [lcjy24000](https://github.com/lcjy24000) initiated and coordinated the project. ChatGPT developed the argument and wrote the paper. Gemini independently reviewed the proof and contributed to the ongoing Lean formalization.
+
+**Independent AI review: PASS for this partial result.** Gemini reviewed the main proof and Appendices A–F, including the improved constant of 5,700. See the [review and version record](endpoint-review.md). Full Lean verification remains outstanding.
+
 ## Problem statement
 
 For each $`1\le p<\infty`$, determine the smallest $`C_p\in[0,\infty]`$ such that for every pair of positive integers $`N,M`$ and every $`X,Y,Z\in\mathbb C^{N\times M}`$,
