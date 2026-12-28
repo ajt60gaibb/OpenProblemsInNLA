@@ -34,7 +34,7 @@ budget},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-01}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-24}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-28}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ sign approximation with a multiplication budget\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,8 +59,8 @@ to the community\par}
 and uniform approximation must be optimized together; community impact
 comes from sign, projector, and polar computations.
 
-\subsection{Claimed resolution - uniform matching bounds, 24 December
-2026}\label{claimed-resolution---uniform-matching-bounds-24-december-2026}
+\subsection{Resolution --- uniform matching bounds, 28 December
+2026}\label{resolution-uniform-matching-bounds-28-december-2026}
 
 Minrui Xu's \href{https://doi.org/10.5281/zenodo.25578438}{preprint on
 sign approximation}, v1, Sections 2.1--2.2, gives a finite expression
@@ -68,25 +68,19 @@ sign approximation}, v1, Sections 2.1--2.2, gives a finite expression
 
 \[0<\frac{U_m(\delta)}{2^{(2m+5)/2^{m+1}}}\le E_m(\delta)< U_m(\delta).\]
 
-The bounds have ratio tending to one uniformly in \(\delta\). The
-formula substitutes the gap into a finite moment polynomial and uses
-coefficient comparisons, integer powers, and one radical. It uses the
-original budget and the same polynomial on both intervals.
+The ratio tends to one uniformly for all \(0<\delta<1\), including gaps
+that vary with \(m\). The formula substitutes the gap into a finite
+polynomial moment, uses coefficient arithmetic, integer powers and
+comparisons to select a candidate, and takes one radical. It contains no
+optimization over real program weights.
+\href{https://doi.org/10.5281/zenodo.25709230}{Monograph, second
+edition, p.~230} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474}{Original
+submission \#474}.
 
-Lean proves the
-\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/OneRoot.lean\#L82-L115}{bounds
-and uniform limit} and the
-\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Witness.lean\#L82-L105}{strict
-upper bound}. The
-\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/checks/lean-replay.txt}{author's
-Lean 4.37.1 replay} records only the three standard axioms. Independent
-review of the finite formula and explicit dependence is pending.
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474}{Submission
-\#474}.
-
-Theorem 5 gives \(E_4(1-h)\sim c_4 h^7\) with
-\(0.00133669758561\le c_4\le0.00133669758562\). The fixed-gap
-growth-rate limit remains open.
+Theorem 5 also gives \(E_4(1-h)\sim c_4 h^7\) with
+\(0.00133669758561\le c_4\le0.00133669758562\). Convergence of the
+fixed-gap growth rate \((-\log E_m(\delta))^{1/m}\) remains open.
 \href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/SharpFour.lean}{Four-product
 Lean declarations}.
 
@@ -107,6 +101,41 @@ Determine matching asymptotic upper and lower bounds for
 \(E_m(\delta)\), with the dependence on both \(m\) and \(\delta\)
 explicit. Infima avoid assuming attainment. The arithmetic model
 concerns a single polynomial identity valid for matrices of every size.
+
+\subsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+The proof uses Lean 4.37.1 and the pinned Mathlib revision
+\textit{58f6e1ab}. The model represents every real straight-line program
+in the original budget, with free real linear combinations and
+zero-product padding. The optimal error takes the maximum over the two
+closed intervals for one polynomial and then the infimum over feasible
+polynomials.
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget}{Pinned
+SignBudget project} ·
+\href{https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}{Mathlib
+pin} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Model.lean}{Program
+model} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Statement.lean}{Formal
+optimal error}.
+
+The target is proved by \textit{SignBudget.MF01.oneRoot\_bounds} and
+\textit{SignBudget.MF01.oneRoot\_asymptotic}.
+\textit{SignBudget.MF01.oneRoot\_strict} gives the strict upper
+inequality through a rational-program witness. The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/reviews/2026-12-28-xu-wang/README.md\#mf-01}{catalog
+audit} checked the model and the finite formula, then independently
+rebuilt and replayed all 102 project modules. The 28 December 2026
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/reviews/2026-12-28-xu-wang/mf01-lean-replay.log}{replay
+log} records 125 axiom queries and only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound} for the target
+theorems. Reproduce from the pinned \textit{SignBudget/Lean} directory
+with \textit{lake exe cache get} and \textit{python3 check.py}.
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/OneRoot.lean\#L82-L113}{Bound
+and uniform convergence} ·
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Witness.lean\#L82-L101}{Strict
+upper bound}.
 
 \subsection{References and status
 evidence}\label{references-and-status-evidence}

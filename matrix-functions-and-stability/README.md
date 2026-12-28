@@ -16,7 +16,7 @@
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [MF-01](MF-01/README.md) | Optimal sign approximation with a multiplication budget | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MF-01/problem.pdf) · [TeX](MF-01/problem.tex) |
+| [MF-01](MF-01/README.md) | Optimal sign approximation with a multiplication budget | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MF-01/problem.pdf) · [TeX](MF-01/problem.tex) |
 | [MF-02](MF-02/README.md) | Multiplication overhead of cubic sign compositions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MF-02/problem.pdf) · [TeX](MF-02/problem.tex) |
 | [MF-03](MF-03/README.md) | A uniform disk bound for wave-kernel Padé approximants | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](MF-03/problem.pdf) · [TeX](MF-03/problem.tex) |
 | [MF-04](MF-04/README.md) | Finiteness for nonnegative rational matrix families | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](MF-04/problem.pdf) · [TeX](MF-04/problem.tex) |
