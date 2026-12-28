@@ -21,6 +21,22 @@ The trace-norm endpoint has $`C_1=\infty`$: a real $`2\times3`$ rank-one family 
 
 **Primary manuscript:** [complete proof PDF](solution.pdf), [standalone TeX](solution.tex), Theorem 1.1 and its proof; [authorship and scope](solution.md). The [independent review](../../references/colbrook-matrix-2026-09-11/verification/reviews/MI-25-review.md) checks the full original argument and records its hash. The draft was AI-assisted; this is independent agent verification, not external human peer review or formal certification. [Submission record](../../references/colbrook-matrix-2026-09-11/README.md).
 
+## Partial result — Growth at the trace endpoint (2026-12-28)
+
+[Paper with technical appendices (PDF)](endpoint.pdf) · [Standalone TeX](endpoint.tex) · [Review and scope](endpoint-review.md)
+
+Appendix F gives the following bound for finite complex rectangular matrices and $`0<\varepsilon\le 1/4096`$.
+
+```math
+\varepsilon\log(1/\varepsilon)\, C_{1+\varepsilon}\le 5\,700 .
+```
+
+With $`z=\varepsilon\log(1/\varepsilon)`$, the real $`2\times2`$ example in Section 6 and Appendix E.2 gives $`\liminf_{\varepsilon\downarrow0}zC_{1+\varepsilon}\ge 2/3`$. Thus $`C_{1+\varepsilon}`$ has order $`1/z`$. Its scaled limit and the general optimal constants remain open.
+
+**Contributions.** [lcjy24000](https://github.com/lcjy24000) coordinated the project. ChatGPT developed the argument and wrote the paper. Gemini reviewed the proof and contributed to the Lean work.
+
+**Independent AI review.** Gemini reviewed the paper and Appendices A–F. OpenAI Codex independently checked the estimates, endpoint example, and constant. Lean verification is pending.
+
 ## Problem statement
 
 For each $`1\le p<\infty`$, determine the smallest $`C_p\in[0,\infty]`$ such that for every pair of positive integers $`N,M`$ and every $`X,Y,Z\in\mathbb C^{N\times M}`$,
