@@ -84,6 +84,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "lean/Bapat/Main.lean",
         "entry_point": "lean/Bapat/Main.lean",
     },
+    "MF-01": {
+        "repository": "https://github.com/nuodeng33/open-math-lean-studies",
+        "revision": "672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a",
+        "statement_path": "SignBudget/Lean/SignBudget/Statement.lean",
+        "entry_point": "SignBudget/Lean/SignBudget/OneRoot.lean",
+    },
     "MF-04": {
         "repository": "https://github.com/lang1lang1/transcendental-jsr",
         "revision": "393c1190f2930321c8235d31f1116fd8f1b495c8",
@@ -356,7 +362,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
+              "AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-01, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

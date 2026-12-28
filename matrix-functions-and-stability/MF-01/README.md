@@ -7,11 +7,11 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because multiplication complexity and uniform approximation must be optimized together; community impact comes from sign, projector, and polar computations.  
-**Status:** Solution claimed
+**Status:** Lean verified
 
-**Last checked:** 2026-12-24
+**Last checked:** 2026-12-28
 
-## Claimed resolution - uniform matching bounds, 24 December 2026
+## Resolution — uniform matching bounds, 28 December 2026
 
 Minrui Xu's [preprint on sign approximation](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ for every $`m\ge0`$ and $`0<\delta<1`$ such that
 
@@ -19,11 +19,9 @@ Minrui Xu's [preprint on sign approximation](https://doi.org/10.5281/zenodo.2557
 0<\frac{U_m(\delta)}{2^{(2m+5)/2^{m+1}}}\le E_m(\delta)< U_m(\delta).
 ```
 
-The bounds have ratio tending to one uniformly in $`\delta`$. The formula substitutes the gap into a finite moment polynomial and uses coefficient comparisons, integer powers, and one radical. It uses the original budget and the same polynomial on both intervals.
+The ratio tends to one uniformly for all $`0<\delta<1`$, including gaps that vary with $`m`$. The formula substitutes the gap into a finite polynomial moment, uses coefficient arithmetic, integer powers and comparisons to select a candidate, and takes one radical. It contains no optimization over real program weights. [Monograph, second edition, p. 230](https://doi.org/10.5281/zenodo.25709230) · [Original submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
 
-Lean proves the [bounds and uniform limit](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/OneRoot.lean#L82-L115) and the [strict upper bound](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Witness.lean#L82-L105). The [author's Lean 4.37.1 replay](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/checks/lean-replay.txt) records only the three standard axioms. Independent review of the finite formula and explicit dependence is pending. [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
-
-Theorem 5 gives $`E_4(1-h)\sim c_4 h^7`$ with $`0.00133669758561\le c_4\le0.00133669758562`$. The fixed-gap growth-rate limit remains open. [Four-product Lean declarations](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/SharpFour.lean).
+Theorem 5 also gives $`E_4(1-h)\sim c_4 h^7`$ with $`0.00133669758561\le c_4\le0.00133669758562`$. Convergence of the fixed-gap growth rate $`(-\log E_m(\delta))^{1/m}`$ remains open. [Four-product Lean declarations](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/SharpFour.lean).
 
 ## Problem statement
 
@@ -46,6 +44,12 @@ Determine matching asymptotic upper and lower bounds for $`E_m(\delta)`$, with
 the dependence on both $`m`$ and $`\delta`$ explicit. Infima avoid assuming
 attainment. The arithmetic model concerns a single polynomial identity valid for
 matrices of every size.
+
+## Lean proof and verification evidence
+
+The proof uses Lean 4.37.1 and the pinned Mathlib revision `58f6e1ab`. The model represents every real straight-line program in the original budget, with free real linear combinations and zero-product padding. The optimal error takes the maximum over the two closed intervals for one polynomial and then the infimum over feasible polynomials. [Pinned SignBudget project](https://github.com/nuodeng33/open-math-lean-studies/tree/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget) · [Mathlib pin](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) · [Program model](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Model.lean) · [Formal optimal error](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Statement.lean).
+
+The target is proved by `SignBudget.MF01.oneRoot_bounds` and `SignBudget.MF01.oneRoot_asymptotic`. `SignBudget.MF01.oneRoot_strict` gives the strict upper inequality through a rational-program witness. The [catalog audit](../../reviews/2026-12-28-xu-wang/README.md#mf-01) checked the model and the finite formula, then independently rebuilt and replayed all 102 project modules. The 28 December 2026 [replay log](../../reviews/2026-12-28-xu-wang/mf01-lean-replay.log) records 125 axiom queries and only `propext`, `Classical.choice` and `Quot.sound` for the target theorems. Reproduce from the pinned `SignBudget/Lean` directory with `lake exe cache get` and `python3 check.py`. [Bound and uniform convergence](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/OneRoot.lean#L82-L113) · [Strict upper bound](https://github.com/nuodeng33/open-math-lean-studies/blob/672fbd9bd4749a4c46a0e2e7419a63cb2ad3377a/SignBudget/Lean/SignBudget/Witness.lean#L82-L101).
 
 ## References and status evidence
 
