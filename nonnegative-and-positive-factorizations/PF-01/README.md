@@ -9,7 +9,24 @@
 **Rating rationale:** Challenging because the symmetric subset structure has not yielded matching PSD-rank bounds; specialist importance reflects this explicit family’s role as a benchmark for semidefinite factorization.  
 **Status:** Partially resolved  
 **Area:** structured positive semidefinite factorization  
-**Last checked:** 2026-09-13
+**Last checked:** 2026-12-28
+
+## Stronger real PSD-rank bounds — 2026-12-28
+
+Zer0codestuff strengthens the real PSD-rank lower bound using rank
+reduction and a count of sign patterns of quadratic forms. For the
+rank $`k`$ of $`M^{(n)}`$, write $`T(k)=k(k+1)/2`$. The proof gives
+$`T(k)\ge n+2`$ for $`k\ge9`$ and $`T(k)\ge(51/50)n`$ for $`n\ge631`$.
+Asymptotically it gives $`k\ge(\sqrt{41/20}-o(1))\sqrt n`$.
+
+The least real factor size for the full sphere slack
+$`1-\langle x,y\rangle`$ on the unit sphere $`S^d`$ is
+$`\lceil2\sqrt d\rceil`$. This gives an upper bound
+$`\lceil2\sqrt{n-2}\rceil`$ for the discrete problem after column
+complementation and scaling, and it is sharp among factorizations
+that extend to the full sphere. The exact ranks for $`n\ge7`$ remain open.
+[Theorems A–C](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/32ed4de96355c976b0e57d47ffaf5c9753976392/results/pf01-subset-intersection-psd-rank-reduction-and-sphere-barrier/PROOF.md) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#pf-01).
 
 ## Further partial results — 2026-09-13
 

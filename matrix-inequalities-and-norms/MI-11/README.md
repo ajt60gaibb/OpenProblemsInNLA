@@ -3,7 +3,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-24
+**Last checked:** 2026-12-28
 
 **Rating rationale:** This half-century-old dominance problem unifies many generalized matrix functions; its reach is substantial within matrix and representation theory.
 
@@ -90,6 +90,23 @@ of that group. Kunisky supplies a
 [Lean formalization](https://github.com/tkunisky/lean-lieb/releases/tag/v2.0.0)
 for the ordinary case. Dominance for arbitrary proper subgroups in
 higher orders remains open.
+
+## All degrees for subgroups of small base density — 2026-12-28
+
+A base of $`H\le S_n`$ is a subset whose pointwise stabilizer in $`H`$
+is trivial. Zer0codestuff proves
+$`\sum_{h\in H}|\prod_i a_{i,h(i)}|\le\mathop{\mathrm{per}}\nolimits(A)`$ for
+every complex Hermitian positive semidefinite matrix $`A`$ if there
+is a random base with each point included with probability at most
+$`1/5`$. This implies Lieb's inequality for every character of $`H`$.
+The result covers transitive groups with a base of size at most
+$`n/5`$ and regular-action wreath products with block size at least five.
+
+The submission gives an $`A_4`$ example at base density $`1/2`$
+where absolute monomial dominance fails. The general character
+inequality for proper subgroups remains open.
+[Theorems 1 and 3, Corollary 2, and §5](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/bc7600011ff3e59875895e78ed6d543e51a46dff/results/mi11-lieb-permanental-dominance-all-degree-small-base/PROOF.md) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#mi-11).
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-17
+**Last checked:** 2026-12-28
 
 **Rating rationale:** The unresolved Schatten parameters require sharp nonnormal extremizers; their direct impact is the quantitative theory of symmetric moduli.
 
@@ -56,8 +56,25 @@ The new upper bound treats full-rank sums using a computer-assisted interval pro
 
 **Lower curve for interior Schatten exponents.** For every $`n\ge5`$, $`m\ge2`$, and $`1< p<\infty`$, Proposition 4 strictly improves the lower curve in the December 1 update. Samuil Petkov's concurrent Theorem 4.3 also improves that curve using explicit weights. [mgucs, Proposition 4](https://github.com/mgucs/symmetric-modulus/blob/b63a3929df302705923bd11b81c04a3a94a4d728/paper.tex) · [Petkov, Theorem 4.3](https://hexagonmath.org/pdf/2612.01739v1#page=10).
 
-**Still open.** The exact Frobenius constants for $`n\ge4`$, the sharp dimension-free Frobenius constant, and the exact constants at other interior exponents for $`n\ge3`$ remain open.
+**Still open.** The exact Frobenius constants for $`n\ge4`$ and the exact constants at other interior exponents for $`n\ge3`$ remain open.
 
+
+## Sharp dimension-free Frobenius constant — 2026-12-28
+
+For every $`m\ge2`$, Zer0codestuff determines the exact supremum over
+dimension. Its square is the unique $`\lambda_*`$ in
+$`[1.0870251577,1.0870251578]`$ satisfying
+$`Z_{\lambda_*}(1)=\lambda_*-1`$, where $`Z_\lambda`$ is the fixed
+point of the Bellman operator in Theorem A. Thus
+$`\sup_{n\ge2}c_2^{\rm sym}(m,n)=\sqrt{\lambda_*}\approx1.04260498644`$.
+Weighted shifts approach the supremum. Every finite-dimensional
+constant is strictly smaller, and a rational two-summand witness gives
+$`c_2^{\rm sym}(m,n)>1.0426049864353`$ for $`n\ge8`$.
+
+The submission also gives $`c_p^{\rm sym}(m,n)\le2^{(p-1)/(2p)}`$
+for every $`1< p<\infty`$ and finer endpoint estimates.
+[Theorems A–C](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/9929dd0ccd7d6649b06f9643e2be91cad081a611/results/mi09-exact-frobenius-constant-and-all-schatten-bounds/PROOF.md) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#mi-09).
 
 ## Problem statement
 

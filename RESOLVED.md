@@ -19,6 +19,18 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## ✅ TR-30 — Dimension of tensor loci with prescribed minimum border subrank
+
+**Solved, 28 December 2026.** Zer0codestuff gives an exact finite
+determinant formula for the dimension in every format over an
+algebraically closed field of any characteristic. Finite jets describe
+the degeneration strata, and rank tests decide whether they meet
+generic slices. The written argument passed independent informal
+review, and the checker reproduced the specialized integer
+certificates. [Canonical entry](tensor-computations/TR-30/README.md#exact-dimension-in-every-format--2026-12-28) ·
+[Review](reviews/2026-12-28-research-submissions.md#tr-30) ·
+[Submission #497](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/497).
+
 ## 🏆 TR-10 — Border Comon’s conjecture over the complex numbers
 
 **Lean verified, negative resolution, 27 December 2026.** Minrui Xu constructs rational symmetric cubics whose ordinary complex border rank equals the dimension and whose symmetric complex border rank is strictly larger. The case of dimension 9215 refutes the original equality. The catalog reviewed the pinned statement and the public kernel replay and axiom reports. [Canonical entry and verification evidence](tensor-computations/TR-10/README.md#lean-proof-and-verification-evidence--2026-12-27) · [Submission #484](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/484).
