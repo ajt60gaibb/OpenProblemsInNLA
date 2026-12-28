@@ -91,6 +91,24 @@ sharp constant remains open.
 [Three-channel proof](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/01fc48335b3bfbe038620d225d416595ef19f3ea/results/normal-spectral-matching-three-channel/PROOF.md) ·
 [Review and replay](../../reviews/2026-12-28-research-submissions.md#sp-07).
 
+## Sharp order-three constant — 2026-12-28
+
+Levario Ramirez proves that for complex normal $`3\times3`$ matrices
+the optimal matching distance satisfies
+$`d_\infty(A,B)\le\sqrt{28/27}\,\|A-B\|_2`$.
+Krause's pair attains equality, with squared matching distance $`28/13`$
+and squared operator norm $`27/13`$ for the difference. Thus
+$`C_3=\sqrt{28/27}`$, answering Tang's Question 2.
+
+The proof reduces the minimum over unitary basis changes to a real
+orthogonal minimum, then uses a two-by-two compression and a cubic
+sign calculation. The written argument passed an independent informal
+audit, and all 22 exact-arithmetic checks reproduced. The sharp
+all-orders constant $`C_{\rm normal}`$ remains open.
+[Ramirez, Theorem 1](https://www.alphaxiv.org/abs/2612.normal-matrices-spectral-variation-constant) ·
+[Tang, §3](https://arxiv.org/html/2609.09177v2#S3) ·
+[Review and replay](../../reviews/2026-12-28-sp07-order-three.md).
+
 ## Improved singular-value bound — 2026-11-28
 
 **Partial result (AI-derived).** Write $`s_1\ge s_2\ge\cdots`$ for the
