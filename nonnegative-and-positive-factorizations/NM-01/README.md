@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Challenging because the SSC promise gives identifiability without a known polynomial optimization method; community importance reflects minimum-volume factorization in source separation and data analysis.  
 **Topic:** structured matrix factorization; global optimization  
-**Last checked:** 2026-11-27  
+**Last checked:** 2026-12-28  
 **Status:** Partially resolved  
 
 ## Exact decision with a bounded column surplus — 2026-11-27
@@ -22,6 +22,26 @@ of the maximum-volume inscribed ellipsoid and a rational gap bound that
 also decides equality with the threshold. The argument uses the original
 SSC promise and has no access to its hidden factors. The decision for an
 unbounded vertex surplus remains open.
+
+## Conditional hardness for unbounded column surplus — 2026-12-28
+
+Zer0codestuff gives a deterministic polynomial-time reduction from
+zero-versus-one-solution 3-SAT to the rational decision problem below.
+Both outputs satisfy Gillis's original sufficient scattering condition
+with the factors hidden. The optimal determinant is the decision
+threshold in the satisfiable case and strictly greater than $`3/2`$
+times the threshold in the unsatisfiable case. The construction also
+gives strictly positive data and expanded scattering with
+$`p^2=r-1-1/[1000(r-1)^3]`$.
+
+Valiant–Vazirani isolation implies that a bounded-error randomized
+polynomial-time decision algorithm would give
+$`\mathrm{NP}\subseteq\mathrm{BPP}`$. A deterministic polynomial-time
+algorithm would give $`\mathrm{NP}=\mathrm{RP}`$. The unqualified
+existence question remains open.
+[Reduction and proof](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/5e047239cd71ddb288682a35a68b9132ac245418/results/sufficiently-scattered-minimum-volume-nmf-randomized-hardness/README.md) ·
+[Valiant–Vazirani](https://doi.org/10.1016/0304-3975(86)90135-0) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#nm-01).
 
 ## Reviewed partial progress — 2026-09-13
 

@@ -7,7 +7,7 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-27
+**Last checked:** 2026-12-28
 
 **Rating rationale:** Extreme reflects a longstanding sharp-constant problem beyond the false constant-one conjecture; community impact is eigenvalue matching and perturbation theory for normal matrices.
 
@@ -72,6 +72,24 @@ with multiplicity. The norm is the Euclidean operator norm. The
 include the pinned dependencies, build commands and transitive axiom checks.
 This proves $`C_{\rm normal}\le 1.48999`$ without establishing sharpness.
 The exact constant remains open.
+
+## Improved bounds for the sharp constant — 2026-12-28
+
+Zer0codestuff gives computer-assisted proofs of
+$`1.03756< C_{\rm normal}\le1.43`$. The upper bound uses a radial
+filter and a potential for a unitary flow. The lower bound uses
+four-channel reflections and finite sections that force a long
+matched pair. The submission also gives
+$`\sqrt2\le C_w\le1.88026`$, where $`C_w`$ uses $`w(A-B)`$ in place of
+the spectral norm in the denominator of the displayed target.
+
+A separate Cayley-transform construction by @legallydav1dpro gives
+$`C_{\rm normal}>1.0374128`$. The new estimates use certificates
+outside Lean. The formalized upper bound above is $`1.48999`$, and the
+sharp constant remains open.
+[Upper bounds](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/01fc48335b3bfbe038620d225d416595ef19f3ea/results/normal-spectral-matching-unitary-flow/FLOW.md) · [Four-channel proof](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/01fc48335b3bfbe038620d225d416595ef19f3ea/results/normal-spectral-matching-unitary-flow/STRIP.md) ·
+[Three-channel proof](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/01fc48335b3bfbe038620d225d416595ef19f3ea/results/normal-spectral-matching-three-channel/PROOF.md) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#sp-07).
 
 ## Improved singular-value bound — 2026-11-28
 

@@ -6,10 +6,10 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
-**Status:** Partially resolved  
-**Last checked:** 2026-09-10
+**Status:** Solved  
+**Last checked:** 2026-12-28
 
-**Rating rationale:** Exact dimensions beyond the generic range require substantial control of tensor degenerations and stronger arguments than current bounds. The immediate audience is specialists in the geometry of tensor subrank.
+**Rating rationale:** The dimension calculation requires substantial control of tensor degenerations and algebraic families. The immediate audience is specialists in the geometry of tensor subrank.
 
 ## Problem statement
 
@@ -34,6 +34,25 @@ X_r^{(n_1,\ldots,n_k)}
 ```
 
 The dimension of this constructible locus means the Krull dimension of its Zariski closure in the affine tensor space. This convention does not assert that the locus itself is closed. The requested output is its exact dimension as a function of the parameters; determining only an asymptotic order or only the generic subrank does not complete the question.
+
+## Exact dimension in every format — 2026-12-28
+
+Zer0codestuff gives an exact finite determinant formula for the
+dimension over every algebraically closed field. The weight arrays
+and polynomial degrees have explicit bounds. For a candidate
+dimension $`q`$, append the constant column to the coefficient matrix
+for each weight array and a generic affine slice of codimension
+$`q`$. The answer is the largest $`q`$ for which at least one matrix
+gains rank. Integer coefficients of minors determine the ranks in
+the specified characteristic. Equation (3) in §6 gives the formula.
+
+This settles the stated dimension problem. A simpler expression for
+general formats remains open. When all $`n_i=r`$, the codimension is
+$`\sum_{a=1}^r a^{k-1}-r-k\binom r2`$ in every characteristic. The
+proof gives explicit codimensions in several rectangular ranges and
+in equal three-way formats for $`r\le10`$.
+[Proof, §§1–6](https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/d75f12f6a5dbddd8dfe0f0b1db0b28bbf8af6a00/results/tr30-border-subrank-loci-flags-and-finite-jets/PROOF.md) ·
+[Review and replay](../../reviews/2026-12-28-research-submissions.md#tr-30).
 
 ## Why it matters
 

@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**9 problems with open targets.** 17 retained entries are excluded from the open count.
+**8 problems with open targets.** 18 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,6 @@
 | [TR-18](TR-18/README.md) | Near-optimal type-2 bound for Gaussian sums of symmetric tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](TR-18/problem.pdf) · [TeX](TR-18/problem.tex) |
 | [TR-22](TR-22/README.md) | Discreteness from below of asymptotic tensor rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-22/problem.pdf) · [TeX](TR-22/problem.tex) |
 | [TR-24](TR-24/README.md) | Degree-five, six, and nine generation of the Salmon tensor ideal | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](TR-24/problem.pdf) · [TeX](TR-24/problem.tex) |
-| [TR-30](TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](TR-30/problem.pdf) · [TeX](TR-30/problem.tex) |
 | [TR-31](TR-31/README.md) | The four-exception conjecture for alternating tensor border-rank varieties | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](TR-31/problem.pdf) · [TeX](TR-31/problem.tex) |
 
 ## Retained entries outside the open count
@@ -37,5 +36,6 @@
 | [TR-27](TR-27/README.md) | Border-rank deficiency forcing strict submultiplicativity at the tensor square | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](TR-27/problem.pdf) · [TeX](TR-27/problem.tex) |
 | [TR-28](TR-28/README.md) | Entropy formula for the asymptotic subrank of Dicke tensors | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](TR-28/problem.pdf) · [TeX](TR-28/problem.tex) |
 | [TR-29](TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-29/problem.pdf) · [TeX](TR-29/problem.tex) |
+| [TR-30](TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-30/problem.pdf) · [TeX](TR-30/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

@@ -34,7 +34,7 @@ subrank},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-30}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-28}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,37 +51,62 @@ of tensor loci with prescribed minimum border subrank\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solved\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
-\textbf{Rating rationale:} Exact dimensions beyond the generic range
-require substantial control of tensor degenerations and stronger
-arguments than current bounds. The immediate audience is specialists in
-the geometry of tensor subrank.
+\textbf{Rating rationale:} The dimension calculation requires
+substantial control of tensor degenerations and algebraic families. The
+immediate audience is specialists in the geometry of tensor subrank.
 
 \subsection{Problem statement}\label{problem-statement}
 
 Let \(\mathbb F\) be an algebraically closed field, let \(k\geq3\), and
 fix positive integers \(n_1,\ldots,n_k\) and \(1\leq r\leq\min_jn_j\).
 For \(T\in V=\mathbb F^{n_1}\otimes\cdots\otimes\mathbb F^{n_k}\), say
-that \(\underline Q(T)\geq r\) when \[
-\sum_{a=1}^r e_a^{\otimes k}\in
-\overline{\{(L_1\otimes\cdots\otimes L_k)T:
-L_j\in\operatorname{Hom}(\mathbb F^{n_j},\mathbb F^r)\}}^{\,\mathrm{Zar}}.
-\] Thus \(\underline Q(T)\) is border subrank, defined through
-degeneration to a diagonal unit tensor.
+that \(\underline Q(T)\geq r\) when
 
-Determine, for every such field and tuple of integers, the dimension \[
-\dim X_r^{(n_1,\ldots,n_k)},\qquad
+\[\sum_{a=1}^r e_a^{\otimes k}\in
+\overline{\{(L_1\otimes\cdots\otimes L_k)T:
+L_j\in\mathop{\mathrm{Hom}}\nolimits(\mathbb F^{n_j},\mathbb F^r)\}}^{\,\mathrm{Zar}}.\]
+
+Thus \(\underline Q(T)\) is border subrank, defined through degeneration
+to a diagonal unit tensor.
+
+Determine, for every such field and tuple of integers, the dimension
+
+\[\dim X_r^{(n_1,\ldots,n_k)},\qquad
 X_r^{(n_1,\ldots,n_k)}
-=\{T\in V:\underline Q(T)\geq r\}.
-\] The dimension of this constructible locus means the Krull dimension
-of its Zariski closure in the affine tensor space. This convention does
-not assert that the locus itself is closed. The requested output is its
+=\{T\in V:\underline Q(T)\geq r\}.\]
+
+The dimension of this constructible locus means the Krull dimension of
+its Zariski closure in the affine tensor space. This convention does not
+assert that the locus itself is closed. The requested output is its
 exact dimension as a function of the parameters; determining only an
 asymptotic order or only the generic subrank does not complete the
 question.
+
+\subsection{Exact dimension in every format ---
+2026-12-28}\label{exact-dimension-in-every-format-2026-12-28}
+
+Zer0codestuff gives an exact finite determinant formula for the
+dimension over every algebraically closed field. The weight arrays and
+polynomial degrees have explicit bounds. For a candidate dimension
+\(q\), append the constant column to the coefficient matrix for each
+weight array and a generic affine slice of codimension \(q\). The answer
+is the largest \(q\) for which at least one matrix gains rank. Integer
+coefficients of minors determine the ranks in the specified
+characteristic. Equation (3) in §6 gives the formula.
+
+This settles the stated dimension problem. A simpler expression for
+general formats remains open. When all \(n_i=r\), the codimension is
+\(\sum_{a=1}^r a^{k-1}-r-k\binom r2\) in every characteristic. The proof
+gives explicit codimensions in several rectangular ranges and in equal
+three-way formats for \(r\le10\).
+\href{https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/d75f12f6a5dbddd8dfe0f0b1db0b28bbf8af6a00/results/tr30-border-subrank-loci-flags-and-finite-jets/PROOF.md}{Proof,
+§§1--6} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/reviews/2026-12-28-research-submissions.md\#tr-30}{Review
+and replay}.
 
 \subsection{Why it matters}\label{why-it-matters}
 
