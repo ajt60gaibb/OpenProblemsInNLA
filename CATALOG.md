@@ -2,7 +2,7 @@
 
 **60 problems with open targets:** 0 open and 60 partially resolved. **158 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 32 solved (published or independently audited); 117 solved with Lean verification.
+**Resolution evidence:** 32 solved (published or independently audited); 118 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -96,7 +96,7 @@ Retained entries outside the open count:
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
-| [MF-01](matrix-functions-and-stability/MF-01/README.md) | Optimal sign approximation with a multiplication budget | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](matrix-functions-and-stability/MF-01/problem.pdf) · [TeX](matrix-functions-and-stability/MF-01/problem.tex) |
+| [MF-01](matrix-functions-and-stability/MF-01/README.md) | Optimal sign approximation with a multiplication budget | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](matrix-functions-and-stability/MF-01/problem.pdf) · [TeX](matrix-functions-and-stability/MF-01/problem.tex) |
 | [MF-02](matrix-functions-and-stability/MF-02/README.md) | Multiplication overhead of cubic sign compositions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](matrix-functions-and-stability/MF-02/problem.pdf) · [TeX](matrix-functions-and-stability/MF-02/problem.tex) |
 | [MF-03](matrix-functions-and-stability/MF-03/README.md) | A uniform disk bound for wave-kernel Padé approximants | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](matrix-functions-and-stability/MF-03/problem.pdf) · [TeX](matrix-functions-and-stability/MF-03/problem.tex) |
 | [MF-04](matrix-functions-and-stability/MF-04/README.md) | Finiteness for nonnegative rational matrix families | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](matrix-functions-and-stability/MF-04/problem.pdf) · [TeX](matrix-functions-and-stability/MF-04/problem.tex) |

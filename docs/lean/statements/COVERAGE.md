@@ -6,12 +6,12 @@ This generated source inventory covers every permanent registered ID. It does no
 
 Registered entries: **218**.
 
-- external-statement-source: **21**
+- external-statement-source: **22**
 - local-statement-source: **75**
-- missing-statement: **77**
+- missing-statement: **76**
 - shared-statement-source: **45**
 
-The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
+The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-01, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
 
 Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; add `--check` to reject stale generated files. The base commit is explicit so unrelated working-branch commits do not change the inventory.
 
@@ -95,7 +95,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MD-04](../../../matrix-discrepancy-and-optimization/MD-04/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [MD-05](../../../matrix-discrepancy-and-optimization/MD-05/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MD-06](../../../matrix-discrepancy-and-optimization/MD-06/README.md) | Solved | shared-statement-source | Graph probability and local-minimum semantics remain parameters of an abstract Semantics structure. |
-| [MF-01](../../../matrix-functions-and-stability/MF-01/README.md) | Solution claimed | missing-statement | Not audited here. |
+| [MF-01](../../../matrix-functions-and-stability/MF-01/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MF-02](../../../matrix-functions-and-stability/MF-02/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-03](../../../matrix-functions-and-stability/MF-03/README.md) | Lean verified | shared-statement-source | Not audited here. |
 | [MF-04](../../../matrix-functions-and-stability/MF-04/README.md) | Lean verified | external-statement-source | Not audited here. |

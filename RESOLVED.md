@@ -60,10 +60,9 @@ the pinned Lean proof and checked a derivation of the original statement
 with only the standard foundational axioms.
 [Canonical entry and verification evidence](arithmetic-and-complexity/AC-07/README.md#lean-proof-and-verification-evidence).
 
-## 🟠 MF-01 — Optimal sign approximation with a multiplication budget
+## 🏆 MF-01 — Optimal sign approximation with a multiplication budget
 
-**Solution claimed, 24 December 2026.** Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25578438), v1, Sections 2.1–2.2, gives a finite expression $`U_m(\delta)`$ that bounds the infimum error of a single real polynomial on both intervals, for every $`m\ge0`$ and $`0<\delta<1`$. The upper and lower bounds have ratio at most $`2^{(2m+5)/2^{m+1}}`$, which tends to one uniformly in the gap. The author supplies pinned Lean proofs and a replay log. Independent catalog review of the finite formula and the explicit-dependence requirement is pending.
-[Original target and evidence](matrix-functions-and-stability/MF-01/README.md) · [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
+**Lean verified, 28 December 2026.** Minrui Xu's [preprint](https://doi.org/10.5281/zenodo.25578438), §§2.1–2.2, gives explicit positive lower and upper bounds for the original real program model for every $`m\ge0`$ and $`0<\delta<1`$. Their ratio is at most $`2^{(2m+5)/2^{m+1}}`$, which tends to one uniformly in the gap. The catalog independently reviewed the finite formula and replayed the pinned Lean proof. [Original target and verification evidence](matrix-functions-and-stability/MF-01/README.md#lean-proof-and-verification-evidence) · [Submission #474](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/474).
 
 ## 🏆 IE-24 — RILU conditioning for the Neumann problem on smooth planar domains
 

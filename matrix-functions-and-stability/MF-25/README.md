@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-24
+**Last checked:** 2026-12-28
 
 ## Problem statement
 
@@ -94,7 +94,19 @@ Minrui Xu and Zemao Wang's [*Structural Competition in Computation*](https://doi
 - $`m^2-d(m)\sim m^2/\log_2 m`$, sharpening Hernandez's limit $`d(m)/m^2\to1`$. [Lean theorem `real_limit`](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/Main.lean#L31-L51).
 - For $`m\ge10`$, same-degree outputs are nowhere dense at every $`r\ge m(m-1)`$. Hence $`d(m)\le m(m-1)-1`$, extending Khan's threshold of nineteen. [Lean bound](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Main.lean) · [Closure theorem](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/Closure.lean#L23-L35).
 
-The author's Lean 4.37.1 replays use only the standard axioms. The seven- and eight-product dichotomies have coverage and exclusion hypotheses. The exact function and $`d(6)\in\{30,32\}`$ remain open. [Audits for the deficit](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/AUDIT.json) and [obstruction](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/AUDIT.json) · [Conditional statements](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/Legacy4371/Connections/LocalConvexityBridge.lean) · [Submission #475](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/475).
+The authors' Lean 4.37.1 replays use only the standard axioms. [Audit for the deficit](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/SharpLimits/AUDIT.json) · [Audit for the obstruction](https://github.com/nuodeng33/open-math-lean-studies/blob/fe18309ba63388af480aa1ebd3190139ce9bdd05/Monograph/KhanSieve/AUDIT.json) · [Submission #475](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/475).
+
+## Density bounds at six through eight products and chart B parity — 28 December 2026
+
+Minrui Xu and Zemao Wang's [*Structural Competition in Computation*, second edition](https://doi.org/10.5281/zenodo.25709230), §6.5, gives the classification in terms of gaps in the real, exact-degree program image. The accompanying Lean 4.37.1 proof discharges the coverage and exclusion hypotheses and establishes
+
+```math
+d(6)\in\{30,32\},\qquad d(7)\in\{42,44\},\qquad d(8)\in\{55,56\}.
+```
+
+The live alternatives are determined by real same-degree density at degrees 32, 44, and 56, respectively. All three density questions remain open. The authors' replay and axiom logs report kernel acceptance and only the three standard axioms for the unconditional declaration. [Pinned Lean theorem](https://github.com/nuodeng33/open-math-lean-studies/blob/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Lean/ActualClassification.lean#L50-L55) · [Verification records](https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Evidence/Classification).
+
+Theorem 3.9 (p. 63) proves that the generic complex degree of the original ordered degree-32 chart B map on 33 parameters is even. The number of ordered real preimages of an ordinary real target is also even. This parity permits zero real preimages, so it leaves the exact-degree density question for the full six-product image open. [Pinned parity theorems](https://github.com/nuodeng33/open-math-lean-studies/blob/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/OrderedConclusion/Lean/OrderedDegreeEven.lean#L11-L22) · [Authors' build and kernel replay record](https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/OrderedConclusionReceipts).
 
 ## Why it matters
 
@@ -125,9 +137,9 @@ complex subspace. This gives
 d(7)\leq47.
 ```
 
-This improves the general dimension bound $`d(7)\leq48`$. The
-conjectured equality $`d(7)=42`$ remains open. MF-25 requires all higher
-coefficients to vanish in every approximating output.
+The same-degree result above sharpens this estimate to $`d(7)\in\{42,44\}`$.
+MF-25 requires all higher coefficients to vanish in every approximating
+output.
 
 See also [Webb's degree-47 proof](../../references/webb-mf14-degree47-2026-09-17/proof.pdf).
 
