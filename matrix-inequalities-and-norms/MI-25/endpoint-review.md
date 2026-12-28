@@ -44,3 +44,36 @@ Full Lean verification remains outstanding. The checksums below identify the fil
 | Credited endpoint.tex | `2063afdd6d0fb34495005281cbf04d36831ab9e9dc24643e8ee8eaf8f4e07dc2` |
 | Reviewed endpoint.tex | `902c5374cbbee9d26d29a2d603228bebc96b2bf3db5461cb5df69d37b7684a3b` |
 | Audit register at seven-page review | `79505a0c20a4b67625b6d722331bf5abf886123c95398bce2a32d8c21ff1c758` |
+
+## Catalog review — 28 December 2026
+
+OpenAI Codex reviewed the submitted PDF and TeX at
+`dff55674042b5b6c00ae11226110acb57c1805ed` and confirmed both current
+checksums in the table.
+
+- The positive lift works for rectangular complex inputs. Its flipped
+  difference has positive eigenvalues equal to the singular values of
+  the original sum. The Jensen bound and the spectral-overlap estimates
+  therefore apply in the catalog's model for every finite size.
+- The rounding uses one shift for all cuts. The old labels control the
+  rotated columns through the Frobenius norm on each whole rotation block.
+  In Appendix F the strict lower prefix counts each interaction between
+  different cells once per orientation, and the one-cell bound follows
+  from the sum of the small squared singular values and the projection
+  inequality.
+- For the improved constant, the two off-collar cases together with
+  leakage cost at most $`12d/e`$ per pair, and the remaining replacement
+  term costs at most $`2\log(4)d/e`$. The final coefficients satisfy
+  $`38(1.002)(30)(1.001)<1144`$,
+  $`64(0.132)(32)(1.001)<271`$, and
+  $`0.003+4.01(1144+271)=5674.153<5700`$.
+  The inequalities give $`N_p=0`$ when $`D_p=0`$.
+- The lower example has $`N_p=4t`$ and each pair deficit is asymptotic
+  to $`2\varepsilon t\log(1/t)`$ when $`t=\varepsilon`$. The trace
+  deficit of either mixed pair is of order $`t^2`$, so it is smaller
+  than this leading term. This yields the scaled lower coefficient
+  $`2/3`$.
+
+This is an independent mathematical review of the endpoint order. The
+least constants for general matrices and existence of a sharp endpoint
+limit remain open. Lean verification of this submission is pending.

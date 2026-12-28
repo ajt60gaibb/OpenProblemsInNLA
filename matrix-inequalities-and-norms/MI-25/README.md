@@ -25,17 +25,17 @@ The trace-norm endpoint has $`C_1=\infty`$: a real $`2\times3`$ rank-one family 
 
 [Paper with technical appendices (PDF)](endpoint.pdf) · [Standalone TeX](endpoint.tex) · [Review and scope](endpoint-review.md)
 
-Appendix F sharpens the upper bound in Theorem 1 for the optimal dimension-independent Schatten–Hlawka constant for arbitrary finite complex rectangular matrices. For $`0<\varepsilon\le 1/4096`$ it gives
+Appendix F gives the following bound for finite complex rectangular matrices and $`0<\varepsilon\le 1/4096`$.
 
 ```math
 \varepsilon\log(1/\varepsilon)\, C_{1+\varepsilon}\le 5\,700 .
 ```
 
-Together with the known two-dimensional lower bound, this gives growth of order $`1/(\varepsilon\log(1/\varepsilon))`$ as the exponent decreases to one. The sharp leading coefficient and the general optimal constants remain open.
+With $`z=\varepsilon\log(1/\varepsilon)`$, the real $`2\times2`$ example in Section 6 and Appendix E.2 gives $`\liminf_{\varepsilon\downarrow0}zC_{1+\varepsilon}\ge 2/3`$. Thus $`C_{1+\varepsilon}`$ has order $`1/z`$. Its scaled limit and the general optimal constants remain open.
 
-**Contributions.** [lcjy24000](https://github.com/lcjy24000) initiated and coordinated the project. ChatGPT developed the argument and wrote the paper. Gemini independently reviewed the proof and contributed to the ongoing Lean formalization.
+**Contributions.** [lcjy24000](https://github.com/lcjy24000) coordinated the project. ChatGPT developed the argument and wrote the paper. Gemini reviewed the proof and contributed to the Lean work.
 
-**Independent AI review: PASS for this partial result.** Gemini reviewed the main proof and Appendices A–F, including the improved constant of 5,700. See the [review and version record](endpoint-review.md). Full Lean verification remains outstanding.
+**Independent AI review.** Gemini reviewed the paper and Appendices A–F. OpenAI Codex independently checked the estimates, endpoint example, and constant. Lean verification is pending.
 
 ## Problem statement
 
