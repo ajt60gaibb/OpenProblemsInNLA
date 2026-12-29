@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**8 problems with open targets.** 24 retained entries are excluded from the open count.
+**6 problems with open targets.** 26 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -11,8 +11,6 @@
 | [MI-09](MI-09/README.md) | Sharp Schatten triangle constants for the arithmetic symmetric modulus | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-09/problem.pdf) · [TeX](MI-09/problem.tex) |
 | [MI-11](MI-11/README.md) | Lieb's permanental dominance conjecture | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-11/problem.pdf) · [TeX](MI-11/problem.tex) |
 | [MI-12](MI-12/README.md) | Marcus's inequality for the permanent of block permanents | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](MI-12/problem.pdf) · [TeX](MI-12/problem.tex) |
-| [MI-17](MI-17/README.md) | The Lih–Wang permanent inequality toward the flat matrix | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](MI-17/problem.pdf) · [TeX](MI-17/problem.tex) |
-| [MI-20](MI-20/README.md) | Sharp subquadratic Lee constants for sums of matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-20/problem.pdf) · [TeX](MI-20/problem.tex) |
 | [MI-25](MI-25/README.md) | Dimension-independent Hlawka constants for Schatten norms | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-25/problem.pdf) · [TeX](MI-25/problem.tex) |
 
 ## Retained entries outside the open count
@@ -30,8 +28,10 @@
 | [MI-14](MI-14/README.md) | The complex Lu–Wenzel spectral conjecture | **✅ SOLVED** | extreme | interesting to the community | [PDF](MI-14/problem.pdf) · [TeX](MI-14/problem.tex) |
 | [MI-15](MI-15/README.md) | A sum-of-squares representation for the Toeplitz commutator form | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-15/problem.pdf) · [TeX](MI-15/problem.tex) |
 | [MI-16](MI-16/README.md) | The maximum permanent on a positive-semidefinite unitary orbit | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](MI-16/problem.pdf) · [TeX](MI-16/problem.tex) |
+| [MI-17](MI-17/README.md) | The Lih–Wang permanent inequality toward the flat matrix | **🟠 SOLUTION CLAIMED** | extreme | interesting to specialist | [PDF](MI-17/problem.pdf) · [TeX](MI-17/problem.tex) |
 | [MI-18](MI-18/README.md) | Bapat's q-permanent monotonicity conjecture | **🏆 LEAN VERIFIED** | extreme | interesting to specialist | [PDF](MI-18/problem.pdf) · [TeX](MI-18/problem.tex) |
 | [MI-19](MI-19/README.md) | A q-permanent inequality for subset-preserving permutations | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-19/problem.pdf) · [TeX](MI-19/problem.tex) |
+| [MI-20](MI-20/README.md) | Sharp subquadratic Lee constants for sums of matrices | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-20/problem.pdf) · [TeX](MI-20/problem.tex) |
 | [MI-21](MI-21/README.md) | Freewan–Hayajneh inequality for sums of weighted geometric means | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-21/problem.pdf) · [TeX](MI-21/problem.tex) |
 | [MI-22](MI-22/README.md) | Lemos–Soares singular-value log-majorization | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-22/problem.pdf) · [TeX](MI-22/problem.tex) |
 | [MI-23](MI-23/README.md) | Corrected generalized geometric-mean product conjecture | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-23/problem.pdf) · [TeX](MI-23/problem.tex) |

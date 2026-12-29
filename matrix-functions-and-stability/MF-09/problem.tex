@@ -34,7 +34,7 @@ families},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-09}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,13 +51,51 @@ of strict stability for rational matrix families\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} broadly
 interesting\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
 \textbf{Rating rationale:} Extreme because termination at an unpromised
 strict threshold is a foundational decidability barrier; broad impact
 includes switched control and algorithmic matrix-product theory.
+
+\subsection{Lean proof and verification evidence ---
+2026-12-29}\label{lean-proof-and-verification-evidence-2026-12-29}
+
+\textbf{Negative resolution.} Jun Liu's Theorem 1.1 proves that strict
+joint spectral radius stability is undecidable, even for a pair of
+strictly positive rational matrices in fixed dimension.
+\href{https://hexagonmath.org/pdf/2612.06421v1}{Liu, Theorem 1.1}.
+
+The declaration \textit{StrictStability.main\_reduction} produces two
+matrices of a fixed positive order from a program code by a computable
+map. The output uses a natural numerator table and a common positive
+denominator. Halting on input zero yields joint spectral radius below
+one, and nonhalting yields joint spectral radius exactly one. A decider
+on the catalog's rational lists would therefore decide halting. The
+formal radius is the infimum of positive-length product-norm roots in
+the maximum row-sum norm. Submultiplicativity gives the limit formula,
+and equivalence of norms in the fixed dimension gives the catalog
+radius.
+\href{https://github.com/j49liu/strict-jsr-undecidability-lean/blob/dcceed414781fff3d59a7a8ba64aff22b7297b24/StrictStability/Main.lean}{Declaration}
+·
+\href{https://github.com/j49liu/strict-jsr-undecidability-lean/blob/dcceed414781fff3d59a7a8ba64aff22b7297b24/StrictStability/Statements.lean}{Statement
+and quantifiers} ·
+\href{https://github.com/j49liu/strict-jsr-undecidability-lean/blob/dcceed414781fff3d59a7a8ba64aff22b7297b24/StrictStability/Growth.lean}{Radius
+and submultiplicativity}.
+
+The 22 December report records a successful build and fresh kernel
+replay of the 154 project modules under Lean 4.35.0 and Mathlib
+\textit{56a005855ea17e0b0958f73ec801ae140b0a1679}. The reduction uses
+only \textit{propext}, \textit{Classical.choice} and
+\textit{Quot.sound}. The catalog matched the pinned source digest to the
+report and reviewed the replay and axiom log. Reproduce from the pinned
+checkout with \textit{lake exe cache get}, \textit{lake build},
+\textit{lake env lean Audit.lean} and
+\textit{lake env leanchecker -\/-fresh -v StrictStability}.
+\href{https://github.com/j49liu/strict-jsr-undecidability-lean/blob/dcceed414781fff3d59a7a8ba64aff22b7297b24/verification.txt}{Verification
+transcript} ·
+\href{https://github.com/j49liu/strict-jsr-undecidability-lean/blob/dcceed414781fff3d59a7a8ba64aff22b7297b24/README.md}{Reproduction}.
 
 \subsection{Context and notation}\label{context-and-notation}
 
@@ -98,7 +136,7 @@ triangularizable. The compressed maps may instead be simultaneously
 similar to normal matrices. The proof computes a finite rational set of
 compressed maps even though words of arbitrary length can occur between
 successive visits to the common subspace. It also decides the equality
-case at the threshold. The general rational strict test remains open.
+case at the threshold.
 
 Jungers,
 \href{https://perso.uclouvain.be/raphael.jungers/sites/default/files/kcfinder/files/book.pdf}{\emph{The
@@ -110,11 +148,6 @@ Systems \& Control Letters 41 (2000), 135--140, §2, proves
 undecidability of the non-strict test \(\widehat\rho\le1\). That theorem
 does not answer the strict test.
 
-The screen included ``joint spectral radius'' with ``strict'',
-``decidability'', ``less than one'', and 2025/2026. No deciding
-algorithm or applicable undecidability reduction was located. Some later
-literature summarizes the non-strict theorem as a generic stability
-impossibility; admission here follows its actual threshold.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-functions-and-stability/MF-04/README.md}{MF-04}
 is a proposed finite-product property, whereas this entry asks for a
 decision procedure even if such a property fails.

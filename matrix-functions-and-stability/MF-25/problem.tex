@@ -34,7 +34,7 @@ budget},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-25}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -225,6 +225,40 @@ exact-degree density question for the full six-product image open.
 parity theorems} ·
 \href{https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/OrderedConclusionReceipts}{Authors'
 build and kernel replay record}.
+
+\subsection{Lean-verified finite formula for the degree function ---
+2026-12-29}\label{lean-verified-finite-formula-for-the-degree-function-2026-12-29}
+
+Ashhad Khan gives an exact arithmetic algorithm for \(d(m)\) for every
+budget \(m\). For \(B=m^2+1\), write \(h_{m,r}=1\) if the integer sign
+tests detect an open set omitted by the real exact-degree program image
+and \(h_{m,r}=0\) otherwise. The verified formula is
+
+\[d(m)=\sum_{t=1}^{B}\left(1-\prod_{r=t}^{B} h_{m,r}\right).\]
+
+The theorem \textit{MF25.QE.sumFormula\_eq\_d} uses the forward-span
+program model and Euclidean coefficient closure. The output set imposes
+its degree constraint before closure. The product allows gaps between
+covered degrees. The executable formula gives an algorithmic answer. The
+source leaves the small-budget density choices at six through eight
+products and a simpler degree law open, as recorded above.
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/lean/MF25/Model.lean}{Model}
+·
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/Transfer/Compact.lean}{Executable
+coverage test} ·
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/Transfer/Sum.lean}{Finite
+formula and theorem}.
+
+The catalog reviewed the pinned source, local kernel replay and
+standard-axiom report for Lean 4.37.0-rc1, Mathlib
+\textit{31ce06eaadf4a200c0e1407c5f10953cf606b8f8} and Tau Ceti
+\textit{e0e414ce57522ba17560057ad0d7f2edab91bf0c}. The paper documents
+the source pins and the full \textit{./check.sh} reproduction.
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/README.md}{Project
+and instructions} ·
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/logs/replay.txt}{Replay}
+·
+\href{https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/logs/axioms.txt}{Axioms}.
 
 \subsection{Why it matters}\label{why-it-matters}
 

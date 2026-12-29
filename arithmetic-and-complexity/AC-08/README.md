@@ -8,8 +8,32 @@
 **Importance:** interesting to specialist  
 **Rating rationale:** Extreme because this universal binary-weight lower bound is a longstanding barrier in optimal addition-chain analysis; specialist importance is its role in proving and pruning minimum-multiplication powering algorithms.  
 **Topic:** lower bounds for multiplication-only powering  
-**Last checked:** 2026-09-10  
-**Status:** Partially resolved  
+**Last checked:** 2026-12-29  
+**Status:** Lean verified  
+
+## Lean proof and verification evidence — 2026-12-29
+
+**Affirmative resolution.** Neill Clift proves the unrestricted
+Knuth–Stolarsky lower bound. The declaration
+`KS.knuth_stolarsky_lower_bound` bounds every sequence starting at one
+and ending at a positive integer $`n`$ whose entries are sums of two
+earlier entries, including repeated use of the same entry. Its
+`Nat.log 2 n`, `Nat.clog 2` and binary digit sum give the floor,
+ceiling and population count in the catalog. In particular it applies
+to every strictly increasing chain, so taking the minimum gives the
+stated bound, including $`n=1`$.
+[Clift's theorem and proof](https://additionchains.com/KnuthStolarsky.html) ·
+[Pinned statement and proof](https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/Solution.lean).
+
+The 16 December CI run checked commit
+`6105e61bb209d718387195177f11185db9c9fabc` with Lean 4.36.0 and
+Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The build completed
+and the final declaration uses only `propext`, `Classical.choice` and
+`Quot.sound`. The catalog inspected the CI log. From the pinned checkout
+run `lake exe cache get`, `lake build` and `lake env lean Audit.lean`.
+The latter prints the transitive axiom check for the final declaration.
+[CI verification](https://github.com/NeillClift/knuth-stolarsky/actions/runs/49683785582/job/153039730417) ·
+[Audit source](https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/Audit.lean) · [Reproduction](https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/README.md).
 
 ## Context and notation
 
@@ -40,10 +64,8 @@ Pacific Journal of Mathematics 49 (1973), p. 229, states the equivalent
 small-step conjecture and treats a restricted case. H. Altman,
 [*Internal structure of addition chains: Well-ordering*](https://www.sciencedirect.com/science/article/am/pii/S0304397517308666)
 (2018), Conjecture 1.7 and §4, distinguishes proved cases from the general claim.
-Searches for “Knuth Stolarsky conjecture 2026 proof” found no general resolution.
 Bläser's Research Problem 2.10 is a discovery lead; this entry uses the explicit
-floor/ceiling formulation in the specialized sources. **Admitted: no resolution
-located.**
+floor/ceiling formulation in the specialized sources.
 
 ## Status check — 2026-09-10
 

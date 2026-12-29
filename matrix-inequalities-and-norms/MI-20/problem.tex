@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-20}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-12}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ subquadratic Lee constants for sums of matrices\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -59,33 +59,48 @@ to the community\par}
 after the proposed formula failed is challenging; matrix-sum bounds
 affect norm estimates used across NLA.
 
-\subsection{Effective series submitted for review --- 12 December
-2026}\label{effective-series-submitted-for-review-12-december-2026}
+\subsection{Lean proof and verification evidence ---
+2026-12-29}\label{lean-proof-and-verification-evidence-2026-12-29}
 
-In a
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/MI20-Whitepaper.pdf}{preprint},
-Marcio Díaz (Space Research AI) proposes an exact series for every
-\(m\ge 2\) and \(1< p<2\). Let \(c_N\) be the optimum at order \(N\).
-The key estimate in §9, for \(N\ge2\), is
+\textbf{Exact resolution.} Marcio Díaz gives an absolutely convergent
+series for the sharp constant for every integer \(m\ge2\) and real
+\(1< p<2\). In terms of the prescribed finite power means \(T_j\) over
+rational-entry matrices, the answer is
 
-\[0\le C_p(m)^p-c_N^p\le \frac{10^{12}m^2}{\log N}.\]
+\[C_p(m)=T_0+\sum_{j=0}^{\infty}(T_{j+1}-T_j),
+\qquad
+0\le C_p(m)-T_j\le 3/2^{j+2}.\]
 
-Section 1.1 uses finite power means over matrices with rational real and
-imaginary parts. After \(j\) differences the partial sum is a lower
-bound with error at most \(3/2^{j+2}\). The prescribed orders are too
-large for practical evaluation.
+Here each \(T_j\) is specified by \(m,p,j\). The certified error makes
+this an exact formula with an explicit truncation rule. The prescribed
+matrix orders are too large for practical evaluation.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/MI20-Whitepaper.pdf}{Preprint,
+§1.1 and §9}.
 
-The
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/README.md}{separate
-Lean 4.36.0 project} includes
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean}{the
-statement},
-\href{https://github.com/spaceresearchai/OpenProblemsInNLA/tree/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean}{the
-pinned proof} and
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/verification/README.md}{local
-verification records}. The catalog status is unchanged pending review.
-The earlier Linux verification below covers only the existing
-finite-matrix project.
+The declarations \textit{Lee.solution} and \textit{CheckMI20.check}
+identify this value with the supremum over every positive matrix order
+and the catalog's exact quotient. They use complex square matrices, the
+positive square root of \(A^*A\), and the unnormalized Schatten norm.
+The theorem includes leastness of the coefficient, absolute summability
+and the one-sided error bound.
+\href{https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/Lee.lean}{Pinned
+proof} ·
+\href{https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean}{Direct
+statement check} ·
+\href{https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/NLA/MI20/Definitions.lean}{Norm
+definitions}.
+
+The 12 December build log checks both declarations under Lean 4.36.0.
+The Mathlib revision is
+\textit{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The axiom audit lists
+\textit{propext}, \textit{Classical.choice} and \textit{Quot.sound}. The
+extended replay covers \textit{Lee.solution}, and the direct statement
+was checked separately. The catalog reviewed the source, logs and
+statement correspondence. In the pinned project run
+\textit{lake exe cache get}, \textit{bash verify.sh -\/-extended}
+and \textit{lake env lean StatementCheck.lean}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/mi20-effective-series-2026-12-12/verification/README.md}{Reproduction
+and dated logs}.
 
 \subsection{Lean 4 formalization --- finite-matrix Hadamard Three-Lines
 bounds and self-adjoint
