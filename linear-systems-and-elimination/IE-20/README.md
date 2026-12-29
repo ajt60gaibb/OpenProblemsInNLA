@@ -3,8 +3,8 @@
 **Difficulty:** extreme  
 **Importance:** interesting to the community  
 **Topic:** Finite-precision Krylov methods.  
-**Status:** Partially resolved  
-**Last checked:** 2026-12-26  
+**Status:** Solution claimed  
+**Last checked:** 2026-12-29  
 
 **Rating rationale:** Extreme reflects a general finite-precision guarantee for exactly n CG steps, beyond standard exact-arithmetic termination; community impact is a foundational reliability question for Krylov solvers.
 
@@ -144,9 +144,9 @@ m_*(K, \varepsilon) := \min\!\left\{\sqrt{K}\ln\!\left(2 + \frac{1}{\varepsilon 
 AI assistance was used for symbolic exploration, verification, and auditing. All eight suites in `run_all.py` passed. No external human peer review or Lean formalization has been performed.
 
 
-## Proposed proof of the global precision bound — 2026-12-26
+## Solution claim — 2026-12-29
 
-Nima Sahraneshinsamani proposes a classification in [*Ghostbusters of the Krylov Cliff*](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.pdf) ([source](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.tex), [finite checks](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/verification)). The [earlier Zenodo deposit](https://doi.org/10.5281/zenodo.25657909) predates the scope correction in Theorem 1.1.
+Nima Sahraneshinsamani claims a full classification in his 26 December 2026 manuscript, [*Ghostbusters of the Krylov Cliff*](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.pdf) ([source](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.tex), [finite checks](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/verification)). The [earlier Zenodo deposit](https://doi.org/10.5281/zenodo.25657909) predates the scope correction in Theorem 1.1.
 
 For $`n\ge 2`$, let $`E_{n+1}(K)`$ be the supremum of the minimum true backward error in exact real-arithmetic CG over steps $`0\le j\le n`$, with dimension at least $`n+1`$ and condition bound $`K`$. This minimum includes the final tested iterate. Define
 
@@ -172,4 +172,4 @@ P_{\mathrm{CG}}(n,K,\varepsilon)
 
 The last term vanishes for $`m_*/15< n<3m_*`$. For $`|\sigma|\le 1`$ the proposed order is $`\Theta(L+n\sqrt{\sigma_+/(1+\nu)})`$ regardless of band membership. The shorter expression cannot hold globally. At $`K=n^3`$, $`\varepsilon=n^{-2}`$, the established outer result gives order $`n\log n`$. The scalar case $`n=1`$ has order $`\log_2(1/\varepsilon)`$.
 
-The [Lean companion](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/lean-ie20) covers six supporting algebraic and spectral identities. Independent human peer review and formal verification of the full classification are pending. The problem retains its partially resolved status.
+The statement covers the catalog's full parameter range with the same stored inputs, adversarial scalar errors, stopping rule and true backward error. Section 1 cites the earlier boundary and outer-regime estimates used in the proof. The full argument and its dependencies await independent review. The [Lean companion](https://github.com/snima/ie20-cg-precision/tree/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/lean-ie20) verifies six supporting algebraic and spectral identities.
