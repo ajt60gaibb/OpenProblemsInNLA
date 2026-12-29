@@ -6,10 +6,49 @@
 
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
-**Status:** Partially resolved  
-**Last checked:** 2026-11-26
+**Status:** Lean verified  
+**Last checked:** 2026-12-29
 
 **Rating rationale:** Unconditional decidability in unrestricted dimension is an extreme longstanding barrier; reachability, recurrences and exact linear dynamics give broad significance.
+
+## Lean proof and verification evidence — 2026-12-29
+
+**Affirmative resolution.** The Alpöge–Anonymous–Claude proof decides
+the discrete Skolem problem in every finite order. The first conjunct
+of `SkolemProblemProof.theoremProved` is `SkolemDecidable`, a computable
+zero-hitting predicate for lists of integer recurrence coefficients and
+initial values. It quantifies over all natural indices and imposes no
+root or order restriction. This is the recurrence formulation in the
+catalog statement.
+[Pinned theorem](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/03-effective-mordell-skolem-ridout/src/Statements/SkolemProblemProved.lean) ·
+[Checked statement](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/logs/SkolemProblem.lean).
+
+For rational $`A,u,v`$, choose a common positive denominator $`D`$ and
+write $`B=DA`$, $`a=Du`$, and $`b=Dv`$. Then
+
+```math
+a^T B^k b = D^{k+2}u^T A^k v .
+```
+
+Cayley–Hamilton gives an integer recurrence for $`a^T B^k b`$ with
+coefficients from the monic integral characteristic polynomial of
+$`B`$. Its initial terms are computable exactly, and its zero set is
+the same as the catalog sequence, including at $`k=0`$. This is the
+catalog's correspondence argument for the verified recurrence theorem.
+
+Andrew Sutherland's independent report, updated 16 December, records
+a whole-closure replay and five successful kernel checks of the Skolem
+export. The axiom log lists only `propext`, `Classical.choice` and
+`Quot.sound` for the target. The catalog reviewed that public evidence.
+The source build uses Lean 4.34.1 and Mathlib
+`d13f23b723b8a846827a245b89c10fc7d3f11612`. In the pinned project
+directory run `lake exe cache get`, `lake build +Statements.SkolemProblemProved`
+and `lake env leanchecker --fresh Statements.SkolemProblemProved`.
+The verification report includes the exported challenge and proof and
+the commands for the additional checkers.
+[Independent replay](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html#SkolemProblemProved) ·
+[Axiom log](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/logs/axioms.log) ·
+[Source hashes](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/logs/src.sha256).
 
 ## Problem statement
 

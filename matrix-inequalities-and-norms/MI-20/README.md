@@ -6,30 +6,47 @@
 
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Partially resolved  
-**Last checked:** 2026-12-12
+**Status:** Lean verified  
+**Last checked:** 2026-12-29
 
 **Rating rationale:** Determining a sharp two-parameter function after the proposed formula failed is challenging; matrix-sum bounds affect norm estimates used across NLA.
 
-## Effective series submitted for review — 12 December 2026
+## Lean proof and verification evidence — 2026-12-29
 
-In a [preprint](../../references/mi20-effective-series-2026-12-12/MI20-Whitepaper.pdf),
-Marcio Díaz (Space Research AI) proposes an exact series for every $`m\ge 2`$ and $`1< p<2`$.
-Let $`c_N`$ be the optimum at order $`N`$. The key estimate in §9, for $`N\ge2`$, is
+**Exact resolution.** Marcio Díaz gives an absolutely convergent
+series for the sharp constant for every integer $`m\ge2`$ and real
+$`1< p<2`$. In terms of the prescribed finite power means $`T_j`$
+over rational-entry matrices, the answer is
 
 ```math
-0\le C_p(m)^p-c_N^p\le \frac{10^{12}m^2}{\log N}.
+C_p(m)=T_0+\sum_{j=0}^{\infty}(T_{j+1}-T_j),
+\qquad
+0\le C_p(m)-T_j\le 3/2^{j+2}.
 ```
 
-Section 1.1 uses finite power means over matrices with rational real and imaginary parts.
-After $`j`$ differences the partial sum is a lower bound with error at most
-$`3/2^{j+2}`$. The prescribed orders are too large for practical evaluation.
+Here each $`T_j`$ is specified by $`m,p,j`$. The certified error
+makes this an exact formula with an explicit truncation rule. The
+prescribed matrix orders are too large for practical evaluation.
+[Preprint, §1.1 and §9](../../references/mi20-effective-series-2026-12-12/MI20-Whitepaper.pdf).
 
-The [separate Lean 4.36.0 project](../../references/mi20-effective-series-2026-12-12/README.md)
-includes [the statement](../../references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean),
-[the pinned proof](https://github.com/spaceresearchai/OpenProblemsInNLA/tree/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean)
-and [local verification records](../../references/mi20-effective-series-2026-12-12/verification/README.md).
-The catalog status is unchanged pending review. The earlier Linux verification below covers only the existing finite-matrix project.
+The declarations `Lee.solution` and `CheckMI20.check` identify this
+value with the supremum over every positive matrix order and the
+catalog's exact quotient. They use complex square matrices, the
+positive square root of $`A^*A`$, and the unnormalized Schatten norm.
+The theorem includes leastness of the coefficient, absolute
+summability and the one-sided error bound.
+[Pinned proof](https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/Lee.lean) ·
+[Direct statement check](https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean) ·
+[Norm definitions](https://github.com/spaceresearchai/OpenProblemsInNLA/blob/d35024e4b65b46294749c8af1295e0869a22bb18/references/mi20-effective-series-2026-12-12/lean/NLA/MI20/Definitions.lean).
+
+The 12 December build log checks both declarations under Lean 4.36.0.
+The Mathlib revision is `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+The axiom audit lists `propext`, `Classical.choice` and `Quot.sound`. The extended replay
+covers `Lee.solution`, and the direct statement was checked separately.
+The catalog reviewed the source, logs and statement correspondence.
+In the pinned project run `lake exe cache get`,
+`bash verify.sh --extended` and `lake env lean StatementCheck.lean`.
+[Reproduction and dated logs](../../references/mi20-effective-series-2026-12-12/verification/README.md).
 
 ## Lean 4 formalization — finite-matrix Hadamard Three-Lines bounds and self-adjoint barrier
 

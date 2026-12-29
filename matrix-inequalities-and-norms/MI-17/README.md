@@ -3,10 +3,28 @@
 **Difficulty:** extreme  
 **Importance:** interesting to specialist  
 **Provenance:** explicit conjecture  
-**Status:** Partially resolved  
-**Last checked:** 2026-11-29
+**Status:** Solution claimed  
+**Last checked:** 2026-12-29
 
 **Rating rationale:** The all-order assertion is a longstanding sharp permanent inequality; its immediate implications are concentrated in stochastic-matrix permanent theory.
+
+## Solution claim — 2026-12-29
+
+Barry Dilouya's 27 December paper claims the Lih–Wang inequality in
+every positive order. The Lean statement
+`OMA.S_minc_lih_wang_permanent_convexity_inequality.main` uses real
+nonnegative matrices with row and column sums one. Its coefficient
+$`\alpha\in[1/2,1]`$ is the weight on the flat matrix, as in the
+catalog. It covers all orders $`n\ge3`$ in the original question.
+[Manuscript](https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/Paper.md) · [Pinned theorem](https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/Proof/ExactOfficial.lean).
+
+The pinned Lean 4.33.1 project's README reports a clean build of
+3,282 modules, a standard-axiom audit and selected replays. The
+catalog reviewed the statement and the public summary. The full
+build transcript is pending review, and the separate Lean 4.35.0 port
+reached its CI time limit.
+[Original record](https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/README.md) ·
+[Port run](https://github.com/bdilouya/lih-wang-palomar/actions/runs/52211988418/job/161457874200).
 
 ## Problem statement
 
@@ -50,8 +68,7 @@ including the three terminal classes, and the classification of all 7,762
 one-edge deletions from the 486 nonterminal classes. An exact expansion
 also reproduced the midpoint polynomial for the ten-edge terminal
 class. The rational sum-of-squares certificate checks are reported by
-the authors and have not been replayed for this catalog. The
-unrestricted higher-order conjecture remains open.
+the authors and have not been replayed for this catalog.
 [Theorem 1 and Sections 5–6](https://hexagonmath.org/pdf/2611.01331v1) ·
 [Certificate and verification files](https://hexagonmath.org/src/2611.01331v1/files).
 

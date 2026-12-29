@@ -6,12 +6,12 @@ This generated source inventory covers every permanent registered ID. It does no
 
 Registered entries: **218**.
 
-- external-statement-source: **22**
+- external-statement-source: **26**
 - local-statement-source: **75**
-- missing-statement: **76**
+- missing-statement: **72**
 - shared-statement-source: **45**
 
-The 3 existing scope gaps remain explicit even when a new shared statement is recorded. AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-01, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
+The 3 existing scope gaps remain explicit even when a new shared statement is recorded. Pinned external formalizations are tracked separately from entries with no Lean statement. Copied historical and review projects do not count.
 
 Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; add `--check` to reject stale generated files. The base commit is explicit so unrelated working-branch commits do not change the inventory.
 
@@ -25,7 +25,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [AC-05](../../../arithmetic-and-complexity/AC-05/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [AC-06](../../../arithmetic-and-complexity/AC-06/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-07](../../../arithmetic-and-complexity/AC-07/README.md) | Lean verified | missing-statement | Not audited here. |
-| [AC-08](../../../arithmetic-and-complexity/AC-08/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [AC-08](../../../arithmetic-and-complexity/AC-08/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [AC-09](../../../arithmetic-and-complexity/AC-09/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-10](../../../arithmetic-and-complexity/AC-10/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [AC-11](../../../arithmetic-and-complexity/AC-11/README.md) | Partially resolved | missing-statement | Not audited here. |
@@ -35,7 +35,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [AV-02](../../../intervals-and-absolute-value-equations/AV-02/README.md) | Solved | shared-statement-source | Not audited here. |
 | [AV-03](../../../intervals-and-absolute-value-equations/AV-03/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [FR-01](../../../frames-and-matrix-designs/FR-01/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [FR-02](../../../frames-and-matrix-designs/FR-02/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [FR-02](../../../frames-and-matrix-designs/FR-02/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [FR-03](../../../frames-and-matrix-designs/FR-03/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [FR-04](../../../frames-and-matrix-designs/FR-04/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [FR-05](../../../frames-and-matrix-designs/FR-05/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -103,7 +103,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MF-06](../../../matrix-functions-and-stability/MF-06/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-07](../../../matrix-functions-and-stability/MF-07/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-08](../../../matrix-functions-and-stability/MF-08/README.md) | Solved | shared-statement-source | Not audited here. |
-| [MF-09](../../../matrix-functions-and-stability/MF-09/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [MF-09](../../../matrix-functions-and-stability/MF-09/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MF-10](../../../matrix-functions-and-stability/MF-10/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MF-11](../../../matrix-functions-and-stability/MF-11/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [MF-12](../../../matrix-functions-and-stability/MF-12/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -113,13 +113,13 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MF-16](../../../matrix-functions-and-stability/MF-16/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-17](../../../matrix-functions-and-stability/MF-17/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-18](../../../matrix-functions-and-stability/MF-18/README.md) | Lean verified | local-statement-source | Not audited here. |
-| [MF-19](../../../matrix-functions-and-stability/MF-19/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [MF-19](../../../matrix-functions-and-stability/MF-19/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MF-20](../../../matrix-functions-and-stability/MF-20/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [MF-21](../../../matrix-functions-and-stability/MF-21/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-22](../../../matrix-functions-and-stability/MF-22/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-23](../../../matrix-functions-and-stability/MF-23/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MF-24](../../../matrix-functions-and-stability/MF-24/README.md) | Lean verified | local-statement-source | Not audited here. |
-| [MF-25](../../../matrix-functions-and-stability/MF-25/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [MF-25](../../../matrix-functions-and-stability/MF-25/README.md) | Partially resolved | external-statement-source | Not audited here. |
 | [MI-01](../../../matrix-inequalities-and-norms/MI-01/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [MI-02](../../../matrix-inequalities-and-norms/MI-02/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MI-03](../../../matrix-inequalities-and-norms/MI-03/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -136,10 +136,10 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [MI-14](../../../matrix-inequalities-and-norms/MI-14/README.md) | Solved | missing-statement | Not audited here. |
 | [MI-15](../../../matrix-inequalities-and-norms/MI-15/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MI-16](../../../matrix-inequalities-and-norms/MI-16/README.md) | Lean verified | shared-statement-source | Not audited here. |
-| [MI-17](../../../matrix-inequalities-and-norms/MI-17/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [MI-17](../../../matrix-inequalities-and-norms/MI-17/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [MI-18](../../../matrix-inequalities-and-norms/MI-18/README.md) | Lean verified | external-statement-source | Not audited here. |
 | [MI-19](../../../matrix-inequalities-and-norms/MI-19/README.md) | Lean verified | local-statement-source | Not audited here. |
-| [MI-20](../../../matrix-inequalities-and-norms/MI-20/README.md) | Partially resolved | local-statement-source | Not audited here. |
+| [MI-20](../../../matrix-inequalities-and-norms/MI-20/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-21](../../../matrix-inequalities-and-norms/MI-21/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-22](../../../matrix-inequalities-and-norms/MI-22/README.md) | Lean verified | local-statement-source | Not audited here. |
 | [MI-23](../../../matrix-inequalities-and-norms/MI-23/README.md) | Lean verified | local-statement-source | Not audited here. |
@@ -241,5 +241,5 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
 - **Solved (7):** AC-12, IE-07, KE-02, MI-10, MI-14, TR-25, TR-30.
-- **Partially resolved (56):** AC-02, AC-03, AC-06, AC-08, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-02, FR-03, FR-04, FR-08, FR-09, FR-11, IE-27, IS-01, IS-05, KE-01, MD-05, MF-09, MF-15, MF-19, MF-20, MF-25, MI-05, MI-08, MI-09, MI-11, MI-12, MI-17, MI-25, NM-01, NR-01, PF-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-07, SP-10, TR-03, TR-05, TR-11, TR-12, TR-16, TR-18, TR-22, TR-24, TR-31.
+- **Partially resolved (50):** AC-02, AC-03, AC-06, AC-09, AC-10, AC-11, AC-13, AV-03, FR-01, FR-03, FR-04, FR-08, FR-09, FR-11, IE-27, IS-01, IS-05, KE-01, MD-05, MF-15, MF-20, MI-05, MI-08, MI-09, MI-11, MI-12, MI-25, NM-01, NR-01, PF-01, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RE-01, RE-02, RE-03, SP-07, SP-10, TR-03, TR-05, TR-11, TR-12, TR-16, TR-18, TR-22, TR-24, TR-31.
 - **Open (0):** None.

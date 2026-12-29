@@ -36,6 +36,36 @@ LOCAL_PROJECT_ENTRY_POINTS = {
     "TR-04": ("FullChallenge.lean", "FullSolution.lean"),
 }
 EXTERNAL_PROJECTS = {
+    "AC-08": {
+        "repository": "https://github.com/NeillClift/knuth-stolarsky",
+        "revision": "6105e61bb209d718387195177f11185db9c9fabc",
+        "statement_path": "Solution.lean",
+        "entry_point": "Solution.lean",
+    },
+    "MF-09": {
+        "repository": "https://github.com/j49liu/strict-jsr-undecidability-lean",
+        "revision": "dcceed414781fff3d59a7a8ba64aff22b7297b24",
+        "statement_path": "StrictStability/Statements.lean",
+        "entry_point": "StrictStability/Main.lean",
+    },
+    "MF-19": {
+        "repository": "https://github.com/AndrewVSutherland/alpoge-anon-claude",
+        "revision": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+        "statement_path": "projects/03-effective-mordell-skolem-ridout/src/Statements/SkolemProblem.lean",
+        "entry_point": "projects/03-effective-mordell-skolem-ridout/src/Statements/SkolemProblemProved.lean",
+    },
+    "MI-20": {
+        "repository": "https://github.com/spaceresearchai/OpenProblemsInNLA",
+        "revision": "d35024e4b65b46294749c8af1295e0869a22bb18",
+        "statement_path": "references/mi20-effective-series-2026-12-12/lean/StatementCheck.lean",
+        "entry_point": "references/mi20-effective-series-2026-12-12/lean/Lee.lean",
+    },
+    "MF-25": {
+        "repository": "https://github.com/akhan343/Mathematics",
+        "revision": "18f470f30e98ae602e01a375821e7ad83bc3c0da",
+        "statement_path": "polynomial-evaluation/lean/MF25/Model.lean",
+        "entry_point": "polynomial-evaluation/sharp/Transfer/Sum.lean",
+    },
     "AC-01": {
         "repository": "https://github.com/openai/math",
         "revision": "92b516ef8e2abf66c3db7aa31438d3010bc7956f",
@@ -362,7 +392,7 @@ def render_coverage(inventory):
              f"Registered entries: **{counts['registered']}**.", ""]
     lines += [f"- {key}: **{value}**" for key, value in counts["classification"].items()]
     lines += ["", f"The {len(SCOPE_GAPS)} existing scope gaps remain explicit even when a new shared statement is recorded. "
-              "AC-01, IE-01, IE-24, IE-25, IE-28, TR-01, IV-01, MI-02, MI-15, MI-18, MF-01, MF-23, MI-32, RA-01, SP-01, SP-02, SP-08, and SP-09 cite pinned external formalizations and are tracked separately "
+              "Pinned external formalizations are tracked separately "
               "from entries with no Lean statement. Copied historical and review projects do not count.", "",
               "Regenerate with `python3 tools/statement_inventory.py --base-ref <published-commit>`; "
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "

@@ -34,7 +34,7 @@ chains},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AC-08}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-10}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ lower bound for addition chains\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -61,12 +61,43 @@ analysis; specialist importance is its role in proving and pruning
 minimum-multiplication powering algorithms.\\
 \textbf{Topic:} lower bounds for multiplication-only powering
 
+\subsection{Lean proof and verification evidence ---
+2026-12-29}\label{lean-proof-and-verification-evidence-2026-12-29}
+
+\textbf{Affirmative resolution.} Neill Clift proves the unrestricted
+Knuth--Stolarsky lower bound. The declaration
+\textit{KS.knuth\_stolarsky\_lower\_bound} bounds every sequence
+starting at one and ending at a positive integer \(n\) whose entries are
+sums of two earlier entries, including repeated use of the same entry.
+Its \textit{Nat.log 2 n}, \textit{Nat.clog 2} and binary digit sum
+give the floor, ceiling and population count in the catalog. In
+particular it applies to every strictly increasing chain, so taking the
+minimum gives the stated bound, including \(n=1\).
+\href{https://additionchains.com/KnuthStolarsky.html}{Clift's theorem
+and proof} ·
+\href{https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/Solution.lean}{Pinned
+statement and proof}.
+
+The 16 December CI run checked commit
+\textit{6105e61bb209d718387195177f11185db9c9fabc} with Lean 4.36.0 and
+Mathlib \textit{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The build
+completed and the final declaration uses only \textit{propext},
+\textit{Classical.choice} and \textit{Quot.sound}. The catalog inspected
+the CI log. From the pinned checkout run \textit{lake exe cache get},
+\textit{lake build} and \textit{lake env lean Audit.lean}. The
+latter prints the transitive axiom check for the final declaration.
+\href{https://github.com/NeillClift/knuth-stolarsky/actions/runs/49683785582/job/153039730417}{CI
+verification} ·
+\href{https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/Audit.lean}{Audit
+source} ·
+\href{https://github.com/NeillClift/knuth-stolarsky/blob/6105e61bb209d718387195177f11185db9c9fabc/README.md}{Reproduction}.
+
 \subsection{Context and notation}\label{context-and-notation}
 
 An addition chain for a positive integer \(n\) is a sequence
-\(1=a_0<a_1<\cdots<a_r=n\) in which every \(a_i\) with \(i>0\) is a sum
-of two earlier terms, which may coincide. Let \(\ell(n)\) be its minimum
-possible length \(r\).
+\(1=a_0< a_1<\cdots< a_r=n\) in which every \(a_i\) with \(i>0\) is a
+sum of two earlier terms, which may coincide. Let \(\ell(n)\) be its
+minimum possible length \(r\).
 
 The case \(n=1\) uses \(\ell(1)=0\).
 
@@ -92,11 +123,9 @@ Mathematics 49 (1973), p.~229, states the equivalent small-step
 conjecture and treats a restricted case. H. Altman,
 \href{https://www.sciencedirect.com/science/article/am/pii/S0304397517308666}{\emph{Internal
 structure of addition chains: Well-ordering}} (2018), Conjecture 1.7 and
-§4, distinguishes proved cases from the general claim. Searches for
-``Knuth Stolarsky conjecture 2026 proof'' found no general resolution.
-Bläser's Research Problem 2.10 is a discovery lead; this entry uses the
-explicit floor/ceiling formulation in the specialized sources.
-\textbf{Admitted: no resolution located.}
+§4, distinguishes proved cases from the general claim. Bläser's Research
+Problem 2.10 is a discovery lead; this entry uses the explicit
+floor/ceiling formulation in the specialized sources.
 
 \subsection{Status check --- 2026-09-10}\label{status-check-2026-09-10}
 

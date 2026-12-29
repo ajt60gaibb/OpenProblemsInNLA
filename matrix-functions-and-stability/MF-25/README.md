@@ -8,7 +8,7 @@
 **Importance:** interesting to the community  
 **Rating rationale:** Sharp real same-degree density is unresolved even at six products. A uniform degree boundary would require new methods and benchmark low-cost matrix-function approximations.  
 **Status:** Partially resolved  
-**Last checked:** 2026-12-28
+**Last checked:** 2026-12-29
 
 ## Problem statement
 
@@ -107,6 +107,35 @@ d(6)\in\{30,32\},\qquad d(7)\in\{42,44\},\qquad d(8)\in\{55,56\}.
 The live alternatives are determined by real same-degree density at degrees 32, 44, and 56, respectively. All three density questions remain open. The authors' replay and axiom logs report kernel acceptance and only the three standard axioms for the unconditional declaration. [Pinned Lean theorem](https://github.com/nuodeng33/open-math-lean-studies/blob/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Lean/ActualClassification.lean#L50-L55) · [Verification records](https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/Evidence/Classification).
 
 Theorem 3.9 (p. 63) proves that the generic complex degree of the original ordered degree-32 chart B map on 33 parameters is even. The number of ordered real preimages of an ordinary real target is also even. This parity permits zero real preimages, so it leaves the exact-degree density question for the full six-product image open. [Pinned parity theorems](https://github.com/nuodeng33/open-math-lean-studies/blob/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/OrderedConclusion/Lean/OrderedDegreeEven.lean#L11-L22) · [Authors' build and kernel replay record](https://github.com/nuodeng33/open-math-lean-studies/tree/842df5cff43432a86a1e0f46f400ace4af3f8989/MonographV2/OrderedConclusionReceipts).
+
+## Lean-verified finite formula for the degree function — 2026-12-29
+
+Ashhad Khan gives an exact arithmetic algorithm for $`d(m)`$ for
+every budget $`m`$. For $`B=m^2+1`$, write $`h_{m,r}=1`$ if the
+integer sign tests detect an open set omitted by the real exact-degree
+program image and $`h_{m,r}=0`$ otherwise. The verified formula is
+
+```math
+d(m)=\sum_{t=1}^{B}\left(1-\prod_{r=t}^{B} h_{m,r}\right).
+```
+
+The theorem `MF25.QE.sumFormula_eq_d` uses the forward-span program
+model and Euclidean coefficient closure. The output set imposes its
+degree constraint before closure. The product allows gaps between
+covered degrees. The executable formula gives an algorithmic answer.
+The source leaves the small-budget density choices at six through
+eight products and a simpler degree law open, as recorded above.
+[Model](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/lean/MF25/Model.lean) ·
+[Executable coverage test](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/Transfer/Compact.lean) ·
+[Finite formula and theorem](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/Transfer/Sum.lean).
+
+The catalog reviewed the pinned source, local kernel replay and
+standard-axiom report for Lean 4.37.0-rc1, Mathlib
+`31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and Tau Ceti
+`e0e414ce57522ba17560057ad0d7f2edab91bf0c`. The paper documents the
+source pins and the full `./check.sh` reproduction.
+[Project and instructions](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/README.md) ·
+[Replay](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/logs/replay.txt) · [Axioms](https://github.com/akhan343/Mathematics/blob/18f470f30e98ae602e01a375821e7ad83bc3c0da/polynomial-evaluation/sharp/logs/axioms.txt).
 
 ## Why it matters
 

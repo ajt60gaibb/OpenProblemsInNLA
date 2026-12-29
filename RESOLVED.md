@@ -19,6 +19,57 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 MF-09 — Decidability of strict stability for rational matrix families
+
+**Lean verified, negative resolution, 29 December 2026.** Jun Liu reduces
+halting to strict joint spectral radius stability for pairs of rational
+matrices in fixed order. The reduction separates radii below one from
+radius one. The catalog reviewed the source and the public kernel replay.
+[Canonical entry and verification evidence](matrix-functions-and-stability/MF-09/README.md#lean-proof-and-verification-evidence--2026-12-29).
+
+## 🏆 MF-19 — Decidability of zero hitting by rational matrix powers
+
+**Lean verified, affirmative resolution, 29 December 2026.** The
+Alpöge–Anonymous–Claude proof decides the unrestricted discrete Skolem
+problem. Sutherland independently replayed the Lean proof for integer
+recurrences. Denominator clearing and Cayley–Hamilton give the equivalent
+rational matrix-power test.
+[Canonical entry and verification evidence](matrix-functions-and-stability/MF-19/README.md#lean-proof-and-verification-evidence--2026-12-29).
+
+## 🏆 AC-08 — Knuth–Stolarsky lower bound for addition chains
+
+**Lean verified, affirmative resolution, 29 December 2026.** Neill Clift
+proves the lower bound with the stated floor and ceiling, for every
+positive integer and every addition chain. The catalog reviewed the
+pinned theorem, build and transitive axiom log.
+[Canonical entry and verification evidence](arithmetic-and-complexity/AC-08/README.md#lean-proof-and-verification-evidence--2026-12-29).
+
+## 🏆 MI-20 — Sharp subquadratic Lee constants for sums of matrices
+
+**Lean verified, 29 December 2026.** Marcio Díaz's absolutely convergent
+series gives the sharp coefficient at every summand count and every
+interior subquadratic exponent. Its truncation error after $`j`$
+differences is at most $`3/2^{j+2}`$. The catalog reviewed the exact
+quotient, the public build, axiom audit and kernel replay.
+[Canonical entry and verification evidence](matrix-inequalities-and-norms/MI-20/README.md#lean-proof-and-verification-evidence--2026-12-29).
+
+## 🟠 MI-17 — The Lih–Wang permanent inequality toward the flat matrix
+
+**Solution claimed, 29 December 2026.** Barry Dilouya's manuscript and
+Lean statement address every order in the conjecture with the full
+weight range. The public verification summary reports a successful
+original build. The catalog's full verification review is pending.
+[Canonical entry](matrix-inequalities-and-norms/MI-17/README.md#solution-claim--2026-12-29).
+
+## 🟠 FR-02 — Sharp sample complexity for restricted isometries from the cyclic Fourier matrix
+
+**Solution claimed, 29 December 2026.** Mark Lewko's reported upper bound
+and the reviewed fixed-probability lower bound give the proposed order
+$`\Theta(s\log N)`$ for cyclic sampling with replacement. Independent
+review of the upper-bound proof is pending.
+[Canonical entry](frames-and-matrix-designs/FR-02/README.md#solution-claim--2026-12-29) ·
+[Fixed-probability lower bound](frames-and-matrix-designs/FR-02/fixed-probability-lower-bound.md).
+
 ## 🟠 IE-20 — Precision required for conjugate gradients to attain backward accuracy in n steps
 
 **Solution claimed, 29 December 2026.** Theorem 1.1 of Nima Sahraneshinsamani's

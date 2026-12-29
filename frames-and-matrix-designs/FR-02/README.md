@@ -2,11 +2,29 @@
 
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
-**Status:** Partially resolved  
-**Last checked:** 2026-09-11
+**Status:** Solution claimed  
+**Last checked:** 2026-12-29
 
 **Rating rationale:** The sharp uniform Fourier sampling rate is a longstanding barrier at the interface of harmonic analysis, sparse recovery and fast numerical sketches.
 
+
+## Solution claim — 2026-12-29
+
+The proposed sharp order is $`m_*(N,s)=\Theta(s\log N)`$, uniformly
+for $`2\le s\le N`$. Lewko's Theorem 1 claims the matching upper
+bound for independent uniform rows of the cyclic Fourier matrix
+with replacement. Taking distortion $`1/5`$ and confidence
+$`1-N^{-2}`$ in that theorem meets the catalog's $`1/3`$ and $`2/3`$
+requirements. The upper-bound proof awaits independent review.
+[Lewko, Theorem 1](https://hexagonmath.org/pdf/2612.04943v1).
+
+The catalog checked the maintainer-supplied lower bound
+$`m_*(N,s)=\Omega(s\log N)`$ at success probability $`2/3`$, for all
+cyclic $`N`$ in the question. Packing gives $`\Omega(s\log(eN/s))`$.
+Disjoint missed frequency intervals and a second-moment bound give
+$`\Omega(s\log s)`$. This supplies the fixed-probability lower bound
+needed for the claimed order.
+[Lower-bound proof](fixed-probability-lower-bound.md).
 
 <!-- colbrook-frames -->
 ## Reviewed submission - 2026-09-11

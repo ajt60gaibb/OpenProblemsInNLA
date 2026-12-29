@@ -34,7 +34,7 @@ matrix},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MI-17}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-29}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ Lih--Wang permanent inequality toward the flat matrix\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -60,6 +60,30 @@ to specialist\par}
 \textbf{Rating rationale:} The all-order assertion is a longstanding
 sharp permanent inequality; its immediate implications are concentrated
 in stochastic-matrix permanent theory.
+
+\subsection{Solution claim ---
+2026-12-29}\label{solution-claim-2026-12-29}
+
+Barry Dilouya's 27 December paper claims the Lih--Wang inequality in
+every positive order. The Lean statement
+\textit{OMA.S\_minc\_lih\_wang\_permanent\_convexity\_inequality.main}
+uses real nonnegative matrices with row and column sums one. Its
+coefficient \(\alpha\in[1/2,1]\) is the weight on the flat matrix, as in
+the catalog. It covers all orders \(n\ge3\) in the original question.
+\href{https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/Paper.md}{Manuscript}
+·
+\href{https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/Proof/ExactOfficial.lean}{Pinned
+theorem}.
+
+The pinned Lean 4.33.1 project's README reports a clean build of 3,282
+modules, a standard-axiom audit and selected replays. The catalog
+reviewed the statement and the public summary. The full build transcript
+is pending review, and the separate Lean 4.35.0 port reached its CI time
+limit.
+\href{https://github.com/bdilouya/lih-wang-lean/blob/487a03d2bada0999007a12ee9977d73f56daaab3/README.md}{Original
+record} ·
+\href{https://github.com/bdilouya/lih-wang-palomar/actions/runs/52211988418/job/161457874200}{Port
+run}.
 
 \subsection{Problem statement}\label{problem-statement}
 
@@ -138,8 +162,7 @@ including the three terminal classes, and the classification of all
 7,762 one-edge deletions from the 486 nonterminal classes. An exact
 expansion also reproduced the midpoint polynomial for the ten-edge
 terminal class. The rational sum-of-squares certificate checks are
-reported by the authors and have not been replayed for this catalog. The
-unrestricted higher-order conjecture remains open.
+reported by the authors and have not been replayed for this catalog.
 \href{https://hexagonmath.org/pdf/2611.01331v1}{Theorem 1 and Sections
 5--6} ·
 \href{https://hexagonmath.org/src/2611.01331v1/files}{Certificate and
