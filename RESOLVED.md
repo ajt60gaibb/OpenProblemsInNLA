@@ -19,6 +19,17 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 TR-24 — Degree-five, six, and nine generation of the Salmon tensor ideal
+
+**Solution claimed, 29 December 2026.** Bomin Rahmani's Theorem 1.1 claims
+that the three families of degrees 5, 6 and 9 generate the full ideal
+of the complex fourth secant. The computer-assisted proof includes a
+Lean assembly theorem with eight external hypotheses. The geometry and
+rank calculations await independent review.
+[Problem and verification scope](tensor-computations/TR-24/README.md#solution-claim--2026-12-29) ·
+[Preprint](https://doi.org/10.5281/zenodo.25650331) ·
+[Report #509](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/509).
+
 ## 🏆 MF-09 — Decidability of strict stability for rational matrix families
 
 **Lean verified, negative resolution, 29 December 2026.** Jun Liu reduces
