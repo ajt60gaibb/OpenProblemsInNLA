@@ -19,6 +19,18 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 IE-20 — Precision required for conjugate gradients to attain backward accuracy in n steps
+
+**Solution claimed, 29 December 2026.** Theorem 1.1 of Nima Sahraneshinsamani's
+26 December manuscript claims a constant-factor classification across the
+full range of the catalog's CG model. It includes the transition region and
+uses a separate scalar result at dimension one. The proof uses the earlier
+outer-regime and boundary results cited in §1. The complete argument awaits
+independent review.
+[Canonical entry and evidence](linear-systems-and-elimination/IE-20/README.md#solution-claim--2026-12-29) ·
+[Manuscript](https://github.com/snima/ie20-cg-precision/blob/7b0b2e2497251d482ba5f15ea99273aaf5e58f90/ghostbusters-of-the-krylov-cliff.pdf) ·
+[Submission and follow-up](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/483#issuecomment-8188944014).
+
 ## 🟠 MI-01 — Audenaert's two-row Schatten norm-compression conjecture
 
 **Solution claimed, 29 December 2026.** Trung Dung Vuong's Theorem 1.1
