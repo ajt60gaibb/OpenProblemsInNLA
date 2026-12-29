@@ -2,10 +2,27 @@
 
 **Difficulty:** extreme  
 **Importance:** broadly interesting  
-**Status:** Partially resolved  
-**Last checked:** 2026-09-10
+**Status:** Solution claimed  
+**Last checked:** 2026-12-29
 
 **Rating rationale:** The remaining noncommutative norm ranges are a longstanding sharp-inequality barrier; consequences extend to operator geometry and quantum information.
+
+## Solution claim — 2026-12-29
+
+**Affirmative claim.** Trung Dung Vuong's 14 December 2026 preprint,
+Theorem 1.1 and equation (1.2) on p. 1, gives both inequalities with
+sharp constant one for every finite $`N`$ and arbitrary compatible
+rectangular complex blocks. This includes the ranges
+$`3/2< p<2`$ and $`2< p<3`$. The theorem also includes the operator-norm
+endpoint. [Vuong, *Schatten norm compression for two block rows*](https://doi.org/10.5281/zenodo.25179211).
+
+**Review scope.** The theorem matches the full statement below. We
+checked the three-column reduction in Lemma 3.1 and the step from the
+lower to the upper inequality by Schatten duality. Full independent
+review of the proof is pending, including the resolvent estimates in
+§§8–9. Goel's Theorem 2.1 uses Vuong's result as an input.
+[Goel, v2](https://hexagonmath.org/pdf/2612.02400v2) ·
+[Submission #504](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/504).
 
 ## Problem statement
 

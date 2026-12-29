@@ -19,6 +19,17 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 MI-01 — Audenaert's two-row Schatten norm-compression conjecture
+
+**Solution claimed, 29 December 2026.** Trung Dung Vuong's Theorem 1.1
+in the 14 December preprint claims both inequalities with sharp
+constant one for arbitrary compatible rectangular complex blocks and
+every finite number of block columns. The statement matches MI-01.
+The full proof awaits independent review.
+[Canonical entry](matrix-inequalities-and-norms/MI-01/README.md#solution-claim--2026-12-29) ·
+[Preprint](https://doi.org/10.5281/zenodo.25179211) ·
+[Submission #504](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/504).
+
 ## ✅ TR-30 — Dimension of tensor loci with prescribed minimum border subrank
 
 **Solved, 28 December 2026.** Zer0codestuff gives an exact finite
