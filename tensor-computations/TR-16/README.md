@@ -3,7 +3,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to specialist  
 **Rating rationale:** Challenging because a dimension comparison of Gaussian critical-point expectations needs control beyond the known integral formula; specialist importance concerns a particular statistic of rank-one approximation landscapes.  
-**Last checked:** 2026-11-28
+**Last checked:** 2026-12-29
 
 **Status:** Partially resolved
 
@@ -50,9 +50,8 @@ Rechecked [Draisma–Horobeţ, Conjecture 1.3](https://arxiv.org/pdf/1408.3507),
 Carptopus proves $`a(2,2,m)< a(2,2,m-1)`$ for every integer
 $`m\ge3\cdot10^{103}+3`$. These comparisons are inside the Gaussian model
 and the dimensional threshold of the displayed conjecture. The conclusion
-covers this tail of one format family. The comparison between $`m=3`$ and
-$`m=4`$, the other values below the proved tail, and other format families
-remain open. [Carptopus, Theorem 1.1](https://doi.org/10.5281/zenodo.23353313) ·
+covers this tail of one format family. The comparisons below that cutoff
+were outside the scope of this result. [Carptopus, Theorem 1.1](https://doi.org/10.5281/zenodo.23353313) ·
 [Pinned manuscript](https://github.com/Carptopus/MathExplore-Notes/blob/12ba9e48fd64e6721588b4db4f1972b8af118674/research/effective-eventual-monotonicity-22m-tensor-slice/manuscript.md).
 
 The proof specializes the Draisma–Horobeţ determinant formula to block
@@ -80,6 +79,33 @@ arithmetic ledgers for the Fourier remainder and final comparison.
 The replay omitted the unused SciPy quadrature import from the shared
 symbolic generator. The author identifies those quadrature probes as
 numerical controls. [Pinned verification sources](https://github.com/Carptopus/MathExplore-Notes/tree/12ba9e48fd64e6721588b4db4f1972b8af118674/research/effective-eventual-monotonicity-22m-tensor-slice/verification).
+
+## Claimed strict monotonicity on the entire $`2\times2\times m`$ slice — 2026-12-29
+
+Building on Draisma–Horobeţ and Carptopus's determinant reduction,
+Lluís Eriksson reports a computer-assisted proof of
+
+```math
+a(2,2,m-1)-a(2,2,m)\ \ge\ \frac{0.0474056431}{(m-3)^2}
+\qquad (m\ge4).
+```
+
+The claim covers the smallest comparison, $`a(2,2,4)< a(2,2,3)`$,
+and the rest of this format family. The general conjecture remains open.
+[Working paper v2, Theorems 1, 11 and 22](https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/ARR-2026-7VV50DHV569M6VYA-v2.pdf) ·
+[Version record](https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/) ·
+[File manifest](https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/MANIFEST.sha256).
+
+The paper uses FLINT/Arb to enclose the determinant integral for
+$`3\le m\le503`$ and to certify bounds in an Edgeworth expansion for the
+tail starting at $`m=383`$. The catalog checked all 500 comparisons of
+the printed intervals in Table 7 using exact rational arithmetic. The
+least weighted gap among those intervals is $`0.0474056431`$, at $`m=4`$.
+Independent replay of the enclosure and tail calculations is pending.
+
+The manuscript reports that Lean 4.36.0 checks the signed cubic
+identities, stored table comparisons, and the assembly theorem with the
+analytic bounds as hypotheses.
 
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)

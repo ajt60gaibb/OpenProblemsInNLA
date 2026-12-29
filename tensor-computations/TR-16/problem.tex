@@ -34,7 +34,7 @@ approximations},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-16}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-11-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-29}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -131,9 +131,8 @@ reaffirmation was found.
 Carptopus proves \(a(2,2,m)< a(2,2,m-1)\) for every integer
 \(m\ge3\cdot10^{103}+3\). These comparisons are inside the Gaussian
 model and the dimensional threshold of the displayed conjecture. The
-conclusion covers this tail of one format family. The comparison between
-\(m=3\) and \(m=4\), the other values below the proved tail, and other
-format families remain open.
+conclusion covers this tail of one format family. The comparisons below
+that cutoff were outside the scope of this result.
 \href{https://doi.org/10.5281/zenodo.23353313}{Carptopus, Theorem 1.1} ·
 \href{https://github.com/Carptopus/MathExplore-Notes/blob/12ba9e48fd64e6721588b4db4f1972b8af118674/research/effective-eventual-monotonicity-22m-tensor-slice/manuscript.md}{Pinned
 manuscript}.
@@ -163,4 +162,35 @@ symbolic generator. The author identifies those quadrature probes as
 numerical controls.
 \href{https://github.com/Carptopus/MathExplore-Notes/tree/12ba9e48fd64e6721588b4db4f1972b8af118674/research/effective-eventual-monotonicity-22m-tensor-slice/verification}{Pinned
 verification sources}.
+
+\subsection{\texorpdfstring{Claimed strict monotonicity on the entire
+\(2\times2\times m\) slice ---
+2026-12-29}{Claimed strict monotonicity on the entire 2\textbackslash times2\textbackslash times m slice --- 2026-12-29}}\label{claimed-strict-monotonicity-on-the-entire-2times2times-m-slice-2026-12-29}
+
+Building on Draisma--Horobeţ and Carptopus's determinant reduction,
+Lluís Eriksson reports a computer-assisted proof of
+
+\[a(2,2,m-1)-a(2,2,m)\ \ge\ \frac{0.0474056431}{(m-3)^2}
+\qquad (m\ge4).\]
+
+The claim covers the smallest comparison, \(a(2,2,4)< a(2,2,3)\), and
+the rest of this format family. The general conjecture remains open.
+\href{https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/ARR-2026-7VV50DHV569M6VYA-v2.pdf}{Working
+paper v2, Theorems 1, 11 and 22} ·
+\href{https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/}{Version
+record} ·
+\href{https://airr.science/papers/ARR-2026-7VV50DHV569M6VYA/versions/v2/MANIFEST.sha256}{File
+manifest}.
+
+The paper uses FLINT/Arb to enclose the determinant integral for
+\(3\le m\le503\) and to certify bounds in an Edgeworth expansion for the
+tail starting at \(m=383\). The catalog checked all 500 comparisons of
+the printed intervals in Table 7 using exact rational arithmetic. The
+least weighted gap among those intervals is \(0.0474056431\), at
+\(m=4\). Independent replay of the enclosure and tail calculations is
+pending.
+
+The manuscript reports that Lean 4.36.0 checks the signed cubic
+identities, stored table comparisons, and the assembly theorem with the
+analytic bounds as hypotheses.
 \end{document}
