@@ -2,13 +2,28 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**3 problems with open targets.** 9 retained entries are excluded from the open count.
+**18 problems with open targets.** 9 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [NM-01](NM-01/README.md) | Polynomial-time minimum-volume decision under sufficient scattering | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](NM-01/problem.pdf) · [TeX](NM-01/problem.tex) |
 | [NR-01](NR-01/README.md) | Exact nonnegative rank of regular polygon slack matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](NR-01/problem.pdf) · [TeX](NR-01/problem.tex) |
 | [PF-01](PF-01/README.md) | Exact positive semidefinite rank of subset-intersection matrices | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](PF-01/problem.pdf) · [TeX](PF-01/problem.tex) |
+| [PF-06](PF-06/README.md) | Attainment of the maximal cp-rank bound | **🔵 OPEN** | challenging | interesting to the community | [PDF](PF-06/problem.pdf) · [TeX](PF-06/problem.tex) |
+| [PF-07](PF-07/README.md) | Real feasibility complexity of cp-rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](PF-07/problem.pdf) · [TeX](PF-07/problem.tex) |
+| [PF-08](PF-08/README.md) | Approximating PSD rank within a constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-08/problem.pdf) · [TeX](PF-08/problem.tex) |
+| [PF-09](PF-09/README.md) | Five squares with separate permutation symmetry | **🔵 OPEN** | hard | interesting to specialist | [PDF](PF-09/problem.pdf) · [TeX](PF-09/problem.tex) |
+| [PF-10](PF-10/README.md) | Does a five-by-four form need fourteen squares? | **🔵 OPEN** | hard | interesting to specialist | [PDF](PF-10/problem.pdf) · [TeX](PF-10/problem.tex) |
+| [PF-11](PF-11/README.md) | Minimum PSD lift of the permutahedron | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](PF-11/problem.pdf) · [TeX](PF-11/problem.tex) |
+| [PF-12](PF-12/README.md) | A universal vertex bound for PSD lifts | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-12/problem.pdf) · [TeX](PF-12/problem.tex) |
+| [PF-13](PF-13/README.md) | Can a size-four PSD lift have nine polygon vertices? | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](PF-13/problem.pdf) · [TeX](PF-13/problem.tex) |
+| [PF-14](PF-14/README.md) | Exact PSD rank of regular polygons | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](PF-14/problem.pdf) · [TeX](PF-14/problem.tex) |
+| [PF-15](PF-15/README.md) | Worst-case extension complexity of an arbitrary polygon | **🔵 OPEN** | extreme | interesting to the community | [PDF](PF-15/problem.pdf) · [TeX](PF-15/problem.tex) |
+| [PF-16](PF-16/README.md) | Removing the logarithmic gap for spanning trees | **🔵 OPEN** | challenging | broadly interesting | [PDF](PF-16/problem.pdf) · [TeX](PF-16/problem.tex) |
+| [PF-17](PF-17/README.md) | Does a three-dimensional middle space enforce separability? | **🔵 OPEN** | challenging | interesting to the community | [PDF](PF-17/problem.pdf) · [TeX](PF-17/problem.tex) |
+| [PF-18](PF-18/README.md) | The Werner endpoint as a rank-two matrix inequality | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](PF-18/problem.pdf) · [TeX](PF-18/problem.tex) |
+| [PF-19](PF-19/README.md) | A polynomial improvement for best separable state | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-19/problem.pdf) · [TeX](PF-19/problem.tex) |
+| [PF-20](PF-20/README.md) | Generic extension complexity of hypersimplices | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](PF-20/problem.pdf) · [TeX](PF-20/problem.tex) |
 
 ## Retained entries outside the open count
 

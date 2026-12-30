@@ -1,0 +1,101 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={RA-27 - A
+Gaussian mean projector bound independent of
+conditioning},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}RA-27}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Randomized and low-rank approximation\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}A
+Gaussian mean projector bound independent of conditioning\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Randomized low rank
+
+\textbf{Rating rationale:} Relative control in nearly invisible singular
+directions requires sharp tail estimates even when the leading spectrum
+is benign. Such control would simplify the analysis of randomized
+projectors and iterative solvers.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For a full column rank real \(A\) let \(P_j\) project onto the row space
+of \(G_j A\) with \(G_j\) a standard Gaussian matrix of \(j\) rows,
+\(P_0=0\). Put \(r=\|A\|_F^2/\|A\|_2^2\),
+\(\gamma=k/\mathbb E\|A(I-P_{k-1})\|_F^2\) and
+\(M=\gamma A^\top A(I+\gamma A^\top A)^{-1}\). If \(r\ge Ck\), must
+
+\[(1-c/\sqrt r)M\preceq\mathbb E P_k\preceq(1+c/\sqrt r)M\]
+
+hold for absolute \(C,c\) regardless of \(\kappa_2(A)\)?
+
+\subsection{Relevance}\label{relevance}
+
+This asks whether Gaussian range sketches have predictable behavior even
+on arbitrarily weak singular directions.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Dereziński \& Rebrova (2023 version), Thm. 3.8 and concluding
+conjecture. \href{https://arxiv.org/abs/2208.09585}{\emph{Sharp Analysis
+of Sketch-and-Project Methods via a Connection to Randomized Singular
+Value Decomposition}}.
+
+\textbf{Editorial formulation.} The full-spectrum theorem additionally
+requires \(r\) to dominate \(\log\kappa_2(A)\). The Gaussian
+minimum-eigenvalue estimate in Thm. 3.1 is one-sided. This is a specific
+Gaussian version of the proposed relaxation.
+
+The existing two-sided result covers the regime where the stable rank
+also dominates the logarithm of the condition number. The issue is
+uniformity as the smallest singular value tends to zero.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

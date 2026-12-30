@@ -1,0 +1,100 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AC-17 - A
+semidefinite bound on graph tensor
+rank},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AC-17}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Arithmetic and complexity\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}A
+semidefinite bound on graph tensor rank\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} broadly
+interesting\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Asymptotic tensor rank
+
+\textbf{Rating rationale:} A vector relaxation of a cut has to bound
+tensor powers over arbitrary fields. Such a link would let convex
+optimization certify the complexity of whole families of graph
+contractions.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For each finite simple graph \(G\), form \(T_G\) by putting
+\(\sum_{i=1}^2 e_i\otimes e_i\) on each edge and grouping factors at
+each vertex. Over every field, is
+
+\[\log_2\widetilde R(T_G)\le\max_{\|u_i\|=1}\frac12\sum_{ij\in E}(1-u_i^Tu_j)\]
+
+for real unit vectors, where \(\widetilde R\) denotes asymptotic CP rank
+under grouped powers?
+
+\subsection{Relevance}\label{relevance}
+
+A computable semidefinite relaxation would bound the cost of repeated
+tensor contractions.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Zhou, restated by Tomar (2026), Remark 8.19 and §10.2.
+\href{https://aixiv.online/pdf/2612.01066v7}{\emph{Euclidean prices for
+tensors and graphs}}.
+
+Small graphs support the bound under the spectral hypotheses in the
+paper. A subsequent conditional mixing estimate addresses expanders
+without proving the SDP inequality.
+\href{https://hexagonmath.org/pdf/2612.04669v1}{Hexagon 2612.04669v1}
+
+For bipartite graphs a bipartition flattening has rank \(2^{|E|}\),
+equal to the elementary expansion bound. Assigning opposite unit vectors
+on the two sides attains the SDP value \(|E|\). This leaves graphs with
+odd cycles.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

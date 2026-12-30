@@ -1,0 +1,149 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-73 - Unitary
+uniqueness from an isometric GLT symbol
+map},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-73}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Unitary
+uniqueness from an isometric GLT symbol map\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Needs verification\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Generalized locally Toeplitz sequences
+
+\textbf{Rating rationale:} A metric identification controls distances to
+zero. Recovering the multiplicative structure and the ranks of coherent
+projections would clarify what can be inferred from a symbol alone.
+
+\subsection{Problem statement}\label{problem-statement}
+
+If a maximal star algebra of matrix sequences is isometrically
+equivalent to the measurable functions on \(D=[0,1]\times[-\pi,\pi]\)
+with normalized Lebesgue measure, must one unitary sequence conjugate
+the entire algebra to the standard generalized locally Toeplitz (GLT)
+algebra? The answer depends on what structure the equivalence preserves.
+
+\subsection{Status check}\label{status-check}
+
+\textbf{Needs verification.} The following editorial argument is
+conditional. The exact hypotheses on the symbol map and maximality must
+be matched to the conjecture before assigning a resolution. No
+independent proof audit has been completed.
+
+\subsection{An explicit reading}\label{an-explicit-reading}
+
+Write \(Z\) for the zero-distributed sequences. Assume the algebra
+contains \(Z\), the quotient is a star algebra, and the map from
+\(L^0(D)\) onto that quotient is an isometric star isomorphism carrying
+\(1\) to the class of the ambient identities. Assume the usual
+approximating-class distance, given by the limsup of
+\(\inf_{t\ge0}\{t+N^{-1}\#\{i:\sigma_i(A_N-B_N)>t\}\}\). For symbols use
+\(\inf_{t\ge0}\{t+\mu(|f-g|>t)\}\).
+
+\subsection{Recover ranks without assuming spectral
+laws}\label{recover-ranks-without-assuming-spectral-laws}
+
+Lift \(1_E\) to a Hermitian sequence \(H\). Since \(H^2-H\) is
+zero-distributed, rounding each eigenvalue at \(1/2\) gives projections
+\(P_N\) with \(H-P\in Z\). Away from any fixed neighborhood of
+\(\{0,1\}\) the scalar error \(|x^2-x|\) is bounded below. The distance
+of \(P\) from zero is the limsup of its normalized ranks, which equals
+\(\mu(E)\). The complementary projections represent \(1_{D\setminus E}\)
+and give the opposite bound. Hence \(\mathrm{rank}(P_N)/N\to\mu(E)\).
+
+\subsection{Match finite partitions}\label{match-finite-partitions}
+
+Use nested dyadic partitions generating the measurable sets modulo null
+sets. For each fixed partition the representative projections have
+pairwise zero-distributed products. Make them orthogonal successively by
+compressing each to the complement of the preceding projections and
+rounding again. This changes them by zero-distributed sequences. Their
+ranks differ from the target cell masses times \(N\) by \(o(N)\), so
+moving \(o(N)\) basis vectors gives any common rounded ranks summing to
+\(N\). Repeat for the standard algebra and match orthonormal bases of
+corresponding cells.
+
+\subsection{Pass to one sequence}\label{pass-to-one-sequence}
+
+For partition level \(j\) choose a size threshold after which the
+unitary match has distance below \(1/j\) at that size for every cell of
+every level up to \(j\). Use increasing thresholds tending to infinity
+and at each size use the last eligible level. The match works on the
+dense simple functions and hence on the full quotient by isometry. Both
+algebras contain \(Z\), so the equality lifts to sequences.
+
+\subsection{A necessary distinction}\label{a-necessary-distinction}
+
+A metric bijection alone need not be a star homomorphism. The ambient
+unit also matters. Keep GLT sequences at even orders and require zero
+distribution along odd orders. This saturated algebra still has an
+isometric symbol quotient via the even subsequence, yet contains no
+ambient identity and cannot be a conjugate of GLT. This illustrates the
+unit issue only. It does not establish maximality in the authors' class,
+which must be specified separately.
+
+\subsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  S. Serra-Capizzano,
+  \href{https://arxiv.org/abs/2509.19544}{\emph{Spectral theory of
+  matrix-sequences: perspectives of the GLT analysis and beyond}},
+  Research Program 7, p.~15.
+\item
+  V. Loi and S. Serra-Capizzano, \emph{Uniqueness conjectures on maximal
+  GLT star-algebras}, §§1--2, Conjecture 2 (2026 manuscript).
+\end{itemize}
+
+Related questions include
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-72/README.md}{SP-72}
+and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-74/README.md}{SP-74}.
+\end{document}

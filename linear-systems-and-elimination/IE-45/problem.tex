@@ -1,0 +1,108 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={IE-45 - Accelerated
+projected updates for weighted least
+squares},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-45}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Linear systems and elimination\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Accelerated
+projected updates for weighted least squares\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Sketch and project
+
+\textbf{Rating rationale:} The momentum history and the weighted
+residual interact through random block projections. A rate in terms of
+their moments would help predict when acceleration benefits weighted
+regression.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Minimize \(\tfrac12(J\theta-b)^\top H(J\theta-b)\) with \(H\succ0\),
+\(b\in\mathop{\mathrm{range}}\nolimits(J)\),
+\(\theta_0\in\mathop{\mathrm{range}}\nolimits(J^\top)\) and
+\(\theta_*=J^\dagger b\). Sample independent \(k\)-subsets \(S\) with
+probabilities proportional to \(\det(J_SJ_S^\top+\lambda I)\) for
+\(\lambda>0\). Put \(g=H(J\theta-b)\) and
+\(T_S=J_S^\top(J_SJ_S^\top+\lambda I)^{-1}\). Starting with \(v=0\), can
+\(\mu,\eta\) be chosen so that \(v\gets\mu v+T_S(g_S-\mu J_Sv)\),
+\(\theta\gets\theta-\eta v\) give
+
+\[\mathbb E\|\theta_t-\theta_*\|_2^2\le C(1-\sqrt{\alpha/\beta}/(\gamma\kappa_2(H)))^t\|\theta_0-\theta_*\|_2^2\]
+
+with \(C\) independent of \(t\) and the following projection moments?
+Write \(I_S\) for row selection, \(P_S=T_SJ_S\), \(P=\mathbb E P_S\),
+\(D=((J^\top J)^\dagger)^{1/2}\) and \(W=DPD\). For nonzero real \(J\)
+and \(1\le k\le\mathrm{rows}(J)\) use \(\alpha=\lambda_{\min}^+(P)\),
+the smallest positive eigenvalue,
+\(\beta=\|R\mathbb E[P_S^\top P^\dagger P_S]R\|_2\) with
+\(R=(P^\dagger)^{1/2}\), and
+
+\[\gamma=\|\mathbb E[I_S^\top T_S^\top W^\dagger T_S I_S]\|_2.\]
+
+\subsection{Relevance}\label{relevance}
+
+This tests whether acceleration survives interaction between a sampling
+scheme and nontrivial residual weights.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Goldshlager, Hu \& Lin (2026 revision), Conj. 6.2.
+\href{https://arxiv.org/abs/2508.21022}{\emph{A Sketch-and-Project
+Analysis of Subsampled Natural Gradient Algorithms}}.
+
+Theorem 5.1 bounds the iteration without momentum. Theorem 6.1 connects
+the unweighted problem to accelerated sketch and project. The conjecture
+treats the general quadratic and also permits zero regularization when
+sampling is defined.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

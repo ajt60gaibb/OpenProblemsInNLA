@@ -2,11 +2,40 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**2 problems with open targets.** 23 retained entries are excluded from the open count.
+**31 problems with open targets.** 24 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [IE-27](IE-27/README.md) | Spectral disk for a Radau stage preconditioner | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](IE-27/problem.pdf) · [TeX](IE-27/problem.tex) |
+| [IE-29](IE-29/README.md) | A linear-cost algebraic multigrid cycle | **🔵 OPEN** | extreme | interesting to the community | [PDF](IE-29/problem.pdf) · [TeX](IE-29/problem.tex) |
+| [IE-30](IE-30/README.md) | How far can one average the condition number? | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](IE-30/problem.pdf) · [TeX](IE-30/problem.tex) |
+| [IE-31](IE-31/README.md) | The price of small singular-value outliers | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-31/problem.pdf) · [TeX](IE-31/problem.tex) |
+| [IE-32](IE-32/README.md) | Solving a square Gaussian system faster than multiplication | **🔵 OPEN** | extreme | broadly interesting | [PDF](IE-32/problem.pdf) · [TeX](IE-32/problem.tex) |
+| [IE-33](IE-33/README.md) | Bit complexity with a cluster and large outliers | **🔵 OPEN** | challenging | broadly interesting | [PDF](IE-33/problem.pdf) · [TeX](IE-33/problem.tex) |
+| [IE-34](IE-34/README.md) | The leading constant for complete pivoting | **🔵 OPEN** | extreme | interesting to the community | [PDF](IE-34/problem.pdf) · [TeX](IE-34/problem.tex) |
+| [IE-35](IE-35/README.md) | How much growth can the best row ordering avoid? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-35/problem.pdf) · [TeX](IE-35/problem.tex) |
+| [IE-36](IE-36/README.md) | The limiting pivot permutation for Gaussian symmetric matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-36/problem.pdf) · [TeX](IE-36/problem.tex) |
+| [IE-37](IE-37/README.md) | Does the last factor capture growth for random butterflies? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-37/problem.pdf) · [TeX](IE-37/problem.tex) |
+| [IE-38](IE-38/README.md) | Can long weights be amortized in weighted regression? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-38/problem.pdf) · [TeX](IE-38/problem.tex) |
+| [IE-39](IE-39/README.md) | Counting exceptional singular values for a space-time circulant preconditioner | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-39/problem.pdf) · [TeX](IE-39/problem.tex) |
+| [IE-40](IE-40/README.md) | Can the cost of finding a diagonal preconditioner match the solve? | **🔵 OPEN** | challenging | broadly interesting | [PDF](IE-40/problem.pdf) · [TeX](IE-40/problem.tex) |
+| [IE-41](IE-41/README.md) | Finding both diagonal scalings of a rectangular matrix | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-41/problem.pdf) · [TeX](IE-41/problem.tex) |
+| [IE-42](IE-42/README.md) | How much worse can complete pivoting be on an orthogonal input? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-42/problem.pdf) · [TeX](IE-42/problem.tex) |
+| [IE-43](IE-43/README.md) | Conjugate gradients as the inner solver in SPIR | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-43/problem.pdf) · [TeX](IE-43/problem.tex) |
+| [IE-44](IE-44/README.md) | Backward stability of refined LSQR on a nonsymmetric system | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-44/problem.pdf) · [TeX](IE-44/problem.tex) |
+| [IE-45](IE-45/README.md) | Accelerated projected updates for weighted least squares | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-45/problem.pdf) · [TeX](IE-45/problem.tex) |
+| [IE-46](IE-46/README.md) | Selective replacement in rank-deficient block QR | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-46/problem.pdf) · [TeX](IE-46/problem.tex) |
+| [IE-47](IE-47/README.md) | Does a triangular solve preserve the BMGS bound? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-47/problem.pdf) · [TeX](IE-47/problem.tex) |
+| [IE-48](IE-48/README.md) | Lagged normalization in compact WY block orthogonalization | **🔵 OPEN** | hard | interesting to the community | [PDF](IE-48/problem.pdf) · [TeX](IE-48/problem.tex) |
+| [IE-49](IE-49/README.md) | Backward accuracy when block GMRES columns converge at different times | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-49/problem.pdf) · [TeX](IE-49/problem.tex) |
+| [IE-51](IE-51/README.md) | Can a fixed window exploit a deltoid spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-51/problem.pdf) · [TeX](IE-51/problem.tex) |
+| [IE-52](IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](IE-52/problem.pdf) · [TeX](IE-52/problem.tex) |
+| [IE-53](IE-53/README.md) | Spectral support of a four-step restarted cycle | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-53/problem.pdf) · [TeX](IE-53/problem.tex) |
+| [IE-54](IE-54/README.md) | Best intermediate iterate for a pole in a spectral gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-54/problem.pdf) · [TeX](IE-54/problem.tex) |
+| [IE-55](IE-55/README.md) | Does the polynomial obstruction really slow conjugate gradients? | **🔵 OPEN** | extreme | broadly interesting | [PDF](IE-55/problem.pdf) · [TeX](IE-55/problem.tex) |
+| [IE-56](IE-56/README.md) | How hard is inversion on narrow spectral intervals? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-56/problem.pdf) · [TeX](IE-56/problem.tex) |
+| [IE-57](IE-57/README.md) | Can Dubrulle’s residual basis lose a search direction? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-57/problem.pdf) · [TeX](IE-57/problem.tex) |
+| [IE-58](IE-58/README.md) | Rational compression of Arnoldi without an adjoint | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](IE-58/problem.pdf) · [TeX](IE-58/problem.tex) |
 | [KE-01](KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](KE-01/problem.pdf) · [TeX](KE-01/problem.tex) |
 
 ## Retained entries outside the open count
@@ -36,5 +65,6 @@
 | [IE-25](IE-25/README.md) | Perturbed MILU conditioning for Neumann problems in two and three dimensions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](IE-25/problem.pdf) · [TeX](IE-25/problem.tex) |
 | [IE-26](IE-26/README.md) | Sharp stability bounds for perturbed Fourier interpolation | **✅ SOLVED** | challenging | interesting to the community | [PDF](IE-26/problem.pdf) · [TeX](IE-26/problem.tex) |
 | [IE-28](IE-28/README.md) | Positive diagonal preconditioning with a nilpotent stiff limit | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](IE-28/problem.pdf) · [TeX](IE-28/problem.tex) |
+| [IE-50](IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](IE-50/problem.pdf) · [TeX](IE-50/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

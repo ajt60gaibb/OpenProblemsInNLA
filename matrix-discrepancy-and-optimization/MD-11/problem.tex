@@ -1,0 +1,97 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MD-11 - A
+solver for mixed positive semidefinite
+constraints},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MD-11}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix discrepancy and optimization\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}A
+solver for mixed positive semidefinite constraints\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} broadly
+interesting\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Preconditioning
+
+\textbf{Rating rationale:} Controlling both extremal eigenvalues through
+normalized exponential gradients imposes stringent access and iteration
+constraints. A solution would connect scalable semidefinite optimization
+to preconditioner design.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For nonzero PSD \(P_i\) and PSD \(C_i\) of orders at most \(d\),
+\(i\le n\), put \(P(w)=\sum_iw_iP_i\), \(C(w)=\sum_iw_iC_i\), and
+\(\rho=\max(1,\max_i\|C_i\|_2/\|P_i\|_2)\). Find nonzero \(w\ge0\) with
+\(\lambda_{\max}P(w)\le(1+\varepsilon)\lambda_{\min}C(w)\) or certify
+infeasibility with multiplier one. Can this be done in
+\(\mathop{\mathrm{poly}}\nolimits(\log(2nd\rho),1/\varepsilon)\)
+iterations, each using a constant number of vector operations and
+approximate normalized exponential gradients for \(P(w)\) and \(-C(w)\)
+with the tolerances and argument bounds of (44)?
+
+\subsection{Relevance}\label{relevance}
+
+A positive answer would accelerate several preconditioner constructions
+in which each constraint is a weighted sum of PSD matrices.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Jambulapati et al.~(2023), Appendix D, Def. 3 and Assumption 1.
+\href{https://arxiv.org/abs/2310.18265}{\emph{Structured Semidefinite
+Programming for Recovering Structured Preconditioners}}.
+
+\textbf{Editorial formulation.} The restriction on each iteration is
+essential. Footnote 9 flags a flaw in an earlier claim. Recent work at
+\href{https://arxiv.org/abs/2611.30805}{arXiv 2611.30805} concerns
+linear constraints. Requiring a nonzero weight vector excludes the
+vacuous homogeneous solution.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

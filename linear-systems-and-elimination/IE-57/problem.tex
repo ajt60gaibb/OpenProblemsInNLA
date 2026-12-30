@@ -1,0 +1,96 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={IE-57 - Can
+Dubrulle's residual basis lose a search
+direction?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-57}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Linear systems and elimination\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+Dubrulle's residual basis lose a search direction?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Block conjugate gradients
+
+\textbf{Rating rationale:} An arbitrary orthonormal completion affects
+future directions even when the associated residual component vanishes.
+A precise criterion would guide the handling of rank loss in block
+conjugate gradients.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For real SPD \(A\), start with \(S_0=W_0\) from the thin QR
+factorization \(R_0=W_0\Sigma_0\) of a residual block. Iterate
+\(W_k Z_k=W_{k-1}-AS_{k-1}(S_{k-1}^\top AS_{k-1})^{-1}\) by thin QR,
+\(S_k=W_k+S_{k-1}Z_k^\top\), \(\Sigma_k=Z_k\Sigma_{k-1}\). When a QR
+input loses rank, characterize the orthonormal completions that preserve
+block residual orthogonality \(R_i^\top R_j=0\) for \(i\ne j\),
+\(R_i=W_i\Sigma_i\), and keep every search Gram matrix invertible up to
+convergence.
+
+\subsection{Relevance}\label{relevance}
+
+An exact criterion would say when a solver can continue with a fixed
+block width after some right-hand sides have converged.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Tichý, Meurant \& Šimonová (2025), Algorithm 5, §8.
+\href{https://arxiv.org/abs/2502.16998}{\emph{Block CG algorithms
+revisited}}.
+
+\textbf{Editorial formulation.} The derivation assumes full ranks. The
+paper asks which orthogonalities persist and whether the direction
+solves always exist. The variable-width Lanczos analysis at
+\href{https://arxiv.org/abs/2609.08066}{arXiv 2609.08066} uses explicit
+truncation instead.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

@@ -1,0 +1,95 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MD-13 - Can
+the unprojected Bures barycenter iteration be
+dimension-free?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MD-13}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix discrepancy and optimization\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+the unprojected Bures barycenter iteration be dimension-free?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Matrix means
+
+\textbf{Rating rationale:} The iterates may approach poorly conditioned
+matrices before reaching the barycenter. A dimension-free bound would
+justify the unmodified covariance averaging method on large matrices.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For positive weights summing to one and
+\(\alpha I\preceq A_i,X_0\preceq\beta I\), put
+\(H(X)=\sum_i w_i(X^{1/2}A_iX^{1/2})^{1/2}\). Does
+\(X_{k+1}=X_k^{-1/2}H(X_k)^2X_k^{-1/2}\) reduce the gap in
+
+\[\sum_iw_i\mathop{\mathrm{tr}}\nolimits(X+A_i)-2\mathop{\mathrm{tr}}\nolimits H(X)\]
+
+by a factor \(\epsilon\) within
+\(\mathop{\mathrm{poly}}\nolimits(\beta/\alpha)\log(2/\epsilon)\)
+iterations, uniformly in matrix size?
+
+\subsection{Relevance}\label{relevance}
+
+This is the full-step iteration used for covariance averaging. The
+question tests whether the usual implementation has a rate controlled by
+conditioning alone.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Afham (2026), abstract and introduction, unprojected variant.
+\href{https://arxiv.org/abs/2609.03762}{arXiv 2609.03762}.
+
+\textbf{Editorial formulation.} Afham obtains a dimension-independent
+rate by clipping eigenvalues after each step. A rate for a different
+barycenter map would not establish this recurrence's behavior.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

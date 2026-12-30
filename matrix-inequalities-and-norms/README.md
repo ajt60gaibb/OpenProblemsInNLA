@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**6 problems with open targets.** 26 retained entries are excluded from the open count.
+**32 problems with open targets.** 26 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -12,6 +12,32 @@
 | [MI-11](MI-11/README.md) | Lieb's permanental dominance conjecture | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-11/problem.pdf) · [TeX](MI-11/problem.tex) |
 | [MI-12](MI-12/README.md) | Marcus's inequality for the permanent of block permanents | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](MI-12/problem.pdf) · [TeX](MI-12/problem.tex) |
 | [MI-25](MI-25/README.md) | Dimension-independent Hlawka constants for Schatten norms | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-25/problem.pdf) · [TeX](MI-25/problem.tex) |
+| [MI-33](MI-33/README.md) | Can block tests certify a whole cone of immanant inequalities? | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-33/problem.pdf) · [TeX](MI-33/problem.tex) |
+| [MI-34](MI-34/README.md) | Stone’s principal-minor conjecture | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-34/problem.pdf) · [TeX](MI-34/problem.tex) |
+| [MI-35](MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-35/problem.pdf) · [TeX](MI-35/problem.tex) |
+| [MI-36](MI-36/README.md) | Are bad product orderings rare for Wishart inputs? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-36/problem.pdf) · [TeX](MI-36/problem.tex) |
+| [MI-37](MI-37/README.md) | The projective-plane bound under a total sparsity budget | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-37/problem.pdf) · [TeX](MI-37/problem.tex) |
+| [MI-38](MI-38/README.md) | A two-sided Ky Fan bound for a generalized commutator | **🟡 PARTIAL** | hard | interesting to the community | [PDF](MI-38/problem.pdf) · [TeX](MI-38/problem.tex) |
+| [MI-39](MI-39/README.md) | The equal-weight Ruskai–Audenaert decomposition | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-39/problem.pdf) · [TeX](MI-39/problem.tex) |
+| [MI-40](MI-40/README.md) | The exact real Grothendieck constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](MI-40/problem.pdf) · [TeX](MI-40/problem.tex) |
+| [MI-41](MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MI-41/problem.pdf) · [TeX](MI-41/problem.tex) |
+| [MI-42](MI-42/README.md) | Sharp asymptotic Ky Fan gaps for nonsquare truncations | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-42/problem.pdf) · [TeX](MI-42/problem.tex) |
+| [MI-43](MI-43/README.md) | When is a balanced multipartite adjacency matrix extremal? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-43/problem.pdf) · [TeX](MI-43/problem.tex) |
+| [MI-44](MI-44/README.md) | Smallest truncated Schatten norm under connectivity | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-44/problem.pdf) · [TeX](MI-44/problem.tex) |
+| [MI-45](MI-45/README.md) | A strict growth bound for maximal real Schur norms | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](MI-45/problem.pdf) · [TeX](MI-45/problem.tex) |
+| [MI-46](MI-46/README.md) | Is every norm above two attainable by a binary mask? | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-46/problem.pdf) · [TeX](MI-46/problem.tex) |
+| [MI-47](MI-47/README.md) | Largest supports stable under arbitrary block sign changes | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-47/problem.pdf) · [TeX](MI-47/problem.tex) |
+| [MI-48](MI-48/README.md) | Exact stabilization of block amplification | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-48/problem.pdf) · [TeX](MI-48/problem.tex) |
+| [MI-49](MI-49/README.md) | Can amplification increase a Schur norm by an unbounded factor? | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-49/problem.pdf) · [TeX](MI-49/problem.tex) |
+| [MI-50](MI-50/README.md) | A Ky Fan refinement for a deformed commutator | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](MI-50/problem.pdf) · [TeX](MI-50/problem.tex) |
+| [MI-51](MI-51/README.md) | Optimal commuting dilation of a pair | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-51/problem.pdf) · [TeX](MI-51/problem.tex) |
+| [MI-52](MI-52/README.md) | The logarithmic gap in sparse spectral certificates | **🔵 OPEN** | challenging | broadly interesting | [PDF](MI-52/problem.pdf) · [TeX](MI-52/problem.tex) |
+| [MI-53](MI-53/README.md) | Subpolynomial distortion for the two-to-four norm | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-53/problem.pdf) · [TeX](MI-53/problem.tex) |
+| [MI-54](MI-54/README.md) | Best exponential decay in the trace deficit | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-54/problem.pdf) · [TeX](MI-54/problem.tex) |
+| [MI-55](MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MI-55/problem.pdf) · [TeX](MI-55/problem.tex) |
+| [MI-56](MI-56/README.md) | Where do binary Schur norms first accumulate? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-56/problem.pdf) · [TeX](MI-56/problem.tex) |
+| [MI-57](MI-57/README.md) | How large a block gives relative accuracy for a Schur norm? | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-57/problem.pdf) · [TeX](MI-57/problem.tex) |
+| [MI-58](MI-58/README.md) | Normalized sparse rectangle sums | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-58/problem.pdf) · [TeX](MI-58/problem.tex) |
 
 ## Retained entries outside the open count
 

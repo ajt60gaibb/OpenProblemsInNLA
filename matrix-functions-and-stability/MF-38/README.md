@@ -1,0 +1,29 @@
+# MF-38 — Finite-precision near-optimality for a squared resolvent
+
+<!-- navigation -->
+[All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
+<!-- /navigation -->
+
+**Topic:** Lanczos approximation  
+**Difficulty:** challenging  
+**Importance:** interesting to the community  
+**Status:** Open  
+**Last checked:** 2026-12-30
+
+**Rating rationale:** A small backward perturbation can destroy the spectral relations that make a particular vector easy to approximate. A near-optimality bound would explain when Lanczos retains that advantage despite loss of orthogonality.
+
+## Problem statement
+
+Let $`A`$ be SPD with spectrum in $`[1,2]`$. Compute $`k\ge2`$ steps of textbook three-term Lanczos in binary round-to-nearest with unit roundoff $`u`$ and no reorthogonalization, assuming representable data, sequential sums, no breakdown and unbounded exponents. For the stored $`\widehat Q_k,\widehat T_k`$, can $`\|A^{-2}b-\|b\|_2\widehat Q_k\widehat T_k^{-2}e_1\|_2`$ be bounded by $`C\min_{y\in\mathcal K_{k-1}(A,b)}\|A^{-2}b-y\|_2+u\mathop{\mathrm{poly}}\nolimits(n,k)\|b\|_2`$ for absolute $`C`$ and a fixed polynomial, whenever $`u\mathop{\mathrm{poly}}\nolimits(n,k)\le 1/10`$? Evaluate the final projected expression exactly.
+
+## Relevance
+
+The comparison asks whether rapid approximation from spectral clusters survives errors in the Lanczos basis itself.
+
+## References and status check
+
+Amsel et al. (2024 revision), Thm. 4 and §5, finite precision paragraph. [*Nearly Optimal Approximation of Matrix Functions by the Lanczos Method*](https://arxiv.org/abs/2303.03358).
+
+**Editorial formulation.** Exact arithmetic gives $`C=8`$ here. Finite-precision interval approximation bounds in [arXiv 1708.07788](https://arxiv.org/abs/1708.07788) permit much larger errors than the best vector on the actual Krylov space. This is a well-conditioned double-pole test case.
+
+The literature check through 30 December 2026 found no complete resolution of the stated target.
