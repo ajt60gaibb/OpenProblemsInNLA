@@ -29,3 +29,13 @@ Epperly, Meier & Nakatsukasa (2025 revision), Algorithm 3, §4.4 and (6.2). [*Fa
 The authors prove stability for a Lanczos inner solver and leave the CG version as a conjecture. The target is forward accuracy of a well-conditioned preconditioned system under inexact applications, distinct from [IE-20](../../linear-systems-and-elimination/IE-20/README.md).
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Proposed resolution — 30 December 2026
+
+**Author:** Nima Sahraneshinsamani
+
+A self-contained Telescoping-Lyapunov proof with explicit constants establishes forward accuracy of ordinary floating-point Hestenes–Stiefel CG from zero as the inner solver in SPIR across the full distortion range $`\eta\le0.9`$ ($`\mu=1/4`$, $`L=105`$, $`K=L/\mu=420`$), with no Greenbaum–Strakoš or `[MMS18]` dependency. Under the Theorem 8.2 hypothesis $`n\ge\log(1/(\kappa_2(A)u))`$, the $`k_* u`$ term is absorbed into the polynomial dimension factor, yielding $`\|\widehat x_{k_*}-M^{-1}c\|_2\lesssim\kappa_2(A)u\|c\|_2`$ within $`k_*=O(\log(1/u))`$ steps. Without $`n\ge\log(1/(\kappa_2(A)u))`$, the bound carries an explicit single logarithm in the $`u`$ term: $`O(\kappa_2(A)u+u\log(1/u))`$.
+
+- **Repository (pinned commit):** [snima/ie43-spir-cg](https://github.com/snima/ie43-spir-cg/tree/f3fc13369123fdfdfd11d805a92ee68d832d2fe2)
+- **PDF paper:** [paper/ie43_spir_cg.pdf](https://github.com/snima/ie43-spir-cg/blob/f3fc13369123fdfdfd11d805a92ee68d832d2fe2/paper/ie43_spir_cg.pdf)
+- **Lean 4 formalization:** `lean-ie43/` (`leanprover/lean4:v4.35.0`, Mathlib-only `Challenge.lean`, 3,641 lines, zero `sorry`, axioms `Classical.choice`, `Quot.sound`, `propext`). `lake build` exits `0` (`3327 jobs`); `scripts/check_boundary.py` and `scripts/negative_control.sh` pass.
