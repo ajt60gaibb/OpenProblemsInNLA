@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**7 problems with open targets.** 7 retained entries are excluded from the open count.
+**16 problems with open targets.** 7 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -13,6 +13,15 @@
 | [AC-10](AC-10/README.md) | An explicit rational Valiant-rigid matrix family | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-10/problem.pdf) · [TeX](AC-10/problem.tex) |
 | [AC-11](AC-11/README.md) | The least positive permanent of a sign matrix | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](AC-11/problem.pdf) · [TeX](AC-11/problem.tex) |
 | [AC-13](AC-13/README.md) | Deterministic near-quadratic matrix multiplication verification | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-13/problem.pdf) · [TeX](AC-13/problem.tex) |
+| [AC-14](AC-14/README.md) | Seventeen or eighteen general products for a block Gram matrix? | **🔵 OPEN** | challenging | interesting to the community | [PDF](AC-14/problem.pdf) · [TeX](AC-14/problem.tex) |
+| [AC-15](AC-15/README.md) | Combining triangular and Gram recursion | **🔵 OPEN** | challenging | interesting to the community | [PDF](AC-15/problem.pdf) · [TeX](AC-15/problem.tex) |
+| [AC-16](AC-16/README.md) | Stability at twelve bilinear additions | **🔵 OPEN** | challenging | interesting to the community | [PDF](AC-16/problem.pdf) · [TeX](AC-16/problem.tex) |
+| [AC-17](AC-17/README.md) | A semidefinite bound on graph tensor rank | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-17/problem.pdf) · [TeX](AC-17/problem.tex) |
+| [AC-18](AC-18/README.md) | Attaining the sharp three-tensor exponent | **🔵 OPEN** | extreme | broadly interesting | [PDF](AC-18/problem.pdf) · [TeX](AC-18/problem.tex) |
+| [AC-19](AC-19/README.md) | Ordinary border rank of the permanent | **🔵 OPEN** | extreme | interesting to the community | [PDF](AC-19/problem.pdf) · [TeX](AC-19/problem.tex) |
+| [AC-20](AC-20/README.md) | Waring rank of the cubic trace | **🔵 OPEN** | hard | interesting to specialist | [PDF](AC-20/problem.pdf) · [TeX](AC-20/problem.tex) |
+| [AC-21](AC-21/README.md) | Do three groups suffice for every graph contraction? | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](AC-21/problem.pdf) · [TeX](AC-21/problem.tex) |
+| [AC-22](AC-22/README.md) | Log-rank and deterministic matrix access | **🔵 OPEN** | extreme | broadly interesting | [PDF](AC-22/problem.pdf) · [TeX](AC-22/problem.tex) |
 
 ## Retained entries outside the open count
 

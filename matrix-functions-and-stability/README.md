@@ -2,13 +2,27 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**3 problems with open targets.** 23 retained entries are excluded from the open count.
+**17 problems with open targets.** 23 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [MF-15](MF-15/README.md) | Critical exponent for generalized doubly nonnegative matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-15/problem.pdf) · [TeX](MF-15/problem.tex) |
 | [MF-20](MF-20/README.md) | Decidability of zero hitting by a matrix exponential | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MF-20/problem.pdf) · [TeX](MF-20/problem.tex) |
 | [MF-25](MF-25/README.md) | Maximum degree of real polynomials with a multiplication budget | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MF-25/problem.pdf) · [TeX](MF-25/problem.tex) |
+| [MF-26](MF-26/README.md) | Common poles for the exponential integrator functions | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-26/problem.pdf) · [TeX](MF-26/problem.tex) |
+| [MF-27](MF-27/README.md) | Do all poles of the best rational approximants escape? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-27/problem.pdf) · [TeX](MF-27/problem.tex) |
+| [MF-28](MF-28/README.md) | Sharp spectral-norm conditioning of a normal Sylvester equation | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-28/problem.pdf) · [TeX](MF-28/problem.tex) |
+| [MF-29](MF-29/README.md) | Stable updates of the smallest singular vector in AAA | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-29/problem.pdf) · [TeX](MF-29/problem.tex) |
+| [MF-30](MF-30/README.md) | The next-order threshold for a positivity-preserving rational exponential | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-30/problem.pdf) · [TeX](MF-30/problem.tex) |
+| [MF-31](MF-31/README.md) | Do positive principal minors of both A and its square imply stability? | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MF-31/problem.pdf) · [TeX](MF-31/problem.tex) |
+| [MF-32](MF-32/README.md) | How much sign symmetry suffices? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MF-32/problem.pdf) · [TeX](MF-32/problem.tex) |
+| [MF-33](MF-33/README.md) | Stability under strict almost-principal sign constraints | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MF-33/problem.pdf) · [TeX](MF-33/problem.tex) |
+| [MF-34](MF-34/README.md) | A coefficient test for all powers of a Toeplitz matrix | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-34/problem.pdf) · [TeX](MF-34/problem.tex) |
+| [MF-35](MF-35/README.md) | Critical exponents of perfect sparsity patterns | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-35/problem.pdf) · [TeX](MF-35/problem.tex) |
+| [MF-36](MF-36/README.md) | Does the rescaled lowest eigenvalue of a three-matrix Karcher mean converge? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-36/problem.pdf) · [TeX](MF-36/problem.tex) |
+| [MF-37](MF-37/README.md) | Quantifying a Toeplitz starting guess for the Karcher iteration | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MF-37/problem.pdf) · [TeX](MF-37/problem.tex) |
+| [MF-38](MF-38/README.md) | Finite-precision near-optimality for a squared resolvent | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-38/problem.pdf) · [TeX](MF-38/problem.tex) |
+| [MF-39](MF-39/README.md) | Variation diminishing at the level of density | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MF-39/problem.pdf) · [TeX](MF-39/problem.tex) |
 
 ## Retained entries outside the open count
 

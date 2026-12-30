@@ -1,0 +1,159 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-74 - Unitary
+uniqueness for block, multilevel and reduced GLT
+algebras},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-74}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Unitary
+uniqueness for block, multilevel and reduced GLT algebras\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Needs verification\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Generalized locally Toeplitz sequences
+
+\textbf{Rating rationale:} Scalar eigenvalue matching cannot track the
+relative positions of block matrix units. A common choice of coordinates
+would transfer a symbol calculus across multilevel grids and restricted
+domains.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For fixed \(r,d\), does a maximal generalized locally Toeplitz (GLT)
+star algebra with alternative generators, or one with an isometrically
+equivalent symbol algebra, agree with the standard GLT algebra up to one
+common unitary conjugation at every size for \(r\times r\) measurable
+symbols on \(D=\Omega\times[-\pi,\pi]^d\)? Take \(\Omega=[0,1]^d\) or a
+bounded Jordan-measurable domain of positive measure. Match the actual
+matrix sizes in the two algebras and take the limit as
+\(\min_i n_i\to\infty\). Here \(Z\) denotes the sequences with empirical
+singular-value law tending to a point mass at zero.
+
+\subsection{Status check}\label{status-check}
+
+\textbf{Needs verification.} The following editorial argument is
+conditional. The exact hypotheses on the symbol map and maximality must
+be matched to the conjecture before assigning a resolution. No
+independent proof audit has been completed.
+
+\subsection{What changes for blocks}\label{what-changes-for-blocks}
+
+Scalar partition projections do not encode matrix multiplication within
+a block. Under the saturated unital isometric star-isomorphism
+assumptions in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-73/README.md}{SP-73},
+use nested finite algebras of step functions taking values in
+\(M_r(\mathbb C)\). Assume the symbol distance of a projection from zero
+is its integrated normalized rank, as for the singular-value metric.
+Normalize the measure of \(D\) to one.
+
+\subsection{Lift the matrix units}\label{lift-the-matrix-units}
+
+For one finite partition, let \(e_{ab}^{E}=1_E e_{ab}\) be the matrix
+units on a cell \(E\). As in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-73/README.md}{SP-73},
+replace their diagonal representatives by mutually orthogonal
+projections \(P_{Ea}\) of normalized rank tending to \(\mu(E)/r\). At
+size \(N\) give all \(r\) projections for one cell the same rank
+\(\lfloor N\mu(E)/r\rfloor\). This costs only \(o(N)\) dimensions for
+fixed partition. Leave the remaining \(o(N)\) directions unused in both
+models.
+
+\subsection{Recover coherent off-diagonal
+factors}\label{recover-coherent-off-diagonal-factors}
+
+For each cell lift \(e_{a1}^{E}\) and compress the lift to a map \(T\)
+from \(P_{E1}\) to \(P_{Ea}\). This represents the same class by the
+matrix-unit relations. Now \(T^*T-P_{E1}\in Z\). The two ranges have
+equal dimension, so replacing the singular values of this map by one
+gives an isometry \(V_a\) between them, differing from \(T\) by a
+zero-distributed sequence. Use \(V_1=P_{E1}\). The products \(V_aV_b^*\)
+are exact matrix units and represent all the required classes
+simultaneously.
+
+\subsection{Conjugate and exhaust}\label{conjugate-and-exhaust}
+
+The two finite models have equal multiplicities on every cell. Send an
+orthonormal basis of the first range to its counterpart and transport it
+using the \(V_a\). Extend on the unused directions. The diagonal
+selection in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-73/README.md}{SP-73}
+applies to the finite matrix units, with thresholds in \(\min_i n_i\).
+Simple matrix functions are dense. The reduced case uses the same
+argument on the restricted probability space. No special geometry of the
+grid enters after the two size sequences agree.
+
+\subsection{Scope of this argument}\label{scope-of-this-argument}
+
+This addresses the full symbol-quotient reading. To use it for an
+axiomatic formulation one must check the range, the quotient metric, the
+ambient identity and closure under zero-distributed perturbations. It
+gives no fast or sparse construction of the conjugating unitaries. For
+the reduced framework see Barbarino, §§2 and 4.
+\href{https://arxiv.org/abs/2010.03492}{arXiv 2010.03492}
+
+\subsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  S. Serra-Capizzano,
+  \href{https://arxiv.org/abs/2509.19544}{\emph{Spectral theory of
+  matrix-sequences: perspectives of the GLT analysis and beyond}},
+  Research Program 7, p.~15.
+\item
+  V. Loi and S. Serra-Capizzano, \emph{Uniqueness conjectures on maximal
+  GLT star-algebras}, §3, block, multilevel and reduced settings (2026
+  manuscript).
+\end{itemize}
+
+Related questions include
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-72/README.md}{SP-72}
+and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/eigenvalues-and-inverse-problems/SP-73/README.md}{SP-73}.
+\end{document}

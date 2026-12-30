@@ -1,0 +1,105 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-45 - Counting
+tiny singular values of shifted band
+matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-45}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Counting
+tiny singular values of shifted band matrices\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Random matrices
+
+\textbf{Rating rationale:} A shrinking singular-value interval probes
+local fluctuations beyond the reach of a global circular law. The count
+controls a delicate contribution to shifted log determinants and
+eigenvalue stability.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(X_{ij}=\sqrt{s_{ij}}\xi_{ij}\) with independent centered
+unit-variance entries \(\xi_{ij}\) whose absolute moments of every fixed
+order are bounded uniformly. Suppose \(S=(s_{ij})\) is doubly
+stochastic, \(\max_{ij}s_{ij}\le C/W\), \(W\ge N^{c_0}\) for fixed
+\(c_0>0\), and the following inverse bound holds. For each fixed
+\(0<|z|<1\) assume there exist \(a,b>0\) independent of \(N,W\) such
+that for \(|y_1+1-|z|^2|,|y_2+|z|^2|\le a\), the inverse of
+
+\[I_{2N}-\begin{pmatrix}y_2 S&y_1S^\top\\ y_1 S& y_2 S^\top\end{pmatrix}\]
+
+has induced infinity norm at most \(b(\log N)^b\). Fix a small
+\(\tau>0\) and \(\tau\le |z|\le 1-\tau\). Is the probability that
+\(\#\{j:s_j(X-zI)\le W^{-1}\}\ge N^{1+\varepsilon}/W\) of order
+\(O_{D,\varepsilon,\tau}(N^{-D})\) for all \(\varepsilon,D>0\), where
+\(s_j\) denotes a singular value?
+
+\subsection{Relevance}\label{relevance}
+
+The logarithmic determinant in Hermitization is sensitive to an entire
+tail of tiny singular values.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Han (2026 revision), Appendix A, Conjecture A.4 and (A.6).
+\href{https://arxiv.org/abs/2508.18143}{arXiv 2508.18143}.
+
+Han withdrew Theorem 2.1. The conjectured local law would imply this
+count. A global weak limit alone would not. The moment and inverse
+hypotheses in A.1 are required.
+
+The circular law in \href{https://arxiv.org/abs/2611.25547}{arXiv
+2611.25547} concerns global eigenvalue measures. The present question
+asks for fine singular-value counts under moment assumptions alone on
+the standardized entries.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

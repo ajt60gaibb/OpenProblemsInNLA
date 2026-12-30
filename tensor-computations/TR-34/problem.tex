@@ -1,0 +1,96 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={TR-34 - Exact
+threshold for finding rank-one matrices in a
+subspace},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-34}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Tensor computations\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Exact
+threshold for finding rank-one matrices in a subspace\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Structured recovery
+
+\textbf{Rating rationale:} Minors that share matrix entries obey strong
+dependencies. Showing that only the planted directions matter would give
+a sharp success criterion for an important tensor recovery step.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Take \(R\) generic real \(m\times n\) matrices \(V_i\), with the first
+\(s\) constrained to have rank one and \(0\le s\le R\). If
+\(\binom m2\binom n2\ge\binom{R+1}2-s\), do the \(2\times2\) minors of
+\(\sum_i z_iV_i\) span all quadratics in \(z\) with zero coefficients on
+\(z_1^2,\ldots,z_s^2\)?
+
+\subsection{Relevance}\label{relevance}
+
+This asks whether the linear system for identifying planted rank-one
+directions succeeds whenever its row count permits. It determines a
+bottleneck in algorithms for fourth-order tensors.
+
+\textbf{Possible first step.} Test the predicted threshold by computing
+the coefficient matrix of the minors over a finite field. One full-rank
+example certifies the corresponding generic rank in characteristic zero.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Dastidar, Weicht and Wein (2025), Conjecture 6.1 and equation (5).
+\href{https://arxiv.org/abs/2504.17947}{\emph{Improving the Threshold
+for Finding Rank-1 Matrices in a Subspace}}.
+
+The reverse strict inequality forces failure. Their exact checks cover
+3,703 parameter cases. The asymptotic proven range reaches about
+\(mn/2\), short of the predicted \(mn/\sqrt2\) when both dimensions
+grow.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

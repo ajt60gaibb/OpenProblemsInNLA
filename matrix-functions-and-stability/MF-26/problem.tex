@@ -1,0 +1,98 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MF-26 - Common
+poles for the exponential integrator
+functions},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-26}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix functions and stability\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Common
+poles for the exponential integrator functions\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Matrix functions
+
+\textbf{Rating rationale:} Shared poles must accommodate several
+different tails at negative infinity without slowing the exponential
+approximation. This would allow shifted factorizations to be reused
+across an integrator stage.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Fix \(L\ge1\) and put \(\varphi_j(x)=\sum_{k\ge0}x^k/(k+j)!\). For real
+polynomials \(q,p_0,\ldots,p_L\) of degree at most \(n\), with \(q\)
+nonvanishing on \((-\infty,0]\), let \(E_n\) be the infimum of
+
+\[\max_{0\le j\le L}\|\varphi_j-p_j/q\|_{\infty,(-\infty,0]}.\]
+
+Is \(\lim E_n^{1/n}=1/H\approx0.1076539192\), where \(H\) is the Halphen
+constant for the exponential?
+
+\subsection{Relevance}\label{relevance}
+
+For a negative semidefinite Hermitian matrix, the same shifted
+factorizations could then serve all functions in an exponential
+integrator without a loss in asymptotic convergence.
+
+\textbf{Possible first step.} Start with the exponential and the first
+integrator function. The numerator correction at zero preserves the
+poles, leaving a weighted error estimate.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Schmelzer (2026), §5, first question after Theorem 4.4.
+\href{https://arxiv.org/abs/2609.14489}{arXiv 2609.14489}.
+
+Theorem 4.4 proves the rate separately for every fixed function. The
+paper proposes correcting the numerator of the exponential approximant
+while leaving its poles unchanged.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

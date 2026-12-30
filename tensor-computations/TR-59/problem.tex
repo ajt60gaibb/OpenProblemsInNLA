@@ -1,0 +1,111 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={TR-59 - Is
+the dominant local mode of CP alternating least squares
+real?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-59}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Tensor computations\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Is
+the dominant local mode of CP alternating least squares real?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Needs verification\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Alternating least squares
+
+\textbf{Rating rationale:} A single regular stationary point with
+complex dominant modes suffices to falsify the claim. This tests the
+spectral assumption behind a parameter choice for accelerated
+alternating least squares.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(J\) be the Jacobian of one cyclic least-squares sweep on the real
+CP objective
+
+\[\tfrac12\|T-\sum_{i=1}^r a_i\otimes b_i\otimes c_i\|_F^2\]
+
+at a local minimum with nonsingular block normal matrices and Hessian
+positive definite transverse to the scaling orbit. On the quotient by
+the infinitesimal rescalings, suppose \(0<\rho(J)<1\). Must \(\rho(J)\)
+itself be an eigenvalue?
+
+\subsection{Relevance}\label{relevance}
+
+A dominant complex pair would invalidate a step used to predict the
+optimal stationary acceleration parameter.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+De Sterck \& He (2020 preprint), Conj. 3.1 and Thm. 3.6.
+\href{https://arxiv.org/abs/2007.01996}{\emph{On the Asymptotic Linear
+Convergence Speed of Anderson Acceleration, Nesterov Acceleration, and
+Nonlinear GMRES}}.
+
+\textbf{Editorial formulation.} The authors give numerical evidence.
+This version spells out the regular three-way case and removes the
+uninformative unit eigenvalues associated with factor scaling. It is a
+question about the iteration, independent of uniqueness of the
+decomposition.
+
+An editorial counterexample awaits independent review. Take \(r=1\) and
+\(T\in\mathbb R^{2\times2\times2}\) with \(T_{111}=1\),
+\(T_{122}=T_{212}=T_{221}=-1/4\) and other entries zero. All three
+factors equal to \(e_1\) give a fixed point with scalar block normal
+matrices equal to one. On the scaling quotient use the product amplitude
+and the three unit-vector angles \(x,y,z\) from \(e_1\). The amplitude
+Hessian is one, its mixed derivatives vanish, and the angular Hessian
+has diagonal one and off-diagonal \(1/4\), so the quotient minimum is
+strict. The amplitude derivative of a sweep is zero. Differentiating the
+three contractions gives \(x'=-(y+z)/4\), \(y'=-(x'+z)/4\),
+\(z'=-(x'+y')/4\). On \((y,z)\) this gives rows \((1/16,-3/16)\) and
+\((3/64,7/64)\). The characteristic polynomial of this block is
+\(t^2-11t/64+1/64\), with two nonreal roots of modulus \(1/8\). The
+other quotient eigenvalues vanish. Thus \(1/8\) itself is absent from
+the spectrum.
+\end{document}

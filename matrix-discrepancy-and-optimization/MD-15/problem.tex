@@ -1,0 +1,96 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MD-15 - Is
+inverse-square accuracy necessary for Random
+Osborne?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MD-15}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix discrepancy and optimization\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Is
+inverse-square accuracy necessary for Random Osborne?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Matrix balancing
+
+\textbf{Rating rationale:} A slow family must keep the aggregate row
+imbalance high through many random local corrections. A matching lower
+bound would identify the accuracy cost inherent in this balancing
+algorithm.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For an irreducible zero-diagonal nonnegative \(n\times n\) input with
+ratio of largest to smallest positive entry at most \(n^{O(1)}\), start
+at the input and independently pick a uniform index at each step.
+Balance its row and column sums by diagonal similarity. Are there
+families with \(\epsilon\to0\),
+\(n=\mathop{\mathrm{poly}}\nolimits(1/\epsilon)\) requiring
+\(\Omega(n/\epsilon^2)\) expected updates until
+\(\|A\mathbf1-A^T\mathbf1\|_1\le\epsilon\sum_{ij}A_{ij}\)?
+
+\subsection{Relevance}\label{relevance}
+
+It would identify a worst-case obstruction to high-accuracy balancing
+even without an extreme initial range of entries.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Altschuler and Parrilo (2020), §9 question 1, accuracy dependence for
+independent uniform updates.
+\href{https://arxiv.org/abs/2004.02837}{\emph{Near-linear convergence of
+the Random Osborne algorithm for Matrix Balancing}}.
+
+\textbf{Editorial formulation.} Their update bound is
+\(O(n\epsilon^{-1}\min\{D,\epsilon^{-1}\}\log n)\) under this weight
+restriction, so a lower-bound family must have large directed diameter
+\(D\).
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

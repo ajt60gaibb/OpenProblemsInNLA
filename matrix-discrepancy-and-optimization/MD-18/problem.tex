@@ -1,0 +1,98 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MD-18 - Are
+typical feasible matrix signings
+isolated?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MD-18}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix discrepancy and optimization\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Are
+typical feasible matrix signings isolated?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Spectral discrepancy
+
+\textbf{Rating rationale:} Counting feasible pairs can put excessive
+weight on atypical samples with many solutions. Understanding a
+uniformly selected solution would reveal whether local sign searches can
+move between feasible states.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Take \(N=\lfloor\tau d^2\rfloor\) independent real GOE matrices \(A_i\)
+of order \(d\) with off-diagonal variance \(1/d\). Fix \(0<\kappa<2\)
+and \(\tau\) for which
+
+\[\mathcal S=\{\sigma\in\{\pm1\}^N:\|\sum_i\sigma_iA_i\|_2\le\kappa\sqrt N\}\]
+
+is nonempty with high probability. For a uniform draw from
+\(\mathcal S\) after sampling the matrices, is the nearest other
+feasible signing at Hamming distance at least \(c(\tau,\kappa)N\) with
+high probability for some \(c>0\)?
+
+\subsection{Relevance}\label{relevance}
+
+This tests whether local sign updates can explore typical good
+cancellations and clarifies the difference between a random feasible
+solution and those found algorithmically.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Maillard (2024), Open Question 1.3, isolation formulation.
+\href{https://arxiv.org/abs/2410.17887}{\emph{Average-case matrix
+discrepancy: satisfiability bounds}}.
+
+\textbf{Editorial formulation.} Bounds on stable algorithms in the
+small-margin regime concern a class of procedures. They do not settle
+the geometry around a uniformly sampled solution.
+\href{https://arxiv.org/abs/2610.01591}{arXiv 2610.01591}
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

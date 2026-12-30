@@ -1,0 +1,100 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-55 - Suppressing
+high-frequency outliers with variable
+diffusion},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-55}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Suppressing
+high-frequency outliers with variable diffusion\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Spline discretizations
+
+\textbf{Rating rationale:} Modifying boundary modes also changes
+approximation properties of the discretization. A simultaneous guarantee
+would improve reliability of high-frequency eigenvalues in
+variable-coefficient spline calculations.
+
+\subsection{Problem statement}\label{problem-statement}
+
+On the unit square with homogeneous Dirichlet data, take a smooth
+symmetric uniformly elliptic diffusion tensor \(A(x)\) and
+tensor-product uniform maximum-continuity splines of fixed degree
+\(p\ge3\) and mesh width \(h\). Can one modify only a fixed number of
+boundary layers of basis functions, independently of \(h\), so that
+every eigenvalue of \(h^2K_hv=\lambda M_hv\) lies within \(o(1)\) of the
+essential range of the interior stiffness-to-mass symbol, retaining
+order \(p\) energy-norm accuracy for smooth solutions? Here \(K_h,M_h\)
+are the Galerkin stiffness and mass matrices in a basis of the modified
+space. Merely changing basis within the same space leaves the pencil
+spectrum invariant.
+
+\subsection{Relevance}\label{relevance}
+
+Isolated high frequencies can dictate stable time steps even if their
+fraction tends to zero. Here \(K_h,M_h\) are the Galerkin stiffness and
+mass matrices.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Serra-Capizzano (2025), RP 6, and Lamsahel et al.~(2025), §5,
+tensor-coefficient formulation.
+\href{https://arxiv.org/abs/2509.19544}{\emph{Spectral theory of
+matrix-sequences: perspectives of the GLT analysis and beyond}}.
+
+\textbf{Editorial formulation.} Special spline subspaces remove the
+outliers of Laplace discretizations. Handling mixed derivatives and
+preserving approximation at the boundary are additional constraints.
+\href{https://arxiv.org/abs/2505.01487}{arXiv 2505.01487}
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

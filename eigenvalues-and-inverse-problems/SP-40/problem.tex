@@ -1,0 +1,99 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-40 - Closure
+of generalized locally Toeplitz sequences under direct
+sums},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-40}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Closure
+of generalized locally Toeplitz sequences under direct sums\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Needs verification\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Structured matrices
+
+\textbf{Rating rationale:} The scalar spatial sampling convention
+changes with the block boundaries. Checking exactly how it interacts
+with closure would justify symbolic assembly rules for a finite number
+of GLT pieces.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Given fixed \(k\) scalar one-level generalized locally Toeplitz
+sequences \(A_{j,n}\) of order \(n\) with symbols \(a_j\), is the
+ordered block diagonal sum of order \(kn\) again scalar GLT, and what is
+its symbol in terms of \(a_1,\ldots,a_k\)?
+
+\subsection{Relevance}\label{relevance}
+
+Direct sums represent independently discretized subdomains. A symbol
+rule would allow their spectral distributions to be tracked within the
+same algebra.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Garoni (2026), closing question on p.~21, equal-size formulation.
+\href{https://arxiv.org/abs/2603.00083}{\emph{Tensor product of GLT
+sequences}}.
+
+\textbf{Editorial formulation.} The paper handles Kronecker products and
+cites a partial result for pure Toeplitz blocks. The unpermuted scalar
+direct sum is a different operation.
+
+Check a possible direct argument before admission. On
+\((j-1)/k< x\le j/k\) use the candidate symbol \(a_j(kx-j+1,\theta)\).
+Diagonal samplers obey this change of variables. For banded Toeplitz
+generators one can mask a full section on both sides by the interval
+projections, with at most bounded-rank boundary changes. The remaining
+check is that approximating-class closure carries this block embedding
+to arbitrary GLT sequences of the indicated sizes.
+
+The closure step requires review before this question can be counted as
+open.
+\end{document}

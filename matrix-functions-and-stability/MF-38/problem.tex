@@ -1,0 +1,98 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={MF-38 - Finite-precision
+near-optimality for a squared
+resolvent},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-38}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Matrix functions and stability\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Finite-precision
+near-optimality for a squared resolvent\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Lanczos approximation
+
+\textbf{Rating rationale:} A small backward perturbation can destroy the
+spectral relations that make a particular vector easy to approximate. A
+near-optimality bound would explain when Lanczos retains that advantage
+despite loss of orthogonality.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(A\) be SPD with spectrum in \([1,2]\). Compute \(k\ge2\) steps of
+textbook three-term Lanczos in binary round-to-nearest with unit
+roundoff \(u\) and no reorthogonalization, assuming representable data,
+sequential sums, no breakdown and unbounded exponents. For the stored
+\(\widehat Q_k,\widehat T_k\), can
+\(\|A^{-2}b-\|b\|_2\widehat Q_k\widehat T_k^{-2}e_1\|_2\) be bounded by
+\(C\min_{y\in\mathcal K_{k-1}(A,b)}\|A^{-2}b-y\|_2+u\mathop{\mathrm{poly}}\nolimits(n,k)\|b\|_2\)
+for absolute \(C\) and a fixed polynomial, whenever
+\(u\mathop{\mathrm{poly}}\nolimits(n,k)\le 1/10\)? Evaluate the final
+projected expression exactly.
+
+\subsection{Relevance}\label{relevance}
+
+The comparison asks whether rapid approximation from spectral clusters
+survives errors in the Lanczos basis itself.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Amsel et al.~(2024 revision), Thm. 4 and §5, finite precision paragraph.
+\href{https://arxiv.org/abs/2303.03358}{\emph{Nearly Optimal
+Approximation of Matrix Functions by the Lanczos Method}}.
+
+\textbf{Editorial formulation.} Exact arithmetic gives \(C=8\) here.
+Finite-precision interval approximation bounds in
+\href{https://arxiv.org/abs/1708.07788}{arXiv 1708.07788} permit much
+larger errors than the best vector on the actual Krylov space. This is a
+well-conditioned double-pole test case.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

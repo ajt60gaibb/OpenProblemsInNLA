@@ -1,0 +1,98 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={IE-54 - Best
+intermediate iterate for a pole in a spectral
+gap},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-54}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Linear systems and elimination\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Best
+intermediate iterate for a pole in a spectral gap\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Lanczos approximation
+
+\textbf{Rating rationale:} Near-singularity of a Ritz matrix can amplify
+the double pole even for a well-conditioned input. A single safe
+intermediate iterate would justify selecting among Lanczos approximants
+for indefinite problems.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Take real symmetric \(A\) with spectrum in
+\([-\kappa,-1]\cup[1,\kappa]\), \(b\ne0\) and \(k\ge2\). Before
+breakdown let \(Q_j\) be the Lanczos basis of \(\mathcal K_j(A,b)\) and
+\(T_j=Q_j^\top A Q_j\). Is
+
+\[\min_{j\le k,\,T_j\text{ invertible}}\|A^{-2}b-Q_jT_j^{-2}Q_j^\top b\|_2\]
+
+bounded by
+\(\mathop{\mathrm{poly}}\nolimits(k,\kappa)\min_{y\in\mathcal K_{k-1}}\|A^{-2}b-y\|_2\)
+uniformly in dimension?
+
+\subsection{Relevance}\label{relevance}
+
+Individual Ritz values can approach the pole even when \(A\) is safely
+invertible.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Amsel et al.~(2024 revision), §5 and Appendix E.2.
+\href{https://arxiv.org/abs/2303.03358}{\emph{Nearly Optimal
+Approximation of Matrix Functions by the Lanczos Method}}.
+
+\textbf{Editorial formulation.} The authors propose a best-iterate
+guarantee for interior poles. This tests a double pole with one step of
+slack from Thm. 4. The 2026 estimates in
+\href{https://arxiv.org/abs/2608.07160}{arXiv 2608.07160} assume
+positive definiteness and a different function class.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

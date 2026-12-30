@@ -19,6 +19,26 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-70 — How many characteristic polynomials fit in an integer box?
+
+**Solution claimed, 30 December 2026.** Luca Blanchi's uniform bound on
+the number of matrices sharing a characteristic polynomial, combined
+with coefficient counting, yields the proposed sharp exponent
+$`n(n+1)/2`$. The uniform bound awaits independent proof review.
+[Problem and counting argument](eigenvalues-and-inverse-problems/SP-70/README.md#solution-claim--2026-12-30) ·
+[Preprint](https://hexagonmath.org/pdf/2612.02606v1).
+
+## 🟠 SP-44 — Circular law with an inhomogeneous variance profile
+
+**Solution claimed, 30 December 2026.** Han and Song's Theorem 1.1 and
+their remark on independent non-identically distributed entries, pp. 3–4,
+cover doubly stochastic profiles with vanishing maximum variance under
+uniform integrability and a concentration condition. The subgaussian
+tails and density bounds in SP-44 imply those conditions. The preprint's
+proof awaits independent review.
+[Problem and scope](eigenvalues-and-inverse-problems/SP-44/README.md#references-and-status-check) ·
+[Preprint](https://arxiv.org/abs/2611.25547).
+
 ## 🟠 TR-24 — Degree-five, six, and nine generation of the Salmon tensor ideal
 
 **Solution claimed, 29 December 2026.** Bomin Rahmani's Theorem 1.1 claims

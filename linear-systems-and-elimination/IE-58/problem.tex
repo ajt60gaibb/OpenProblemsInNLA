@@ -1,0 +1,95 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={IE-58 - Rational
+compression of Arnoldi without an
+adjoint},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-58}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Linear systems and elimination\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Rational
+compression of Arnoldi without an adjoint\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Matrix functions
+
+\textbf{Rating rationale:} For a general Arnoldi process, discarded
+vectors may be needed to orthogonalize the next basis vector. Preserving
+rational approximation quality under a strict storage and product budget
+would extend memory-efficient matrix-function methods.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(A\) be an arbitrary complex \(n\times n\) matrix, \(f\) analytic
+on its numerical range \(W(A)\) and \(q\) a polynomial of degree at most
+\(k\) with zeros outside that set. With \(N=k+sm\le n\), can an
+exact-arithmetic algorithm using at most \(N\) forward products, no
+shifted solves and \(O(n(k+m))\) working storage approximate the full
+Arnoldi vector \(\|b\|_2V_Nf(V_N^*AV_N)e_1\) with error at most
+\(Cs\|b\|_2\min_{\deg p< k}\|f-p/q\|_{\infty,W(A)}\) for an absolute
+\(C\)? Assume no breakdown.
+
+\subsection{Relevance}\label{relevance}
+
+The target preserves rational exactness while making storage independent
+of the number of compression cycles.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Casulli \& Simunec (2024), Algorithm 3, Prop. 4.2 and §6.
+\href{https://arxiv.org/abs/2403.04390}{\emph{A low-memory Lanczos
+method with rational Krylov compression for matrix functions}}.
+
+\textbf{Editorial formulation.} The paper proves a bound with \(4(s-1)\)
+for Hermitian inputs. This specifies a non-Hermitian extension for the
+polynomial outer iteration. The short Lanczos recurrence used to release
+storage is unavailable for general Arnoldi.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

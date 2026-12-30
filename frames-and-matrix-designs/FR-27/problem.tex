@@ -1,0 +1,96 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={FR-27 - Full
+recovery with a single random Fourier
+diffuser},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}FR-27}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Frames and matrix designs\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Full
+recovery with a single random Fourier diffuser\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} broadly
+interesting\par}
+{\sffamily\small\bfseries\color{accent}Status: Open\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Phase retrieval
+
+\textbf{Rating rationale:} One random mask creates correlated
+measurement rows, making independent-sample recovery arguments difficult
+to apply. A sharp algorithmic threshold would inform both fast phase
+retrieval and optical measurement design.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(x\) be uniform on the complex unit sphere in dimension \(n\),
+\(m=\lceil\alpha n\rceil\ge n\), \(P\) the zero-padding map, \(F\) the
+normalized \(m\)-point Fourier matrix, and \(D\) diagonal with
+independent uniform unit phases. For \(A=FDFP\), determine the infimum
+of \(\alpha\) allowing a polynomial-time estimator from \(A,|Ax|^2\)
+with \(\mathbb E\min_{|\zeta|=1}\|\hat x-\zeta x\|_2^2\to0\) as
+\(n\to\infty\), with \(D\) independent of \(x\) and expectation over all
+randomness.
+
+\subsection{Relevance}\label{relevance}
+
+A sharp threshold would quantify the sampling cost of replacing a dense
+random measurement matrix by a pair of fast transforms and one mask.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Allain et al.~(2025), Phasebook Q6.5, zero-padded algorithmic
+formulation.
+\href{https://link.springer.com/article/10.1007/s43670-025-00117-0}{\emph{Phasebook:
+a survey of selected open problems in phase retrieval}}.
+
+\textbf{Editorial formulation.} The survey reports an empirical
+transition near three for the single-diffuser model. It asks for
+rigorous thresholds. Padding and the computational criterion are
+specified here.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

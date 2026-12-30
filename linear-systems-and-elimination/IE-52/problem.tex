@@ -1,0 +1,96 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={IE-52 - Does
+a gap between spectral and numerical radii force faster
+convergence?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-52}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Linear systems and elimination\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Does
+a gap between spectral and numerical radii force faster
+convergence?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to the community\par}
+{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Anderson acceleration
+
+\textbf{Rating rationale:} Strict contraction at the asymptotic rate
+must hold over every residual trajectory, including those that
+repeatedly approach extremal numerical-range directions. This would
+clarify the role of nonnormality in Anderson acceleration.
+
+\subsection{Problem statement}\label{problem-statement}
+
+Let \(W\) be a real matrix with \(\|W\|_2<1\) and
+\(\rho(W)< w(W)=\max_{\|v\|_2=1,\,v\in\mathbb C^n}|v^*Wv|\). For each
+fixed \(m\ge1\), must there exist \(\eta(W,m)< w(W)\) bounding
+\(\limsup_k\|r_k\|_2^{1/k}\) for every initial residual of ordinary
+Anderson acceleration on \(x=Wx+b\) with window \(m\)? Here
+\(r_k=Wx_k+b-x_k\). Choose an affine combination of the most recent
+\(\min(m+1,k+1)\) iterates minimizing the Euclidean norm of the
+corresponding residual, then apply the fixed-point map to that
+combination.
+
+\subsection{Relevance}\label{relevance}
+
+This would give a strict convergence guarantee for nonnormal problems
+even when the numerical range suggests a slower rate.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Lerman \& Zhang (2026), Thms. 5.1 and 5.4, Table S3 and conclusion.
+\href{https://arxiv.org/abs/2610.30073}{\emph{When Windowed Anderson
+Acceleration Converges Faster}}.
+
+The paper establishes the bound with \(w(W)\) and strict improvement
+under an additional moment condition. The supplementary periodic-orbit
+argument leaves general trajectories open.
+
+The literature check through 30 December 2026 found no complete
+resolution of the stated target.
+\end{document}

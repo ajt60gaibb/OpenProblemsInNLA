@@ -1,0 +1,108 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={SP-70 - How
+many characteristic polynomials fit in an integer
+box?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}SP-70}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}Eigenvalues and inverse problems\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+many characteristic polynomials fit in an integer box?\par}
+\vspace{7pt}
+{\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
+to specialist\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\textbf{Topic:} Eigenvalue computation
+
+\textbf{Rating rationale:} Counting coefficient vectors overestimates
+the possibilities unless one can realize them by small integer matrices.
+The exponent would quantify the diversity of exact spectral data under a
+height bound.
+
+\subsection{Problem statement}\label{problem-statement}
+
+For fixed \(n\), determine the sharp exponent in \(H\) of the number of
+distinct characteristic polynomials of integer matrices with
+\(\max_{ij}|a_{ij}|\le H\) as \(H\to\infty\). In particular, is the
+coefficient-counting exponent \(n(n+1)/2\) attainable?
+
+\subsection{Relevance}\label{relevance}
+
+The number of possible spectra bounds the information needed to encode
+exact spectral output.
+
+\subsection{References and status
+check}\label{references-and-status-check}
+
+Abrams et al.~(2022), §6, question 2.
+\href{https://arxiv.org/abs/2212.07032}{\emph{On Eigenvalue Gaps of
+Integer Matrices}}.
+
+\textbf{Editorial formulation.} The 2025 revision
+\href{https://arxiv.org/abs/2310.09052}{arXiv 2310.09052} improves lower
+bounds using irreducible characteristic polynomials. Counting matrices
+with irreducible polynomials is a different statistic.
+
+\subsection{Solution claim ---
+2026-12-30}\label{solution-claim-2026-12-30}
+
+Luca Blanchi's December preprint, Theorem 1 and the paragraph following
+it, claim that for every fixed \(n\) and \(\varepsilon>0\), at most
+\(O_{n,\varepsilon}(H^{n(n-1)/2+\varepsilon})\) integer matrices in the
+box with entry bound \(H\) can share any one characteristic polynomial.
+The bound is uniform over the polynomial.
+\href{https://hexagonmath.org/pdf/2612.02606v1}{Preprint, Theorem 1}.
+
+The box contains \((2\lfloor H\rfloor+1)^{n^2}\) matrices. Dividing this
+count by the claimed multiplicity bound gives at least
+\(\Omega_{n,\varepsilon}(H^{n(n+1)/2-\varepsilon})\) distinct
+characteristic polynomials. The coefficient of \(x^{n-j}\) is a signed
+sum of principal \(j\times j\) minors and has magnitude \(O_n(H^j)\).
+Counting the possible integer coefficients gives the upper bound
+\(O_n(H^{n(n+1)/2})\). Together these yield the proposed sharp exponent
+\(n(n+1)/2\), subject to the claimed uniform bound. The proof of that
+bound awaits independent review.
+\end{document}
