@@ -19,6 +19,15 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-70 — How many characteristic polynomials fit in an integer box?
+
+**Solution claimed, 30 December 2026.** Luca Blanchi's uniform bound on
+the number of matrices sharing a characteristic polynomial, combined
+with coefficient counting, yields the proposed sharp exponent
+$`n(n+1)/2`$. The uniform bound awaits independent proof review.
+[Problem and counting argument](eigenvalues-and-inverse-problems/SP-70/README.md#solution-claim--2026-12-30) ·
+[Preprint](https://hexagonmath.org/pdf/2612.02606v1).
+
 ## 🟠 SP-44 — Circular law with an inhomogeneous variance profile
 
 **Solution claimed, 30 December 2026.** Han and Song's Theorem 1.1 and

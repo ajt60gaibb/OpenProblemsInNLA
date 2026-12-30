@@ -1,6 +1,6 @@
 # All problems and their status
 
-**313 problems with open targets:** 197 open and 116 partially resolved. **176 other retained entries**, excluded from the open count.
+**312 problems with open targets:** 196 open and 116 partially resolved. **177 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 33 solved (published or independently audited); 122 solved with Lean verification.
 
@@ -135,7 +135,6 @@ Retained entries outside the open count:
 | [SP-67](eigenvalues-and-inverse-problems/SP-67/README.md) | Counting positive eigenvalues with a known gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-67/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-67/problem.tex) |
 | [SP-68](eigenvalues-and-inverse-problems/SP-68/README.md) | Smallest cubic obstruction to a two-sided signing | **🔵 OPEN** | hard | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-68/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-68/problem.tex) |
 | [SP-69](eigenvalues-and-inverse-problems/SP-69/README.md) | How rare is an integral symmetric spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-69/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-69/problem.tex) |
-| [SP-70](eigenvalues-and-inverse-problems/SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-70/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-70/problem.tex) |
 | [SP-71](eigenvalues-and-inverse-problems/SP-71/README.md) | Height of an integer change of basis | **🔵 OPEN** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-71/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-71/problem.tex) |
 
 Retained entries outside the open count:
@@ -166,6 +165,7 @@ Retained entries outside the open count:
 | [SP-15](eigenvalues-and-inverse-problems/SP-15/README.md) | Finitely many unitary classes with prescribed shifted singular values | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-15/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-15/problem.tex) |
 | [SP-40](eigenvalues-and-inverse-problems/SP-40/README.md) | Closure of generalized locally Toeplitz sequences under direct sums | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-40/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-40/problem.tex) |
 | [SP-44](eigenvalues-and-inverse-problems/SP-44/README.md) | Circular law with an inhomogeneous variance profile | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-44/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-44/problem.tex) |
+| [SP-70](eigenvalues-and-inverse-problems/SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-70/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-70/problem.tex) |
 | [SP-72](eigenvalues-and-inverse-problems/SP-72/README.md) | Unitary uniqueness of GLT algebras with different generators | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-72/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-72/problem.tex) |
 | [SP-73](eigenvalues-and-inverse-problems/SP-73/README.md) | Unitary uniqueness from an isometric GLT symbol map | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-73/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-73/problem.tex) |
 | [SP-74](eigenvalues-and-inverse-problems/SP-74/README.md) | Unitary uniqueness for block, multilevel and reduced GLT algebras | **⚪ NEEDS VERIFICATION** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-74/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-74/problem.tex) |
