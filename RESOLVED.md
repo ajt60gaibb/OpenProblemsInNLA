@@ -19,6 +19,18 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 RA-22 — Is randomized SVD optimal given both sampled matrices?
+
+**Solution claimed, 30 December 2026.** An AI-derived reflection argument
+shows that every two-pass decoder has worst-case normalized squared
+Frobenius risk at least that of the projection estimator. Epperly and
+Webber's Theorem 3.3 supplies the sharp constant. The new reduction
+(including Haar averaging, rank and tail invariance, and minimax comparison)
+has a local Lean kernel check; the published lower bound and full
+statement correspondence have not been independently formally checked.
+[Proof and original target](randomized-and-low-rank-approximation/RA-22/README.md#proposed-resolution--affirmative-30-december-2026) ·
+[Lean scope and replay](references/ra22-reflection-2026-12-30/README.md).
+
 ## 🟠 SP-70 — How many characteristic polynomials fit in an integer box?
 
 **Solution claimed, 30 December 2026.** Luca Blanchi's uniform bound on
