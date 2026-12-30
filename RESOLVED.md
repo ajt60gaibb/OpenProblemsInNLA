@@ -19,6 +19,11 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 PF-09 — Five squares with separate permutation symmetry
+
+**Lean verified, negative resolution, 30 December 2026.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8367506d3a60af4399320d2a3f34ed1c30e4ac14/pf09-counterexample) shows that the answer is no. It gives a counterexample $`9\|x\|^2\|y\|^2-(x_1+x_2+x_3)^2(y_1+y_2+y_3)^2`$ on $`\mathbb R^3\times\mathbb R^3`$. It is nonnegative and invariant under independent permutations of the $`x`$ and $`y`$ coordinates, and it is a sum of six squares $`(x^TB_jy)^2`$ but not of five. This disproves Conjecture 4.7 of Xu, Cui, and Qi. The Lean theorems `pf09_fiveSquares_false` and `pf09_witness` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the PF-09 page.
+[Original target and resolution](nonnegative-and-positive-factorizations/PF-09/README.md).
+
 ## 🟠 KE-01 — Exploit spectral outliers without losing input sparsity
 
 **Solution claimed, 30 December 2026.** Ashhad Khan's submission claims
