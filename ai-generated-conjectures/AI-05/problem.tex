@@ -1,0 +1,124 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-05 - Do
+CG iterates form a
+disk?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-05}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Do
+CG iterates form a disk?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A grid stencil can propagate information only one edge per step, so
+after \(k\) steps the support lies in a diamond. That bound tells a
+domain decomposition code little about how far the \emph{important} part
+of the response has traveled. The conjecture would let the code predict,
+from a small tridiagonal matrix, what fraction of the iterate it loses
+by discarding distant grid points. It even predicts that about 84\% of
+the squared norm away from the source lies inside half the proposed
+radius.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Draw one family of independent weights on the undirected
+nearest-neighbor edges of \(\mathbb Z^2\), each equal to 1 or 2 with
+probability \(1/2\) each. In the box \([-2k,2k]^2\cap\mathbb Z^2\), use
+the weighted Laplacian \((Lv)(z)=\sum_{y\sim z}c_{\{z,y\}}(v(z)-v(y))\)
+with zero exterior values. Starting from zero, take \(k\) ordinary CG
+steps for \(Lx=\delta_0\). Extend \(x_k\) by zero outside the box. Let
+\(T_k\) be the Lanczos tridiagonal for the same start. Define
+\(a=\sqrt2\) and
+
+\[R_k=2\sqrt{a\,\mathop{\mathrm{tr}}\nolimits(T_k^{-1})},\qquad
+g_R(z)=\frac{\max\{0,\log(R/\Vert z\Vert_2)\}}{2\pi a},\quad z\ne0 .\]
+
+\textbf{Conjecture.} Almost surely, as \(k\to\infty\),
+
+\[\frac{\Vert x_k-g_{R_k}\Vert_{\ell^2(\mathbb Z^2\setminus\{0\})}}
+{\Vert g_{R_k}\Vert_{\ell^2(\mathbb Z^2\setminus\{0\})}}\longrightarrow0.\]
+
+\subsection{Why the radius comes from
+Lanczos}\label{why-the-radius-comes-from-lanczos}
+
+The CG residual polynomial is \(p_k(t)=\det(I-tT_k^{-1})\). Put
+\(q_{k-1}(t)=(1-p_k(t))/t\), so \(x_k=q_{k-1}(L)\delta_0\). No power in
+this polynomial reaches the boundary. The entries of each positive power
+of \(L\) applied to the point source therefore sum to zero. It follows
+that
+
+\[\sum_z x_k(z)=q_{k-1}(0)=-p_k'(0)=\mathop{\mathrm{tr}}\nolimits(T_k^{-1}).\]
+
+Matching this sum to the continuum disk integral fixes the radius
+without a fitted speed or amplitude. The bound \(\lVert L\rVert_2\le16\)
+implies \(\mathop{\mathrm{tr}}\nolimits(T_k^{-1})\ge k/16\), so the
+denominator of the proposed relative error is eventually positive.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+Across 20 random grids, the median relative error fell from 4.29\% at 32
+steps to 0.42\% at 512 steps. A proof would have to connect
+low-frequency homogenization to the polynomials that CG chooses using
+the same random conductances.
+
+\subsection{A first test}\label{a-first-test}
+
+Start with constant conductances and the matching continuum diffusivity.
+Does Fourier analysis of the CG residual polynomial give the same
+truncated logarithm?
+
+\subsection{Related work}\label{related-work}
+
+See \href{https://doi.org/10.1051/m2an/2011018}{Gloria, Appendix A} and
+\href{https://arxiv.org/abs/2202.10742}{Berthier and Li}.
+\end{document}

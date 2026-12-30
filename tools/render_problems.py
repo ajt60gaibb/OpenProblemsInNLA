@@ -99,7 +99,14 @@ def render(source):
     # Keep mathematical titles legible in PDF properties as well as on the page.
     pdf_title = plain_pdf_title(title)
     metadata = {"id": identifier, "title": title, "pdftitle": pdf_title, "category": category}
-    for field, key in [("Difficulty", "difficulty"), ("Importance", "importance"), ("Status", "status"), ("Last checked", "checked")]:
+    fields = [("Status", "status"), ("Last checked", "checked")]
+    if identifier.startswith("AI-"):
+        metadata["ai_proposal"] = True
+        # The first six proposals include longer derivations.
+        metadata["compact_proposal"] = identifier in {"AI-01", "AI-02", "AI-03", "AI-04", "AI-05", "AI-06"}
+    else:
+        fields += [("Difficulty", "difficulty"), ("Importance", "importance")]
+    for field, key in fields:
         match = re.search(r"^\*\*" + field + r":\*\* (.+?)\s*$", body, re.M)
         if not match:
             raise ValueError(f"{identifier}: missing {field}")

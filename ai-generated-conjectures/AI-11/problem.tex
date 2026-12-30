@@ -1,0 +1,109 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-11 - Can
+rounding preserve both mass and the operator
+norm?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-11}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+rounding preserve both mass and the operator norm?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A doubly stochastic matrix transports mass while keeping the uniform
+state fixed. Independent rounding can spoil both properties. Normalizing
+the rows afterward can move the stationary distribution. Can we replace
+a dense transport step by a small number of equally weighted
+permutations, keep the conservation laws exact and still approximate its
+action on every vector?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(P\) be any nonnegative \(n\times n\) matrix whose row and column
+sums are one. For every integer \(d\ge1\), the conjecture is that a
+random integer matrix \(B\) exists with all row and column sums exactly
+\(d\), each \(B_{ij}\) either \(\lfloor dP_{ij}\rfloor\) or
+\(\lceil dP_{ij}\rceil\), and
+
+\[\mathbb E B=dP,\qquad\|B/d-P\|_2\le C/\sqrt d\quad\text{almost surely}\]
+
+for a universal constant \(C\).
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+Every outcome would store at most \(d\) entries per row and decompose
+into \(d\) permutations after clearing the denominator. A single draw
+would approximate every input, and repeated independent draws would
+remain unbiased. The rate is necessary. For the uniform matrix with
+\(d< n\), the squared Frobenius error is \(n/d-1\) and the constant
+vector is in the kernel of the error.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+One route starts with dyadic entries of \(dP\). At the finest
+denominator \(q\), odd numerators form a bipartite graph of even degrees
+at most \(dq\). Seek an edge signing with zero sum at every vertex and
+signed adjacency norm \(O(\sqrt{dq})\). Adding that signing or its
+negative equiprobably halves the denominator without introducing bias.
+The resulting errors sum geometrically. Enforcing exact balance while
+controlling the spectrum is the sticking point.
+
+\subsection{A first test}\label{a-first-test}
+
+Set \(dP_{ij}\in\{0,1/2\}\). This gives a regular bipartite graph of
+degree \(2d\). Can one split its edges into two degree-\(d\) graphs with
+signed adjacency norm \(O(\sqrt d)\)?
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2609.23855}{Jadbabaie, Saberi and Sra}
+control spectral discrepancy and signed degrees. The proposed rounding
+requires exact degrees, unbiased entries and a bound for every outcome.
+\end{document}

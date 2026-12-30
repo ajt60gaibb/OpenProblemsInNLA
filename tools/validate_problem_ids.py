@@ -17,6 +17,9 @@ CATEGORIES = [
     "matrix-discrepancy-and-optimization", "arithmetic-and-complexity",
     "intervals-and-absolute-value-equations",
 ]
+# Protect every published ID, while keeping the literature indexes on CATEGORIES.
+AI_SECTION = "ai-generated-conjectures"
+REGISTERED_SECTIONS = [*CATEGORIES, AI_SECTION]
 ID = re.compile(r"([A-Z]{2})-([0-9]{2,})\Z")
 
 
@@ -45,7 +48,8 @@ def read_registry(text):
         if not isinstance(path, str):
             raise ValueError(f"{identifier}: registry path must be a string")
         parts = PurePosixPath(path).parts
-        if (len(parts) != 3 or parts[0] not in CATEGORIES
+        if (len(parts) != 3 or parts[0] not in REGISTERED_SECTIONS
+                or (parts[0] == AI_SECTION) != identifier.startswith("AI-")
                 or parts[1:] != (identifier, "README.md")
                 or path != "/".join(parts)):
             raise ValueError(f"{identifier}: invalid canonical path {path!r}")
@@ -57,7 +61,7 @@ def discover(paths, read_text):
     entries = {}
     for path in sorted(paths):
         parts = PurePosixPath(path).parts
-        if len(parts) != 3 or parts[0] not in CATEGORIES or parts[2] != "README.md":
+        if len(parts) != 3 or parts[0] not in REGISTERED_SECTIONS or parts[2] != "README.md":
             continue
         lines = read_text(path).splitlines()
         heading = lines[0] if lines else ""
@@ -118,7 +122,7 @@ def validate(root=ROOT, base_ref=None):
         raise ValueError("The problem ID registry must not be a symlink")
     registry = read_registry((root / REGISTRY).read_text(encoding="utf-8"))
     paths = []
-    for category in CATEGORIES:
+    for category in REGISTERED_SECTIONS:
         folder = root / category
         for path in folder.glob("*/README.md"):
             if any(p.is_symlink() for p in (folder, path.parent, path)):

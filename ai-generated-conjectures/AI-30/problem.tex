@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-30 - What
+does a separable heat solver give
+up?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-30}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}What
+does a separable heat solver give up?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Solving \(AX+XB=F\) with positive definite factors can be reduced to
+approximating \(1/(x+y)\) on a spectral rectangle. Positive sums of heat
+operators are attractive because the same construction extends to any
+number of tensor factors. The best two-factor method has much more
+freedom. Does that freedom save a fixed number of terms or a growing
+number?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Fix \(K>1\). On \([1,K]^2\) measure a kernel \(g\) by
+\(E(g)=\max_{x,y}|1-(x+y)g(x,y)|\). Let \(Z_m\) be the infimum over
+\(\sum_{\nu=1}^m u_\nu(x)v_\nu(y)\) with arbitrary continuous real
+factors. Let \(H_m\) be the infimum over
+\(\sum_{\nu=1}^m w_\nu e^{-t_\nu(x+y)}\) with \(w_\nu,t_\nu>0\). For
+each fixed \(K\), the conjecture is
+
+\[0<\liminf_{m\to\infty}\frac{H_m}{\sqrt m\,Z_m}\le\limsup_{m\to\infty}\frac{H_m}{\sqrt m\,Z_m}<\infty.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+For \(A,B\) symmetric positive definite with spectra in \([1,K]\),
+replacing the inverse kernel in their eigenbases by \(g\) gives worst
+relative Frobenius residual \(E(g)\) over all such matrices and nonzero
+loads. Since \(Z_m\) decays geometrically for fixed \(K\), a square-root
+penalty would correspond to a logarithmic number of additional terms. It
+would quantify the price of a representation that keeps working when a
+third spatial coordinate is added.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+A hint comes from first shrinking the interval at fixed \(m\). Rescale
+the sum variable to \(1+z\) with \(|z|\le\delta=(K-1)/(K+1)\). Gaussian
+quadrature for the exponential weight leaves a leading moment error
+\((m!)^2/(2m)!\) at degree \(2m\) in the Taylor expansion.
+Equioscillating that term and comparing with the small-interval Cauchy
+error suggests a ratio \(4^m/(2\binom{2m}{m})\). This grows like
+\(\sqrt{\pi m}/2\). Exchanging the two limits is the unproved step.
+
+\subsection{A first test}\label{a-first-test}
+
+Establish the factor \(\sqrt m\) for a single fixed interval such as
+\([1,2]\). The power of \(m\) disappears from arguments that compare
+only the geometric decay rates.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/1909.06911}{Moussa} identifies the
+unrestricted minimax separation error with a Zolotarev problem. The
+question compares that optimum with positive exponential quadrature at
+the same rank.
+\end{document}

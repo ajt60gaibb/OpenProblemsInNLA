@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-28 - How
+many directions change after one local
+defect?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-28}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+many directions change after one local defect?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Changing a single site in a large matrix costs one rank-one update. The
+occupied eigenspace in a model of a conductor can respond over the
+entire sample. A code updating its density matrix needs to know how many
+vectors it must retain when the gap closes and the temperature drops
+together.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+For even \(n\), let \(H\) be the path adjacency matrix with unit
+off-diagonals and \(K=H+v e_1 e_1^T\) for fixed \(v>0\). Write
+\(f_T(x)=(1+e^{x/T})^{-1}\) for \(T>0\) and \(f_0(x)=\mathbf1_{x<0}\).
+Put \(a=v/\sqrt{1+v^2}\). For fixed \(0<\eta< a\) let \(N_\eta\) count
+singular values of \(f_T(K)-f_T(H)\) exceeding \(\eta\). The following
+asymptotic estimate is conjectured uniformly for \(0\le T\le 1/2\),
+
+\[N_\eta=\frac{2}{\pi^2}\mathop{\mathrm{arcosh}}\nolimits(a/\eta)\log\!\big(\min\{n,1/T\}\big)+O_{v,\eta}(1),\]
+
+taking \(1/0=\infty\).
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+This predicts when a local update stops becoming more expensive as the
+system grows. At fixed temperature the effective rank saturates. At zero
+temperature it should grow logarithmically, with a coefficient that
+depends on both the defect strength and the requested error. The bounded
+remainder would locate the transition to within a constant number of
+vectors.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+An end-site defect shifts the zero-energy sine-wave phase by magnitude
+\(\arctan v\). Its sine gives \(a\). The continuum scattering formula
+suggests the coefficient, while finite level spacing and thermal
+smoothing yield competing cutoffs. At \(v=1\), \(n=2048\) and
+\(\eta=0.1\), the respective counts were 4, 5 and 3 for
+\(T=0,1/n,1/\sqrt n\). A joint estimate must handle both discrete jumps
+and a smooth thermal transition.
+
+\subsection{A first test}\label{a-first-test}
+
+Take \(v=1\) and \(T=0\). The overlap of the two eigenvector bases
+admits a Cauchy representation, suggesting an approach through the
+singular values of a truncated Hilbert matrix.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/1409.1728}{Pushnitski} gives a spectral
+density for regularized differences of spectral projections. This asks
+for finite paths, a joint size and temperature limit, and bounded
+counting error.
+\end{document}

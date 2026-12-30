@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-29 - Can
+rough coefficients change a separator
+rank?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-29}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+rough coefficients change a separator rank?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Two distant separators of a heterogeneous grid interact through a dense
+block after eliminating the interior. Compression depends on singular
+values that may be exponentially smaller than the largest. Can a
+homogeneous calculation still predict how many columns to keep?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+On the square grid \(\{0,\ldots,N\}^2\), ground the horizontal sides.
+Give nearest-neighbor edges independent weights 1 or 2 with equal
+probabilities, halving the resulting weights on edges parallel to and
+lying on the two vertical sides. Eliminate all interior unknowns from
+the weighted Laplacian. Write the Schur complement on the left and right
+sides as \(\begin{pmatrix}A&B\\B^T&D\end{pmatrix}\) and put
+\(C=A^{-1/2}BD^{-1/2}\). For every integer sequence
+\(1\le j=j(N)=o(\sqrt{N/\log N})\), the conjecture is
+
+\[\frac{\sigma_j(C)}{\mathop{\mathrm{sech}}\nolimits(\pi j)}\xrightarrow{\mathbb P}1,\]
+
+with singular values in decreasing order.
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The diagonal blocks set the natural energy units on the two sides. A
+positive answer would justify calibrating the rank at increasingly small
+tolerances from geometry alone in this model. A failure would expose a
+scale on which microscopic scattering alters the apparent cost of a
+direct solver despite a homogeneous macroscopic limit.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+With unit conductances a sine transform gives
+\(\sigma_j=\mathop{\mathrm{sech}}\nolimits(N\gamma_j)\), where
+\(\cosh\gamma_j=2-\cos(\pi j/N)\). Thus \(N\gamma_j=\pi j+O(j^3/N^2)\).
+A scalar effective conductivity also cancels from \(C\). For random
+edges a small additive error in the Schur complement could swamp the
+quantity of interest.
+
+\subsection{A first test}\label{a-first-test}
+
+For \(j=5\), the homogeneous prediction is only about
+\(3.01\times10^{-7}\). Across ten random grids at \(N=192\), the
+observed ratios ranged from 0.974 to 1.034. Test a slowly growing index
+next.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2610.25230}{Hauck, Ma and Peterseim} obtain
+exponential width bounds for local harmonic approximation. This question
+asks for individual discrete singular values, including their leading
+factors, in a random medium.
+\end{document}

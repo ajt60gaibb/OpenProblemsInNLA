@@ -1,0 +1,107 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-27 - How
+large is one basis for all diffusion
+times?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-27}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+large is one basis for all diffusion times?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Computing one snapshot of a diffusion process is a different task from
+saving a basis that can reproduce the solution at any future time. If
+decay rates span several decades, does every decade need its own basis
+of comparable size? The answer matters even with unlimited time for
+offline construction.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+For \(L>1\) let \(D(L)\) be the supremum over all finite real symmetric
+\(A\) with spectrum in \([1,e^L]\) and all real unit vectors \(b\) of
+the smallest dimension of a subspace \(V\) satisfying
+\(\sup_{t\ge0}\|(I-P_V)e^{-tA}b\|_2\le1/L\), with \(P_V\) the orthogonal
+projector. The conjecture is
+
+\[\lim_{L\to\infty}\frac{D(L)}{L\log L}=\frac1{\pi^2}.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The subspace can use the whole matrix and the initial condition. A lower
+bound thus applies to any linear reduced basis, including one chosen
+from exact snapshots. The tolerance is measured relative to the initial
+Euclidean norm. It shrinks with spectral range so that the late part of
+the trajectory remains relevant. The leading constant would give a
+storage target for algorithms based on shifts or snapshots.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For eigenvalues uniform on a log scale, logarithmic time turns the
+snapshots into translates of \(e^{-e^u}\). The Fourier transform of its
+derivative has modulus \(|\Gamma(1+i\omega)|\), with exponential factor
+\(e^{-\pi|\omega|/2}\). The candidate cutoff \(\omega\sim(\log L)/\pi\)
+gives about \(L\omega/\pi\) real modes. At \(L=2048\), the sampled
+mean-square criterion alone required 1,317 modes, against a leading
+prediction of 1,582. The difficulty is a uniform bound for arbitrary
+spectral weights, which may concentrate at any resolution.
+
+\subsection{A first test}\label{a-first-test}
+
+Set all weights equal on a uniform grid of logarithmic eigenvalues.
+Compare the rank from the average over sampled times with the dimension
+required for the worst time.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/1908.02032}{Massei and Robol} give rational
+Krylov constructions for Laplace--Stieltjes functions. Here the target
+is the optimal dimension over all subspaces for a whole trajectory.
+\end{document}

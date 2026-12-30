@@ -1,0 +1,111 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-20 - How
+much can eigenvectors help pivoted
+Cholesky?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-20}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+much can eigenvectors help pivoted Cholesky?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Many kernel benchmarks prescribe eigenvalue decay and then choose a
+convenient eigenbasis. A method that samples actual columns sees both.
+How far could the very same spectrum move us along the error curve just
+by changing the eigenvectors? Even the direction of the change can be
+surprising.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Starting with \(R=A\succ0\), draw \(i\) with probability
+\(R_{ii}/\mathop{\mathrm{tr}}\nolimits R\) and subtract
+\(R_{:,i}R_{i,:}/R_{ii}\) from \(R\). Let \(F_k(A)\) be the expected
+trace after \(k\) such pivots. Define \(G_k\) as the supremum of
+\(F_k(D)/F_k(UDU^T)\) over all orders \(n>k\), positive diagonal \(D\)
+and real orthogonal \(U\). With natural logarithms, the conjecture is
+
+\[\log k-G_k=\Theta(\log\log k)\qquad(k\to\infty).\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The leading logarithm allows a growing separation between a diagonal
+test and the best rotation. The proposed deficit asks how much of that
+separation is accessible at finite budgets. The block construction uses
+many extra coordinates to make the last pivot in each block more likely.
+How many of those coordinates are essential?
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+In the
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-20/example.md}{four-dimensional
+example}, take \(D=\mathop{\mathrm{diag}}\nolimits(10,30,1,1)\) and mix
+the first two coordinates at 45 degrees. The new mean trace is larger
+after two pivots and smaller after three, falling from 1.1670 to 1.1549.
+The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-20/rotation.md}{supporting
+calculations} give the bounds
+\(\log k-O(\log\log k)\le G_k\le 1+\sum_{j=1}^k 1/j\). The upper
+estimate uses independent exponential clocks. The lower construction
+spends many coordinates amplifying the effective rates of its surviving
+blocks. Can a rotation reuse these coordinates more efficiently?
+
+\subsection{A first test}\label{a-first-test}
+
+At an almost extremal spectrum, bound how many pivot histories can leave
+an expensive direction unsampled. Alternatively, exhibit gains
+\(\log k-o(\log\log k)\) along a subsequence.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2207.06503}{Chen, Epperly, Tropp and Webber}
+bound the error relative to spectral tails. This question measures the
+gain from changing only the eigenbasis at the same pivot count.
+\end{document}

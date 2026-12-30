@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-31 - How
+far can the poles travel in model
+reduction?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-31}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+far can the poles travel in model reduction?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+An iterative rational Krylov algorithm repeatedly solves shifted systems
+and moves its shifts to the new reduced poles reflected across the
+imaginary axis. Close to a good reduced model, local convergence theory
+is helpful. Earlier in the run there is a practical concern. Can the
+shifts keep returning to regions that the solver already visited?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Take distinct \(1\le x_1<\cdots< x_n\le K\), \(K>1\), positive \(w_i\),
+and \(1\le r< n\). Start with any sorted shifts \(s^0\in[1,K]^r\). Let
+\(s^{m+1}\) be the ordered zeros of the degree-\(r\) monic orthogonal
+polynomial for the measure
+\(\sum_i w_i\prod_{j=1}^r(x_i+s_j^m)^{-2}\delta_{x_i}\). The conjecture
+is that for an absolute \(C\),
+
+\[\sum_{m=0}^\infty\|\log s^{m+1}-\log s^m\|_1\le Cr\log K,\]
+
+with logarithms taken componentwise.
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+This is the symmetric single-input, single-output iteration for
+\(\sum_i w_i/(z+x_i)\), including the confluent version for repeated
+shifts. The bound would force convergence from every initialization and
+control the number of updates whose average logarithmic movement exceeds
+a prescribed threshold. It allows different limiting models from
+different starts and makes no assertion of global optimality.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For one shift the map is a weighted average of the \(x_i\). Increasing
+the shift tilts its weights toward larger \(x_i\), so the iterates are
+monotone from the first move and the bound holds with \(C=1\). For
+several shifts individual coordinates can move in opposing directions.
+Across 1,200 runs through order 12, the largest recorded partial sum
+divided by \(r\log K\) was 0.962. One run reached the 500-step limit.
+Long slow paths are the main numerical blind spot.
+
+\subsection{A first test}\label{a-first-test}
+
+Study two ordered shifts before considering higher orders. A bound on
+the number of direction changes of each shift, uniform in the number of
+original poles, would suffice in this case.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/1107.5363}{Flagg, Beattie and Gugercin}
+prove local convergence of IRKA at local minima in the symmetric
+setting. The proposal asks for a global path-length bound over all
+positive discrete spectral measures.
+\end{document}

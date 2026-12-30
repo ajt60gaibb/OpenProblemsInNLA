@@ -1,0 +1,106 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-13 - How
+far can Rayleigh quotient iteration miss its
+target?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-13}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+far can Rayleigh quotient iteration miss its target?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A small residual can certify proximity to the spectrum. The nearby
+eigenvalue may be the wrong one. Suppose a shift already lies one
+quarter of a grid spacing from the target. How many neighboring
+eigenvalues should a code check before trusting the result?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Take \(A=\mathop{\mathrm{diag}}\nolimits(-n,\ldots,n)\) and \(g\)
+standard real Gaussian. Normalize \((A-\tfrac14 I)^{-1}g\), then apply
+ordinary Rayleigh quotient iteration with exact solves. Write \(J_n\)
+for the limiting eigenvalue, stopping at an exact eigenvector and
+assigning \(+\infty\) to breakdown or failure to converge. The
+conjecture is that the limits exist and
+
+\[\lim_{m\to\infty}\lim_{n\to\infty}-\frac1m\log\Pr(|J_n|\ge m)=\pi.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+This would give the exponential cost of missing an entire window of
+eigenvalues. A different exponent would indicate that later shifts can
+produce rare long excursions even after a good first inverse solve.
+Cubic convergence near the eventual eigenvector says little about this
+risk.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+The first Rayleigh quotient exceeds \(m\) precisely when
+\(Y=\sum_{j=-n}^n (j-m)g_j^2/(j-1/4)^2\) is positive, up to a null set.
+For \(0< a<4\), taking the same limits,
+\(m^{-1}\log\mathbb E e^{amY/2}\) tends to \(-\pi\sqrt{a-a^2/4}\) by a
+symmetric Riemann sum. The strongest exponential bound is at \(a=2\).
+The puzzle is whether a sequence of smaller shifts can reach the same
+destination more cheaply.
+
+\subsection{A first test}\label{a-first-test}
+
+Bound the probability of reaching index \(m\) when the first quotient is
+below \(m/2\). If the decay is slower than \(e^{-\pi m}\), then the
+proposed rate cannot hold.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://doi.org/10.1137/23M1622155}{Friess, Gilbert and Scheichl}
+use projected Rayleigh quotient iteration to target interior eigenpairs.
+The proposed tail law concerns the unmodified iteration after one fixed
+shift.
+\end{document}

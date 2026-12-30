@@ -1,0 +1,106 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-18 - Is
+there a universal storage cost per scale for sparse
+Cholesky?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-18}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Is
+there a universal storage cost per scale for sparse Cholesky?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+For a rectangular grid, estimates up to a constant can leave enough
+uncertainty to change whether a direct factorization fits in memory. A
+useful lower bound should distinguish savings from a better ordering
+from savings that simply reflect the shape of the domain.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(F(m,n)\) be the minimum number of nonzeros, diagonal included, in
+a symbolic Cholesky factor of the five-point Dirichlet Laplacian on the
+\(m\) by \(n\) grid, over every symmetric permutation. The conjecture is
+that there are absolute constants \(c>0\) and \(C<\infty\) such that
+
+\[|F(m,n)-c\,mn\log_2 m|\le Cmn\qquad(2\le m\le n).\]
+
+What is \(c\)?
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+This asks for a common leading coefficient on squares and arbitrarily
+long strips, with a bounded additive cost per grid point. Such a result
+would let us compare a particular ordering with the true memory optimum
+by calculating its own leading coefficient. A persistent gap would
+measure the storage still available to save by changing the ordering
+alone.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+Restricting any ordering to disjoint subrectangles only removes fill
+paths, so \(F(m,qn)\ge qF(m,n)\) for integer \(q\ge1\). Conversely,
+nested dissection with straight cuts spends order \(mn\) entries at each
+of order \(\log m\) scales. Gluing optimal small orders is subtler.
+Deferring the interface vertices may expose many interior vertices to a
+growing dense boundary. A useful test is to prove or refute the uniform
+estimate \(F(m,qm)=qF(m,m)+O(qm^2)\).
+
+\subsection{A first test}\label{a-first-test}
+
+Establish a gluing inequality for adjacent squares whose error is at
+most a fixed cost per vertex, even if neither optimal ordering defers
+its interface.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://doi.org/10.1137/0710033}{Hoffman, Martin and Rose} give
+lower bounds for elimination on regular grids. This proposal seeks a
+leading coefficient and a uniform linear remainder.
+\end{document}

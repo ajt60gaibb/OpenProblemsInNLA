@@ -1,0 +1,125 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-01 - Which
+unitary matrix slows GMRES the
+most?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-01}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Which
+unitary matrix slows GMRES the most?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+The identity and cyclic shift both have condition number one. GMRES
+solves the first system in one step. On the second, \(b=e_1\) gives no
+progress until step \(n\). What happens over many unrelated loads? The
+conjecture would give a sharp benchmark at every iteration for uniformly
+distributed unit right-hand sides. A counterexample would show how
+spectral geometry can delay the typical solve even more.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(C_n\) be the cyclic shift on \(n\) coordinates and let \(b\) be
+uniform on the complex unit sphere. For unitary \(U\) of order
+\(n\ge 2\), run unrestarted GMRES for \(Ux=b\) from zero. Let
+\(r_k(U,b)\) be its residual after \(k\) steps, set to zero after
+convergence.
+
+\textbf{Conjecture.} Every such \(U\) satisfies
+
+\[\mathbb E_b \Vert r_k(U,b)\Vert_2^2 \le \mathbb E_b \Vert r_k(C_n,b)\Vert_2^2,\qquad 1\le k< n.\]
+
+\subsection{Why the regular polygon is a
+candidate}\label{why-the-regular-polygon-is-a-candidate}
+
+Write \(\rho_k=\lVert r_k(U,b)\rVert_2\). In an eigenbasis of \(U\) with
+eigenvalues \(z_i\), the squared coordinates of \(b\) have the law
+\(w_i=X_i/\sum_j X_j\) for independent mean-one exponential variables
+\(X_i\). Thus
+
+\[\rho_k^2=\min_{\deg p\le k,\ p(0)=1}\sum_i w_i |p(z_i)|^2.\]
+
+The polynomial can have complex coefficients. The shift
+\(C_n e_j=e_{j+1}\), with \(e_{n+1}=e_1\), has the vertices of a regular
+\(n\)-gon as its eigenvalues. Can any other configuration on the unit
+circle make the average minimum larger?
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-01/endpoints.md}{endpoint
+calculations} give the proposed inequality for \(k=1\) by a
+fourth-moment calculation and for \(k=n-1\) by Lagrange interpolation.
+GMRES chooses the minimizing polynomial separately for each right-hand
+side. The first remaining case is \(n=4\), \(k=2\).
+
+\subsection{A first test}\label{a-first-test}
+
+At \(n=4\), give three eigenvalues weight \(1/3\) each and the fourth
+weight zero. Three cube roots of unity give \(\rho_2^2=1\), while three
+vertices of a square give \(2/3\). A pointwise comparison fails. Try
+averaging over the random weights at this order.
+
+Across 1,461 alternative spectra and 12,681 intermediate-step
+comparisons, 122 sample differences favored a competitor. None exceeded
+1.77 paired standard errors with 4,096 draws per order. Small
+differences remain unresolved.
+
+\subsection{Related work}\label{related-work}
+
+See
+\href{https://page.math.tu-berlin.de/~liesen/Publicat/LieTic04.pdf}{Liesen
+and Tichý, §5} and
+\href{https://doi.org/10.1016/j.laa.2014.02.044}{Duintjer Tebbens et
+al.}.
+\end{document}

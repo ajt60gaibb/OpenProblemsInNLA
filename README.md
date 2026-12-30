@@ -12,6 +12,8 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 
 [NLA, explained](https://nla-explained.com/) welcomes papers and videos that explain proofs from this repository, with credit to the original authors and sources. If you would like to help make these results easier to understand, consider contributing an explanation.
 
+On 30 December 2026, we [added 262 open problems from the literature](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511) across ten categories.
+
 <!-- catalog-summary -->
 **312 problems with open targets:** 196 open and 116 partially resolved. **177 other retained entries**, excluded from the open count.
 
@@ -21,6 +23,24 @@ Each entry records its own literature-check date. Literature checks are bounded;
 
 **[Browse all 312 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
 <!-- /catalog-summary -->
+
+## AI-generated conjectures
+
+AI is getting good at not only solving NLA conjectures, but also asking NLA open problems.
+
+Can a [single column ordering](ai-generated-conjectures/AI-03/README.md) reveal every rank?
+What happens to the condition number of a random orthogonal matrix if we
+[keep only the signs](ai-generated-conjectures/AI-10/README.md)?
+How should we [divide a fixed budget of matrix-vector products](ai-generated-conjectures/AI-19/README.md)
+between learning a subspace and estimating a trace?
+
+**[Browse all 31 AI-generated conjectures →](ai-generated-conjectures/README.md)**
+
+ChatGPT proposed these questions. Each page explains why the problem matters
+and gives a way to start investigating it. Their novelty and open status need
+independent review. We keep them in a separate section with their own
+`AI-` identifiers and exclude them from the literature catalog and its counts.
+We welcome counterexamples, proofs and pointers to earlier formulations.
 
 ## Special thanks
 
@@ -60,7 +80,7 @@ The append-only [ID registry](problem_ids.json) and automated checks prevent
 renumbering, removal, path reassignment, and reuse; new IDs extend their prefix's
 numbering without filling gaps. See [the contribution rules](CONTRIBUTING.md#permanent-problem-ids).
 
-Each problem gives its assumptions and quantifiers, one difficulty label, one
+Each literature entry gives its assumptions and quantifiers, one difficulty label, one
 importance rating, a brief set of references, and a literature-status check.
 The collection includes core NLA and directly relevant matrix theory and
 computational complexity. Entries explain that connection where it is less
@@ -86,7 +106,7 @@ scope and expected difficulty, rather than estimating a completion time.
 
 ## Problem status
 
-Status is separate from difficulty and impact and appears on every problem,
+In the literature catalog, status is separate from difficulty and impact and appears on every problem,
 PDF and index row. A solved problem keeps its ID and original statement; its
 page records the outcome, date and exact resolution reference.
 
@@ -156,4 +176,5 @@ If you use this collection, please cite:
 ```
 
 Include your access date or the commit used when referring to a particular version.
-For an individual problem, give its ID and cite the original sources listed in the entry as well.
+For an individual literature problem, give its ID and cite the original sources listed in the entry as well.
+For an AI-generated conjecture, give its `AI-` ID and link to its page. The cited papers provide background.

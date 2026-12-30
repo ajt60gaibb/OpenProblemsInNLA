@@ -31,6 +31,17 @@ alone does not establish current status. Record known cases, the date and limits
 of the search, and the exact question that remains. A result for another model,
 field or computational objective does not settle the displayed target.
 
+## AI-generated conjectures
+
+The [AI-generated conjectures](ai-generated-conjectures/README.md) have a separate
+index and a reserved `AI-` prefix. The permanent ID and path rules below apply.
+Keep these proposals outside the literature categories, ratings and counts.
+Use a neighboring AI page as a model, including the AI attribution, motivation,
+precise target, evidence, first test and background references. Update the AI
+index by hand. The catalog generator leaves that index alone. Use the same math
+formatter and PDF renderer as for literature entries. Report earlier statements,
+corrections or solutions with the AI identifier and a link to the evidence.
+
 ## Editing an entry
 
 For your first pull request, fork the repository and create a branch. Add the new problem at `category/ID/README.md`, using a neighboring entry as a model. Include `Difficulty`, `Importance`, `Rating rationale`, `Status` and `Last checked`. Register a new ID as described below. For an existing entry, edit its `README.md`, which is the source of truth.

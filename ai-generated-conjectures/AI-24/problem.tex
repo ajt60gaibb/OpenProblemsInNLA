@@ -1,0 +1,106 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-24 - Does
+one poorly observed row control matrix
+completion?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-24}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Does
+one poorly observed row control matrix completion?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Two sampling patterns may both determine a low-rank matrix uniquely and
+still amplify small measurement errors very differently. A single
+underobserved row gives an obvious instability. It is harder to tell
+whether coordinated changes across many rows and columns can hide even
+more of a perturbation.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Fix an integer \(r\ge1\) and \(c>1\). Draw independent real Haar
+\(n\times r\) frames \(U,V\). Independently retain each entry with
+probability \(p=c\log(n)/n\) for sufficiently large \(n\), setting other
+entries to zero with the mask \(P_\Omega\). Let
+\(T=\{UX^T+YV^T:X,Y\in\mathbb R^{n\times r}\}\). The conjecture is that
+
+\[\min_{0\ne Z\in T}\frac{\|P_\Omega Z\|_F^2}{p\|Z\|_F^2}\ \xrightarrow{\mathbb P}\ x_c,\qquad 1-\tfrac32 x_c^{1/3}+\tfrac12 x_c=1/c,\quad 0< x_c<1.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The reciprocal square root of the minimum measures local noise
+amplification after normalizing the observations. The formula would give
+a sampling budget for a target local noise amplification. Surprisingly,
+it predicts the same leading constant for every fixed rank. It concerns
+local sensitivity and leaves global identifiability separate.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+Test one row of \(Z\) along a single column of \(V\). Approximating its
+scaled observed energy by a sum of squared standard normals with a
+Poisson number of terms of mean \(np\) gives the lower-tail rate
+\(1-3x^{1/3}/2+x/2\). Balancing this against \(n\) possible rows gives
+the equation. At rank one, \(c=5\) and \(n=16384\), ten trials gave a
+median minimum of 0.233 and a median row-or-column bound of 0.244. The
+predicted limit is 0.225.
+
+\subsection{A first test}\label{a-first-test}
+
+At rank one, prove that the least gain differs by \(o(1)\) from the
+smaller of the best single-row and single-column tests. A delocalized
+minimizing perturbation would be an important warning.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://www.jmlr.org/papers/v16/chen15b.html}{Chen, Bhojanapalli,
+Sanghavi and Ward} give recovery guarantees with leverage-based
+sampling. The proposal predicts local conditioning under uniform
+sampling with random singular spaces.
+\end{document}
