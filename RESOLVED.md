@@ -19,6 +19,13 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-24 — Minimum eigenvalue separation for symmetric integer matrices
+
+**Solution claimed, classification, 31 December 2026.** For symmetric integer matrices with entries bounded in magnitude by $`2^b`$, the largest possible logarithm of the reciprocal minimum gap between distinct eigenvalues has order $`\Theta(n^2(b+\log n))`$. For fixed $`b`$, this is $`\Theta(n^2\log n)`$.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-24/README.md#solution-claim--2026-12-31) ·
+[Submission #521](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/521).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic

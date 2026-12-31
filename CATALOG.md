@@ -1,6 +1,6 @@
 # All problems and their status
 
-**308 problems with open targets:** 193 open and 115 partially resolved. **181 other retained entries**, excluded from the open count.
+**307 problems with open targets:** 192 open and 115 partially resolved. **182 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
@@ -91,7 +91,6 @@ Retained entries outside the open count:
 | [SP-21](eigenvalues-and-inverse-problems/SP-21/README.md) | Stable fast multipole diagonalization of an arrowhead | **🔵 OPEN** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-21/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-21/problem.tex) |
 | [SP-22](eigenvalues-and-inverse-problems/SP-22/README.md) | Roundoff in randomized pencil diagonalization | **🔵 OPEN** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-22/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-22/problem.tex) |
 | [SP-23](eigenvalues-and-inverse-problems/SP-23/README.md) | Wishart perturbations for definite pencils | **🔵 OPEN** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-23/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-23/problem.tex) |
-| [SP-24](eigenvalues-and-inverse-problems/SP-24/README.md) | Minimum eigenvalue separation for symmetric integer matrices | **🔵 OPEN** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-24/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-24/problem.tex) |
 | [SP-25](eigenvalues-and-inverse-problems/SP-25/README.md) | Worst eigenbasis conditioning of integer matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-25/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-25/problem.tex) |
 | [SP-26](eigenvalues-and-inverse-problems/SP-26/README.md) | Bit complexity of forward diagonalization | **🔵 OPEN** | extreme | broadly interesting | [PDF](eigenvalues-and-inverse-problems/SP-26/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-26/problem.tex) |
 | [SP-27](eigenvalues-and-inverse-problems/SP-27/README.md) | The dimension cost in Davies’ perturbation bound | **🔵 OPEN** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-27/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-27/problem.tex) |
@@ -163,6 +162,7 @@ Retained entries outside the open count:
 | [SP-13](eigenvalues-and-inverse-problems/SP-13/README.md) | Trace-norm-small perturbations preserve Hermitian spectral distributions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-13/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-13/problem.tex) |
 | [SP-14](eigenvalues-and-inverse-problems/SP-14/README.md) | Widom's canonical distribution conjecture for Toeplitz eigenvalues | **✅ SOLVED** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-14/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-14/problem.tex) |
 | [SP-15](eigenvalues-and-inverse-problems/SP-15/README.md) | Finitely many unitary classes with prescribed shifted singular values | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-15/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-15/problem.tex) |
+| [SP-24](eigenvalues-and-inverse-problems/SP-24/README.md) | Minimum eigenvalue separation for symmetric integer matrices | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-24/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-24/problem.tex) |
 | [SP-40](eigenvalues-and-inverse-problems/SP-40/README.md) | Closure of generalized locally Toeplitz sequences under direct sums | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-40/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-40/problem.tex) |
 | [SP-44](eigenvalues-and-inverse-problems/SP-44/README.md) | Circular law with an inhomogeneous variance profile | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](eigenvalues-and-inverse-problems/SP-44/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-44/problem.tex) |
 | [SP-70](eigenvalues-and-inverse-problems/SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](eigenvalues-and-inverse-problems/SP-70/problem.pdf) · [TeX](eigenvalues-and-inverse-problems/SP-70/problem.tex) |
