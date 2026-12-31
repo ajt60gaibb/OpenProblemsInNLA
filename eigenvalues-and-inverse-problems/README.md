@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**58 problems with open targets.** 27 retained entries are excluded from the open count.
+**57 problems with open targets.** 28 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,6 @@
 | [SP-67](SP-67/README.md) | Counting positive eigenvalues with a known gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-67/problem.pdf) · [TeX](SP-67/problem.tex) |
 | [SP-68](SP-68/README.md) | Smallest cubic obstruction to a two-sided signing | **🔵 OPEN** | hard | interesting to specialist | [PDF](SP-68/problem.pdf) · [TeX](SP-68/problem.tex) |
 | [SP-69](SP-69/README.md) | How rare is an integral symmetric spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-69/problem.pdf) · [TeX](SP-69/problem.tex) |
-| [SP-70](SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-70/problem.pdf) · [TeX](SP-70/problem.tex) |
 | [SP-71](SP-71/README.md) | Height of an integer change of basis | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-71/problem.pdf) · [TeX](SP-71/problem.tex) |
 
 ## Retained entries outside the open count
@@ -93,6 +92,7 @@
 | [SP-15](SP-15/README.md) | Finitely many unitary classes with prescribed shifted singular values | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-15/problem.pdf) · [TeX](SP-15/problem.tex) |
 | [SP-40](SP-40/README.md) | Closure of generalized locally Toeplitz sequences under direct sums | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](SP-40/problem.pdf) · [TeX](SP-40/problem.tex) |
 | [SP-44](SP-44/README.md) | Circular law with an inhomogeneous variance profile | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](SP-44/problem.pdf) · [TeX](SP-44/problem.tex) |
+| [SP-70](SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](SP-70/problem.pdf) · [TeX](SP-70/problem.tex) |
 | [SP-72](SP-72/README.md) | Unitary uniqueness of GLT algebras with different generators | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](SP-72/problem.pdf) · [TeX](SP-72/problem.tex) |
 | [SP-73](SP-73/README.md) | Unitary uniqueness from an isometric GLT symbol map | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](SP-73/problem.pdf) · [TeX](SP-73/problem.tex) |
 | [SP-74](SP-74/README.md) | Unitary uniqueness for block, multilevel and reduced GLT algebras | **⚪ NEEDS VERIFICATION** | challenging | interesting to specialist | [PDF](SP-74/problem.pdf) · [TeX](SP-74/problem.tex) |

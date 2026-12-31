@@ -12,15 +12,35 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 
 [NLA, explained](https://nla-explained.com/) welcomes papers and videos that explain proofs from this repository, with credit to the original authors and sources. If you would like to help make these results easier to understand, consider contributing an explanation.
 
-<!-- catalog-summary -->
-**313 problems with open targets:** 197 open and 116 partially resolved. **176 other retained entries**, excluded from the open count.
+On 30 December 2026, we [added 262 open targets from the literature](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511) across ten categories.
 
-**Resolution evidence:** 33 solved (published or independently audited); 122 solved with Lean verification.
+<!-- catalog-summary -->
+**309 problems with open targets:** 194 open and 115 partially resolved. **180 other retained entries**, excluded from the open count.
+
+**Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
-**[Browse all 313 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
+**[Browse all 309 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
 <!-- /catalog-summary -->
+
+## AI-generated conjectures
+
+This section collects 31 proposed numerical linear algebra conjectures from ChatGPT.
+
+Can a [single column ordering](ai-generated-conjectures/AI-03/README.md) reveal every rank?
+What happens to the condition number of a random orthogonal matrix if we
+[keep only the signs](ai-generated-conjectures/AI-10/README.md)?
+How should we [divide a fixed budget of matrix-vector products](ai-generated-conjectures/AI-19/README.md)
+between learning a subspace and estimating a trace?
+
+**[Browse all 31 AI-generated conjectures →](ai-generated-conjectures/README.md)**
+
+Each page explains why the problem matters
+and gives a way to start investigating it. Their novelty and open status need
+independent review. We keep them in a separate section with their own
+`AI-` identifiers and exclude them from the literature catalog and its counts.
+We welcome counterexamples, proofs and pointers to earlier formulations.
 
 ## Special thanks
 
@@ -34,12 +54,12 @@ If you would like to get involved but don't know how, please email [townsend@cor
 
 | Category | Problems |
 | --- | ---: |
-| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 31 |
-| [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 58 |
+| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 30 |
+| [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 57 |
 | [Matrix functions and stability](matrix-functions-and-stability/README.md) | 17 |
-| [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 61 |
+| [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 60 |
 | [Tensor computations](tensor-computations/README.md) | 41 |
-| [Nonnegative and positive factorizations](nonnegative-and-positive-factorizations/README.md) | 18 |
+| [Nonnegative and positive factorizations](nonnegative-and-positive-factorizations/README.md) | 17 |
 | [Matrix inequalities and norms](matrix-inequalities-and-norms/README.md) | 32 |
 | [Frames and matrix designs](frames-and-matrix-designs/README.md) | 23 |
 | [Matrix discrepancy and optimization](matrix-discrepancy-and-optimization/README.md) | 15 |
@@ -60,7 +80,7 @@ The append-only [ID registry](problem_ids.json) and automated checks prevent
 renumbering, removal, path reassignment, and reuse; new IDs extend their prefix's
 numbering without filling gaps. See [the contribution rules](CONTRIBUTING.md#permanent-problem-ids).
 
-Each problem gives its assumptions and quantifiers, one difficulty label, one
+Each literature entry gives its assumptions and quantifiers, one difficulty label, one
 importance rating, a brief set of references, and a literature-status check.
 The collection includes core NLA and directly relevant matrix theory and
 computational complexity. Entries explain that connection where it is less
@@ -86,7 +106,7 @@ scope and expected difficulty, rather than estimating a completion time.
 
 ## Problem status
 
-Status is separate from difficulty and impact and appears on every problem,
+In the literature catalog, status is separate from difficulty and impact and appears on every problem,
 PDF and index row. A solved problem keeps its ID and original statement; its
 page records the outcome, date and exact resolution reference.
 
@@ -156,4 +176,5 @@ If you use this collection, please cite:
 ```
 
 Include your access date or the commit used when referring to a particular version.
-For an individual problem, give its ID and cite the original sources listed in the entry as well.
+For an individual literature problem, give its ID and cite the original sources listed in the entry as well.
+For an AI-generated conjecture, give its `AI-` ID and link to its page. The cited papers provide background.

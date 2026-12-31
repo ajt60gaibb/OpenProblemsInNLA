@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from statement_inventory import build_inventory, campaign_record, main, sha256
+from statement_inventory import build_inventory, campaign_record, main, render_coverage, sha256
 from lean_statements.check import reviewed_statement_preserved
 
 
@@ -25,6 +25,18 @@ class StatementInventoryTests(unittest.TestCase):
         self.git("-c", "user.name=Inventory test", "-c", "user.email=inventory@example.invalid",
                  "-c", "commit.gpgsign=false", "commit", "-qm", "Published source")
         self.base = self.git("rev-parse", "HEAD").decode().strip()
+
+    def test_ai_proposals_have_separate_coverage_and_no_literature_work_item(self):
+        proposal = "ai-generated-conjectures/AI-01/README.md"
+        self.write(proposal, "# AI-01 — A conjecture\n\n**Status:** Open\n")
+        self.write("problem_ids.json", json.dumps({"RA-02": self.canonical, "AI-01": proposal}))
+        inventory = build_inventory(self.root, self.base)
+        self.assertEqual(inventory["counts"]["registered"], 2)
+        literature, proposals = render_coverage(inventory).split("## AI-generated conjectures")
+        self.assertIn("RA-02", literature)
+        self.assertNotIn("AI-01", literature)
+        self.assertIn(proposal, proposals)
+        self.assertNotIn("RA-02", proposals)
 
     def write(self, relative, text):
         path = self.root / relative

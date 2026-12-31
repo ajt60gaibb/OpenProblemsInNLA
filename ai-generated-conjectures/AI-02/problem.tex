@@ -1,0 +1,129 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-02 - How
+large can a Lyapunov determinant
+be?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-02}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+large can a Lyapunov determinant be?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+For \(\dot x=-Ax+Bu\), the infinite-horizon unit-energy reachable
+ellipsoid has volume proportional to \(\sqrt{\det X}\). Specifying its
+total squared axis length still allows it to be almost flat. The
+question asks whether mixing modes across actuators can buy more volume.
+A positive answer would replace a continuous optimization over \(nr\)
+variables by sorting the modes and cycling through the inputs. It would
+also quantify the volume lost when \(r+1\) decay rates nearly coincide.
+Physical restrictions on actuator locations would be an additional
+constraint.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(0< a_1<\cdots< a_n\),
+\(A=\mathop{\mathrm{diag}}\nolimits(a_1,\dots,a_n)\), and
+\(1\le r\le n\). For real \(B\) of size \(n\times r\), let \(X\) solve
+\(AX+XA=BB^T\).
+
+\textbf{Conjecture.} The maximum is given by
+
+\[\max_{B:\,\mathop{\mathrm{tr}}\nolimits X=n}\det X =
+\prod_{\substack{1\le i< j\le n\\r\mid(j-i)}}\left(\frac{a_j-a_i}{a_j+a_i}\right)^2 .\]
+
+Setting row \(i\) of \(B\) to \(\sqrt{2a_i}\,e_{1+((i-1)\bmod r)}^T\)
+attains the product. Can unrestricted directions do better with three
+inputs and six modes?
+
+\subsection{Why cycling gives the proposed
+value}\label{why-cycling-gives-the-proposed-value}
+
+Write \(B_{i,:}=\sqrt{2a_i}\,d_i u_i^T\) with \(d_i\ge0\) and unit
+vectors \(u_i\in\mathbb R^r\). The controllability Gramian satisfies
+
+\[H_{ij}=\frac{2\sqrt{a_i a_j}}{a_i+a_j},\qquad
+X_{ij}=d_i d_j H_{ij}\langle u_i,u_j\rangle,\qquad
+\sum_i d_i^2=n.\]
+
+The determinant picks up a factor \(\prod_i d_i^2\le1\), so we can take
+every \(d_i=1\). With seven modes and three inputs, cycling assigns
+modes \(1,4,7\) to the first input, \(2,5\) to the second and \(3,6\) to
+the third. Grouping the modes by input makes \(X\) block diagonal.
+Cauchy's determinant identity on each block gives exactly the five
+within-group factors in this case. In general the same calculation gives
+the proposed product, with an empty product equal to one.
+
+\subsection{Evidence and a first test}\label{evidence-and-a-first-test}
+
+Six optimization starts on each of 300 spectra of orders 5 through 30
+produced no improvement exceeding \(10^{-8}\) in log determinant. The
+tests included geometric progressions, random logarithmic gaps and
+clusters. In every case the best of three unrestricted random starts
+came within \(10^{-6}\) of the prediction.
+
+For three inputs and six modes, varying any two groups of directions in
+their common coordinate plane reduces to the two-input problem. A
+counterexample would have to do more, for instance by coordinating
+changes across all three inputs.
+
+\textbf{Supporting argument.}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-02/cycling.md}{The
+cyclic assignment, special cases and local optimality}.
+
+\subsection{Related work}\label{related-work}
+
+See \href{https://doi.org/10.1016/S0167-6911\%2800\%2900010-4}{Penzl}
+and \href{https://doi.org/10.1016/j.laa.2018.02.025}{Townsend and
+Wilber, §4.1}.
+\end{document}

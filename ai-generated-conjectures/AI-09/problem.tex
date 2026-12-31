@@ -1,0 +1,108 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-09 - Can
+two randomized FFTs replace a dense rotation before
+LU?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-09}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+two randomized FFTs replace a dense rotation before LU?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A dense random rotation can protect a linear solve against a bad initial
+row order. Applying it to a dense matrix costs as much in order as the
+factorization. Two passes of a fast Fourier transform would reduce this
+preprocessing to \(O(n^2\log n)\) while preserving every singular value.
+A single pass leaves an instructive failure.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(F\) be the unitary discrete Fourier matrix of order \(n\). Let
+\(D_1,D_2\) be diagonal with all phases independent and uniform on the
+unit circle. For any fixed unitary \(Q\), form \(M=FD_1FD_2Q\) and
+\(B_k=M[1{:}k,1{:}k]\). The conjecture is that for every
+\(\varepsilon>0\), uniformly over the input,
+
+\[\lim_{n\to\infty}\sup_{Q^*Q=I}\Pr\!\left\{\max_{1\le k< n}\|B_k^{-1}\|_2> n^{3/2+\varepsilon}\right\}=0.\]
+
+Count singular blocks as infinite.
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+For \(A=QR\) nonsingular this controls every leading inverse after
+mixing by the same factor times \(\|A^{-1}\|_2\). Indeed each mixed
+leading block factors as \(B_kR[1{:}k,1{:}k]\). It would bound Schur
+complements for a fixed elimination schedule. A separate rounding
+analysis would be needed for a solver.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For \(Q=I\), one pass \(FD_2\) merely changes phases of columns in the
+Fourier corners. The polynomial \((1-z)^{k-1}\) on the first
+\(k=\lfloor n/6\rfloor\) roots has modulus at most one but exponentially
+large coefficient norm. With two passes, the median maximum inverse norm
+at \(n=128\) ranged from \(0.27n^{3/2}\) to \(0.53n^{3/2}\) over five
+inputs with 80 trials each. The challenge is uniformity over all input
+subspaces.
+
+\subsection{A first test}\label{a-first-test}
+
+Try \(Q=I\) and \(k=\lfloor n/2\rfloor\). Even here the entries of the
+mixed corner are highly dependent. A bound for this corner would
+separate the effect of the second transform from that of the input.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://doi.org/10.1016/j.laa.2015.04.021}{Pan, Qian and Yan}
+exhibit structured failures for random circulant preprocessing. The
+question quantifies the protection from a second set of independent
+phases.
+\end{document}

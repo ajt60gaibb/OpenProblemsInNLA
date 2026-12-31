@@ -32,7 +32,11 @@
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}$id$}
+$if(ai_proposal)$
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on $checked$.}}
+$else$
 \fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: $checked$}}
+$endif$
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -42,11 +46,19 @@
 \makeatother
 \setcounter{secnumdepth}{0}
 \begin{document}
+$if(compact_proposal)$
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+$endif$
 {\sffamily\small\color{muted}$category$\par}
 \vspace{3pt}
 {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}$title$\par}
 \vspace{7pt}
+$if(difficulty)$
 {\sffamily\small\textbf{Difficulty:} $difficulty$\quad\textbf{Importance:} $importance$\par}
+$endif$
 {\sffamily\small\bfseries\color{accent}Status: $status$\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}

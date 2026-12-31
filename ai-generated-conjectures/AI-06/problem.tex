@@ -1,0 +1,126 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-06 - What
+does greedy QR gain on random
+data?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-06}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}What
+does greedy QR gain on random data?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+At half rank the prediction has two very different consequences.
+Relative to the reference values below, the selected volume grows by a
+factor \(\exp((0.235+o(1))\sqrt n)\), yet the fractional saving in
+squared projection error is only \((0.940+o(1))/\sqrt n\), in
+probability. A pivot search that substantially improves a volume
+criterion may barely change the error that matters for compression. This
+is a way to decide which objective justifies the communication cost on
+isotropic data.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Take a real \(n\times n\) matrix with independent standard Gaussian
+entries or independent equiprobable signs. Normalize its columns to
+obtain \(A\). Run exact column-pivoted QR, each time choosing the
+largest residual column norm and breaking ties by smallest original
+index. For fixed \(0< t<1\) and \(k=\lfloor tn\rfloor\), let \(S\)
+contain the first \(k\) pivots, let \(A_S=A[:,S]\) and let \(P\) project
+orthogonally onto its range. Define
+
+\[L_n=\log\det(A_S^TA_S)-\sum_{j=0}^{k-1}\log(1-j/n),\qquad
+G_n=\frac{(n-k)^2}{n}-\Vert(I-P)A\Vert_F^2\]
+
+with natural logs and \(\log 0=-\infty\). Let \(b\) be the continuous
+inverse first-passage boundary for standard Brownian motion \(W\)
+started at zero such that \(\Pr(\inf\{v>0:W_v\ge b(v)\}>u)=1/(1+u)\) for
+\(u>0\).
+
+\textbf{Conjecture.} For both laws,
+
+\[\frac{(L_n,G_n)}{\sqrt n}\xrightarrow{\mathbb P}
+\left(D(t),(1-t)D(t)\right),\qquad
+D(t)=\sqrt2\int_0^t b\left(\frac{s}{1-s}\right)\,ds.\]
+
+The predicted pair at \(t=1/2\) is approximately \((0.470,0.235)\).
+
+\subsection{Where Brownian motion
+enters}\label{where-brownian-motion-enters}
+
+The baselines replace every unselected squared residual norm after \(j\)
+steps by \(1-j/n\). For normalized Gaussian columns, conditional on
+those lengths, the surviving directions are independent and uniform in
+the remaining space. The next pivot removes the largest squared length.
+Each survivor then multiplies its squared length by an independent
+\(\mathop{\mathrm{Beta}}\nolimits((n-j-1)/2,1/2)\) factor.
+
+For a surviving column with squared residual norm \(Y_j\), the ratio
+\(Y_j/(1-j/n)\) is a martingale up to removal. Scaling its fluctuations
+by \(\sqrt{n/2}\) suggests Brownian motion on the clock \(u=s/(1-s)\),
+\(s=j/n\). The required survival fraction is \(1-s=1/(1+u)\).
+
+\subsection{Evidence and a first test}\label{evidence-and-a-first-test}
+
+At half rank and order 2048, the sample means of \((L_n,G_n)/\sqrt n\)
+were \((0.4539,0.2257)\) for Gaussians and \((0.4545,0.2275)\) for signs
+over 16 trials each. Floating-point ties may differ from the exact rule.
+First establish the moving-boundary limit for independent beta
+multipliers. Then test how adaptive selection changes the surviving
+directions for signs.
+
+\subsection{Related work}\label{related-work}
+
+See \href{https://arxiv.org/abs/1508.07827}{Ekström and Janson} and
+\href{https://doi.org/10.1007/s11009-023-10020-7}{Klump, Theorem 1}.
+\end{document}

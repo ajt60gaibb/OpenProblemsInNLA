@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**61 problems with open targets.** 21 retained entries are excluded from the open count.
+**60 problems with open targets.** 22 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,6 @@
 | [RA-17](RA-17/README.md) | Minimum linear measurements for uniform recovery of real low-rank matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-17/problem.pdf) · [TeX](RA-17/problem.tex) |
 | [RA-18](RA-18/README.md) | The Goreinov–Tyrtyshnikov–Zamarashkin conjecture on square-submatrix inverse norms | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-18/problem.pdf) · [TeX](RA-18/problem.tex) |
 | [RA-21](RA-21/README.md) | Can any decoder beat sketch-and-solve for least squares? | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-21/problem.pdf) · [TeX](RA-21/problem.tex) |
-| [RA-22](RA-22/README.md) | Is randomized SVD optimal given both sampled matrices? | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-22/problem.pdf) · [TeX](RA-22/problem.tex) |
 | [RA-23](RA-23/README.md) | Can one outperform generalized Nyström on the same data? | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-23/problem.pdf) · [TeX](RA-23/problem.tex) |
 | [RA-24](RA-24/README.md) | Sparse approximation from matrix–vector products without a logarithmic loss | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-24/problem.pdf) · [TeX](RA-24/problem.tex) |
 | [RA-25](RA-25/README.md) | Can unmasked Gaussian probes handle irregular sparsity? | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](RA-25/problem.pdf) · [TeX](RA-25/problem.tex) |
@@ -87,6 +86,7 @@
 | [RA-13](RA-13/README.md) | Absolute-error threshold for extremal Gaussian trace bounds | **✅ SOLVED** | challenging | interesting to the community | [PDF](RA-13/problem.pdf) · [TeX](RA-13/problem.tex) |
 | [RA-19](RA-19/README.md) | Critical-point count for corank-one approximation with a fixed zero | **✅ SOLVED** | challenging | interesting to specialist | [PDF](RA-19/problem.pdf) · [TeX](RA-19/problem.tex) |
 | [RA-20](RA-20/README.md) | Critical-point counts for symmetric rank-two approximation with diagonal zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](RA-20/problem.pdf) · [TeX](RA-20/problem.tex) |
+| [RA-22](RA-22/README.md) | Is randomized SVD optimal given both sampled matrices? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-22/problem.pdf) · [TeX](RA-22/problem.tex) |
 | [RA-46](RA-46/README.md) | Do computed group leverage bounds dominate the optimum? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](RA-46/problem.pdf) · [TeX](RA-46/problem.tex) |
 | [RE-05](RE-05/README.md) | Pure relative error for approximation by a linear matrix family | **✅ SOLVED** | challenging | interesting to the community | [PDF](RE-05/problem.pdf) · [TeX](RE-05/problem.tex) |
 | [RE-06](RE-06/README.md) | Nonadaptive queries for finite-family matrix approximation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](RE-06/problem.pdf) · [TeX](RE-06/problem.tex) |

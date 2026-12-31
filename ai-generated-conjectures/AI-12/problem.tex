@@ -1,0 +1,112 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-12 - When
+does refinement recover one weak singular
+direction?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-12}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}When
+does refinement recover one weak singular direction?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A matrix may be very well conditioned in all but one direction. Storing
+it on a coarse grid perturbs the whole matrix, but the error projected
+onto its weakest mode can be much smaller. At what point does this
+distinction let iterative refinement succeed? A model with one weak
+direction isolates storage error from all later rounding.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Fix \(c>0\). Let
+\(A=U\mathop{\mathrm{diag}}\nolimits(c/\sqrt n,1,\ldots,1)V^T\) with
+independent real Haar orthogonal factors. Put
+\(q(t)=\mathop{\mathrm{round}}\nolimits(4t)/4\) using nearest integers,
+and \(B=q(\sqrt n A)/\sqrt n\) entrywise. For standard normal \(g\), put
+\(a=\mathbb E[gq(g)]\), \(s^2=\mathbb E[(q(g)-ag)^2]\) and
+\(R=s/(2a-1)\). The conjecture is that the probability of convergence of
+\(x\gets x+B^{-1}(b-Ax)\) for all starts and right-hand sides tends to
+
+\[\Pr\!\left\{c+\sum_{j\ge1}\xi_j z^j\ne0\ \text{for all } |z+R|\le R\right\},\]
+
+where \(z\in\mathbb C\), \(2R\approx0.144<1\), and the coefficients are
+independent real standard normals \(\xi_j\). A singular \(B\) counts as
+failure.
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+This would give a reliability curve at condition numbers proportional to
+\(\sqrt n\) and fixed storage precision relative to typical entries. A
+discrepancy would reveal a limitation of modeling deterministic rounding
+as independent noise.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+Convergence requires exactly
+\(\mathop{\mathrm{Re}}\nolimits\lambda>1/2\) for all eigenvalues of
+\(A^{-1}B\). Replacing \(B\) by \(aA+sG/\sqrt n\) with independent
+Gaussian entries in \(G\) suggests expanding a scalar Schur complement
+in \(z=s/(\lambda-a)\). The forbidden half-plane becomes the displayed
+disk. At \(c=0.15\), degree-ten truncation predicted 85.1 percent
+success. Directly rounding 160 matrices of order 256 gave 85 percent.
+The hard part is controlling outliers under dependent rounding errors.
+
+\subsection{A first test}\label{a-first-test}
+
+First justify the disk test for the independent Gaussian surrogate. This
+would separate the outlier calculation from the much harder issue of
+dependent quantization errors.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://doi.org/10.1137/17M1122918}{Carson and Higham} give
+refinement criteria for ill-conditioned systems. Here the target is a
+limiting success probability for deterministic input quantization.
+\end{document}

@@ -34,7 +34,7 @@ SPIR},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}IE-43}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-31}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -97,6 +97,38 @@ well-conditioned preconditioned system under inexact applications,
 distinct from
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-20/README.md}{IE-20}.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Submitted Lean result ---
+2026-12-30}\label{submitted-lean-result-2026-12-30}
+
+Nima Sahraneshinsamani submitted a Lean 4.35.0 proof for a model of
+rounded conjugate gradients with an inexact matrix--vector product. An
+independent build and fresh kernel replay checked both solution exports
+with the standard Lean axioms. The pinned theorem
+\textit{IE43.Solution.ie43\_spir\_cg\_corollary} assumes a
+\textit{FPCGTrace} and smallness bounds on the product error and
+dot-product roundoff. With the stated spectral bounds, it gives a
+forward error proportional to \((\varepsilon+(1+k_*)u)\|c\|_2\) at the
+prescribed iteration count \(k_*\) or an earlier zero residual.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511\#issuecomment-8227429268}{Submission}
+·
+\href{https://github.com/snima/ie43-spir-cg/blob/0abf29b372fd1b3a677908d61d5ad6a63f8666ee/lean-ie43/Solution.lean}{Pinned
+Lean theorem}.
+
+The accompanying argument uses Proposition 6.6 to bound the error of the
+four-factor product by
+\(\varepsilon=c_{\mathrm{app}}(m,n)\kappa_2(A)u\). It uses
+\(n\ge\log(1/(\kappa_2(A)u))\), as in Theorem 8.2, to absorb the
+\(k_*u\) term into a dimension factor. The stated catalog hypotheses
+still need to justify the trace and smallness conditions and control
+that term across the full precision range. An allowed diagonal sketch
+with \(\kappa_2(M)=225\) in binary64 falls outside the smallness
+conditions even when the dimension assumption holds. The entry remains
+\textbf{Open}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511\#issuecomment-8232233311}{Independent
+replay and scope check}.
+\href{https://doi.org/10.5281/zenodo.25800898}{Published preprint} ·
+\href{https://github.com/snima/ie43-spir-cg/blob/0abf29b372fd1b3a677908d61d5ad6a63f8666ee/proofs/02_ie43_complete_paper_proof.md}{Accompanying
+argument, §2} ·
+\href{https://arxiv.org/html/2406.03468v3}{Epperly--Meier--Nakatsukasa,
+Proposition 6.6 and Theorem 8.2}.
 \end{document}

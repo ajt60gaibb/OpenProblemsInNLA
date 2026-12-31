@@ -1,0 +1,111 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-07 - Does
+shuffling a Jacobi sweep beat
+resampling?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-07}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Does
+shuffling a Jacobi sweep beat resampling?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A Jacobi eigensolver can draw a fresh pair of indices for every
+rotation, or shuffle all pairs once and work down the list. Shuffling
+guarantees a visit to every pair and lets the implementation plan its
+memory accesses. Yet a rotation can refill an entry just after its only
+scheduled visit. Can that loss of a second chance outweigh the
+guaranteed coverage?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+For real symmetric \(A\) of order \(n\ge2\) put
+\(E(A)=\sum_{i< j}a_{ij}^2\) and \(N=\binom n2\). Visit the \(N\) pairs
+in a uniformly random order. At \((i,j)\) use a Jacobi similarity
+\(A\gets R^T A R\) that zeros \(a_{ij}\) with the smallest absolute
+angle, choosing the identity at zero and \(-\pi/4\) in an angle tie. Use
+the usual counterclockwise rotation in coordinates \((i,j)\), \(i< j\).
+For the output \(B\), the conjecture is
+
+\[\mathbb E E(B)\le (1-1/N)^N E(A).\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The right side is exactly the expected energy after \(N\) independent
+draws with replacement. Indeed each step removes the squared current
+pivot. A proof would give a dimension-independent global rate for
+independently shuffled sweeps, even with multiple eigenvalues. A
+counterexample would identify a setting where revisiting the same pair
+is useful before the first pass is complete.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For \(n=3\) write \(x,y\) for the two surviving entries after step one.
+If \(x\) is next, at most half of \(y^2\) rotates into the previously
+visited position. The last pivot removes the rest. Averaging the two
+orders leaves at most \((x^2+y^2)/4\), hence at most \(E(A)/6\) in
+expectation. In 128 shuffles per input on 30 fixed matrices of orders 4
+through 64, the largest sample mean ratio was 0.3232 rounded up. Nearly
+equal diagonal entries remain a useful test because tiny pivots can then
+give large angles.
+
+\subsection{A first test}\label{a-first-test}
+
+For order four, average over all 720 schedules. Vary a repeated diagonal
+value through a small perturbation and check both one-sided limits of
+the rotation angles.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://doi.org/10.1093/imanum/drag104}{Demmel, Luo, Schneider and
+Wang} prove almost sure convergence with or without replacement
+(Proposition 1). The question compares the expected energy after a
+single sweep.
+\end{document}
