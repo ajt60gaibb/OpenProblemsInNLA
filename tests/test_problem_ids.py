@@ -53,6 +53,30 @@ class PermanentIDTests(unittest.TestCase):
         return subprocess.run(["git", "-C", str(self.root), *args],
                               check=True, capture_output=True).stdout
 
+    def test_ai_ids_are_protected_outside_literature_categories(self):
+        section = "ai-generated-conjectures"
+        self.assertNotIn(section, update_catalog.CATEGORIES)
+        self.entry("AI-01", category=section)
+        self.registry()
+        self.history()
+        self.assertEqual(validate(self.root, "HEAD"), 3)
+        self.entry("AI-02", category=section)
+        with self.assertRaisesRegex(ValueError, "unregistered entry AI-02"):
+            validate(self.root, "HEAD")
+        self.registry()
+        self.assertEqual(validate(self.root, "HEAD"), 4)
+        (self.root / section / "AI-01" / "README.md").unlink()
+        (self.root / section / "AI-01").rmdir()
+        self.registry()
+        with self.assertRaisesRegex(ValueError, "Published ID AI-01"):
+            validate(self.root, "HEAD")
+
+    def test_ai_prefix_and_section_are_exclusive(self):
+        for prefix, section in [("AI", CATEGORY), ("RA", "ai-generated-conjectures")]:
+            identifier = f"{prefix}-01"
+            with self.subTest(identifier=identifier), self.assertRaisesRegex(ValueError, "invalid canonical path"):
+                read_registry(json.dumps({identifier: f"{section}/{identifier}/README.md"}))
+
     def test_current_registry_and_status_changes(self):
         path = self.root / CATEGORY / "RA-01" / "README.md"
         for status in ["Solved", "Lean verified", "Withdrawn", "Partially resolved"]:

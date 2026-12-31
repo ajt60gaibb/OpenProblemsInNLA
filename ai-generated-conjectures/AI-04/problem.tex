@@ -1,0 +1,134 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-04 - How
+much is a complex Gaussian column
+worth?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-04}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+much is a complex Gaussian column worth?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A real matrix acting on \(k\) complex probes can require \(2k\) real
+matrix-vector products. Would \(k+1\) real products suffice if the basis
+will later be used to project an unknown, independently specified load?
+A small Frobenius error on the training matrix can coexist with a poor
+approximation to a particular load. A positive answer would give the
+same comparison for any fixed collection of downstream loads and any
+fixed nonnegative weights. It makes no promise about the worst direction
+chosen \emph{after} seeing a sketch.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(A\) be any real \(m\times n\) matrix of rank \(d\ge2\). For the
+real or complex field \(\mathbb F\), let \(\Omega_{\mathbb F,j}\) be an
+\(n\times j\) matrix of independent standard Gaussians over that field.
+A complex entry is \((g+ih)/\sqrt{2}\) for independent real standard
+normals \(g,h\). Let \(P_{\mathbb F,j}\) be the orthogonal projector
+onto the range of \(A\Omega_{\mathbb F,j}\).
+
+\textbf{Conjecture.} For every \(1\le k< d\),
+
+\[\mathbb E P_{\mathbb C,k}\preceq\mathbb E P_{\mathbb R,k+1}.\]
+
+\subsection{Why every direction
+matters}\label{why-every-direction-matters}
+
+Conjugation symmetry makes the mean complex projector real. For each
+fixed \(b\in\mathbb R^m\) the conjecture says
+
+\[\mathbb E\lVert (I-P_{\mathbb R,k+1})b\rVert_2^2
+\le \mathbb E\lVert (I-P_{\mathbb C,k})b\rVert_2^2.\]
+
+Taking \(b\) to be each column of \(A\) in turn and summing gives a
+comparison of mean squared Frobenius errors. That scalar inequality
+alone could miss a loss in an individual direction.
+
+Let \(D=\mathop{\mathrm{diag}}\nolimits(\sigma_1,\ldots,\sigma_d)\)
+contain the positive singular values. In the left singular basis the
+nontrivial diagonal entries of the mean projector are
+
+\[\mathbb E\big[\sigma_i^2 g_i (G^*D^2G)^{-1}g_i^*\big],\qquad g_i=G[i,:],\]
+
+where \(G\) is a standard Gaussian matrix with \(d\) rows over the
+relevant field and with the corresponding sketch width. The sum of these
+scores increases by exactly one. A decrease in any one score would
+disprove the conjecture.
+
+\subsection{Evidence and a first test}\label{evidence-and-a-first-test}
+
+The real and imaginary parts of \(k\) complex probes span a real space
+whose complexification contains the complex sketch. This gives a bound
+with \(2k\) real probes and settles \(k=1\). At \(k=d-1\) the real range
+is complete. For equal nonzero singular values the two mean projectors
+are \(k/d\) and \((k+1)/d\) times the range projector. The extra real
+column can be necessary. For \(A=\mathop{\mathrm{diag}}\nolimits(2,1)\)
+the expected first leverage score with one probe is \(2/3\) over
+\(\mathbb R\) and \(4(3-\log 4)/9\) over \(\mathbb C\).
+
+For 188 spectrum and width choices, all 2,074 estimated score
+differences favored the extra real column. The smallest margin was 12.25
+estimated standard errors, using 30,000 paired draws per choice. A
+harder test is to separate the singular values into three widely spaced
+clusters and inspect the transition directions, where sample averages
+can miss rare events.
+
+\textbf{Supporting argument.}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-04/frobenius.md}{A
+scalar comparison for expected Frobenius error}.
+
+\subsection{Related work}\label{related-work}
+
+See \href{https://arxiv.org/abs/1609.00048}{Tropp et al., Fact A.2}.
+\end{document}

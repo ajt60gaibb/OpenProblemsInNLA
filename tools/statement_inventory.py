@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sys
 
-from validate_problem_ids import git, id_parts, read_registry
+from validate_problem_ids import AI_SECTION, git, id_parts, read_registry
 from lean_statements.check import reviewed_statement_preserved
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -404,19 +404,31 @@ def render_coverage(inventory):
               "add `--check` to reject stale generated files. The base commit is explicit so unrelated "
               "working-branch commits do not change the inventory.", "",
               "| ID | Status | Statement source | Exactness concerns |", "| --- | --- | --- | --- |"]
-    for entry in inventory["entries"]:
+    def coverage_row(entry):
         source = f"[{entry['id']}](../../../{entry['canonical_path']})"
         concerns = " ".join(entry["exactness_concerns"]).replace("|", "\\|") or "Not audited here."
-        lines.append(f"| {source} | {entry['status']} | {entry['classification']} | {concerns} |")
+        return f"| {source} | {entry['status']} | {entry['classification']} | {concerns} |"
+
+    proposals = []
+    for entry in inventory["entries"]:
+        if entry["canonical_path"].startswith(AI_SECTION + "/"):
+            proposals.append(coverage_row(entry))
+        else:
+            lines.append(coverage_row(entry))
     lines += ["", "## Statement-author work order", "",
               "Within each status, finite explicit assertions can share basic matrix definitions. "
               "Computational, probabilistic, and algebraic-geometric targets require concrete models; "
               "uninterpreted predicates are not complete replacements for those targets.", ""]
     for status in ("Solved", "Partially resolved", "Open"):
         entries = [e for e in inventory["entries"] if e["status"] == status and
+                   not e["canonical_path"].startswith(AI_SECTION + "/") and
                    e["classification"] in {"missing-statement", "local-scope-gap"}]
         listed = ", ".join(e["id"] for e in entries) if entries else "None"
         lines.append(f"- **{status} ({len(entries)}):** {listed}.")
+    if proposals:
+        lines += ["", "## AI-generated conjectures", "",
+                  "These proposals have permanent IDs but are separate from the literature catalog and work order.", "",
+                  "| ID | Status | Statement source | Exactness concerns |", "| --- | --- | --- | --- |", *proposals]
     return "\n".join(lines) + "\n"
 
 

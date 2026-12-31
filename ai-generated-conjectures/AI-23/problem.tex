@@ -1,0 +1,108 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-23 - Should
+Kaczmarz repeat the first
+sweep?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-23}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Should
+Kaczmarz repeat the first sweep?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Reading the same row order twice is inexpensive for out-of-core data.
+Reshuffling breaks sequential access, and computing a tailored order can
+cost a third pass. On isotropic systems, can any second sweep repay that
+cost if the order must work well for typical starting errors?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Fix \(a>0\), \(m=\lfloor an\rfloor\), and independent uniform unit row
+normals \(u_1,\ldots,u_m\) in \(\mathbb R^n\). Write \(P_i=I-u_i u_i^T\)
+and \(T_\pi=P_{\pi(m)}\cdots P_{\pi(1)}\). After the identity sweep,
+define \(L_\pi=n^{-1}\|T_\pi T_{\rm id}\|_F^2\). The conjecture is that
+in probability
+
+\[\min_\pi L_\pi\ \longrightarrow\ e^{-2a}+(a+a^2)e^{-3a},\qquad L_{\rm id}-\min_\pi L_\pi\ \longrightarrow\ 0.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+For a consistent system, \(L_\pi\) is the mean squared error after two
+sweeps from an independent uniform unit initial error. Even a
+permutation chosen after seeing every row would have asymptotically no
+advantage over replaying the first order. Choosing the order after
+observing the initial error is a different problem.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+At \(m=n=900\) the prediction is 0.23491. Across 15 draws the mean was
+0.23483 for replay and 0.27060 for reversal. The replay formula follows
+formally from a
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-23/replay.md}{closed
+system of four trace moments}. For the minimum, consider concentration
+on a product of spheres. Changing one row by distance \(h\) changes
+\(L_\pi\) by at most \(8h/n\) by trace duality. The resulting
+concentration exponent for fixed deviations is of order \(n^2\), enough
+to cover all \(m!\) permutations. Comparing their expectations is the
+harder step.
+
+\subsection{A first test}\label{a-first-test}
+
+Compare replay with a cyclic shift by a fixed fraction of the rows. This
+family has the same local order within two long blocks, with their roles
+interchanged.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://proceedings.mlr.press/v23/recht12.html}{Recht and Ré}
+compare products arising from sampling with and without replacement.
+Here every row appears exactly twice and only the relative order
+changes.
+\end{document}

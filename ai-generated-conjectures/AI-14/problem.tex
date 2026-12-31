@@ -1,0 +1,105 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-14 - Does
+a diffusion predict GMRES at the spectral
+edge?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-14}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Does
+a diffusion predict GMRES at the spectral edge?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A preconditioned system may resemble the identity plus a dense random
+error. As the eigenvalue cloud approaches zero, a fixed number of GMRES
+steps gives little guidance about the work needed for a small tolerance.
+Can we predict the whole distribution of the residual at the transition?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Fix real \(s\). Let \(G\) have independent entries equal to uniform
+signs or standard real Gaussians, divided by \(\sqrt n\). Apply
+unrestarted GMRES from zero to \([(1+s/\sqrt n)I-G]x=e_1\). Write
+\(r_j\) for the minimal residual at step \(j\), including breakdown. For
+\(t>0\), the conjecture is
+
+\[\sqrt n\,\|r_{\lfloor t\sqrt n\rfloor}\|_2^2\ \xrightarrow{d}\ S(t)^{-1},\qquad dQ=(s+t/2)Q\,dt+\sqrt S\,dW,\quad dS=Q^2dt,\]
+
+where \(W\) is standard Brownian motion and \((Q(0),S(0))=(1,0)\).
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+For a tolerance proportional to \(n^{-1/4}\) this predicts the
+probability of finishing within a given matrix-vector budget. A
+disparity between signs and Gaussians would identify a limit to using
+rotationally invariant test problems to benchmark nonnormal solvers.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For Gaussian input, put \(q_0=1\) and \(S_j=\sum_{i=0}^j q_i^2\).
+Arnoldi gives \(\|r_j\|_2^2=1/S_j\) with
+\(q_j=((1+s/\sqrt n)q_{j-1}+\sqrt{S_{j-1}/n}\,Z_j)/(\chi_{n-j}/\sqrt n)\),
+using fresh independent standard normals and chi variables. This
+suggests the diffusion. Signs lack that independence. At \(s=0,t=1\),
+the scaled median was 0.838 in 300 sign trials of order 1,600 versus
+0.848 in 30,000 diffusion simulations.
+
+\subsection{A first test}\label{a-first-test}
+
+Derive the functional limit up to a fixed positive time for Gaussian
+matrices. Next test whether the conditional drift and quadratic
+variation survive for signs.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2303.02042}{Chen, Greenbaum and Trogdon}
+give fixed-step results for shifted complex Ginibre matrices. Here both
+the shift and the iteration count vary with dimension.
+\end{document}

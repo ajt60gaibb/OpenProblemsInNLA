@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-17 - How
+much can a coarse space save on a
+grid?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-17}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+much can a coarse space save on a grid?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+In a distributed solve, a local inverse can use data from nearby grid
+points. A coarse solve can correct a few global modes. If both pieces
+were designed optimally, would random diffusion coefficients impose a
+detectable penalty? Comparing the first two terms separates the bulk
+cost from an effect of the boundary.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+On an \(m^2\) by \(m^2\) grid let \(A\) be the nearest-neighbor
+Dirichlet Laplacian with unit edge weights or with independent weights 1
+and 2 of equal probability, including exterior edges. Let
+\(M=B+UU^T\succ0\), where \(B\succeq0\) vanishes beyond grid distance
+\(m\) and \(\mathop{\mathrm{rank}}\nolimits U\le m\). Put
+\(K_m=\inf_M\kappa_2(A^{1/2}MA^{1/2})\). The conjecture for both cases
+is
+
+\[K_m=\frac{2m}{\pi}-\frac{4\sqrt m}{\pi^{3/2}}+o_{\mathbb P}(\sqrt m).\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The infimum allows both pieces to depend on all conductances. A proof
+would set a target even for a code that learns its local stencils from
+the coefficient field. If only the leading constants agree, the first
+discrepancy would help identify the extra cost of resolving disorder at
+finite mesh sizes. This question prices conditioning, leaving setup and
+application costs separate.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For unit edges, counting lattice modes gives
+\(\lambda_{m+1}=(4\pi/m^3)(1+2/\sqrt{\pi m}+o(m^{-1/2}))\). A
+degree-\(m\) polynomial inverse with Chebyshev residual on
+\([\lambda_{m+1},8]\), plus exact correction below it, gives the
+displayed two terms as an upper bound. The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-17/uniform-grid.md}{modulation
+argument} recovers the leading lower constant on the uniform grid.
+Ruling out better boundary stencils at the next order remains essential.
+
+\subsection{A first test}\label{a-first-test}
+
+Resolve the second coefficient on the unit grid. An order-\(\sqrt m\)
+improvement over the polynomial construction using a modified boundary
+stencil would already disprove the proposed expansion.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2401.03915}{Al Daas, Jolivet, Nataf and
+Tournier} control conditioning by selecting local eigenvectors for a
+Schwarz coarse space. Here the optimization covers all positive local
+stencils.
+\end{document}

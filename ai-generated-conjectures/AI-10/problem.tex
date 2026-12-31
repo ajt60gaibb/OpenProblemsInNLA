@@ -1,0 +1,106 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-10 - Can
+one bit preserve a well-conditioned
+basis?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-10}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+one bit preserve a well-conditioned basis?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Suppose we store only the signs of a dense orthogonal basis. Independent
+random signs would give a poorly conditioned square matrix. Do the
+correlations inherited from orthogonality keep every direction visible,
+even after throwing away all magnitudes? The smallest singular value
+decides whether coefficient recovery is stable in the compressed basis.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(Q\) be Haar distributed on the real orthogonal group of order
+\(n\) and set
+\(B_{ij}=\mathop{\mathrm{sign}}\nolimits(Q_{ij})/\sqrt n\). Write
+\(a=\sqrt{2/\pi}\), \(s=\sqrt{1-a^2}\), and let \(0< w_-< w_+\) be the
+two positive solutions of \((w^2-a^2)^2=s^2(w^2+a^2)\). With
+\(f(w)=w+s^2w/(w^2-a^2)\), the conjecture is
+
+\[\big(\sigma_{\min}(B),\sigma_{\max}(B)\big)\xrightarrow{\mathbb P}\big(f(w_-),f(w_+)\big)\approx(0.10288,1.74003).\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The condition number would converge to about 16.9. This would give a way
+to construct a binary basis with bounded distortion at arbitrarily large
+orders. It would still change the coordinates substantially. Recovering
+coefficients in the original basis would be a different task.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+For a standard normal \(g\), the best linear predictor of its sign is
+\(ag\) and the residual variance is \(s^2\). Replacing that residual by
+independent Gaussian noise suggests the surrogate \(aI+sG/\sqrt n\) with
+independent standard normal entries in \(G\), leading to the proposed
+edges. At order 1,024, ten Haar draws gave median extreme singular
+values 0.106 and 1.731. Even convergence of the whole empirical
+distribution would allow a single nearly null direction.
+
+\subsection{A first test}\label{a-first-test}
+
+Try to prove \(\Pr\{\sigma_{\min}(B)>0.01\}\to1\). This weaker
+statement, combined with a uniform upper bound on the largest singular
+value, already answers the storage question.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2412.06943}{Speicher and Wendel} study
+spectral distributions after entrywise transformations of symmetric
+invariant matrices. This asks for both extreme singular values of a
+nonsymmetric sign matrix.
+\end{document}

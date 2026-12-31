@@ -1,0 +1,110 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-19 - Which
+matrix is hardest for
+Hutch++?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-19}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Which
+matrix is hardest for Hutch++?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Suppose each multiplication by a positive semidefinite matrix costs a
+PDE solve. Hutch++ spends some solves learning a subspace, evaluates its
+trace contribution directly, then samples what remains. Every additional
+basis vector costs two products that could have paid for two independent
+probes. How should the budget be split if the spectrum is unknown?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+Let \(A\) be real positive semidefinite of order \(n\) with
+\(\mathop{\mathrm{tr}}\nolimits A=1\). For integers \(k,m\ge1\) with
+\(k< n\), let \(P\) project orthogonally onto
+\(\mathop{\mathrm{range}}\nolimits(A\Omega)\) for a standard Gaussian
+\(n\times k\) matrix. Independently draw \(m\) standard normal vectors
+\(g_i\) in \(\mathbb R^n\). Put \(B=(I-P)A(I-P)\). The conjecture is
+that
+
+\[\mathop{\mathrm{Var}}\nolimits\!\left(\mathop{\mathrm{tr}}\nolimits(PA)+\frac1m\sum_{i=1}^m g_i^T B g_i\right)\le \frac{1}{2km}.\]
+
+For \(2k\le n\), equality holds for a rank-\(2k\) orthogonal projector
+divided by \(2k\).
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+For a budget of \(4q\) products and \(n\ge4q\), the conjecture gives the
+exact minimax split within this estimator family. Choose \(k=q\) and
+\(m=2q\). The resulting worst relative root mean square error would be
+\(1/(2q)\). A counterexample would identify a spectrum where occasional
+failures to find a dominant direction matter more than a large flat
+tail.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+The conditional mean is one, so the whole issue is whether
+\(4k\,\mathbb E\|B\|_F^2\le1\). For a normalized rank-\(r\) projector
+the left side is \(4k(r-k)_+/r^2\). Across 720 nonconstant spectra with
+4,000 sketches each, the largest estimate was 0.9863. Rare large
+residuals remain a possible source of failure.
+
+\subsection{A first test}\label{a-first-test}
+
+For two nonzero eigenvalue levels, integrate out the relative
+orientation of the Gaussian range and the two eigenspaces. Does
+flattening the levels always help at rank \(2k\)?
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2010.09649}{Meyer, Musco, Musco and
+Woodruff} introduced Hutch++ and established its query complexity. The
+proposed bound asks for the sharp finite-sample variance of the Gaussian
+version.
+\end{document}

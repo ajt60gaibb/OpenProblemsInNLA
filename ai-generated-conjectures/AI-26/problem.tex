@@ -1,0 +1,108 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-26 - What
+is the price of keeping diffusion
+positive?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-26}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}What
+is the price of keeping diffusion positive?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+When concentrations are propagated by a diffusion matrix, a small norm
+error can conceal negative entries in the answer. A code with a single
+sparse factorization would like to reuse that factorization for every
+solve and guarantee positivity for every step size. What accuracy can it
+attain?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+For \(m\ge1\) take all probability densities \(p(t)=e^{-\alpha t}q(t)\)
+on \([0,\infty)\) with \(\alpha>0\), \(q\) a real polynomial of degree
+at most \(m-1\) that is nonnegative on that half-line, and
+\(\int t p(t)\,dt=1\). Set \(r(x)=\int_0^\infty e^{-xt}p(t)\,dt\) and
+\(E_m=\inf_p\sup_{x\ge0}|r(x)-e^{-x}|\). The predicted limit is
+
+\[\lim_{m\to\infty}m^2 E_m=2\pi^2 e^{-2}.\]
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The function \(r\) uses at most \(m\) solves with the same shifted
+matrix, by expanding in powers of \((x+\alpha)^{-1}\). The integral
+guarantees entrywise positivity preservation whenever the exact
+semigroup is nonnegative. The mean constraint gives first-order
+consistency. For a symmetric positive semidefinite generator the scalar
+error controls the operator norm. A sharp bound would tell us how many
+repeated solves positivity costs, apart from roundoff.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+Taking a gamma density gives \((1+x/m)^{-m}\) and only \(O(1/m)\) error.
+For odd \(m\), square a degree-\((m-1)/2\) Laguerre expansion chosen to
+concentrate near \(m\), then rescale to mean one. At \(m=321\) the
+scaled maximum on a test grid was 2.620, versus a predicted limit of
+2.671. The proposed constant combines a conjectured localization scale
+\(\pi^2/m^2\) for the variance with \(\max_{x\ge0}x^2e^{-x}/2\). Rare
+tails make a matching lower bound delicate.
+
+\subsection{A first test}\label{a-first-test}
+
+First seek two-sided constant multiples of \(m^{-2}\). A lower bound
+must control mass near the target time even for densities with a small
+but very distant tail.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://arxiv.org/abs/2611.06941}{Ait-Haddou} studies the radius
+of absolute monotonicity for repeated-pole formulas of prescribed order.
+Here positivity holds on the entire half-line, and the objective is
+uniform approximation.
+\end{document}

@@ -1,0 +1,109 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-25 - How
+many extra points does greedy interpolation
+need?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-25}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}How
+many extra points does greedy interpolation need?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+A Gaussian process surrogate can request the next simulation where its
+posterior variance is largest. Once the value is computed, that location
+is effectively permanent. An optimal design could relocate every sample
+whenever the budget changes. How much does the inability to move old
+samples actually cost?
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+On \([-1,1]\) let \(K(x,y)=\exp(-(x-y)^2)\). For a set \(S\) of distinct
+sites define \(v_S(x)=1-K(x,S)K(S,S)^{-1}K(S,x)\) and
+\(v_\varnothing=1\). Let \(V(S)=\max_x v_S(x)\). Start with
+\(G_0=\varnothing\) and add the leftmost maximizer at each step. Is
+there a fixed integer \(b\ge0\) such that for all sufficiently large
+\(k\)
+
+\[V(G_{k+b})\le\inf_{|S|=k} V(S)\,?\]
+
+The conjecture is that such a \(b\) exists.
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+The answer would measure the cost of adaptation in actual function
+evaluations. For a rapidly decaying error curve, matching a convergence
+exponent can still leave a growing gap in the number of evaluations. An
+additive bound would put a fixed price on an entire sequence of
+irreversible decisions.
+
+\subsection{Evidence and obstacles}\label{evidence-and-obstacles}
+
+The Gaussian feature expansion has coefficients \(2^j/j!\) after
+extracting \(\exp(-x^2-y^2)\). Factorial decay suggests that a few extra
+points might offset a polynomial loss in the geometry of the
+interpolation sites. In 140-digit arithmetic on a 241-point grid, at
+\(k=32\) the greedy variance was 6.50 times that of a Chebyshev design.
+Two more greedy points reduced that ratio to 0.0153. Chebyshev sites are
+a comparison design, so this does not test the unknown optimum directly.
+
+\subsection{A first test}\label{a-first-test}
+
+Compare greedy variance with the best degree-\(k\) monic polynomial on
+the interval after removing the Gaussian feature weights. Polynomial
+losses matter in this comparison.
+
+\subsection{Related work}\label{related-work}
+
+\href{https://www.ians.uni-stuttgart.de/anm/publications/files_publication_anm/SH16b_www_p-greedy.pdf}{Santin
+and Haasdonk} establish convergence rates for the P-greedy algorithm.
+The proposed comparison counts the additional points required to match
+the best freely placed design.
+\end{document}

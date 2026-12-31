@@ -1,0 +1,134 @@
+% Standalone problem document, generated from the adjacent README.md.
+% Compile with XeLaTeX. Mathematical content is maintained in Markdown.
+\documentclass[11pt,a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}
+\usepackage[margin=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\usepackage{xcolor,microtype,enumitem,needspace,fancyhdr}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{17344B}
+\definecolor{accent}{HTML}{197D80}
+\definecolor{muted}{HTML}{596773}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={AI-03 - Can
+one ordering reveal every
+rank?},pdfauthor={Open Problems in Numerical Linear Algebra}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\setlist{nosep,leftmargin=1.5em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}AI-03}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}AI-generated conjecture. Novelty, open status and supporting arguments need independent review.\\Background references checked on 2026-12-30.}}
+\fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\makeatletter
+\renewcommand{\section}{\Needspace{5\baselineskip}\@startsection{section}{1}{0pt}{12pt plus 2pt minus 2pt}{4pt}{\sffamily\bfseries\large\color{ink}}}
+\renewcommand{\subsection}{\Needspace{4\baselineskip}\@startsection{subsection}{2}{0pt}{9pt plus 1pt minus 1pt}{3pt}{\sffamily\bfseries\normalsize\color{ink}}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\begin{document}
+\fontsize{10}{11.4}\selectfont
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\sffamily\small\color{muted}AI-generated conjectures\par}
+\vspace{3pt}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Can
+one ordering reveal every rank?\par}
+\vspace{7pt}
+{\sffamily\small\bfseries\color{accent}Status: AI-generated proposal
+(unverified)\par}
+\vspace{4pt}
+{\color{accent}\hrule height 0.8pt}
+\vspace{6pt}
+\subsection{Why it matters}\label{why-it-matters}
+
+Suppose a simulation stores selected columns and later requests a
+tighter tolerance. Replacing a previous column can force the code to
+discard expensive work. A positive answer would let one retain every
+earlier selection while keeping both the independence of the chosen
+columns and the quality of the approximation under control. A negative
+answer would identify an inherent cost of requiring nested sets, even
+for an algorithm allowed to inspect the entire matrix.
+
+\subsection{Proposed problem}\label{proposed-problem}
+
+\textbf{Conjecture.} There exists an absolute constant \(C\) such that
+for every \(n\ge2\) and every real orthogonal matrix \(Q\) of order
+\(n\), some permutation \(\pi\) of its rows satisfies
+
+\[\Vert B_k^{-1}\Vert_2\le C\sqrt{1+k(n-k)},\qquad
+B_k=Q[\pi(1{:}k),1{:}k],\qquad 1\le k< n.\]
+
+A singular block has infinite cost. For one prescribed rank a
+maximum-volume submatrix gives \(C=1\). The same order must work at
+every rank here. A simultaneous estimate with \(C=\sqrt{n-1}\) follows
+from coupled determinantal sampling. An example forces any absolute
+constant to be at least \(\sqrt{2}\).
+
+\subsection{What an answer would
+change}\label{what-an-answer-would-change}
+
+Take \(Q\) to be a full matrix of right singular vectors of a real
+square matrix \(A\), ordered by decreasing singular value. Let
+\(S_k=\pi(1{:}k)\) and let \(P_k\) project orthogonally onto the span of
+\(A[:,S_k]\). With \(c_k=C\sqrt{1+k(n-k)}\), the same prefixes would
+satisfy
+
+\[\sigma_k(A[:,S_k])\ge \frac{\sigma_k(A)}{c_k},\qquad
+\lVert(I-P_k)A\rVert_2\le c_k\sigma_{k+1}(A).\]
+
+The first inequality follows by retaining the top \(k\) singular
+directions. For the second, interpolate the top \(k\) right singular
+vectors on \(S_k\). The resulting oblique projector and its complement
+have norm \(\lVert B_k^{-1}\rVert_2\). A fast way to find the ordering
+would be a further result.
+
+\subsection{Why nesting is difficult}\label{why-nesting-is-difficult}
+
+At a fixed rank, let \(T\) express the unselected rows of \(Q[:,1{:}k]\)
+in the chosen basis. Each entry of \(T\) has absolute value at most one
+for a maximum-volume choice, by Cramer's rule. Orthogonality gives
+\(\lVert B_k^{-1}\rVert_2^2=1+\lVert T\rVert_2^2\le1+k(n-k)\). The
+maximizing subsets at different ranks can be incompatible.
+
+\subsection{A first test}\label{a-first-test}
+
+Search over all orders by dynamic programming. For each subset \(S\) of
+\(k\) rows, let \(c(S)\) be the inverse norm of \(Q[S,1{:}k]\) divided
+by \(\sqrt{1+k(n-k)}\). Set \(c([n])=0\) and \(F(\varnothing)=0\). The
+smallest possible worst cost along a chain ending at \(S\) satisfies
+
+\[F(S)=\max\left\{c(S),\min_{i\in S}F(S\setminus\{i\})\right\}.\]
+
+Across 32,776 Gaussian QR samples of orders 3 through 16, the largest
+optimized cost was 1.124. Can a structured family force a cost growing
+with the order?
+
+\textbf{Supporting argument.}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/ai-generated-conjectures/AI-03/nesting.md}{Upper
+and lower bounds for nested selections}.
+
+\subsection{Related work}\label{related-work}
+
+See \href{https://arxiv.org/abs/2608.19189}{Shah and Urschel, Lemma 3.2}
+and the \href{https://arxiv.org/abs/2612.26932}{fixed-rank submatrix
+problem}.
+\end{document}
