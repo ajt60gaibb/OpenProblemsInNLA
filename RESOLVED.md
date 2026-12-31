@@ -19,6 +19,41 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 PF-07 — Real feasibility complexity of cp-rank
+
+**Solution claimed, affirmative, 31 December 2026.** Deciding whether a fully specified rational symmetric matrix has cp-rank at most a given $`r`$ is $`\exists\mathbb R`$-complete. Hardness persists for positive definite, completely positive integer matrices.
+The submission discloses AI assistance.
+[Proof and original target](nonnegative-and-positive-factorizations/PF-07/README.md#solution-claim--2026-12-31) ·
+[Submission #526](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/526).
+
+## 🟠 TR-46 — Length of a nuclear-norm-minimizing decomposition
+
+**Solution claimed, classification, 31 December 2026.** The largest nuclear rank of a real $`n\times n\times n`$ tensor grows as $`\Theta(n^3)`$. Symmetric tensors already give the lower bound with unrestricted decompositions.
+The submission discloses AI assistance.
+[Proof and original target](tensor-computations/TR-46/README.md#solution-claim--2026-12-31) ·
+[Submission #529](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/529).
+
+## 🟠 MI-35 — Is the parameter count sufficient for generic diagonal–circulant products?
+
+**Solution claimed, affirmative, 31 December 2026.** Products of $`n+1`$ alternating circulant and diagonal factors starting with a circulant contain a nonempty Zariski open subset of the complex matrix space. This gives generic coverage for every $`n\ge2`$.
+The submission discloses AI assistance.
+[Proof and original target](matrix-inequalities-and-norms/MI-35/README.md#solution-claim--2026-12-31) ·
+[Submission #533](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/533).
+
+## 🟠 MI-55 — How many disjoint-rectangle patterns produce a norm interval?
+
+**Solution claimed, classification, 31 December 2026.** The least number of basic masks is two. Countable forests whose edges split into two star forests realize every Schur multiplier norm in $`[a,2]`$ for some $`a<2`$.
+The submission discloses AI assistance.
+[Proof and original target](matrix-inequalities-and-norms/MI-55/README.md#solution-claim--2026-12-31) ·
+[Submission #546](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/546).
+
+## 🟠 FR-23 — Sharp strip width for strong two-window recovery
+
+**Solution claimed, classification, 31 December 2026.** For composite $`d`$, strong two-window recovery holds exactly when $`4m>d`$. At equality there are signals that neither window recovers on its own.
+The submission discloses AI assistance.
+[Proof and original target](frames-and-matrix-designs/FR-23/README.md#solution-claim--2026-12-31) ·
+[Submission #542](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/542).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic
