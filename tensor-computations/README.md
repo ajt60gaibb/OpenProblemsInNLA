@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**41 problems with open targets.** 20 retained entries are excluded from the open count.
+**40 problems with open targets.** 21 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,6 @@
 | [TR-18](TR-18/README.md) | Near-optimal type-2 bound for Gaussian sums of symmetric tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](TR-18/problem.pdf) · [TeX](TR-18/problem.tex) |
 | [TR-22](TR-22/README.md) | Discreteness from below of asymptotic tensor rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-22/problem.pdf) · [TeX](TR-22/problem.tex) |
 | [TR-31](TR-31/README.md) | The four-exception conjecture for alternating tensor border-rank varieties | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](TR-31/problem.pdf) · [TeX](TR-31/problem.tex) |
-| [TR-32](TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🔵 OPEN** | challenging | interesting to the community | [PDF](TR-32/problem.pdf) · [TeX](TR-32/problem.tex) |
 | [TR-33](TR-33/README.md) | Convergence as the separation rank grows | **🔵 OPEN** | challenging | interesting to the community | [PDF](TR-33/problem.pdf) · [TeX](TR-33/problem.tex) |
 | [TR-34](TR-34/README.md) | Exact threshold for finding rank-one matrices in a subspace | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](TR-34/problem.pdf) · [TeX](TR-34/problem.tex) |
 | [TR-35](TR-35/README.md) | Single-exponential dependence on CP rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](TR-35/problem.pdf) · [TeX](TR-35/problem.tex) |
@@ -71,6 +70,7 @@
 | [TR-28](TR-28/README.md) | Entropy formula for the asymptotic subrank of Dicke tensors | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](TR-28/problem.pdf) · [TeX](TR-28/problem.tex) |
 | [TR-29](TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-29/problem.pdf) · [TeX](TR-29/problem.tex) |
 | [TR-30](TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-30/problem.pdf) · [TeX](TR-30/problem.tex) |
+| [TR-32](TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](TR-32/problem.pdf) · [TeX](TR-32/problem.tex) |
 | [TR-59](TR-59/README.md) | Is the dominant local mode of CP alternating least squares real? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](TR-59/problem.pdf) · [TeX](TR-59/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

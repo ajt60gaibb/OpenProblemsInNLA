@@ -19,6 +19,16 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
+
+**Solution claimed, negative, 31 December 2026.** A quaternionic
+construction on three copies of the real quaternions gives a real
+symmetric order-three tensor on $`\mathbb R^{12}`$ for which three
+separate four-dimensional subspaces strictly outperform every common
+four-dimensional subspace. The submission discloses AI assistance.
+[Proof and original target](tensor-computations/TR-32/README.md#solution-claim--2026-12-31) ·
+[Submission #518](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/518).
+
 ## 🟠 RA-22 — Is randomized SVD optimal given both sampled matrices?
 
 **Solution claimed, 30 December 2026.** An AI-derived reflection argument
