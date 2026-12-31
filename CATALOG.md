@@ -1,8 +1,8 @@
 # All problems and their status
 
-**311 problems with open targets:** 195 open and 116 partially resolved. **178 other retained entries**, excluded from the open count.
+**309 problems with open targets:** 194 open and 115 partially resolved. **180 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 33 solved (published or independently audited); 122 solved with Lean verification.
+**Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -43,7 +43,6 @@ Each entry records its own literature-check date. Literature checks are bounded;
 | [IE-56](linear-systems-and-elimination/IE-56/README.md) | How hard is inversion on narrow spectral intervals? | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-56/problem.pdf) · [TeX](linear-systems-and-elimination/IE-56/problem.tex) |
 | [IE-57](linear-systems-and-elimination/IE-57/README.md) | Can Dubrulle’s residual basis lose a search direction? | **🔵 OPEN** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-57/problem.pdf) · [TeX](linear-systems-and-elimination/IE-57/problem.tex) |
 | [IE-58](linear-systems-and-elimination/IE-58/README.md) | Rational compression of Arnoldi without an adjoint | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-58/problem.pdf) · [TeX](linear-systems-and-elimination/IE-58/problem.tex) |
-| [KE-01](linear-systems-and-elimination/KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/KE-01/problem.pdf) · [TeX](linear-systems-and-elimination/KE-01/problem.tex) |
 
 Retained entries outside the open count:
 
@@ -73,6 +72,7 @@ Retained entries outside the open count:
 | [IE-26](linear-systems-and-elimination/IE-26/README.md) | Sharp stability bounds for perturbed Fourier interpolation | **✅ SOLVED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-26/problem.pdf) · [TeX](linear-systems-and-elimination/IE-26/problem.tex) |
 | [IE-28](linear-systems-and-elimination/IE-28/README.md) | Positive diagonal preconditioning with a nilpotent stiff limit | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](linear-systems-and-elimination/IE-28/problem.pdf) · [TeX](linear-systems-and-elimination/IE-28/problem.tex) |
 | [IE-50](linear-systems-and-elimination/IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-50/problem.pdf) · [TeX](linear-systems-and-elimination/IE-50/problem.tex) |
+| [KE-01](linear-systems-and-elimination/KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/KE-01/problem.pdf) · [TeX](linear-systems-and-elimination/KE-01/problem.tex) |
 
 
 ## [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md)
@@ -397,7 +397,6 @@ Retained entries outside the open count:
 | [PF-06](nonnegative-and-positive-factorizations/PF-06/README.md) | Attainment of the maximal cp-rank bound | **🔵 OPEN** | challenging | interesting to the community | [PDF](nonnegative-and-positive-factorizations/PF-06/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-06/problem.tex) |
 | [PF-07](nonnegative-and-positive-factorizations/PF-07/README.md) | Real feasibility complexity of cp-rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](nonnegative-and-positive-factorizations/PF-07/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-07/problem.tex) |
 | [PF-08](nonnegative-and-positive-factorizations/PF-08/README.md) | Approximating PSD rank within a constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](nonnegative-and-positive-factorizations/PF-08/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-08/problem.tex) |
-| [PF-09](nonnegative-and-positive-factorizations/PF-09/README.md) | Five squares with separate permutation symmetry | **🔵 OPEN** | hard | interesting to specialist | [PDF](nonnegative-and-positive-factorizations/PF-09/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-09/problem.tex) |
 | [PF-10](nonnegative-and-positive-factorizations/PF-10/README.md) | Does a five-by-four form need fourteen squares? | **🔵 OPEN** | hard | interesting to specialist | [PDF](nonnegative-and-positive-factorizations/PF-10/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-10/problem.tex) |
 | [PF-11](nonnegative-and-positive-factorizations/PF-11/README.md) | Minimum PSD lift of the permutahedron | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](nonnegative-and-positive-factorizations/PF-11/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-11/problem.tex) |
 | [PF-12](nonnegative-and-positive-factorizations/PF-12/README.md) | A universal vertex bound for PSD lifts | **🔵 OPEN** | extreme | broadly interesting | [PDF](nonnegative-and-positive-factorizations/PF-12/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-12/problem.tex) |
@@ -423,6 +422,7 @@ Retained entries outside the open count:
 | [PF-03](nonnegative-and-positive-factorizations/PF-03/README.md) | Rational factors for rational completely positive boundary matrices | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](nonnegative-and-positive-factorizations/PF-03/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-03/problem.tex) |
 | [PF-04](nonnegative-and-positive-factorizations/PF-04/README.md) | The maximum cp-rank in order six | **✅ SOLVED** | challenging | interesting to the community | [PDF](nonnegative-and-positive-factorizations/PF-04/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-04/problem.tex) |
 | [PF-05](nonnegative-and-positive-factorizations/PF-05/README.md) | Infinitesimal rigidity detects unique size-two factors in the presence of zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](nonnegative-and-positive-factorizations/PF-05/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-05/problem.tex) |
+| [PF-09](nonnegative-and-positive-factorizations/PF-09/README.md) | Five squares with separate permutation symmetry | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](nonnegative-and-positive-factorizations/PF-09/problem.pdf) · [TeX](nonnegative-and-positive-factorizations/PF-09/problem.tex) |
 
 
 ## [Matrix inequalities and norms](matrix-inequalities-and-norms/README.md)

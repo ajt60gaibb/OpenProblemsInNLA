@@ -39,7 +39,7 @@ The initial literature check on 30 December 2026 found no complete resolution of
 
 ## Proposed resolution — affirmative (30 December 2026)
 
-**Evidence:** AI-derived proof of the decoder lower bound, using Epperly and Webber's published projection-specific Theorem 3.3. No priority or human peer-review claim is made. The original question and its permanent ID are unchanged.
+**Evidence:** AI-derived proof of the decoder lower bound, using the projection-specific Theorem 3.3 in Epperly and Webber's preprint. No priority or human peer-review claim is made. The original question and its permanent ID are unchanged.
 
 Fix the law of the oblivious sketch and an arbitrary rank-$`r`$ matrix $`C`$. Independently sample a Haar orthogonal matrix $`U`$ of order $`m`$ and let $`A=UC`$. Given $`\Omega`$, let $`P=P_{C\Omega}`$ be the orthogonal projector onto the range of $`C\Omega`$ and $`R=2P-I`$. The pair $`U,UR`$ has the same conditional marginal distribution. The two matrices $`UC,URC`$ give identical observations, since
 
