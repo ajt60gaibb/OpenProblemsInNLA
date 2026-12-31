@@ -52,7 +52,7 @@ squares with separate permutation symmetry\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -61,6 +61,58 @@ to specialist\par}
 \textbf{Rating rationale:} Averaging a Gram matrix over permutations can
 raise its rank. Controlling rank as well as symmetry is decisive for
 short certificates in this class of forms.
+
+\subsection{Resolution (Lean-verified, negative) --- 30 December
+2026}\label{resolution-lean-verified-negative-30-december-2026}
+
+Susie Lu's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8367506d3a60af4399320d2a3f34ed1c30e4ac14/pf09-counterexample}{pinned
+Lean proof} shows that the answer is no. It gives a counterexample:
+
+\[f(x,y)=9\,\|x\|^2\|y\|^2-(x_1+x_2+x_3)^2\,(y_1+y_2+y_3)^2,\qquad x,y\in\mathbb R^3.\]
+
+It is nonnegative and invariant under independent permutations of the
+\(x\) and \(y\) coordinates, and it is a sum of six squares
+\((x^TB_j y)^2\) but not of five. This disproves Conjecture 4.7 of Xu,
+Cui, and Qi.
+
+The counterexample and its proof were obtained through interaction
+between the author and Claude Opus 5.5 and GPT-6.3, and are verified in
+Lean.
+
+\subsubsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\textbf{Lean proof.} Folder
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8367506d3a60af4399320d2a3f34ed1c30e4ac14/pf09-counterexample}{\textit{pf09-counterexample/}}
+of
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean}{\textit{Susie-Lu/proofs-of-matrix-conjectures-in-lean}}
+at commit \textit{8367506}, with Lean 4.34.1 and Mathlib
+\textit{d13f23b7} (all dependencies pinned in
+\textit{lake-manifest.json}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Theorems:} \textit{pf09\_witness} is the result above. It
+  implies \textit{pf09\_fiveSquares\_false : ¬ FiveSquares}, where
+  \textit{FiveSquares} is this page's question stated in Lean. Both are
+  in \textit{PF09Proof/Final.lean} and take no hypotheses.
+\item
+  \textbf{Statement correspondence:}
+  \href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8367506d3a60af4399320d2a3f34ed1c30e4ac14/pf09-counterexample/LEAN_VERIFICATION.md}{\textit{LEAN\_VERIFICATION.md}}
+  compares the Lean definitions with this page.
+\item
+  \textbf{Reproduction:} run \textit{./pf09-counterexample/verify.sh}.
+  \href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8367506d3a60af4399320d2a3f34ed1c30e4ac14/pf09-counterexample/VERIFICATION.log}{\textit{VERIFICATION.log}}
+  records a successful run on 30 December 2026. The catalog did not
+  rerun these checks.
+\item
+  \textbf{Axioms:} \textit{\#print axioms} only reports
+  \textit{propext}, \textit{Classical.choice}, and \textit{Quot.sound}
+  for both theorems. There is no \textit{sorry} or
+  \textit{native\_decide}.
+\end{itemize}
 
 \subsection{Problem statement}\label{problem-statement}
 
