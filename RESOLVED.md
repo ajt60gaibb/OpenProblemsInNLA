@@ -19,6 +19,17 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 KE-01 — Exploit spectral outliers without losing input sparsity
+
+**Solution claimed, 30 December 2026.** Ashhad Khan's submission claims
+a randomized sparse solver with worst-case arithmetic work
+$`\widetilde O(N\kappa+k^2)`$ and the requested relative residual
+guarantee. The bound uses unit-cost exact registers of unrestricted
+size. The formal work charges still need an independent comparison
+with primitive operations.
+[Problem and scope](linear-systems-and-elimination/KE-01/README.md#solution-claim--2026-12-30) ·
+[Submission #515](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/515).
+
 ## 🟠 SP-70 — How many characteristic polynomials fit in an integer box?
 
 **Solution claimed, 30 December 2026.** Luca Blanchi's uniform bound on

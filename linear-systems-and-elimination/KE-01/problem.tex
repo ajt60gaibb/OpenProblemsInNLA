@@ -34,7 +34,7 @@ sparsity},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}KE-01}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-09-12}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ spectral outliers without losing input sparsity\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -60,6 +60,43 @@ to the community\par}
 \textbf{Rating rationale:} Challenging reflects combining spectral
 deflation with an input-sparsity cost guarantee; community impact spans
 sparse solvers, preconditioning, and regression.
+
+\subsection{Solution claim ---
+2026-12-30}\label{solution-claim-2026-12-30}
+
+Ashhad Khan's \emph{Sparse outlier deflation in exact arithmetic} claims
+the full KE-01 result. Theorem 2.1 gives the multiplication-based bound.
+Corollary 2.2 and §2.3 give the stronger quadratic outlier bound
+
+\[O\!\left((N\kappa+k^2)[1+\log(n\kappa_2(A)/\varepsilon)]^{26}\right)\]
+
+for the same sparse coordinate input, singular-tail promise, and
+relative residual at success probability at least \(0.99\). The bound is
+worst-case over the random draws. Since \(k^2\le k^{\omega_0}\) for
+integer \(k\ge0\) and \(\omega_0>2\), this implies the requested bound.
+\href{https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/deflation.pdf}{Preprint,
+Theorem 2.1 and Corollary 2.2} ·
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/515}{Submission
+\#515}.
+
+The algorithm uses unit-cost exact real registers of unrestricted size,
+consistent with the workshop's direct-access Real-RAM model. It packs
+many coordinates into one register and recovers bounded signed digits
+with field operations and comparisons. Exact residual and nonzero
+Rayleigh-quotient tests govern termination and the scale search.
+\href{https://arxiv.org/html/2602.05394v3\#S2.SS4}{Workshop Problem 2.5
+and its arithmetic model}.
+
+The submitted Lean declarations \textit{KE01.quadratic\_solver} and
+\textit{KE01.KE\_01} establish the claimed success probability and bound
+the assigned kernel charges on every path in a fair-coin tree. The
+submission includes a build and kernel replay record under Lean
+4.37.0-rc1. The proof and the correspondence between those charges and
+primitive operation counts await independent review.
+\href{https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/lean/KE01/Main.lean}{Pinned
+Lean declarations} ·
+\href{https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/REPORT.md}{Target
+comparison and verification record}.
 
 \subsection{Partial results --- Sidney Holden, 12 September
 2026}\label{partial-results-sidney-holden-12-september-2026}
@@ -78,8 +115,8 @@ depending on the sum of squared row supports; that quantity can be
 quadratic in input sparsity. The counterexamples in Section 3 invalidate
 particular shortcuts, not all possible algorithms.
 
-\textbf{The general bounded-tail sparse-input target below remains
-open.} The restricted results passed a separate
+The September review left the general bounded-tail sparse-input target
+open. The restricted results passed a separate
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-ke01-2026-09-12/independent-review.md}{independent
 informal Codex AI-agent audit}. This is not external human peer review
 or formal verification; no Lean verification was performed.
