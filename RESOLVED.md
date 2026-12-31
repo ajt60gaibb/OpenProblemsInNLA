@@ -19,6 +19,13 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 TR-37 — Can the cubic Comon gap grow without bound?
+
+**Solution claimed, negative, 31 December 2026.** The gap between real Waring rank and real CP rank is unbounded for symmetric cubic tensors. For $`k`$ copies of the Lovitz tensor in direct sum, the CP rank is $`55k`$ and the Waring rank is at least $`55k+\lceil k/3\rceil`$.
+The submission discloses AI assistance.
+[Proof and original target](tensor-computations/TR-37/README.md#solution-claim--2026-12-31) ·
+[Submission #523](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/523).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic

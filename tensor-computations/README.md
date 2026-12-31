@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**40 problems with open targets.** 21 retained entries are excluded from the open count.
+**39 problems with open targets.** 22 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,6 @@
 | [TR-34](TR-34/README.md) | Exact threshold for finding rank-one matrices in a subspace | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](TR-34/problem.pdf) · [TeX](TR-34/problem.tex) |
 | [TR-35](TR-35/README.md) | Single-exponential dependence on CP rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](TR-35/problem.pdf) · [TeX](TR-35/problem.tex) |
 | [TR-36](TR-36/README.md) | Generic Comon equality for cubics | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](TR-36/problem.pdf) · [TeX](TR-36/problem.tex) |
-| [TR-37](TR-37/README.md) | Can the cubic Comon gap grow without bound? | **🔵 OPEN** | extreme | interesting to the community | [PDF](TR-37/problem.pdf) · [TeX](TR-37/problem.tex) |
 | [TR-38](TR-38/README.md) | Dimension of the bond-two periodic tensor train | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](TR-38/problem.pdf) · [TeX](TR-38/problem.tex) |
 | [TR-39](TR-39/README.md) | Which eigenpoint configurations come from a form? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](TR-39/problem.pdf) · [TeX](TR-39/problem.tex) |
 | [TR-40](TR-40/README.md) | Fully real singular tuples in every format | **🔵 OPEN** | challenging | interesting to the community | [PDF](TR-40/problem.pdf) · [TeX](TR-40/problem.tex) |
@@ -71,6 +70,7 @@
 | [TR-29](TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](TR-29/problem.pdf) · [TeX](TR-29/problem.tex) |
 | [TR-30](TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **✅ SOLVED** | challenging | interesting to specialist | [PDF](TR-30/problem.pdf) · [TeX](TR-30/problem.tex) |
 | [TR-32](TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](TR-32/problem.pdf) · [TeX](TR-32/problem.tex) |
+| [TR-37](TR-37/README.md) | Can the cubic Comon gap grow without bound? | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](TR-37/problem.pdf) · [TeX](TR-37/problem.tex) |
 | [TR-59](TR-59/README.md) | Is the dominant local mode of CP alternating least squares real? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](TR-59/problem.pdf) · [TeX](TR-59/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
