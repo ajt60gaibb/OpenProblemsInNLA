@@ -8,7 +8,7 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Status:** Open  
-**Last checked:** 2026-12-30
+**Last checked:** 2026-12-31
 
 **Rating rationale:** Separate triangular solves perturb the effective operator at each step, complicating conjugacy estimates. A bound would support a simple inner iteration for stable sketched least squares.
 
@@ -32,8 +32,8 @@ The authors prove stability for a Lanczos inner solver and leave the CG version 
 
 Nima Sahraneshinsamani submitted a Lean 4.35.0 proof for a model of
 rounded conjugate gradients with an inexact matrix–vector product.
-The submission reports a successful build and an axiom audit. The
-pinned theorem `IE43.Solution.ie43_spir_cg_corollary` assumes a
+An independent build and fresh kernel replay checked both solution
+exports with the standard Lean axioms. The pinned theorem `IE43.Solution.ie43_spir_cg_corollary` assumes a
 `FPCGTrace` and smallness bounds on the product error and dot-product
 roundoff. With the stated spectral bounds, it gives a forward error
 proportional to $`(\varepsilon+(1+k_*)u)\|c\|_2`$ at the prescribed
@@ -46,6 +46,10 @@ the four-factor product by $`\varepsilon=c_{\mathrm{app}}(m,n)\kappa_2(A)u`$.
 It uses $`n\ge\log(1/(\kappa_2(A)u))`$, as in Theorem 8.2, to absorb the
 $`k_*u`$ term into a dimension factor. The stated catalog hypotheses
 still need to justify the trace and smallness conditions and control
-that term across the full precision range. The entry remains **Open**.
+that term across the full precision range. An allowed diagonal sketch
+with $`\kappa_2(M)=225`$ in binary64 falls outside the smallness conditions
+even when the dimension assumption holds. The entry remains **Open**.
+[Independent replay and scope check](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511#issuecomment-8232233311).
+[Published preprint](https://doi.org/10.5281/zenodo.25800898) ·
 [Accompanying argument, §2](https://github.com/snima/ie43-spir-cg/blob/0abf29b372fd1b3a677908d61d5ad6a63f8666ee/proofs/02_ie43_complete_paper_proof.md) ·
 [Epperly–Meier–Nakatsukasa, Proposition 6.6 and Theorem 8.2](https://arxiv.org/html/2406.03468v3).
