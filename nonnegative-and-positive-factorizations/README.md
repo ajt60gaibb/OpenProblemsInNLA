@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**18 problems with open targets.** 9 retained entries are excluded from the open count.
+**17 problems with open targets.** 10 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,6 @@
 | [PF-06](PF-06/README.md) | Attainment of the maximal cp-rank bound | **🔵 OPEN** | challenging | interesting to the community | [PDF](PF-06/problem.pdf) · [TeX](PF-06/problem.tex) |
 | [PF-07](PF-07/README.md) | Real feasibility complexity of cp-rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](PF-07/problem.pdf) · [TeX](PF-07/problem.tex) |
 | [PF-08](PF-08/README.md) | Approximating PSD rank within a constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-08/problem.pdf) · [TeX](PF-08/problem.tex) |
-| [PF-09](PF-09/README.md) | Five squares with separate permutation symmetry | **🔵 OPEN** | hard | interesting to specialist | [PDF](PF-09/problem.pdf) · [TeX](PF-09/problem.tex) |
 | [PF-10](PF-10/README.md) | Does a five-by-four form need fourteen squares? | **🔵 OPEN** | hard | interesting to specialist | [PDF](PF-10/problem.pdf) · [TeX](PF-10/problem.tex) |
 | [PF-11](PF-11/README.md) | Minimum PSD lift of the permutahedron | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](PF-11/problem.pdf) · [TeX](PF-11/problem.tex) |
 | [PF-12](PF-12/README.md) | A universal vertex bound for PSD lifts | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-12/problem.pdf) · [TeX](PF-12/problem.tex) |
@@ -38,5 +37,6 @@
 | [PF-03](PF-03/README.md) | Rational factors for rational completely positive boundary matrices | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](PF-03/problem.pdf) · [TeX](PF-03/problem.tex) |
 | [PF-04](PF-04/README.md) | The maximum cp-rank in order six | **✅ SOLVED** | challenging | interesting to the community | [PDF](PF-04/problem.pdf) · [TeX](PF-04/problem.tex) |
 | [PF-05](PF-05/README.md) | Infinitesimal rigidity detects unique size-two factors in the presence of zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](PF-05/problem.pdf) · [TeX](PF-05/problem.tex) |
+| [PF-09](PF-09/README.md) | Five squares with separate permutation symmetry | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](PF-09/problem.pdf) · [TeX](PF-09/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
