@@ -19,6 +19,16 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 IE-45 — Accelerated projected updates for weighted least squares
+
+**Solution claimed, negative, 31 December 2026.** On three coordinates
+with $`J=H=I_3`$, $`k=1`$ and $`\lambda=3`$, the proposed factor is
+$`1/3`$. The probability of missing the first coordinate for $`t`$ draws
+gives a sharp lower bound of $`(2/3)^t`$ on the mean squared error
+from $`\theta_0=e_1`$ and $`b=0`$. The submission discloses AI assistance.
+[Proof and original target](linear-systems-and-elimination/IE-45/README.md#solution-claim--2026-12-31) ·
+[Submission #524](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/524).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic
