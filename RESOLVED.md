@@ -19,6 +19,13 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 RA-57 — The Ramanujan lower bound for weighted clique sparsifiers
+
+**Solution claimed, affirmative, 31 December 2026.** For nonnegatively weighted graphs with at most $`nd/2`$ edges, the optimal relative spectral error for the clique satisfies $`\liminf_{d\to\infty}\sqrt d\,\liminf_{n\to\infty} e_d(n)\ge 2`$. The bound allows arbitrary degrees and short cycles.
+The submission discloses AI assistance.
+[Proof and original target](randomized-and-low-rank-approximation/RA-57/README.md#solution-claim--2026-12-31) ·
+[Submission #522](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/522).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic
