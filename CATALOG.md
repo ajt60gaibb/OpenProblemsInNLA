@@ -1,6 +1,6 @@
 # All problems and their status
 
-**309 problems with open targets:** 194 open and 115 partially resolved. **180 other retained entries**, excluded from the open count.
+**308 problems with open targets:** 193 open and 115 partially resolved. **181 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
@@ -326,7 +326,6 @@ Retained entries outside the open count:
 | [TR-18](tensor-computations/TR-18/README.md) | Near-optimal type-2 bound for Gaussian sums of symmetric tensors | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](tensor-computations/TR-18/problem.pdf) · [TeX](tensor-computations/TR-18/problem.tex) |
 | [TR-22](tensor-computations/TR-22/README.md) | Discreteness from below of asymptotic tensor rank | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](tensor-computations/TR-22/problem.pdf) · [TeX](tensor-computations/TR-22/problem.tex) |
 | [TR-31](tensor-computations/TR-31/README.md) | The four-exception conjecture for alternating tensor border-rank varieties | **🟡 PARTIAL** | extreme | interesting to specialist | [PDF](tensor-computations/TR-31/problem.pdf) · [TeX](tensor-computations/TR-31/problem.tex) |
-| [TR-32](tensor-computations/TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🔵 OPEN** | challenging | interesting to the community | [PDF](tensor-computations/TR-32/problem.pdf) · [TeX](tensor-computations/TR-32/problem.tex) |
 | [TR-33](tensor-computations/TR-33/README.md) | Convergence as the separation rank grows | **🔵 OPEN** | challenging | interesting to the community | [PDF](tensor-computations/TR-33/problem.pdf) · [TeX](tensor-computations/TR-33/problem.tex) |
 | [TR-34](tensor-computations/TR-34/README.md) | Exact threshold for finding rank-one matrices in a subspace | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](tensor-computations/TR-34/problem.pdf) · [TeX](tensor-computations/TR-34/problem.tex) |
 | [TR-35](tensor-computations/TR-35/README.md) | Single-exponential dependence on CP rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](tensor-computations/TR-35/problem.pdf) · [TeX](tensor-computations/TR-35/problem.tex) |
@@ -384,6 +383,7 @@ Retained entries outside the open count:
 | [TR-28](tensor-computations/TR-28/README.md) | Entropy formula for the asymptotic subrank of Dicke tensors | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](tensor-computations/TR-28/problem.pdf) · [TeX](tensor-computations/TR-28/problem.tex) |
 | [TR-29](tensor-computations/TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-29/problem.pdf) · [TeX](tensor-computations/TR-29/problem.tex) |
 | [TR-30](tensor-computations/TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **✅ SOLVED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-30/problem.pdf) · [TeX](tensor-computations/TR-30/problem.tex) |
+| [TR-32](tensor-computations/TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](tensor-computations/TR-32/problem.pdf) · [TeX](tensor-computations/TR-32/problem.tex) |
 | [TR-59](tensor-computations/TR-59/README.md) | Is the dominant local mode of CP alternating least squares real? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](tensor-computations/TR-59/problem.pdf) · [TeX](tensor-computations/TR-59/problem.tex) |
 
 
