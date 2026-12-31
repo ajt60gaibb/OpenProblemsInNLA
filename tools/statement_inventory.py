@@ -204,6 +204,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "ie25-3d-counterexample/IE25ThreeD/Defs.lean",
         "entry_point": "ie25-3d-counterexample/IE25ThreeD/Refute.lean",
     },
+    "PF-09": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "8367506d3a60af4399320d2a3f34ed1c30e4ac14",
+        "statement_path": "pf09-counterexample/PF09Proof/Defs.lean",
+        "entry_point": "pf09-counterexample/PF09Proof/Final.lean",
+    },
 }
 
 

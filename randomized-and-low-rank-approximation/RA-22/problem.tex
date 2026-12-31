@@ -51,7 +51,7 @@ randomized SVD optimal given both sampled matrices?\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -95,6 +95,67 @@ reconstruction.
 \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/randomized-and-low-rank-approximation/RA-14/README.md}{RA-14}
 uses a spectral residual and a different query model.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+The initial literature check on 30 December 2026 found no complete
+resolution of the stated target. A new AI-derived argument is given
+below.
+
+\subsection{Proposed resolution --- affirmative (30 December
+2026)}\label{proposed-resolution-affirmative-30-december-2026}
+
+\textbf{Evidence:} AI-derived proof of the decoder lower bound, using
+the projection-specific Theorem 3.3 in Epperly and Webber's preprint. No
+priority or human peer-review claim is made. The original question and
+its permanent ID are unchanged.
+
+Fix the law of the oblivious sketch and an arbitrary rank-\(r\) matrix
+\(C\). Independently sample a Haar orthogonal matrix \(U\) of order
+\(m\) and let \(A=UC\). Given \(\Omega\), let \(P=P_{C\Omega}\) be the
+orthogonal projector onto the range of \(C\Omega\) and \(R=2P-I\). The
+pair \(U,UR\) has the same conditional marginal distribution. The two
+matrices \(UC,URC\) give identical observations, since
+
+\[URC\Omega=UC\Omega,\qquad (URC)^\top(URC)=C^\top C=(UC)^\top(UC).\]
+
+Consequently a decoder produces the same matrix \(B\) on both inputs
+(fix any independent decoder seed as well). The two inputs have midpoint
+\(UPC\) and opposite deviations \(\pm U(I-P)C\). The parallelogram
+identity gives
+
+\[\frac{\|UC-B\|_F^2+\|URC-B\|_F^2}{2}
+=\|UPC-B\|_F^2+\|(I-P)C\|_F^2
+\ge \|(I-P)C\|_F^2.\]
+
+Average over \(U,\Omega\) using right invariance of Haar measure and
+Tonelli's theorem (all losses are nonnegative). The rank and best
+rank-\(q\) approximation error of \(UC\) are the same as those of \(C\).
+Thus, for every \(C\),
+
+\[\sup_{\mathop{\mathrm{rank}}\nolimits(A)=r}
+\frac{\mathbb E\|A-\widehat A\|_F^2}{\|A-A_q\|_F^2}
+\ge
+\frac{\mathbb E\|(I-P_{C\Omega})C\|_F^2}{\|C-C_q\|_F^2}.\]
+
+Taking the supremum over \(C\) and applying
+\href{https://arxiv.org/html/2605.19096v2\#S3}{Epperly--Webber, Theorem
+3.3} gives exactly the conjectured lower bound
+
+\[\frac{r-\ell}{r-q}\left(1+\frac{q}{\ell-q-1}\right).\]
+
+The matching upper bound is their Theorem 3.2 for a full-rank
+rotation-invariant sketch: writing \(Y=A\Omega\) and
+\(Z=A^\top A\Omega\), the projection estimator is available from the
+given data as \(Y(Y^\top Y)^\dagger Z^\top\). The reflection argument
+also applies over the complex field using the conjugate transpose,
+unitary Haar measure, and the complex constant in Theorem 3.3.
+
+\textbf{Lean evidence and scope:}
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/ra22-reflection-2026-12-30/README.md}{Reflection
+certificate}. Lean 4.33.1 checks the new real-matrix reduction through
+the normalized minimax comparison, with only the standard axioms. The
+published sharp lower bound (Theorem 3.3), existence and selection of
+the orthogonal projector and normalized Haar law, and positivity of the
+rank-tail denominator are used separately in the written argument; these
+are not formalized end-to-end here. The catalog status is
+\textbf{Solution claimed}, not \textbf{Lean verified}, pending
+independent review of the complete target.
 \end{document}

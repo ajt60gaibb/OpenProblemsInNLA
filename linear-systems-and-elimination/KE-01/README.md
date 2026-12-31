@@ -7,10 +7,43 @@
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
 **Topic:** sparse linear systems; randomized preconditioning  
-**Last checked:** 2026-09-12  
-**Status:** Partially resolved  
+**Last checked:** 2026-12-30  
+**Status:** Solution claimed  
 
 **Rating rationale:** Challenging reflects combining spectral deflation with an input-sparsity cost guarantee; community impact spans sparse solvers, preconditioning, and regression.
+
+## Solution claim — 2026-12-30
+
+Ashhad Khan's *Sparse outlier deflation in exact arithmetic* claims the
+full KE-01 result. Theorem 2.1 gives the multiplication-based bound.
+Corollary 2.2 and §2.3 give the stronger quadratic outlier bound
+
+```math
+O\!\left((N\kappa+k^2)[1+\log(n\kappa_2(A)/\varepsilon)]^{26}\right)
+```
+
+for the same sparse coordinate input, singular-tail promise, and
+relative residual at success probability at least $`0.99`$. The bound
+is worst-case over the random draws. Since $`k^2\le k^{\omega_0}`$ for
+integer $`k\ge0`$ and $`\omega_0>2`$, this implies the requested bound.
+[Preprint, Theorem 2.1 and Corollary 2.2](https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/deflation.pdf) ·
+[Submission #515](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/515).
+
+The algorithm uses unit-cost exact real registers of unrestricted size,
+consistent with the workshop's direct-access Real-RAM model. It packs
+many coordinates into one register and recovers bounded signed digits
+with field operations and comparisons. Exact residual and nonzero
+Rayleigh-quotient tests govern termination and the scale search.
+[Workshop Problem 2.5 and its arithmetic model](https://arxiv.org/html/2602.05394v3#S2.SS4).
+
+The submitted Lean declarations `KE01.quadratic_solver` and
+`KE01.KE_01` establish the claimed success probability and bound the assigned
+kernel charges on every path in a fair-coin tree. The submission includes
+a build and kernel replay record under Lean 4.37.0-rc1. The proof and
+the correspondence between those charges and primitive operation counts
+await independent review.
+[Pinned Lean declarations](https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/lean/KE01/Main.lean) ·
+[Target comparison and verification record](https://github.com/akhan343/Mathematics/blob/75e5144faa51d831de0af12488e66c537d0123b1/sparse-outlier-deflation/REPORT.md).
 
 ## Partial results — Sidney Holden, 12 September 2026
 
@@ -18,7 +51,7 @@ Sidney Holden (Center for Computational Biology, Flatiron Institute, Simons Foun
 
 Theorem 4.1 establishes the additive sparsity/outlier bound for explicitly sparse SPD matrices with an **exactly equal eigenvalue tail**. Corollary 5.1 covers an exactly flat singular tail with cost depending on the sum of squared row supports; that quantity can be quadratic in input sparsity. The counterexamples in Section 3 invalidate particular shortcuts, not all possible algorithms.
 
-**The general bounded-tail sparse-input target below remains open.** The restricted results passed a separate [independent informal Codex AI-agent audit](../../references/holden-ke01-2026-09-12/independent-review.md). This is not external human peer review or formal verification; no Lean verification was performed. [Source, attribution, verified affiliation and reproducibility record](../../references/holden-ke01-2026-09-12/README.md).
+The September review left the general bounded-tail sparse-input target open. The restricted results passed a separate [independent informal Codex AI-agent audit](../../references/holden-ke01-2026-09-12/independent-review.md). This is not external human peer review or formal verification; no Lean verification was performed. [Source, attribution, verified affiliation and reproducibility record](../../references/holden-ke01-2026-09-12/README.md).
 
 ## Context and notation
 
