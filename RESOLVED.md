@@ -19,6 +19,11 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 IE-53 — Spectral support of a four-step restarted cycle
+
+**Lean verified, 1 January 2027.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles) answers both parts: cycles $`F(F(v))=\lambda v`$ with components in three and in four eigenspaces exist, and for every set $`S`$ of eigenvalues a cycle with support exactly $`S`$ exists if and only if $`(1-a)^2(1-\alpha a)(1-\beta a)=\lambda`$ on $`S`$ for some real $`\alpha,\beta`$ with $`a(1-\alpha a)`$ of both signs on $`S`$. For three and for four components, $`\lambda`$ is given explicitly by the eigenvalues. The Lean theorem `ie53_answer` only uses `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-53 page.
+[Original target and resolution](linear-systems-and-elimination/IE-53/README.md).
+
 ## ✅ RA-56 — Can the connectivity threshold alone control PSD support?
 
 **Solved, negative, 1 January 2027.** Nested diagonal projections have
