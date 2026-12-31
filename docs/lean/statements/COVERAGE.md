@@ -391,7 +391,7 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [SP-22](../../../eigenvalues-and-inverse-problems/SP-22/README.md) | Open | missing-statement | Not audited here. |
 | [SP-23](../../../eigenvalues-and-inverse-problems/SP-23/README.md) | Open | missing-statement | Not audited here. |
 | [SP-24](../../../eigenvalues-and-inverse-problems/SP-24/README.md) | Open | missing-statement | Not audited here. |
-| [SP-25](../../../eigenvalues-and-inverse-problems/SP-25/README.md) | Open | missing-statement | Not audited here. |
+| [SP-25](../../../eigenvalues-and-inverse-problems/SP-25/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-26](../../../eigenvalues-and-inverse-problems/SP-26/README.md) | Open | missing-statement | Not audited here. |
 | [SP-27](../../../eigenvalues-and-inverse-problems/SP-27/README.md) | Open | missing-statement | Not audited here. |
 | [SP-28](../../../eigenvalues-and-inverse-problems/SP-28/README.md) | Open | missing-statement | Not audited here. |
@@ -413,12 +413,12 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [SP-44](../../../eigenvalues-and-inverse-problems/SP-44/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-45](../../../eigenvalues-and-inverse-problems/SP-45/README.md) | Open | missing-statement | Not audited here. |
 | [SP-46](../../../eigenvalues-and-inverse-problems/SP-46/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-47](../../../eigenvalues-and-inverse-problems/SP-47/README.md) | Partially resolved | missing-statement | Not audited here. |
+| [SP-47](../../../eigenvalues-and-inverse-problems/SP-47/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-48](../../../eigenvalues-and-inverse-problems/SP-48/README.md) | Open | missing-statement | Not audited here. |
 | [SP-49](../../../eigenvalues-and-inverse-problems/SP-49/README.md) | Open | missing-statement | Not audited here. |
 | [SP-50](../../../eigenvalues-and-inverse-problems/SP-50/README.md) | Open | missing-statement | Not audited here. |
 | [SP-51](../../../eigenvalues-and-inverse-problems/SP-51/README.md) | Open | missing-statement | Not audited here. |
-| [SP-52](../../../eigenvalues-and-inverse-problems/SP-52/README.md) | Open | missing-statement | Not audited here. |
+| [SP-52](../../../eigenvalues-and-inverse-problems/SP-52/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-53](../../../eigenvalues-and-inverse-problems/SP-53/README.md) | Open | missing-statement | Not audited here. |
 | [SP-54](../../../eigenvalues-and-inverse-problems/SP-54/README.md) | Open | missing-statement | Not audited here. |
 | [SP-55](../../../eigenvalues-and-inverse-problems/SP-55/README.md) | Open | missing-statement | Not audited here. |
@@ -426,14 +426,14 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 | [SP-57](../../../eigenvalues-and-inverse-problems/SP-57/README.md) | Open | missing-statement | Not audited here. |
 | [SP-58](../../../eigenvalues-and-inverse-problems/SP-58/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [SP-59](../../../eigenvalues-and-inverse-problems/SP-59/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-60](../../../eigenvalues-and-inverse-problems/SP-60/README.md) | Open | missing-statement | Not audited here. |
+| [SP-60](../../../eigenvalues-and-inverse-problems/SP-60/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-61](../../../eigenvalues-and-inverse-problems/SP-61/README.md) | Partially resolved | missing-statement | Not audited here. |
 | [SP-62](../../../eigenvalues-and-inverse-problems/SP-62/README.md) | Open | missing-statement | Not audited here. |
 | [SP-63](../../../eigenvalues-and-inverse-problems/SP-63/README.md) | Open | missing-statement | Not audited here. |
 | [SP-64](../../../eigenvalues-and-inverse-problems/SP-64/README.md) | Open | missing-statement | Not audited here. |
 | [SP-65](../../../eigenvalues-and-inverse-problems/SP-65/README.md) | Open | missing-statement | Not audited here. |
 | [SP-66](../../../eigenvalues-and-inverse-problems/SP-66/README.md) | Partially resolved | missing-statement | Not audited here. |
-| [SP-67](../../../eigenvalues-and-inverse-problems/SP-67/README.md) | Open | missing-statement | Not audited here. |
+| [SP-67](../../../eigenvalues-and-inverse-problems/SP-67/README.md) | Solution claimed | missing-statement | Not audited here. |
 | [SP-68](../../../eigenvalues-and-inverse-problems/SP-68/README.md) | Open | missing-statement | Not audited here. |
 | [SP-69](../../../eigenvalues-and-inverse-problems/SP-69/README.md) | Open | missing-statement | Not audited here. |
 | [SP-70](../../../eigenvalues-and-inverse-problems/SP-70/README.md) | Solution claimed | missing-statement | Not audited here. |
@@ -512,8 +512,8 @@ Regenerate with `python3 tools/statement_inventory.py --base-ref <published-comm
 Within each status, finite explicit assertions can share basic matrix definitions. Computational, probabilistic, and algebraic-geometric targets require concrete models; uninterpreted predicates are not complete replacements for those targets.
 
 - **Solved (7):** AC-12, IE-07, KE-02, MI-10, MI-14, TR-25, TR-30.
-- **Partially resolved (114):** AC-02, AC-03, AC-06, AC-09, AC-10, AC-11, AC-13, AC-17, AC-21, AV-03, FR-01, FR-03, FR-04, FR-08, FR-09, FR-11, FR-13, FR-15, FR-18, FR-21, FR-28, IE-27, IE-30, IE-52, IE-58, IS-01, IS-05, MD-05, MD-12, MD-13, MD-20, MF-15, MF-20, MF-28, MF-31, MF-32, MF-35, MF-39, MI-05, MI-08, MI-09, MI-11, MI-12, MI-25, MI-33, MI-34, MI-38, MI-39, MI-43, MI-45, MI-46, MI-47, MI-50, MI-53, NM-01, NR-01, PF-01, PF-11, PF-13, PF-14, PF-18, PF-20, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RA-25, RA-27, RA-29, RA-32, RA-34, RA-49, RA-50, RA-52, RA-57, RA-59, RA-60, RA-61, RA-65, RA-69, RA-70, RE-01, RE-02, RE-03, SP-07, SP-10, SP-16, SP-32, SP-34, SP-46, SP-47, SP-58, SP-59, SP-61, SP-66, TR-03, TR-05, TR-11, TR-12, TR-16, TR-18, TR-22, TR-31, TR-34, TR-36, TR-38, TR-47, TR-48, TR-52, TR-58, TR-63, TR-65.
-- **Open (193):** AC-14, AC-15, AC-16, AC-18, AC-19, AC-20, AC-22, FR-14, FR-16, FR-17, FR-19, FR-20, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-29, IE-29, IE-31, IE-32, IE-33, IE-34, IE-35, IE-36, IE-37, IE-38, IE-39, IE-40, IE-41, IE-42, IE-43, IE-44, IE-45, IE-46, IE-47, IE-48, IE-49, IE-51, IE-53, IE-54, IE-55, IE-56, IE-57, MD-07, MD-08, MD-09, MD-10, MD-11, MD-14, MD-15, MD-16, MD-17, MD-18, MD-19, MF-26, MF-27, MF-29, MF-30, MF-33, MF-34, MF-36, MF-37, MF-38, MI-35, MI-36, MI-37, MI-40, MI-41, MI-42, MI-44, MI-48, MI-49, MI-51, MI-52, MI-54, MI-55, MI-56, MI-57, MI-58, PF-06, PF-07, PF-08, PF-10, PF-12, PF-15, PF-16, PF-17, PF-19, RA-21, RA-23, RA-24, RA-26, RA-28, RA-30, RA-31, RA-33, RA-35, RA-36, RA-37, RA-38, RA-39, RA-40, RA-41, RA-42, RA-43, RA-44, RA-45, RA-47, RA-48, RA-51, RA-53, RA-54, RA-55, RA-56, RA-58, RA-62, RA-63, RA-64, RA-66, RA-67, RA-68, RA-71, RA-72, SP-17, SP-18, SP-19, SP-20, SP-21, SP-22, SP-23, SP-24, SP-25, SP-26, SP-27, SP-28, SP-29, SP-30, SP-31, SP-33, SP-35, SP-36, SP-37, SP-38, SP-39, SP-41, SP-42, SP-43, SP-45, SP-48, SP-49, SP-50, SP-51, SP-52, SP-53, SP-54, SP-55, SP-56, SP-57, SP-60, SP-62, SP-63, SP-64, SP-65, SP-67, SP-68, SP-69, SP-71, TR-33, TR-35, TR-37, TR-39, TR-40, TR-41, TR-42, TR-43, TR-44, TR-45, TR-46, TR-49, TR-50, TR-51, TR-53, TR-54, TR-55, TR-56, TR-57, TR-60, TR-61, TR-62, TR-64, TR-66.
+- **Partially resolved (113):** AC-02, AC-03, AC-06, AC-09, AC-10, AC-11, AC-13, AC-17, AC-21, AV-03, FR-01, FR-03, FR-04, FR-08, FR-09, FR-11, FR-13, FR-15, FR-18, FR-21, FR-28, IE-27, IE-30, IE-52, IE-58, IS-01, IS-05, MD-05, MD-12, MD-13, MD-20, MF-15, MF-20, MF-28, MF-31, MF-32, MF-35, MF-39, MI-05, MI-08, MI-09, MI-11, MI-12, MI-25, MI-33, MI-34, MI-38, MI-39, MI-43, MI-45, MI-46, MI-47, MI-50, MI-53, NM-01, NR-01, PF-01, PF-11, PF-13, PF-14, PF-18, PF-20, RA-11, RA-14, RA-15, RA-16, RA-17, RA-18, RA-25, RA-27, RA-29, RA-32, RA-34, RA-49, RA-50, RA-52, RA-57, RA-59, RA-60, RA-61, RA-65, RA-69, RA-70, RE-01, RE-02, RE-03, SP-07, SP-10, SP-16, SP-32, SP-34, SP-46, SP-58, SP-59, SP-61, SP-66, TR-03, TR-05, TR-11, TR-12, TR-16, TR-18, TR-22, TR-31, TR-34, TR-36, TR-38, TR-47, TR-48, TR-52, TR-58, TR-63, TR-65.
+- **Open (189):** AC-14, AC-15, AC-16, AC-18, AC-19, AC-20, AC-22, FR-14, FR-16, FR-17, FR-19, FR-20, FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-29, IE-29, IE-31, IE-32, IE-33, IE-34, IE-35, IE-36, IE-37, IE-38, IE-39, IE-40, IE-41, IE-42, IE-43, IE-44, IE-45, IE-46, IE-47, IE-48, IE-49, IE-51, IE-53, IE-54, IE-55, IE-56, IE-57, MD-07, MD-08, MD-09, MD-10, MD-11, MD-14, MD-15, MD-16, MD-17, MD-18, MD-19, MF-26, MF-27, MF-29, MF-30, MF-33, MF-34, MF-36, MF-37, MF-38, MI-35, MI-36, MI-37, MI-40, MI-41, MI-42, MI-44, MI-48, MI-49, MI-51, MI-52, MI-54, MI-55, MI-56, MI-57, MI-58, PF-06, PF-07, PF-08, PF-10, PF-12, PF-15, PF-16, PF-17, PF-19, RA-21, RA-23, RA-24, RA-26, RA-28, RA-30, RA-31, RA-33, RA-35, RA-36, RA-37, RA-38, RA-39, RA-40, RA-41, RA-42, RA-43, RA-44, RA-45, RA-47, RA-48, RA-51, RA-53, RA-54, RA-55, RA-56, RA-58, RA-62, RA-63, RA-64, RA-66, RA-67, RA-68, RA-71, RA-72, SP-17, SP-18, SP-19, SP-20, SP-21, SP-22, SP-23, SP-24, SP-26, SP-27, SP-28, SP-29, SP-30, SP-31, SP-33, SP-35, SP-36, SP-37, SP-38, SP-39, SP-41, SP-42, SP-43, SP-45, SP-48, SP-49, SP-50, SP-51, SP-53, SP-54, SP-55, SP-56, SP-57, SP-62, SP-63, SP-64, SP-65, SP-68, SP-69, SP-71, TR-33, TR-35, TR-37, TR-39, TR-40, TR-41, TR-42, TR-43, TR-44, TR-45, TR-46, TR-49, TR-50, TR-51, TR-53, TR-54, TR-55, TR-56, TR-57, TR-60, TR-61, TR-62, TR-64, TR-66.
 
 ## AI-generated conjectures
 

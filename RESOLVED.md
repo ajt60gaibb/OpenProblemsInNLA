@@ -19,6 +19,41 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 SP-25 — Worst eigenbasis conditioning of integer matrices
+
+**Solution claimed, classification, 31 December 2026.** The worst-case logarithm of the optimal eigenbasis condition number for diagonalizable integer matrices with entries bounded by $`2^b`$ is $`\Theta(n^2(b+\log n))`$. The lower bound uses the [SP-24 construction](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/521) and holds for every complex eigenbasis of the constructed matrices.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-25/README.md#solution-claim--2026-12-31) ·
+[Submission #527](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/527).
+
+## 🟠 SP-47 — Can cycle balance predict eigenvalues of non-Hermitian block Toeplitz systems?
+
+**Solution claimed, affirmative, 31 December 2026.** Cycle balance gives the predicted limiting eigenvalue distribution for the block Toeplitz sections in SP-47. The argument covers every fixed-size $`L^2`$ matrix symbol with real spectrum almost everywhere, including defective symbols.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-47/README.md#solution-claim--2026-12-31) ·
+[Submission #543](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/543).
+
+## 🟠 SP-52 — Do the elementary generators exhaust the unbounded GLT algebra?
+
+**Solution claimed, affirmative, 31 December 2026.** The proposed a.c.s. closure equals the unbounded GLT class for the interior grids in SP-52. Diagonal samples of continuous compactly supported functions and individual restricted lattice shifts already suffice.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-52/README.md#solution-claim--2026-12-31) ·
+[Submission #544](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/544).
+
+## 🟠 SP-60 — Which variable bands give exactly normal finite sections?
+
+**Solution claimed, classification, 31 December 2026.** For analytic coefficients of fixed bandwidth, normality at infinitely many sizes forces normality at every size. Apart from diagonal families, the midpoint sections share a scalar shift and a phase that make them Hermitian.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-60/README.md#solution-claim--2026-12-31) ·
+[Submission #541](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/541).
+
+## 🟠 SP-67 — Counting positive eigenvalues with a known gap
+
+**Solution claimed, affirmative, 31 December 2026.** For each fixed admissible gap and relative tolerance, the required number of adaptive matrix-vector products is unbounded as the dimension grows. Distinguishing one positive eigenvalue from two already suffices.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-67/README.md#solution-claim--2026-12-31) ·
+[Submission #536](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/536).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic

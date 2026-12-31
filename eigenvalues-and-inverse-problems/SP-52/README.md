@@ -7,8 +7,8 @@
 **Topic:** Structured matrices  
 **Difficulty:** hard  
 **Importance:** interesting to specialist  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solution claimed  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** Finite-volume tails must be compatible with both the interior grid convention and approximation by global generators. Equality would simplify the proof that a discretized operator belongs to the unbounded GLT class.
 
@@ -26,4 +26,37 @@ Adriani and Schiavoni-Piazza (2026), §8(a), bounded-generator formulation. [arX
 
 **Editorial formulation.** The paper establishes closure properties and constructs individual generators over finite-volume unbounded sets. The equivalence of the two constructions is explicitly proposed.
 
-The literature check through 30 December 2026 found no complete resolution of the stated target.
+## Solution claim — 2026-12-31
+
+[Issue #544](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/544) by `magna2645` reports the following result and discloses AI assistance.
+
+For the a.c.s. closure in the question, the diagonal samples of $`C_c(\Omega)`$ functions and the restricted individual lattice shifts already suffice. This follows from the symbol isometry in the cited paper once the representatives on the interior grid are identified.
+
+All numbering below refers to [§§6 and 7.1 of the paper](https://arxiv.org/pdf/2602.23879).
+
+**Inclusion of the generators.** Write $`d_n(D)=|\Theta_{n,D}|`$ for the interior grid count of §6. For a regular bounded exhaustion $`D_m\uparrow\Omega`$, Lemma 6.3 gives
+
+```math
+\lim_n\frac{d_n(D_m)}{d_n(\Omega)}=\frac{|D_m|}{|\Omega|}.
+```
+
+For a restricted convolution with symbol $`g\in L^1(\mathbb T^d)`$, the principal submatrix on the interior grid of $`D_m`$ is precisely the reduced Toeplitz matrix there, since the entries use the same lattice index differences. The corresponding restriction of a bounded continuous diagonal sample is the sample of the restricted function. Thus these are the bounded-domain sequences used in §7.1, with symbols $`g(\theta)`$ and $`a(x)`$ respectively.
+
+After zero extension back to the full interior grid, the difference from the actual generator has rank at most $`2(d_n(\Omega)-d_n(D_m))`$, by counting omitted rows and columns. Its limiting relative rank tends to zero with $`m`$. Hence the full-grid representatives have the asserted uGLT symbols by the exhaustion construction. A zero-distributed sequence is a.c.s. equivalent to zero, by splitting at any positive singular-value threshold. The algebra and closure results in Theorems 6.11 and 6.12 now give the first inclusion.
+
+**Density.** Let $`A`$ be any uGLT sequence with symbol $`f`$. Since the domain has finite measure, there exist
+
+```math
+f_m(x,\theta)=\sum_{\ell\in S_m}a_{m,\ell}(x)e^{i\ell\cdot\theta},
+\qquad |S_m| < \infty,\quad a_{m,\ell}\in C_c(\Omega),
+```
+
+converging in measure to $`f`$. Indeed, truncate $`f`$, approximate in $`L^1`$ by compactly supported continuous functions, then take Fejér means in the angular variables only.
+
+Each term is the symbol of a diagonal sample times a single restricted shift, choosing the sign of the shift to match the Fourier convention. Their sum gives a sequence $`A^{(m)}`$ in the proposed algebra. The isometry in Theorem 6.16 gives
+
+```math
+d_{\mathrm{acs}}(A^{(m)},A)=d_{m,\Omega}(f_m,f)\longrightarrow 0,
+```
+
+since the symbol metric induces convergence in measure. This proves the reverse inclusion. The argument uses the closure operation and makes no assertion of finite algebraic generation.
