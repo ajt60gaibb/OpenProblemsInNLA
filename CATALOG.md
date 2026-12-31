@@ -1,6 +1,6 @@
 # All problems and their status
 
-**308 problems with open targets:** 193 open and 115 partially resolved. **181 other retained entries**, excluded from the open count.
+**307 problems with open targets:** 193 open and 114 partially resolved. **182 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
@@ -340,7 +340,6 @@ Retained entries outside the open count:
 | [TR-44](tensor-computations/TR-44/README.md) | Detection below the asymmetric tensor spectral threshold | **🔵 OPEN** | extreme | broadly interesting | [PDF](tensor-computations/TR-44/problem.pdf) · [TeX](tensor-computations/TR-44/problem.tex) |
 | [TR-45](tensor-computations/TR-45/README.md) | Minimax loading estimation below the initialization threshold | **🔵 OPEN** | challenging | broadly interesting | [PDF](tensor-computations/TR-45/problem.pdf) · [TeX](tensor-computations/TR-45/problem.tex) |
 | [TR-46](tensor-computations/TR-46/README.md) | Length of a nuclear-norm-minimizing decomposition | **🔵 OPEN** | challenging | interesting to the community | [PDF](tensor-computations/TR-46/problem.pdf) · [TeX](tensor-computations/TR-46/problem.tex) |
-| [TR-47](tensor-computations/TR-47/README.md) | Dimension loss in products of low-rank tensors | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](tensor-computations/TR-47/problem.pdf) · [TeX](tensor-computations/TR-47/problem.tex) |
 | [TR-48](tensor-computations/TR-48/README.md) | Identifiability of entrywise products of CP models | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](tensor-computations/TR-48/problem.pdf) · [TeX](tensor-computations/TR-48/problem.tex) |
 | [TR-49](tensor-computations/TR-49/README.md) | Overcomplete decomposition from just three slices | **🔵 OPEN** | challenging | interesting to the community | [PDF](tensor-computations/TR-49/problem.pdf) · [TeX](tensor-computations/TR-49/problem.tex) |
 | [TR-50](tensor-computations/TR-50/README.md) | Roundoff in decomposition by commuting extensions | **🔵 OPEN** | challenging | interesting to the community | [PDF](tensor-computations/TR-50/problem.pdf) · [TeX](tensor-computations/TR-50/problem.tex) |
@@ -384,6 +383,7 @@ Retained entries outside the open count:
 | [TR-29](tensor-computations/TR-29/README.md) | Exact partially symmetric rank of products of generalized W tensors | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-29/problem.pdf) · [TeX](tensor-computations/TR-29/problem.tex) |
 | [TR-30](tensor-computations/TR-30/README.md) | Dimension of tensor loci with prescribed minimum border subrank | **✅ SOLVED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-30/problem.pdf) · [TeX](tensor-computations/TR-30/problem.tex) |
 | [TR-32](tensor-computations/TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](tensor-computations/TR-32/problem.pdf) · [TeX](tensor-computations/TR-32/problem.tex) |
+| [TR-47](tensor-computations/TR-47/README.md) | Dimension loss in products of low-rank tensors | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](tensor-computations/TR-47/problem.pdf) · [TeX](tensor-computations/TR-47/problem.tex) |
 | [TR-59](tensor-computations/TR-59/README.md) | Is the dominant local mode of CP alternating least squares real? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](tensor-computations/TR-59/problem.pdf) · [TeX](tensor-computations/TR-59/problem.tex) |
 
 

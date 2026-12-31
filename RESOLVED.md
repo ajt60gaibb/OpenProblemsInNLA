@@ -19,6 +19,16 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 TR-47 — Dimension loss in products of low-rank tensors
+
+**Solution claimed, negative, 31 December 2026.** For the Segre variety
+of format $`2\times2\times6`$, the predicted dimension of the Hadamard
+square of its second secant variety is 23. Flattening gives a matrix
+variety whose row and column scalings bound the dimension by 22.
+The submission discloses AI assistance.
+[Proof and original target](tensor-computations/TR-47/README.md#solution-claim--2026-12-31) ·
+[Submission #525](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/525).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic
