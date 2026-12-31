@@ -19,6 +19,15 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 MF-33 — Stability under strict almost-principal sign constraints
+
+**Solution claimed, negative, 31 December 2026.** A $`5\times 5`$ integer
+matrix has positive principal minors and strictly positive products of
+opposite almost-principal minors, yet an eigenvalue has negative real part.
+The submission includes an exact check and discloses AI assistance.
+[Proof and original target](matrix-functions-and-stability/MF-33/README.md#solution-claim--2026-12-31) ·
+[Submission #520](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/520).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic

@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**17 problems with open targets.** 23 retained entries are excluded from the open count.
+**16 problems with open targets.** 24 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,6 @@
 | [MF-30](MF-30/README.md) | The next-order threshold for a positivity-preserving rational exponential | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-30/problem.pdf) · [TeX](MF-30/problem.tex) |
 | [MF-31](MF-31/README.md) | Do positive principal minors of both A and its square imply stability? | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MF-31/problem.pdf) · [TeX](MF-31/problem.tex) |
 | [MF-32](MF-32/README.md) | How much sign symmetry suffices? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MF-32/problem.pdf) · [TeX](MF-32/problem.tex) |
-| [MF-33](MF-33/README.md) | Stability under strict almost-principal sign constraints | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MF-33/problem.pdf) · [TeX](MF-33/problem.tex) |
 | [MF-34](MF-34/README.md) | A coefficient test for all powers of a Toeplitz matrix | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-34/problem.pdf) · [TeX](MF-34/problem.tex) |
 | [MF-35](MF-35/README.md) | Critical exponents of perfect sparsity patterns | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-35/problem.pdf) · [TeX](MF-35/problem.tex) |
 | [MF-36](MF-36/README.md) | Does the rescaled lowest eigenvalue of a three-matrix Karcher mean converge? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-36/problem.pdf) · [TeX](MF-36/problem.tex) |
@@ -50,6 +49,7 @@
 | [MF-22](MF-22/README.md) | Polynomial conditioning of the cubic C1 spline Schrödinger Toeplitz family | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](MF-22/problem.pdf) · [TeX](MF-22/problem.tex) |
 | [MF-23](MF-23/README.md) | Complete Crouzeix conjecture | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](MF-23/problem.pdf) · [TeX](MF-23/problem.tex) |
 | [MF-24](MF-24/README.md) | A dimension-independent polynomial norm bound from super-identical pseudospectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MF-24/problem.pdf) · [TeX](MF-24/problem.tex) |
+| [MF-33](MF-33/README.md) | Stability under strict almost-principal sign constraints | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](MF-33/problem.pdf) · [TeX](MF-33/problem.tex) |
 | [SF-01](SF-01/README.md) | Preservation of real H-matrix structure by Newton square-root iterates | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SF-01/problem.pdf) · [TeX](SF-01/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

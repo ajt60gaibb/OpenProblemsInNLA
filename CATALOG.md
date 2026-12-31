@@ -1,6 +1,6 @@
 # All problems and their status
 
-**308 problems with open targets:** 193 open and 115 partially resolved. **181 other retained entries**, excluded from the open count.
+**307 problems with open targets:** 192 open and 115 partially resolved. **182 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
 
@@ -185,7 +185,6 @@ Retained entries outside the open count:
 | [MF-30](matrix-functions-and-stability/MF-30/README.md) | The next-order threshold for a positivity-preserving rational exponential | **🔵 OPEN** | hard | interesting to specialist | [PDF](matrix-functions-and-stability/MF-30/problem.pdf) · [TeX](matrix-functions-and-stability/MF-30/problem.tex) |
 | [MF-31](matrix-functions-and-stability/MF-31/README.md) | Do positive principal minors of both A and its square imply stability? | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](matrix-functions-and-stability/MF-31/problem.pdf) · [TeX](matrix-functions-and-stability/MF-31/problem.tex) |
 | [MF-32](matrix-functions-and-stability/MF-32/README.md) | How much sign symmetry suffices? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](matrix-functions-and-stability/MF-32/problem.pdf) · [TeX](matrix-functions-and-stability/MF-32/problem.tex) |
-| [MF-33](matrix-functions-and-stability/MF-33/README.md) | Stability under strict almost-principal sign constraints | **🔵 OPEN** | challenging | interesting to specialist | [PDF](matrix-functions-and-stability/MF-33/problem.pdf) · [TeX](matrix-functions-and-stability/MF-33/problem.tex) |
 | [MF-34](matrix-functions-and-stability/MF-34/README.md) | A coefficient test for all powers of a Toeplitz matrix | **🔵 OPEN** | hard | interesting to specialist | [PDF](matrix-functions-and-stability/MF-34/problem.pdf) · [TeX](matrix-functions-and-stability/MF-34/problem.tex) |
 | [MF-35](matrix-functions-and-stability/MF-35/README.md) | Critical exponents of perfect sparsity patterns | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](matrix-functions-and-stability/MF-35/problem.pdf) · [TeX](matrix-functions-and-stability/MF-35/problem.tex) |
 | [MF-36](matrix-functions-and-stability/MF-36/README.md) | Does the rescaled lowest eigenvalue of a three-matrix Karcher mean converge? | **🔵 OPEN** | hard | interesting to specialist | [PDF](matrix-functions-and-stability/MF-36/problem.pdf) · [TeX](matrix-functions-and-stability/MF-36/problem.tex) |
@@ -219,6 +218,7 @@ Retained entries outside the open count:
 | [MF-22](matrix-functions-and-stability/MF-22/README.md) | Polynomial conditioning of the cubic C1 spline Schrödinger Toeplitz family | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](matrix-functions-and-stability/MF-22/problem.pdf) · [TeX](matrix-functions-and-stability/MF-22/problem.tex) |
 | [MF-23](matrix-functions-and-stability/MF-23/README.md) | Complete Crouzeix conjecture | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](matrix-functions-and-stability/MF-23/problem.pdf) · [TeX](matrix-functions-and-stability/MF-23/problem.tex) |
 | [MF-24](matrix-functions-and-stability/MF-24/README.md) | A dimension-independent polynomial norm bound from super-identical pseudospectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](matrix-functions-and-stability/MF-24/problem.pdf) · [TeX](matrix-functions-and-stability/MF-24/problem.tex) |
+| [MF-33](matrix-functions-and-stability/MF-33/README.md) | Stability under strict almost-principal sign constraints | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](matrix-functions-and-stability/MF-33/problem.pdf) · [TeX](matrix-functions-and-stability/MF-33/problem.tex) |
 | [SF-01](matrix-functions-and-stability/SF-01/README.md) | Preservation of real H-matrix structure by Newton square-root iterates | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](matrix-functions-and-stability/SF-01/problem.pdf) · [TeX](matrix-functions-and-stability/SF-01/problem.tex) |
 
 
