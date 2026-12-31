@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**60 problems with open targets.** 22 retained entries are excluded from the open count.
+**58 problems with open targets.** 24 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -16,8 +16,6 @@
 | [RA-23](RA-23/README.md) | Can one outperform generalized Nyström on the same data? | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-23/problem.pdf) · [TeX](RA-23/problem.tex) |
 | [RA-24](RA-24/README.md) | Sparse approximation from matrix–vector products without a logarithmic loss | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-24/problem.pdf) · [TeX](RA-24/problem.tex) |
 | [RA-25](RA-25/README.md) | Can unmasked Gaussian probes handle irregular sparsity? | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](RA-25/problem.pdf) · [TeX](RA-25/problem.tex) |
-| [RA-26](RA-26/README.md) | Best prescribed-pattern approximation in operator norm | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-26/problem.pdf) · [TeX](RA-26/problem.tex) |
-| [RA-27](RA-27/README.md) | A Gaussian mean projector bound independent of conditioning | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-27/problem.pdf) · [TeX](RA-27/problem.tex) |
 | [RA-28](RA-28/README.md) | Adaptive deterministic estimation of the top singular value | **🔵 OPEN** | hard | interesting to the community | [PDF](RA-28/problem.pdf) · [TeX](RA-28/problem.tex) |
 | [RA-29](RA-29/README.md) | Deterministic reconstruction of a bounded PSD matrix | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-29/problem.pdf) · [TeX](RA-29/problem.tex) |
 | [RA-30](RA-30/README.md) | Removing the additive term for PSD Toeplitz matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-30/problem.pdf) · [TeX](RA-30/problem.tex) |
@@ -87,6 +85,8 @@
 | [RA-19](RA-19/README.md) | Critical-point count for corank-one approximation with a fixed zero | **✅ SOLVED** | challenging | interesting to specialist | [PDF](RA-19/problem.pdf) · [TeX](RA-19/problem.tex) |
 | [RA-20](RA-20/README.md) | Critical-point counts for symmetric rank-two approximation with diagonal zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](RA-20/problem.pdf) · [TeX](RA-20/problem.tex) |
 | [RA-22](RA-22/README.md) | Is randomized SVD optimal given both sampled matrices? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-22/problem.pdf) · [TeX](RA-22/problem.tex) |
+| [RA-26](RA-26/README.md) | Best prescribed-pattern approximation in operator norm | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-26/problem.pdf) · [TeX](RA-26/problem.tex) |
+| [RA-27](RA-27/README.md) | A Gaussian mean projector bound independent of conditioning | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-27/problem.pdf) · [TeX](RA-27/problem.tex) |
 | [RA-46](RA-46/README.md) | Do computed group leverage bounds dominate the optimum? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](RA-46/problem.pdf) · [TeX](RA-46/problem.tex) |
 | [RE-05](RE-05/README.md) | Pure relative error for approximation by a linear matrix family | **✅ SOLVED** | challenging | interesting to the community | [PDF](RE-05/problem.pdf) · [TeX](RE-05/problem.tex) |
 | [RE-06](RE-06/README.md) | Nonadaptive queries for finite-family matrix approximation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](RE-06/problem.pdf) · [TeX](RE-06/problem.tex) |

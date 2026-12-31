@@ -7,8 +7,8 @@
 **Topic:** Matrix functions  
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solution claimed  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** Shared poles must accommodate several different tails at negative infinity without slowing the exponential approximation. This would allow shifted factorizations to be reused across an integrator stage.
 
@@ -34,4 +34,17 @@ Schmelzer (2026), §5, first question after Theorem 4.4. [arXiv 2609.14489](http
 
 Theorem 4.4 proves the rate separately for every fixed function. The paper proposes correcting the numerator of the exponential approximant while leaving its poles unchanged.
 
-The literature check through 30 December 2026 found no complete resolution of the stated target.
+## Solution claim — 2026-12-31
+
+[Issue #540](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/540) by `magna2645` gives this AI-assisted proof.
+
+Write $`e_N`$ for the best type $`(N,N)`$ error for $`e^x`$ on the half-line. Then $`E_n\ge e_n`$ by $`j=0`$. For even $`0< m\le n`$, take a type $`(n-m,n-m)`$ approximant $`P/Q`$ with error $`\eta`$ and no denominator zeros there. Put $`q=(1+x^m)Q`$ and $`A_j=\sum_{i=0}^{j-1}x^i/i!`$. Use
+
+```math
+p_j=x^{m-j}(P-A_jQ)+Q\sum_{i=0}^{m-1}\frac{x^i}{(i+j)!}\quad(0\le j< m),
+\qquad p_j=0\quad(j\ge m).
+```
+
+All degrees are at most $`n`$. For $`j< m`$, use $`x^j\varphi_j=e^x-A_j`$ and Taylor's remainder through degree $`m+j-1`$ to bound the error by $`(|x|^{m-j}\eta+|x|^m/(m+j)!)/(1+|x|^m)\le\eta+1/m!`$, including at zero by continuity. For $`j\ge m`$, Taylor's remainder gives $`|\varphi_j|\le1/j!`$.
+
+Thus $`E_n\le e_{n-m}+1/m!`$ uniformly in $`L`$. For $`m\sim cn/\log n`$ with $`c>\log H`$, Stirling gives $`(1/m!)^{1/n}\to e^{-c}< H^{-1}`$. Since $`e_N^{1/N}\to H^{-1}`$ and $`m=o(n)`$, the two bounds give the same root limit.

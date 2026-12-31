@@ -2,14 +2,13 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**17 problems with open targets.** 23 retained entries are excluded from the open count.
+**16 problems with open targets.** 24 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
 | [MF-15](MF-15/README.md) | Critical exponent for generalized doubly nonnegative matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-15/problem.pdf) · [TeX](MF-15/problem.tex) |
 | [MF-20](MF-20/README.md) | Decidability of zero hitting by a matrix exponential | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MF-20/problem.pdf) · [TeX](MF-20/problem.tex) |
 | [MF-25](MF-25/README.md) | Maximum degree of real polynomials with a multiplication budget | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MF-25/problem.pdf) · [TeX](MF-25/problem.tex) |
-| [MF-26](MF-26/README.md) | Common poles for the exponential integrator functions | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-26/problem.pdf) · [TeX](MF-26/problem.tex) |
 | [MF-27](MF-27/README.md) | Do all poles of the best rational approximants escape? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-27/problem.pdf) · [TeX](MF-27/problem.tex) |
 | [MF-28](MF-28/README.md) | Sharp spectral-norm conditioning of a normal Sylvester equation | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-28/problem.pdf) · [TeX](MF-28/problem.tex) |
 | [MF-29](MF-29/README.md) | Stable updates of the smallest singular vector in AAA | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-29/problem.pdf) · [TeX](MF-29/problem.tex) |
@@ -50,6 +49,7 @@
 | [MF-22](MF-22/README.md) | Polynomial conditioning of the cubic C1 spline Schrödinger Toeplitz family | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](MF-22/problem.pdf) · [TeX](MF-22/problem.tex) |
 | [MF-23](MF-23/README.md) | Complete Crouzeix conjecture | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](MF-23/problem.pdf) · [TeX](MF-23/problem.tex) |
 | [MF-24](MF-24/README.md) | A dimension-independent polynomial norm bound from super-identical pseudospectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MF-24/problem.pdf) · [TeX](MF-24/problem.tex) |
+| [MF-26](MF-26/README.md) | Common poles for the exponential integrator functions | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MF-26/problem.pdf) · [TeX](MF-26/problem.tex) |
 | [SF-01](SF-01/README.md) | Preservation of real H-matrix structure by Newton square-root iterates | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SF-01/problem.pdf) · [TeX](SF-01/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

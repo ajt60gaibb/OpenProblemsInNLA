@@ -19,6 +19,41 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 MD-15 — Is inverse-square accuracy necessary for Random Osborne?
+
+**Solution claimed, affirmative, 31 December 2026.** A directed cycle with weight ratio four requires at least $`n^3/512`$ Osborne updates at accuracy $`\varepsilon=1/(4n)`$ for $`4\mid n`$. The lower bound holds for every update order.
+The submission discloses AI assistance.
+[Proof and original target](matrix-discrepancy-and-optimization/MD-15/README.md#solution-claim--2026-12-31) ·
+[Submission #531](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/531).
+
+## 🟠 IE-52 — Does a gap between spectral and numerical radii force faster convergence?
+
+**Solution claimed, affirmative, 31 December 2026.** For every fixed window $`m\ge1`$ and real contraction with $`\rho(W)< w(W)`$, ordinary Anderson acceleration admits a uniform factor strictly below $`w(W)`$. The prefactor in the geometric bound also depends only on $`W`$ and $`m`$.
+The submission discloses AI assistance.
+[Proof and original target](linear-systems-and-elimination/IE-52/README.md#solution-claim--2026-12-31) ·
+[Submission #545](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/545).
+
+## 🟠 MF-26 — Common poles for the exponential integrator functions
+
+**Solution claimed, affirmative, 31 December 2026.** A common real denominator attains the Halphen root rate $`H^{-1}`$ on the negative half-line. The error bound holds uniformly over all $`\varphi_j`$ with $`j\ge 0`$.
+The submission discloses AI assistance.
+[Proof and original target](matrix-functions-and-stability/MF-26/README.md#solution-claim--2026-12-31) ·
+[Submission #540](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/540).
+
+## 🟠 RA-26 — Best prescribed-pattern approximation in operator norm
+
+**Solution claimed, classification, 31 December 2026.** For fixed $`0<\varepsilon<1`$, the worst-case number of forward products is $`\Theta_\varepsilon(n)`$ for every row budget $`s\ge 1`$. The lower bound already holds for a diagonal mask and rank-one inputs.
+The submission discloses AI assistance.
+[Proof and original target](randomized-and-low-rank-approximation/RA-26/README.md#solution-claim--2026-12-31) ·
+[Submission #537](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/537).
+
+## 🟠 RA-27 — A Gaussian mean projector bound independent of conditioning
+
+**Solution claimed, affirmative, 31 December 2026.** For Gaussian sketches with $`r\ge 8k`$, the mean projector satisfies $`(1-3/r)M\preceq\mathbb E P_k\preceq(1+8/r)M`$. The relative error bound is independent of the condition number.
+The submission discloses AI assistance.
+[Proof and original target](randomized-and-low-rank-approximation/RA-27/README.md#solution-claim--2026-12-31) ·
+[Submission #539](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/539).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic
