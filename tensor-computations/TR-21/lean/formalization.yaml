@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: 'TR-21: a Seginer comparison for random tensors'
+  description: Direct dyadic proof of the comparison for arbitrary iid integrable centered real entries.
+  authors:
+  - OpenAI Codex
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+- title: TR-21 canonical problem
+  id: https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c46cd800252cfdfdbaf2bc28327fdc4d09afdc94/tensor-computations/TR-21/README.md
+  type: web-post
+  relationship: formalizes
+- title: A Seginer comparison for random tensors
+  id: https://doi.org/10.5281/zenodo.25844338
+  type: manuscript
+  authors:
+  - Arav Bhattacharyya
+  location: Version 1, Sections 2–5, main theorem and direct dyadic proof
+  relationship: formalizes
+- title: 'From local neighbourhoods to global interactions: a Seginer comparison for random tensors'
+  id: 'sha256:cf431bdafdc29758167d7cd2a9fad3d29952c31d742fd53090e9ead2c032d147'
+  type: manuscript
+  location: TR-21-direct.tex, earlier draft of the direct argument
+  relationship: background
+- title: Norm Bounds for Sparse Random Tensors and Spectral Gap of Random Hypergraphs
+  id: https://arxiv.org/abs/2607.07308
+  location: Conjecture 1.8
+  authors:
+  - Kevin Lucca
+  - Lucas Pesenti
+  relationship: background
+- title: Optimal fiber comparisons for random tensors
+  id: https://arxiv.org/abs/2610.39389
+  location: Section 2.2, truncation argument
+  authors:
+  - Ziqian Lin
+  - Huangang Lu
+  relationship: adapts
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.33.1 and pinned mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+status:
+  scope: The original order-only comparison and the stronger lower coefficient one.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &axioms
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: NLA.Statements.TR21.seginer_comparison
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: NLA.Statements.TR21.seginer_comparison_coefficient_one
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *axioms
+    comparator_config: comparator.json
+    literature_dependencies: []
+fidelity:
+  divergences: >-
+    The proof stays on the original rectangle throughout. The scale grid uses the
+    equivalent integer depth Nat.clog 4 N for the ceiling of log base 2 of sqrt N.
+    The counterexamples and the hypergraph application lie outside the comparison.
+review:
+  status: self-assessed
+  notes: The statement definitions match the independently reviewed boundary at 180fd01d6c379a3d02ccc62af1d038779c65d01b. Independent proof review and isolated Linux Comparator verification are pending.
