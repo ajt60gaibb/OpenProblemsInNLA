@@ -34,7 +34,7 @@ detection?},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}TR-62}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2027-01-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ polynomial flattenings improve additive rank detection?\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -90,6 +90,31 @@ For fixed \(q\) the source limits \(r\) to \(O_q(n)\). Lovitz's sharper
 improvement in the leading constant.
 \href{https://arxiv.org/abs/2610.08504}{arXiv 2610.08504}
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Solution claim ---
+2026-12-31}\label{solution-claim-2026-12-31}
+
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/530}{Issue
+\#530} by \textit{magna2645} gives this AI-assisted proof.
+
+For \(n\ge2\) and \(r\ge q\), exact additivity forces \(r\le 2n+q-3\)
+regardless of the output size.
+
+Every summand has rank at most \(s\) even on complex rank-one inputs.
+Its minors of order \(s+1\) are polynomials in the factor vectors and
+vanish on generic real tuples, hence identically. In a tuple attaining
+the stated equality, any \(a\) summands must add to rank \(as\) by
+subadditivity applied to the complementary sum.
+
+Keep the subsets containing \(\{1,\ldots,q-1\}\). Their sum is
+\(L(T_q+\cdots+T_r)\) for the linear map
+\(L(X)=F(T_1,\ldots,T_{q-1},X)\). The maximum rank of \(L\) on simple
+complex tensors is \(s\), attained at \(T_q\). Thus
+\href{https://arxiv.org/pdf/2610.08504\#page=2}{Lovitz, Theorem 1.2,
+(1.3)} gives
+
+\[r-q+1=\frac{\mathrm{rank}\,L(T_q+\cdots+T_r)}s
+\le 2n-2+\frac{2}{n+1}<2n-1.\]
+
+Integrality gives the bound, excluding \(r=\lceil(2+\eta)n\rceil\) for
+fixed \(q,\eta>0\) and large \(n\).
 \end{document}

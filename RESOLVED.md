@@ -19,6 +19,48 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🟠 FR-26 — Star-shapedness of unistochastic matrices
+
+**Solution claimed, negative, 31 December 2026.** In order five, a segment from a unistochastic matrix to the flat matrix contains a strictly positive matrix that is not unistochastic. The counterexample settles the universal question without addressing order four.
+The submission discloses AI assistance.
+[Proof and original target](frames-and-matrix-designs/FR-26/README.md#solution-claim--2026-12-31) ·
+[Submission #528](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/528).
+
+## 🟠 SP-29 — Sharp crowding of small singular values under shifts
+
+**Solution claimed, negative, 31 December 2026.** For $`k=K=1`$, a dimension-dependent i.i.d. distribution violates the proposed uniform bound. This answers the density-only formulation. The example does not have uniformly bounded second moments.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-29/README.md#solution-claim--2026-12-31) ·
+[Submission #532](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/532).
+
+## 🟠 SP-57 — Can small quaternion transform blocks eliminate boundary outliers in two dimensions?
+
+**Solution claimed, negative, 31 December 2026.** A stencil-independent quaternion unitary cannot give uniformly bounded outlier counts with blocks of bounded size on the square grid. Boundary matrix units obstruct such a decomposition.
+The submission discloses AI assistance.
+[Proof and original target](eigenvalues-and-inverse-problems/SP-57/README.md#solution-claim--2026-12-31) ·
+[Submission #534](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/534).
+
+## 🟠 TR-62 — Can polynomial flattenings improve additive rank detection?
+
+**Solution claimed, negative, 31 December 2026.** Exact rank additivity on distinct-index terms forces $`r\le 2n+q-3`$ for $`n\ge2`$ and $`r\ge q`$. This precludes the proposed improvement in the leading constant for fixed $`q`$.
+The submission discloses AI assistance.
+[Proof and original target](tensor-computations/TR-62/README.md#solution-claim--2026-12-31) ·
+[Submission #530](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/530).
+
+## 🟠 RA-31 — Spectral Toeplitz approximation from few entries
+
+**Solution claimed, negative, 31 December 2026.** At $`k=1`$ and $`\delta=1/n`$, the spectral guarantee requires $`\Omega(\sqrt n)`$ entry queries in odd dimensions. This holds even on real positive definite circulants with no restriction on the output matrix.
+The submission discloses AI assistance.
+[Proof and original target](randomized-and-low-rank-approximation/RA-31/README.md#solution-claim--2026-12-31) ·
+[Submission #535](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/535).
+
+## 🟠 RA-44 — Sparse one-sided embeddings between different norms
+
+**Solution claimed, negative, 31 December 2026.** For fixed $`1< q< p<2`$ and $`0<\varepsilon<1`$, the worst-case column sparsity is at least $`\Omega(d^\alpha)`$ for a constant $`\alpha>0`$ depending only on these parameters. The bound holds already for $`U=\mathbb R^d`$ with any number of output rows.
+The submission discloses AI assistance.
+[Proof and original target](randomized-and-low-rank-approximation/RA-44/README.md#solution-claim--2026-12-31) ·
+[Submission #538](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/538).
+
 ## 🟠 TR-32 — Does a symmetric tensor admit a best symmetric Tucker fit?
 
 **Solution claimed, negative, 31 December 2026.** A quaternionic

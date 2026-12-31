@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**57 problems with open targets.** 28 retained entries are excluded from the open count.
+**55 problems with open targets.** 30 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -23,7 +23,6 @@
 | [SP-26](SP-26/README.md) | Bit complexity of forward diagonalization | **🔵 OPEN** | extreme | broadly interesting | [PDF](SP-26/problem.pdf) · [TeX](SP-26/problem.tex) |
 | [SP-27](SP-27/README.md) | The dimension cost in Davies’ perturbation bound | **🔵 OPEN** | extreme | interesting to the community | [PDF](SP-27/problem.pdf) · [TeX](SP-27/problem.tex) |
 | [SP-28](SP-28/README.md) | Can discrete noise regularize every eigenbasis? | **🔵 OPEN** | challenging | broadly interesting | [PDF](SP-28/problem.pdf) · [TeX](SP-28/problem.tex) |
-| [SP-29](SP-29/README.md) | Sharp crowding of small singular values under shifts | **🔵 OPEN** | challenging | broadly interesting | [PDF](SP-29/problem.pdf) · [TeX](SP-29/problem.tex) |
 | [SP-30](SP-30/README.md) | The spectral boundary of monotone Markov matrices | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-30/problem.pdf) · [TeX](SP-30/problem.tex) |
 | [SP-31](SP-31/README.md) | Can every cycle spectrum be made transverse? | **🔵 OPEN** | hard | interesting to specialist | [PDF](SP-31/problem.pdf) · [TeX](SP-31/problem.tex) |
 | [SP-32](SP-32/README.md) | Distinct eigenvalues on complementary sparsity patterns | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](SP-32/problem.pdf) · [TeX](SP-32/problem.tex) |
@@ -49,7 +48,6 @@
 | [SP-54](SP-54/README.md) | How accurately can a dense symbol be recovered through low-rank contamination? | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-54/problem.pdf) · [TeX](SP-54/problem.tex) |
 | [SP-55](SP-55/README.md) | Suppressing high-frequency outliers with variable diffusion | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-55/problem.pdf) · [TeX](SP-55/problem.tex) |
 | [SP-56](SP-56/README.md) | Can a rotating quaternionic eigenspace change the leading spectral edge? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-56/problem.pdf) · [TeX](SP-56/problem.tex) |
-| [SP-57](SP-57/README.md) | Can small quaternion transform blocks eliminate boundary outliers in two dimensions? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-57/problem.pdf) · [TeX](SP-57/problem.tex) |
 | [SP-58](SP-58/README.md) | Does an operator-valued local symbol determine a constant determinant correction? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](SP-58/problem.pdf) · [TeX](SP-58/problem.tex) |
 | [SP-59](SP-59/README.md) | A Fisher–Hartwig term for a locally Toeplitz determinant | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](SP-59/problem.pdf) · [TeX](SP-59/problem.tex) |
 | [SP-60](SP-60/README.md) | Which variable bands give exactly normal finite sections? | **🔵 OPEN** | hard | interesting to specialist | [PDF](SP-60/problem.pdf) · [TeX](SP-60/problem.tex) |
@@ -90,8 +88,10 @@
 | [SP-13](SP-13/README.md) | Trace-norm-small perturbations preserve Hermitian spectral distributions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-13/problem.pdf) · [TeX](SP-13/problem.tex) |
 | [SP-14](SP-14/README.md) | Widom's canonical distribution conjecture for Toeplitz eigenvalues | **✅ SOLVED** | extreme | interesting to the community | [PDF](SP-14/problem.pdf) · [TeX](SP-14/problem.tex) |
 | [SP-15](SP-15/README.md) | Finitely many unitary classes with prescribed shifted singular values | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-15/problem.pdf) · [TeX](SP-15/problem.tex) |
+| [SP-29](SP-29/README.md) | Sharp crowding of small singular values under shifts | **🟠 SOLUTION CLAIMED** | challenging | broadly interesting | [PDF](SP-29/problem.pdf) · [TeX](SP-29/problem.tex) |
 | [SP-40](SP-40/README.md) | Closure of generalized locally Toeplitz sequences under direct sums | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](SP-40/problem.pdf) · [TeX](SP-40/problem.tex) |
 | [SP-44](SP-44/README.md) | Circular law with an inhomogeneous variance profile | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](SP-44/problem.pdf) · [TeX](SP-44/problem.tex) |
+| [SP-57](SP-57/README.md) | Can small quaternion transform blocks eliminate boundary outliers in two dimensions? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](SP-57/problem.pdf) · [TeX](SP-57/problem.tex) |
 | [SP-70](SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](SP-70/problem.pdf) · [TeX](SP-70/problem.tex) |
 | [SP-72](SP-72/README.md) | Unitary uniqueness of GLT algebras with different generators | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](SP-72/problem.pdf) · [TeX](SP-72/problem.tex) |
 | [SP-73](SP-73/README.md) | Unitary uniqueness from an isometric GLT symbol map | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](SP-73/problem.pdf) · [TeX](SP-73/problem.tex) |

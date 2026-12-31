@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**23 problems with open targets.** 6 retained entries are excluded from the open count.
+**22 problems with open targets.** 7 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,6 @@
 | [FR-23](FR-23/README.md) | Sharp strip width for strong two-window recovery | **🔵 OPEN** | hard | interesting to specialist | [PDF](FR-23/problem.pdf) · [TeX](FR-23/problem.tex) |
 | [FR-24](FR-24/README.md) | Are six phase masks enough in four dimensions? | **🔵 OPEN** | hard | interesting to the community | [PDF](FR-24/problem.pdf) · [TeX](FR-24/problem.tex) |
 | [FR-25](FR-25/README.md) | Can a local maximum of entrywise one-norm fail to be flat? | **🔵 OPEN** | challenging | interesting to the community | [PDF](FR-25/problem.pdf) · [TeX](FR-25/problem.tex) |
-| [FR-26](FR-26/README.md) | Star-shapedness of unistochastic matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](FR-26/problem.pdf) · [TeX](FR-26/problem.tex) |
 | [FR-27](FR-27/README.md) | Full recovery with a single random Fourier diffuser | **🔵 OPEN** | challenging | broadly interesting | [PDF](FR-27/problem.pdf) · [TeX](FR-27/problem.tex) |
 | [FR-28](FR-28/README.md) | Can four unbiased bases fit in dimension ten? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](FR-28/problem.pdf) · [TeX](FR-28/problem.tex) |
 | [FR-29](FR-29/README.md) | How common is a unitary completion of random squared moduli? | **🔵 OPEN** | challenging | interesting to the community | [PDF](FR-29/problem.pdf) · [TeX](FR-29/problem.tex) |
@@ -40,5 +39,6 @@
 | [FR-07](FR-07/README.md) | Zauner's conjecture on maximal complex equiangular tight frames | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](FR-07/problem.pdf) · [TeX](FR-07/problem.tex) |
 | [FR-10](FR-10/README.md) | Sharp sampling complexity for Walsh restricted isometries | **✅ SOLVED** | extreme | broadly interesting | [PDF](FR-10/problem.pdf) · [TeX](FR-10/problem.tex) |
 | [FR-12](FR-12/README.md) | Counting real Hadamard matrices | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](FR-12/problem.pdf) · [TeX](FR-12/problem.tex) |
+| [FR-26](FR-26/README.md) | Star-shapedness of unistochastic matrices | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](FR-26/problem.pdf) · [TeX](FR-26/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
