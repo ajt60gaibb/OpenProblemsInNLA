@@ -56,3 +56,20 @@ This is the sharp measurement-design problem for recovering a rank-one Gram matr
 Xu explicitly retains both full threshold questions. Bounds and exact dimensional families do not determine either entire function. Searches for generalized phase retrieval, minimum measurement number, and 2025–2026 found no complete solution. Xu's August 2026 [almost-everywhere result](https://arxiv.org/abs/2608.15003) concerns generic-signal recovery with rank-one measurements, not the all-signals requirement here. This distinction was checked in the new paper's stated theorem.
 
 **Independent audit:** Independently rechecked Xu Problems 4.1 and 4.3 and the definitions preceding them. Theorems 4.3 and 4.8 settle dimensional families inside the displayed target, so the appropriate label is Partially resolved. Later generalized-phase-retrieval searches found no all-dimension threshold formula.
+
+## A threshold for real quadratic measurements
+
+Extending Matthew Colbrook’s rotating-roots construction above, the note proposes $`m_{\mathbb R}(d)\le2d-2`$ whenever $`d\ne2^j+1`$ for all $`j\ge1`$. For the excluded dimensions see [Xu, Theorem 4.3(2)](https://arxiv.org/abs/2506.17572v2). A symmetric real bilinear map $`B`$ nonvanishing on every pair of nonzero arguments suffices, since $`B(x,x)-B(y,y)=B(x+y,x-y)`$. In even dimension, multiplication of complex polynomials of degree below $`d/2`$ gives the required $`2d-2`$ real coordinates.
+
+For $`d=2n+1`$, choose a power of two $`m< n<2m`$ and put $`\ell=n-m`$. Identify signals with complex polynomials of degree at most $`n`$ real at $`1`$. Use $`4n-1`$ real coordinates of the product $`fg`$ modulo the plane $`z^{2\ell-1}q(z)(az^{2m}+\bar a)`$, where $`a\in\mathbb C`$, $`q=(z+b)/(1+b)`$ and $`0< b<1`$. The final coordinate uses coefficients of $`f,g`$ and is
+
+```math
+\mathrm{Re}\big(c(f_\ell g_n+g_\ell f_n)\big)
++\frac{\delta}{b}\mathrm{Im}\big(f_{\ell-1}\overline{g_\ell}+g_{\ell-1}\overline{f_\ell}\big).
+```
+
+If $`fg`$ lies in this plane and is nonzero, factor $`f=z^i qU`$, $`g=z^j V`$ up to interchange. Then $`i+j=2\ell-1`$ and $`UV=az^{2m}+\bar a`$. Each of $`U,V`$ equals its own conjugate reversal, by the unit-circle roots, reality at $`1`$ and simplicity of the roots. For $`k=\deg U`$, $`l=\deg V`$, put $`A=U_{k-m}V_l/|a|`$ and $`B'=V_{l-m}U_k/|a|`$, taking missing coefficients as zero. Their nonzero values belong to a finite set of elementary symmetric sums of $`m`$ roots among the $`2m`$th roots of unity, times $`\pm i`$. Such sums for subsets of size $`m\le h<2m`$ never vanish. Otherwise the cyclotomic polynomial $`z^m+1`$ would divide the corresponding integer polynomial, forcing $`\binom hm`$ even upon evaluation at one.
+
+After scaling by $`(1+b)/|a|`$, the first term is $`\mathrm{Re}(c(A+B'))+O(b|c|2^{2m})`$. For unequal degrees exactly one summand is nonzero, so generic $`c`$ separates these finitely many possibilities and the second term has magnitude at most $`\delta`$. For $`k=l=m`$ the principal expression including the second term is $`2\mathrm{Re}(c)\mathrm{Re}(A)+\delta\mathrm{Im}(A)`$. Choose $`\mathrm{Re}(c)\ne0`$, then a sufficiently small positive $`\delta`$ avoiding finitely many exceptional values, and finally $`b`$ small. This construction addresses sufficiency at one threshold. It does not determine the minimum below that threshold or the complex case.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [FR-11 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
