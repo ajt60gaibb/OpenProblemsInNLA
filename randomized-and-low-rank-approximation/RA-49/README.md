@@ -27,3 +27,9 @@ Hsieh et al. (2025), p. 12 before §2.3. [*Sparsifying Cayley Graphs on Every Gr
 Polylogarithmic support is known for all groups. The optimal logarithmic bound in [arXiv 2607.08261](https://arxiv.org/abs/2607.08261) covers abelian groups. The residual case is nonabelian.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed argument extends the volume method of [Basu, Kothari, Meka and Tudose](https://arxiv.org/abs/2607.08261) for abelian Cayley graphs to general finite groups. It uses the entropy of a trace-one matrix built from translation kernels to bound a sum of squared sign correlations by $`8e^4\log |G|`$. Repeated partial coloring of inverse pairs would then leave $`O(\varepsilon^{-2}\log |G|)`$ generators with symmetric nonnegative weights.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
