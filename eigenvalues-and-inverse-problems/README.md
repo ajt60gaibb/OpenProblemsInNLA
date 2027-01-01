@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**57 problems with open targets.** 28 retained entries are excluded from the open count.
+**56 problems with open targets.** 29 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,6 @@
 | [SP-21](SP-21/README.md) | Stable fast multipole diagonalization of an arrowhead | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-21/problem.pdf) · [TeX](SP-21/problem.tex) |
 | [SP-22](SP-22/README.md) | Roundoff in randomized pencil diagonalization | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-22/problem.pdf) · [TeX](SP-22/problem.tex) |
 | [SP-23](SP-23/README.md) | Wishart perturbations for definite pencils | **🔵 OPEN** | challenging | interesting to specialist | [PDF](SP-23/problem.pdf) · [TeX](SP-23/problem.tex) |
-| [SP-24](SP-24/README.md) | Minimum eigenvalue separation for symmetric integer matrices | **🔵 OPEN** | extreme | interesting to the community | [PDF](SP-24/problem.pdf) · [TeX](SP-24/problem.tex) |
 | [SP-25](SP-25/README.md) | Worst eigenbasis conditioning of integer matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](SP-25/problem.pdf) · [TeX](SP-25/problem.tex) |
 | [SP-26](SP-26/README.md) | Bit complexity of forward diagonalization | **🔵 OPEN** | extreme | broadly interesting | [PDF](SP-26/problem.pdf) · [TeX](SP-26/problem.tex) |
 | [SP-27](SP-27/README.md) | The dimension cost in Davies’ perturbation bound | **🔵 OPEN** | extreme | interesting to the community | [PDF](SP-27/problem.pdf) · [TeX](SP-27/problem.tex) |
@@ -90,6 +89,7 @@
 | [SP-13](SP-13/README.md) | Trace-norm-small perturbations preserve Hermitian spectral distributions | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-13/problem.pdf) · [TeX](SP-13/problem.tex) |
 | [SP-14](SP-14/README.md) | Widom's canonical distribution conjecture for Toeplitz eigenvalues | **✅ SOLVED** | extreme | interesting to the community | [PDF](SP-14/problem.pdf) · [TeX](SP-14/problem.tex) |
 | [SP-15](SP-15/README.md) | Finitely many unitary classes with prescribed shifted singular values | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](SP-15/problem.pdf) · [TeX](SP-15/problem.tex) |
+| [SP-24](SP-24/README.md) | Minimum eigenvalue separation for symmetric integer matrices | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](SP-24/problem.pdf) · [TeX](SP-24/problem.tex) |
 | [SP-40](SP-40/README.md) | Closure of generalized locally Toeplitz sequences under direct sums | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](SP-40/problem.pdf) · [TeX](SP-40/problem.tex) |
 | [SP-44](SP-44/README.md) | Circular law with an inhomogeneous variance profile | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](SP-44/problem.pdf) · [TeX](SP-44/problem.tex) |
 | [SP-70](SP-70/README.md) | How many characteristic polynomials fit in an integer box? | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](SP-70/problem.pdf) · [TeX](SP-70/problem.tex) |
