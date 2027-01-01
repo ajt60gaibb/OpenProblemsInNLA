@@ -87,4 +87,47 @@ Krivine's value. Subsequent numerical bounds still leave a gap.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{Rational bounds for the real Grothendieck
+constant}\label{rational-bounds-for-the-real-grothendieck-constant}
+
+A rational enclosure can be built using one finite Gram matrix. Compare
+\href{https://www.dsteurer.org/paper/grothendieck.pdf}{Raghavendra and
+Steurer, §3.6} on arbitrary accuracy and
+\href{https://hexagonmath.org/pdf/2612.02314v1}{Zhang and Yang, §§3--4}
+on finite Gaussian rounding and the asymptotic loss. Denote the vector
+and sign maxima by \(V(A)\) and \(B(A)\). For \(d\ge8\) let
+\(L=\lceil\log_2d\rceil\) and form the list \(w_z\) by rounding
+\(z/\|z\|\) toward zero in multiples of \(d^{-3}\) for every
+\(z\in\mathbb Z^d\) with \(0<\|z\|\le dL+\sqrt d\). Use its Gram matrix
+\(W\) in the rational linear program
+
+\[R_d=\max_{B(A)\le1}\langle A,W\rangle_F,\qquad
+R_d\le K\le\frac{R_d}{1-2\eta_d},\qquad
+\eta_d=1-\left(1-\frac1{2d}\right)
+\left(1-\frac1{2dL^2}-\frac1{d^2}\right)^2.\]
+
+The lower bound extends the list to unit vectors by adding orthogonal
+coordinates separately on each side. For a standard Gaussian
+\(X\in\mathbb R^d\) choose \(f(X)=w_z\) by rounding \(dLX/\|X\|\) to the
+nearest lattice point. The linear projection \(MX\) with
+\(M=\mathbb E[f(X)X^\top]\) has
+\(\|M\|_F^2\ge(\mathrm{tr}M)^2/d\ge1-\eta_d\), by the rounding error and
+\((\mathbb E\|X\|)^2/d\ge1-1/(2d)\).
+
+Apply the same Gaussian matrix to each optimal vector before rounding.
+Gaussian conditioning kills cross terms between linear and residual
+parts. The residuals have squared mean norm at most \(\eta_d\), so the
+expected rounded objective is at least \((1-2\eta_d)V(A)\). Grouping
+rows and columns by rounded values cannot increase the sign maximum,
+giving the upper bound. These programs grow rapidly and supply neither a
+practical numerical record nor an exact value.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{MI-40
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
