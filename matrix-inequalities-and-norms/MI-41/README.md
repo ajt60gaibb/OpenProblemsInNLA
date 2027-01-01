@@ -7,10 +7,28 @@
 **Topic:** Matrix products  
 **Difficulty:** hard  
 **Importance:** interesting to specialist  
-**Status:** Open  
+**Status:** Lean verified  
 **Last checked:** 2026-12-30
 
 **Rating rationale:** Three factors permit competing eigendirections even in the plane. The exact threshold would clarify how ordering affects the norm of small positive definite products.
+
+## Resolution (Lean-verified) — 1 January 2027
+
+Susie Lu proves in Lean that the answer is yes. For the complex Hermitian positive definite matrices
+
+```math
+A=\begin{pmatrix}4&2+2i\\2-2i&4\end{pmatrix},\qquad
+B=\begin{pmatrix}25&-4-i\\-4+i&24\end{pmatrix},\qquad
+C=\begin{pmatrix}22&-1-i\\-1+i&25\end{pmatrix}
+```
+
+the word $`CBCBA^2`$, with $`d=2`$ copies of each, has a larger spectral norm than each of the six grouped products $`X^2Y^2Z^2`$.
+
+The counterexample and its proof were obtained through interaction between the author and Claude Opus 5.5, and are verified in Lean.
+
+### Lean proof and verification evidence
+
+Folder [`mi41-counterexample/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` at commit `8a3cc4f` (Lean 4.34.1, Mathlib `d13f23b7`, all dependencies pinned). Its theorem `mi41_counterexample` states this page's question in Lean and proves it with no hypotheses. `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction steps and the dated log. The catalog did not rerun these checks.
 
 ## Problem statement
 

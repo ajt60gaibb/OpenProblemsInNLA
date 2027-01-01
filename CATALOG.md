@@ -1,8 +1,8 @@
 # All problems and their status
 
-**280 problems with open targets:** 170 open and 110 partially resolved. **209 other retained entries**, excluded from the open count.
+**279 problems with open targets:** 169 open and 110 partially resolved. **210 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 34 solved (published or independently audited); 123 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 124 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -442,7 +442,6 @@ Retained entries outside the open count:
 | [MI-38](matrix-inequalities-and-norms/MI-38/README.md) | A two-sided Ky Fan bound for a generalized commutator | **🟡 PARTIAL** | hard | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-38/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-38/problem.tex) |
 | [MI-39](matrix-inequalities-and-norms/MI-39/README.md) | The equal-weight Ruskai–Audenaert decomposition | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-39/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-39/problem.tex) |
 | [MI-40](matrix-inequalities-and-norms/MI-40/README.md) | The exact real Grothendieck constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-40/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-40/problem.tex) |
-| [MI-41](matrix-inequalities-and-norms/MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🔵 OPEN** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-41/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-41/problem.tex) |
 | [MI-42](matrix-inequalities-and-norms/MI-42/README.md) | Sharp asymptotic Ky Fan gaps for nonsquare truncations | **🔵 OPEN** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-42/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-42/problem.tex) |
 | [MI-43](matrix-inequalities-and-norms/MI-43/README.md) | When is a balanced multipartite adjacency matrix extremal? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-43/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-43/problem.tex) |
 | [MI-44](matrix-inequalities-and-norms/MI-44/README.md) | Smallest truncated Schatten norm under connectivity | **🔵 OPEN** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-44/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-44/problem.tex) |
@@ -491,6 +490,7 @@ Retained entries outside the open count:
 | [MI-31](matrix-inequalities-and-norms/MI-31/README.md) | Sharp parameter dependence for structured Gaussian operator norms | **✅ SOLVED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-31/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-31/problem.tex) |
 | [MI-32](matrix-inequalities-and-norms/MI-32/README.md) | Spectral norms of independent entries with regular moment growth | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-32/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-32/problem.tex) |
 | [MI-35](matrix-inequalities-and-norms/MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-35/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-35/problem.tex) |
+| [MI-41](matrix-inequalities-and-norms/MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-41/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-41/problem.tex) |
 | [MI-55](matrix-inequalities-and-norms/MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-55/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-55/problem.tex) |
 
 
