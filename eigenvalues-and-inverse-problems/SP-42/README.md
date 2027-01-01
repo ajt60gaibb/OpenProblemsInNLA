@@ -27,3 +27,9 @@ Onatski & Kargin (2025), discussion of Bose et al. on p. 3. [*The smallest singu
 The minimum eigenvalue tends to zero. That allows a vanishing fraction of small eigenvalues below a positive limiting edge.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed proof of a zero lower edge embeds the Toeplitz matrix in a circulant of size $`n+p-1`$. Each padded Fourier basis vector has a uniformly positive probability of a Rayleigh quotient below any fixed positive cutoff. Summing the corresponding spectral projection estimates in expectation would place positive mass arbitrarily near zero in every weak limit of the expected empirical laws.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
