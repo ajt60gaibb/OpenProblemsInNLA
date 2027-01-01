@@ -53,3 +53,55 @@ even when the dimension assumption holds. The entry remains **Open**.
 [Published preprint](https://doi.org/10.5281/zenodo.25800898) ·
 [Accompanying argument, §2](https://github.com/snima/ie43-spir-cg/blob/0abf29b372fd1b3a677908d61d5ad6a63f8666ee/proofs/02_ie43_complete_paper_proof.md) ·
 [Epperly–Meier–Nakatsukasa, Proposition 6.6 and Theorem 8.2](https://arxiv.org/html/2406.03468v3).
+
+## Updated Lean submission — 2027-01-01
+
+Nima Sahraneshinsamani submitted a second Lean 4.35.0 theorem,
+`IE43.Solution.Spir.cg_inner_solver`. It addresses the scope gap described
+above and does not use `FPCGTrace` or the earlier smallness conditions.
+The statement writes out the Householder QR loop, both triangular
+solves, the products with $`A`$ and $`A^\top`$, and CG, with one relative
+error of size at most $`u`$ per operation. The accuracy of
+$`\widehat R`$ and of the solves is proved.
+[Statement](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/lean-ie43/Challenge.lean) ·
+[Proof](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/lean-ie43/Solution.lean) ·
+[Readable proof](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/proofs/03_operation_level_theorem.md) ·
+[Scope and limits](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/README.md).
+
+**Hypotheses.** The sketch has distortion at most $`0.9`$ and
+$`n\le d\le n^3`$ rows. The stored sketch $`B`$ satisfies
+$`\|Bx-SAx\|_2\le b\,u\,\|A\|_2\|x\|_2`$. The precision condition is
+$`P(m,n,b)\,\kappa_2(A)u\le1`$, where $`D=31284n^2+264mn+60000n`$ and
+$`P=5\cdot10^7D+2m+500(b+600n^5)`$.
+
+**Conclusion.** CG from zero stops within
+$`\lceil5040\log(21/u)\rceil`$ steps, all its denominators are nonzero, and
+$`\|\widehat y-M^{-1}c\|_2\le C(m,n)\,\kappa_2(A)u\,\|c\|_2`$ for an explicit
+polynomial $`C`$. The $`k_*u`$ term is absorbed without assuming
+$`n\ge\log(1/(\kappa_2(A)u))`$.
+
+**General form.** `IE43.Solution.Spir.cg_inner_solver_stable` assumes only
+standard error bounds for QR, the solves, the products and the CG
+operations. It does not fix an implementation and has no bound on $`d`$.
+The dimension factors of those bounds enter the precision condition and
+the error bound.
+
+**The diagonal example.** `IE43.Solution.Spir.diagonal_example` treats
+$`A=I_{64}`$ and $`S=\mathrm{diag}(1/8,15/8,1,\ldots,1)`$ in binary64, where
+$`\kappa_2(M)=225`$ without rounding. The precision condition holds with
+$`P\kappa_2(A)u<0.78`$ for $`b\le10^6`$. CG stops within 44000 steps with
+error at most $`\|c\|_2/30000`$.
+
+**Limits.** Overflow and underflow are not modelled. The operation-level
+theorem covers the unblocked Householder loop, with or without fused
+multiply-add. For a blocked QR the general form applies once a backward
+error bound for that QR is supplied. Stable sketch application is assumed,
+as in the problem statement. The constants are very large: in binary64 with
+$`m=n=64`$ and $`b=0`$, the operation-level condition allows
+$`\kappa_2(A)`$ only up to about $`1.29`$. The cited preprint does not contain
+these theorems.
+
+In the companion repository the build, the axiom check and the kernel
+replay of all 37 modules passed. The statements and proofs have not been
+independently reviewed, and this submission does not change the **Open**
+status.
