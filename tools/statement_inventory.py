@@ -216,6 +216,12 @@ EXTERNAL_PROJECTS = {
         "statement_path": "mi41-counterexample/MI41Proof/Defs.lean",
         "entry_point": "mi41-counterexample/MI41Proof/Final.lean",
     },
+    "IE-53": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a",
+        "statement_path": "ie53-restarted-cycles/IE53Proof/Defs.lean",
+        "entry_point": "ie53-restarted-cycles/IE53Proof/Final.lean",
+    },
 }
 
 

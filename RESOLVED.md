@@ -24,6 +24,11 @@ result is formalized in Lean.
 **Lean verified, 1 January 2027.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample) shows that the answer is yes. For the complex Hermitian positive definite $`A=\begin{pmatrix}4&2+2i\\2-2i&4\end{pmatrix}`$, $`B=\begin{pmatrix}25&-4-i\\-4+i&24\end{pmatrix}`$, and $`C=\begin{pmatrix}22&-1-i\\-1+i&25\end{pmatrix}`$, the word $`CBCBA^2`$ has a larger spectral norm than each of the six grouped products $`X^2Y^2Z^2`$. The Lean theorems `mi41_counterexample`, `mi41_answer`, and `mi41_witness` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the MI-41 page.
 [Original target and resolution](matrix-inequalities-and-norms/MI-41/README.md).
 
+## 🏆 IE-53 — Spectral support of a four-step restarted cycle
+
+**Lean verified, 1 January 2027.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles) answers both parts: cycles $`F(F(v))=\lambda v`$ with components in three and in four eigenspaces exist, and for every set $`S`$ of eigenvalues a cycle with support exactly $`S`$ exists if and only if $`(1-a)^2(1-\alpha a)(1-\beta a)=\lambda`$ on $`S`$ for some real $`\alpha,\beta`$ with $`a(1-\alpha a)`$ of both signs on $`S`$. For three and for four components, $`\lambda`$ is given explicitly by the eigenvalues. The Lean theorem `ie53_answer` only uses `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the IE-53 page.
+[Original target and resolution](linear-systems-and-elimination/IE-53/README.md).
+
 ## ✅ RA-56 — Can the connectivity threshold alone control PSD support?
 
 **Solved, negative, 1 January 2027.** Nested diagonal projections have
