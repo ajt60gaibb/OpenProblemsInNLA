@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**60 problems with open targets.** 22 retained entries are excluded from the open count.
+**59 problems with open targets.** 23 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,6 @@
 | [RA-54](RA-54/README.md) | Strong singular-value sparsification with optimal support | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-54/problem.pdf) · [TeX](RA-54/problem.tex) |
 | [RA-55](RA-55/README.md) | Optimal support in randomized logarithmic space | **🔵 OPEN** | challenging | interesting to specialist | [PDF](RA-55/problem.pdf) · [TeX](RA-55/problem.tex) |
 | [RA-56](RA-56/README.md) | Can the connectivity threshold alone control PSD support? | **🔵 OPEN** | challenging | broadly interesting | [PDF](RA-56/problem.pdf) · [TeX](RA-56/problem.tex) |
-| [RA-57](RA-57/README.md) | The Ramanujan lower bound for weighted clique sparsifiers | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](RA-57/problem.pdf) · [TeX](RA-57/problem.tex) |
 | [RA-58](RA-58/README.md) | The leading constant for sparsifying arbitrary graph Laplacians | **🔵 OPEN** | extreme | broadly interesting | [PDF](RA-58/problem.pdf) · [TeX](RA-58/problem.tex) |
 | [RA-59](RA-59/README.md) | A tropical certificate for generic rank constraints | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-59/problem.pdf) · [TeX](RA-59/problem.tex) |
 | [RA-60](RA-60/README.md) | Sharp vertex connectivity for bipartite observation matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-60/problem.pdf) · [TeX](RA-60/problem.tex) |
@@ -88,6 +87,7 @@
 | [RA-20](RA-20/README.md) | Critical-point counts for symmetric rank-two approximation with diagonal zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](RA-20/problem.pdf) · [TeX](RA-20/problem.tex) |
 | [RA-22](RA-22/README.md) | Is randomized SVD optimal given both sampled matrices? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-22/problem.pdf) · [TeX](RA-22/problem.tex) |
 | [RA-46](RA-46/README.md) | Do computed group leverage bounds dominate the optimum? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](RA-46/problem.pdf) · [TeX](RA-46/problem.tex) |
+| [RA-57](RA-57/README.md) | The Ramanujan lower bound for weighted clique sparsifiers | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](RA-57/problem.pdf) · [TeX](RA-57/problem.tex) |
 | [RE-05](RE-05/README.md) | Pure relative error for approximation by a linear matrix family | **✅ SOLVED** | challenging | interesting to the community | [PDF](RE-05/problem.pdf) · [TeX](RE-05/problem.tex) |
 | [RE-06](RE-06/README.md) | Nonadaptive queries for finite-family matrix approximation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](RE-06/problem.pdf) · [TeX](RE-06/problem.tex) |
 | [TR-01](TR-01/README.md) | Optimal dimension for a rerandomized Hadamard embedding | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](TR-01/problem.pdf) · [TeX](TR-01/problem.tex) |
