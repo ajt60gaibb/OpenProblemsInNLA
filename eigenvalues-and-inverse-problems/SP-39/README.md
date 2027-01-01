@@ -29,3 +29,9 @@ Barnett (2020), §5.3. [*How exponentially ill-conditioned are contiguous submat
 Shah & Urschel establish the square rate and discuss the nearly square case in [arXiv 2604.15135](https://arxiv.org/abs/2604.15135). The target here has unequal limiting fractions.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed limit is $`\int_0^\beta \tanh^{-1}\!\big(\cos(\pi\alpha/2)/\cos(\pi s/2)\big)\,ds`$, with the inverse hyperbolic tangent and natural logarithms. Interpolation on a subset maximizing the Vandermonde determinant turns the rate into a logarithmic potential difference. The calculation accounts for the density cap imposed by the Fourier grid, as in the constrained equilibrium problem of Geronimo and Liechty.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
