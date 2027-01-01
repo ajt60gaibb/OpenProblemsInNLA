@@ -33,3 +33,9 @@ Afham (2026), abstract and introduction, unprojected variant. [arXiv 2609.03762]
 **Editorial formulation.** Afham obtains a dimension-independent rate by clipping eigenvalues after each step. A rate for a different barycenter map would not establish this recurrence’s behavior.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For the objective $`F`$, the note proposes $`F(X^+)-F_*\le (1-\alpha/\beta)(F(X)-F_*)`$ from every $`X\succ0`$. Averaging the optimal transport factors bounds the decrease from one step. Normalizing the transport maps by their weighted mean gives a feasible dual point that bounds the current gap by $`\beta/\alpha`$ times this decrease, without a uniform lower spectral bound on the iterates.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
