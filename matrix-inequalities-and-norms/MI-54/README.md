@@ -33,3 +33,9 @@ Kripner et al. (2026), Theorem 1.3 and Example 6.2, remaining constant. [*Linear
 **Editorial formulation.** This AI-assisted preprint gives $`c=1/68`$. A direct sum of rank-one two-by-two projections with every entry $`1/2`$ forces $`c\le\log 2`$. The earlier conjecture asked only for positivity of $`c`$.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes the stronger inequality $`\mathop{\mathrm{per}}\nolimits(I-B)\det(I+B)\le1`$ for $`0\preceq B\preceq I`$. Taking $`B=I-A`$ and summing $`\log(1+x)\ge x\log 2`$ over its eigenvalues would give the sharp constant $`\log 2`$, attained by the two-dimensional projection with all entries $`1/2`$. The proposed proof combines elimination at a large diagonal entry of $`B(I+B)^{-1}`$ with a Gaussian moment bound in the remaining case.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
