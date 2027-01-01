@@ -27,3 +27,9 @@ Sunil (2026), Theorem B and explicit conjecture on p. 23. [*Threshold factors of
 The preprint reports $`B_s/s^2\to1/\pi^2`$ and a lower bound with linear term $`8s/\pi^2`$. Even a uniform upper bound on the scale of a linear correction is listed as open.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For the repeated-pole family, the note proposes $`B_s\le\coth^2(\pi/(s+4))+9s/4\le s^2/\pi^2+6s`$. Absolute monotonicity gives a lattice distribution with equal mean and variance. Smoothing this law and bounding the spacing of zeros of Laguerre combinations leads to the proposed linear remainder. The optimal linear coefficient remains open.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
