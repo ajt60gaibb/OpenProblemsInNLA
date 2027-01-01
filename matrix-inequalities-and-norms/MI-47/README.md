@@ -35,3 +35,22 @@ The preprint obtains optimal support order for scalar entries. Its selection arg
 For $`p=4`$, use an incidence matrix of a finite projective plane padded to size $`n`$, taking the order to be a power of two comparable to $`\sqrt n`$ that fits. This gives order $`n^{3/2}`$ entries and no four-cycle. In the expansion of $`\mathrm{tr}((X^*X)^2)`$ every surviving term then uses each block sign an even number of times, so the norm is unchanged. The full range of exponents remains at issue.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Block sign changes at even exponents
+
+The even exponents $`p=2s\ge4`$ are covered by earlier work. In [Harcharras, Neuwirth and Oleszkiewicz, Definition 2.3(b) and Theorem 4.2(b)](https://arxiv.org/pdf/math/0102211), complete $`\sigma(p)`$ sets have exactly the uniform sign bound on operator-valued entries needed here. The sharp square-support construction there cites Harcharras, *Studia Math.* 137 (1999), Theorem 4.8.
+
+For an alternative proof of the order obstruction in Theorem 4.2, write $`E`$ for support size, $`d_i,e_j`$ for degrees, $`a=1/2-1/p`$ and $`X_{ij}=\max(d_i,e_j)^{-a}`$ on the support, zero elsewhere. The squared row lengths are at most $`d_i^{2/p}`$, and analogously for columns. Noncommutative Khintchine bounds the expected $`p`$th power of the Schatten norm after random signs by $`O_p(E)`$. Undoing a good signing gives $`\|X\|_{\rm op}\le C E^{1/p}`$ for a dimension-free $`C`$. Therefore
+
+```math
+\begin{aligned}
+E&\le\sum_{ij}(d_i^a+e_j^a)X_{ij}\\
+&\le\|X\|_{\rm op}\sqrt n
+\left[(\sum_i d_i^{2a})^{1/2}+(\sum_j e_j^{2a})^{1/2}\right]\\
+&\le 2C E^{1/2} n^{1/2+1/p}
+\end{aligned}
+```
+
+by concavity. Thus $`E=O_p(n^{1+2/p})`$ even for scalar signs. Matching this order with uniform block control for general noneven exponents remains the issue.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MI-47 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
