@@ -1,8 +1,8 @@
 # All problems and their status
 
-**280 problems with open targets:** 170 open and 110 partially resolved. **209 other retained entries**, excluded from the open count.
+**278 problems with open targets:** 168 open and 110 partially resolved. **211 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 34 solved (published or independently audited); 123 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 125 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -35,7 +35,6 @@ Each entry records its own literature-check date. Literature checks are bounded;
 | [IE-48](linear-systems-and-elimination/IE-48/README.md) | Lagged normalization in compact WY block orthogonalization | **🔵 OPEN** | hard | interesting to the community | [PDF](linear-systems-and-elimination/IE-48/problem.pdf) · [TeX](linear-systems-and-elimination/IE-48/problem.tex) |
 | [IE-49](linear-systems-and-elimination/IE-49/README.md) | Backward accuracy when block GMRES columns converge at different times | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-49/problem.pdf) · [TeX](linear-systems-and-elimination/IE-49/problem.tex) |
 | [IE-51](linear-systems-and-elimination/IE-51/README.md) | Can a fixed window exploit a deltoid spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-51/problem.pdf) · [TeX](linear-systems-and-elimination/IE-51/problem.tex) |
-| [IE-53](linear-systems-and-elimination/IE-53/README.md) | Spectral support of a four-step restarted cycle | **🔵 OPEN** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-53/problem.pdf) · [TeX](linear-systems-and-elimination/IE-53/problem.tex) |
 | [IE-54](linear-systems-and-elimination/IE-54/README.md) | Best intermediate iterate for a pole in a spectral gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-54/problem.pdf) · [TeX](linear-systems-and-elimination/IE-54/problem.tex) |
 | [IE-55](linear-systems-and-elimination/IE-55/README.md) | Does the polynomial obstruction really slow conjugate gradients? | **🔵 OPEN** | extreme | broadly interesting | [PDF](linear-systems-and-elimination/IE-55/problem.pdf) · [TeX](linear-systems-and-elimination/IE-55/problem.tex) |
 | [IE-56](linear-systems-and-elimination/IE-56/README.md) | How hard is inversion on narrow spectral intervals? | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-56/problem.pdf) · [TeX](linear-systems-and-elimination/IE-56/problem.tex) |
@@ -72,6 +71,7 @@ Retained entries outside the open count:
 | [IE-45](linear-systems-and-elimination/IE-45/README.md) | Accelerated projected updates for weighted least squares | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-45/problem.pdf) · [TeX](linear-systems-and-elimination/IE-45/problem.tex) |
 | [IE-50](linear-systems-and-elimination/IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-50/problem.pdf) · [TeX](linear-systems-and-elimination/IE-50/problem.tex) |
 | [IE-52](linear-systems-and-elimination/IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-52/problem.pdf) · [TeX](linear-systems-and-elimination/IE-52/problem.tex) |
+| [IE-53](linear-systems-and-elimination/IE-53/README.md) | Spectral support of a four-step restarted cycle | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-53/problem.pdf) · [TeX](linear-systems-and-elimination/IE-53/problem.tex) |
 | [KE-01](linear-systems-and-elimination/KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/KE-01/problem.pdf) · [TeX](linear-systems-and-elimination/KE-01/problem.tex) |
 
 
@@ -442,7 +442,6 @@ Retained entries outside the open count:
 | [MI-38](matrix-inequalities-and-norms/MI-38/README.md) | A two-sided Ky Fan bound for a generalized commutator | **🟡 PARTIAL** | hard | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-38/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-38/problem.tex) |
 | [MI-39](matrix-inequalities-and-norms/MI-39/README.md) | The equal-weight Ruskai–Audenaert decomposition | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-39/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-39/problem.tex) |
 | [MI-40](matrix-inequalities-and-norms/MI-40/README.md) | The exact real Grothendieck constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](matrix-inequalities-and-norms/MI-40/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-40/problem.tex) |
-| [MI-41](matrix-inequalities-and-norms/MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🔵 OPEN** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-41/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-41/problem.tex) |
 | [MI-42](matrix-inequalities-and-norms/MI-42/README.md) | Sharp asymptotic Ky Fan gaps for nonsquare truncations | **🔵 OPEN** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-42/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-42/problem.tex) |
 | [MI-43](matrix-inequalities-and-norms/MI-43/README.md) | When is a balanced multipartite adjacency matrix extremal? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-43/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-43/problem.tex) |
 | [MI-44](matrix-inequalities-and-norms/MI-44/README.md) | Smallest truncated Schatten norm under connectivity | **🔵 OPEN** | challenging | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-44/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-44/problem.tex) |
@@ -491,6 +490,7 @@ Retained entries outside the open count:
 | [MI-31](matrix-inequalities-and-norms/MI-31/README.md) | Sharp parameter dependence for structured Gaussian operator norms | **✅ SOLVED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-31/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-31/problem.tex) |
 | [MI-32](matrix-inequalities-and-norms/MI-32/README.md) | Spectral norms of independent entries with regular moment growth | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-32/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-32/problem.tex) |
 | [MI-35](matrix-inequalities-and-norms/MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](matrix-inequalities-and-norms/MI-35/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-35/problem.tex) |
+| [MI-41](matrix-inequalities-and-norms/MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-41/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-41/problem.tex) |
 | [MI-55](matrix-inequalities-and-norms/MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](matrix-inequalities-and-norms/MI-55/problem.pdf) · [TeX](matrix-inequalities-and-norms/MI-55/problem.tex) |
 
 

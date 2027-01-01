@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**30 problems with open targets.** 28 retained entries are excluded from the open count.
+**29 problems with open targets.** 29 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,6 @@
 | [MI-38](MI-38/README.md) | A two-sided Ky Fan bound for a generalized commutator | **🟡 PARTIAL** | hard | interesting to the community | [PDF](MI-38/problem.pdf) · [TeX](MI-38/problem.tex) |
 | [MI-39](MI-39/README.md) | The equal-weight Ruskai–Audenaert decomposition | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-39/problem.pdf) · [TeX](MI-39/problem.tex) |
 | [MI-40](MI-40/README.md) | The exact real Grothendieck constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](MI-40/problem.pdf) · [TeX](MI-40/problem.tex) |
-| [MI-41](MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MI-41/problem.pdf) · [TeX](MI-41/problem.tex) |
 | [MI-42](MI-42/README.md) | Sharp asymptotic Ky Fan gaps for nonsquare truncations | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-42/problem.pdf) · [TeX](MI-42/problem.tex) |
 | [MI-43](MI-43/README.md) | When is a balanced multipartite adjacency matrix extremal? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-43/problem.pdf) · [TeX](MI-43/problem.tex) |
 | [MI-44](MI-44/README.md) | Smallest truncated Schatten norm under connectivity | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-44/problem.pdf) · [TeX](MI-44/problem.tex) |
@@ -68,6 +67,7 @@
 | [MI-31](MI-31/README.md) | Sharp parameter dependence for structured Gaussian operator norms | **✅ SOLVED** | challenging | interesting to the community | [PDF](MI-31/problem.pdf) · [TeX](MI-31/problem.tex) |
 | [MI-32](MI-32/README.md) | Spectral norms of independent entries with regular moment growth | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-32/problem.pdf) · [TeX](MI-32/problem.tex) |
 | [MI-35](MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MI-35/problem.pdf) · [TeX](MI-35/problem.tex) |
+| [MI-41](MI-41/README.md) | Can three positive definite factors beat every grouped order in dimension two? | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](MI-41/problem.pdf) · [TeX](MI-41/problem.tex) |
 | [MI-55](MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](MI-55/problem.pdf) · [TeX](MI-55/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
