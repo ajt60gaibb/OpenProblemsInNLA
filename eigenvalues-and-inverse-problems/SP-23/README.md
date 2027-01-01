@@ -27,3 +27,9 @@ Demmel, Dumitriu & Schneider (2025), §3 before Remark 3.14, §6 item 1. [*Struc
 The authors prove splitting for Gaussian unitary and continuous diagonal noise. The Wishart case is explicitly left open. Here one may use $`GG^*/n`$ for square standard complex Gaussian $`G`$ and $`0<\delta<1`$.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For independent square complex Wishart perturbations of scale $`0<\delta<1`$, the note proposes separation at tolerance at least $`c(\delta\gamma/n)^{14}`$ with probability at least $`1-3/(10n)`$. Conditioning on all but the orthogonal residual of one Gaussian row leaves an exponential random variable in a single diagonal entry. Spectral averaging and interlacing then bound the chance that two eigenangles land in the same short interval, and the first-quadrant hypothesis preserves the definiteness margin.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
