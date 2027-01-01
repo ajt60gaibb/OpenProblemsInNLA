@@ -92,4 +92,78 @@ complete symmetric case has a different condition measure and algorithm.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{A finite-input obstruction for commuting
+extensions}\label{a-finite-input-obstruction-for-commuting-extensions}
+
+The note proposes the following obstruction. In a model where the input
+entries themselves must be read at the allowed binary precision, the
+local condition number of tensor addition cannot give a uniform
+precision bound. The following construction has format
+\(6\times6\times4\) and uses two lists of eight terms, which are then
+perturbed to generic rank-eight inputs. It does not concern exact access
+to arbitrary real inputs.
+
+Put \(v_s(t;l)=(s^{-1}+st^4,t,t^2,t^3,0,\ldots,0)^\top\in\mathbb R^l\),
+\(A(t)=v_2(t;6)\otimes v_{1/2}(t;6)\otimes v_1(t;4)\). For
+\(I=\{2,3,4,5,6,7\}\), \(I'=\{1/t:t\in I\}\) set
+\(Q(z)=\prod_{t\in I\cup I'}(z-t)\) and \(w_t=1/(tQ'(t))\). Then
+
+\[\sum_{t\in I}w_t A(t)=\sum_{t\in I'}(-w_t) A(t).\]
+
+Indeed \(\sum w_t t^j\) over all twelve nodes is zero for
+\(1\le j\le11\), one for \(j=12\) by Lagrange interpolation, and \(-1\)
+for \(j=0\) by partial fractions at zero. Each entry polynomial has
+equal constant and leading degree-twelve coefficients. The orthogonal
+involution \(S\) swapping the first two modes and interchanging
+coordinates two and four in every mode sends each left term to its right
+partner, since \(w_{1/t}=-t^{12}w_t\). Add to both lists the two
+invariant terms \(e_{j+1}\otimes e_{j+1}\otimes(1,j,j^2,j)^\top\),
+\(j=4,5\). The lists differ even up to permutation, since coordinate
+ratios recover \(t\).
+
+\textbf{Finite rank check.} At each list the addition differential is
+injective. Here is a reproducible modular test. For each left triple
+\(a,b,c\) omit nonzero scalar weights and stack as rows all flattened
+vectors
+
+\[e_i\otimes b\otimes c,\quad a\otimes e_j\otimes c,\quad
+ a\otimes b\otimes e_k\qquad(i,j\le6,\ k\le4).\]
+
+The
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-50/check_rank.py}{exact
+check} also verifies both lists and their common sum. The resulting
+\(128\times144\) matrix reduces to rank \(112\) modulo \(10009\). To
+replicate, replace \(1/2\) by \(5005\), scan columns in lexicographic
+tensor-index order, and for each nonzero remaining column pivot on the
+first available nonzero entry, normalize and eliminate below it. The
+rank equals the upper bound \(8(6+6+4-2)\), so the rational rank is the
+same. Orthogonality transfers this to the other list.
+
+Approach the first list by generic real lists \(D\) and the second by
+\(SD\), normalizing both sums to norm one.
+\href{https://arxiv.org/abs/2404.07801}{Koiran, Theorems 1 and 37}, give
+uniqueness for the generic sums in this range. The addition
+differentials have identical singular values by orthogonality and remain
+uniformly injective by continuity. Yet the inputs coalesce while the
+minimum over permutations of the largest termwise distance tends to some
+\(\eta>0\).
+
+Apply a common generic orthogonal mode change to avoid all dyadic
+rounding boundaries at the limiting sum. This is possible because each
+coordinate is a nonconstant analytic function of the rotations. For
+fixed error below \(\eta/4\), any locally bounded precision rule based
+only on size, error and local condition number has a finite common bit
+ceiling. Sufficiently close inputs round identically at every precision
+up to it. Coupling the random bits then gives identical outputs, so at
+least one success probability is at most \(1/2\).
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{TR-50
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. The argument above is adapted from that note and has not been
+formally verified.
 \end{document}
