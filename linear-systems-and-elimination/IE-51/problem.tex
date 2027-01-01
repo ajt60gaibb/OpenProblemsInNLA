@@ -91,4 +91,44 @@ factor.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{A conserved quantity for windowed Anderson
+acceleration}\label{a-conserved-quantity-for-windowed-anderson-acceleration}
+
+A proposed invariant concerns the special case of active Krylov
+dimension \(D=m+1\) with \(m\ge1\) and the usual startup of
+\href{https://arxiv.org/abs/2610.30073}{Lerman and Zhang}. Let \(z_i\)
+minimize the norm on the affine hull of the current residual window,
+\(r_{i+1}=Wz_i\), \(R_i=\|z_i\|\), \(y_i=z_i/R_i^2\),
+\(g_i=y_i-y_{i-1}\) and \(h_i=z_i-z_{i-1}\). For invertible real normal
+\(W\) with \(\|W\|\le q<1\) define
+
+\[\beta_i=\frac{\langle g_{i+1},Wg_i\rangle}{\|g_{i+1}\|\|g_i\|},
+\qquad C_i=\frac{R_i}{R_{i-1}}\prod_{\ell=i}^{i+D}\beta_\ell.\]
+
+Projection gives \(\langle y_l,Wz_j\rangle=1\) for
+\(\max(0,l-D)\le j< l\). The startup yields \(D\) independent projected
+vectors by increasing Krylov degree. Independence propagates by taking
+consecutive column differences in the matrix of pairings between the
+next \(D\) normalized vectors and the previous \(D\) images. The
+resulting determinant has absolute value equal to the product of \(D-1\)
+factors \(1-\langle y_j,Wz_j\rangle\ge1-q\).
+
+Both \(Wh_i\) and \(W^Tg_{i+D+1}\) are perpendicular to
+\(y_{i+1},\ldots,y_{i+D-1}\). Their common orthogonal complement within
+the active space is a line, so \(g_{i+D+1}\) is proportional to
+\(W^{-T}Wh_i\). Normality makes \(W^{-T}W\) orthogonal and commuting
+with \(W\). Differencing the pairing identities gives \(\beta_i>0\) and
+\(\beta_{i+D+1}/\beta_i=R_i^2/(R_{i-1}R_{i+1})\), so \(C_i\) is
+constant. The resulting lower bound \(R_i/R_{i-1}\ge C_1/q^{D+1}\)
+depends on the orbit. A uniform acceleration estimate across all active
+dimensions remains open.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{IE-51
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
