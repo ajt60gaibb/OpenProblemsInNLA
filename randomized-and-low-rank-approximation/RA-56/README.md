@@ -7,8 +7,8 @@
 **Topic:** Spectral sparsification  
 **Difficulty:** challenging  
 **Importance:** broadly interesting  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solved  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** The redundancy certificate identifies one replaceable summand at a time. Converting it into simultaneous control in every direction would yield dimension-independent sparsification results for structured operator families.
 
@@ -26,4 +26,35 @@ Basu, Kothari, Liu & Meka (2025), Defs. 1.3–1.4 and Question 1.12 in the revis
 
 The known support guarantee has extra factors logarithmic in dimension and family size. Optimal bounds for sums of seminorms control a different objective.
 
-The literature check through 30 December 2026 found no complete resolution of the stated target.
+## Resolution — 1 January 2027
+
+**Solved, negative.** In [#560](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/560),
+`magna2645` points out that the diagonal encoding in
+[Basu, Kothari, Liu and Meka, Lemma 1.10](https://arxiv.org/pdf/2508.08169v2#page=7)
+and the chain construction in
+[Lovett, Meka and Wang, Lemma 5.2](https://arxiv.org/pdf/2605.08676v2#page=22)
+give a counterexample with connectivity threshold two. The submission
+discloses AI assistance. An independent informal Codex audit checked
+the following matrix proof against the original target.
+
+For any positive integer $`r`$, put $`m=20^r`$. Let $`A_i`$ be the
+diagonal projection onto coordinates $`i,\ldots,m`$. In every subset
+of size at least two, the projection with largest index is dominated
+by the one with smallest index. Since $`0<\alpha<1`$, the largest-index
+projection is redundant in the sense of the question. Each singleton
+is nonredundant because its projection is nonzero and $`\alpha>0`$.
+Thus $`N=2`$.
+
+The $`j`$th diagonal entry of the full sum is $`j`$. Any admissible
+nonnegative weights must therefore satisfy
+
+```math
+\frac{j}{10}\le S_j:=\sum_{i=1}^j w_i\le\frac{19j}{10}
+\qquad (1\le j\le m).
+```
+
+The lower bound forces $`w_1>0`$. For $`j=1,20,\ldots,20^{r-1}`$,
+we have $`S_{20j}\ge 2j>19j/10\ge S_j`$. Each of these $`r`$
+disjoint intervals $`(j,20j]`$ contains an index with positive
+weight. The support thus has at least $`r+1`$ elements, which grows
+without bound while $`N=2`$.

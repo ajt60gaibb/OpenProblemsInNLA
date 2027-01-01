@@ -19,6 +19,17 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## ✅ RA-56 — Can the connectivity threshold alone control PSD support?
+
+**Solved, negative, 1 January 2027.** Nested diagonal projections have
+connectivity threshold two. The prefix-sum inequalities force at least
+$`r+1`$ positive weights for $`20^r`$ summands, so an absolute multiple
+of the threshold cannot bound the support. The matrix proof uses the
+diagonal encoding of Basu, Kothari, Liu and Meka and the chain obstruction
+of Lovett, Meka and Wang.
+[Original target and audited proof](randomized-and-low-rank-approximation/RA-56/README.md#resolution--1-january-2027) ·
+[Submission #560](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/560).
+
 ## 🟠 MF-33 — Stability under strict almost-principal sign constraints
 
 **Solution claimed, negative, 31 December 2026.** A $`5\times 5`$ integer
@@ -327,6 +338,8 @@ correspondence and public verification record are on the SP-09 page. The written
 audits; there has been no external human peer review.
 [Original target and resolution](eigenvalues-and-inverse-problems/SP-09/README.md) ·
 [Paper, audits, source and disclosure](references/esa-sp09-2026-12-15/README.md).
+
+[Wang's submitted follow-up on repetition patterns](eigenvalues-and-inverse-problems/SP-09/README.md#submitted-follow-up-on-repetition-patterns--1-january-2027).
 
 ## 🏆 SP-02 — The sharp off-diagonal threshold for spectral-subspace rotation
 
