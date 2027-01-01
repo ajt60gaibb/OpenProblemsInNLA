@@ -34,7 +34,7 @@ matrices},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}PF-01}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-28}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-31}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -62,6 +62,42 @@ importance reflects this explicit family's role as a benchmark for
 semidefinite factorization.
 
 \textbf{Area:} structured positive semidefinite factorization
+
+\subsection{Order-eight case (Lean-verified) ---
+2026-12-30}\label{order-eight-case-lean-verified-2026-12-30}
+
+Susie Lu proves in Lean that for every \(n\ge 8\), the matrix
+\(M^{(n)}\) has no factorization
+\(M^{(n)}_{I,J}=\mathop{\mathrm{tr}}\nolimits(A_IB_J)\) with all factors
+in \(\mathbb S_+^4\). Hence,
+\(\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(n)})\ge 5\) for every
+\(n\ge 8\). Combined with Colbrook's upper bound, this implies:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(8)})=5\)
+\item
+  Each of \(\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(9)})\) and
+  \(\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(10)})\) is either
+  \(5\) or \(6\).
+\end{itemize}
+
+Previously, the best lower bound for \(n=7,8,9,10\) was \(4\). The
+status stays at Partially resolved, since the exact ranks for \(n=7\)
+and \(n\ge 9\) remain open.
+
+The proof was obtained through interaction between the author and
+GPT-6.2, GPT-6.3, and Claude Opus 5.5, and is verified in Lean.
+
+\textbf{Lean proof.} Folder
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/01788306ed2541cc7b5b0589528b3debe0fd6fc7/pf01-n8}{\textit{pf01-n8/}}
+of \textit{Susie-Lu/proofs-of-matrix-conjectures-in-lean} (Lean 4.34.1,
+Mathlib \textit{d13f23b7}). Its theorem \textit{pf01\_psdRank\_ge\_five}
+is the lower bound above. The folder's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/01788306ed2541cc7b5b0589528b3debe0fd6fc7/pf01-n8/LEAN_VERIFICATION.md}{\textit{LEAN\_VERIFICATION.md}}
+compares the Lean statement with this page and gives the reproduction
+log and the axiom report.
 
 \subsection{Stronger real PSD-rank bounds ---
 2026-12-28}\label{stronger-real-psd-rank-bounds-2026-12-28}

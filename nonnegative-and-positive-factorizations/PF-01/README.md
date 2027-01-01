@@ -9,7 +9,20 @@
 **Rating rationale:** Challenging because the symmetric subset structure has not yielded matching PSD-rank bounds; specialist importance reflects this explicit family’s role as a benchmark for semidefinite factorization.  
 **Status:** Partially resolved  
 **Area:** structured positive semidefinite factorization  
-**Last checked:** 2026-12-28
+**Last checked:** 2026-12-31
+
+## Order-eight case (Lean-verified) — 2026-12-30
+
+Susie Lu proves in Lean that for every $`n\ge 8`$, the matrix $`M^{(n)}`$ has no factorization $`M^{(n)}_{I,J}=\mathop{\mathrm{tr}}\nolimits(A_IB_J)`$ with all factors in $`\mathbb S_+^4`$. Hence, $`\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(n)})\ge 5`$ for every $`n\ge 8`$. Combined with Colbrook's upper bound, this implies:
+
+- $`\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(8)})=5`$
+- Each of $`\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(9)})`$ and $`\mathop{\mathrm{rank}}\nolimits_{\rm psd}(M^{(10)})`$ is either $`5`$ or $`6`$.
+
+Previously, the best lower bound for $`n=7,8,9,10`$ was $`4`$. The status stays at Partially resolved, since the exact ranks for $`n=7`$ and $`n\ge 9`$ remain open.
+
+The proof was obtained through interaction between the author and GPT-6.2, GPT-6.3, and Claude Opus 5.5, and is verified in Lean.
+
+**Lean proof.** Folder [`pf01-n8/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/01788306ed2541cc7b5b0589528b3debe0fd6fc7/pf01-n8) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` (Lean 4.34.1, Mathlib `d13f23b7`). Its theorem `pf01_psdRank_ge_five` is the lower bound above. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/01788306ed2541cc7b5b0589528b3debe0fd6fc7/pf01-n8/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction log and the axiom report.
 
 ## Stronger real PSD-rank bounds — 2026-12-28
 
