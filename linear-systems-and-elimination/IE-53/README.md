@@ -24,7 +24,7 @@ and four components force $`2e_2-3e_1-e_3+4=0`$ and $`\lambda=1-e_4/(e_2-2e_1+3)
 
 The result and its proof were obtained through interaction between the author and Claude Opus 5.5 and GPT-6.3, and are verified in Lean.
 
-The IE-53 note by `magna2645` in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561) also gives examples and a test for the attainable multipliers.
+The [IE-53 note](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561) gives a complementary construction. As the spectrum varies, it proposes exactly $`(0,\infty)`$ for three components and $`(0,\infty)\setminus\{1\}`$ for four. For $`\lambda=h^2`$, $`h>0`$, choose $`0< a<1`$ with $`(1-a)^2>4ah`$. The levels $`\pm h`$ of $`(1-x)(1-ax)`$ supply the eigenvalues. At $`h=1`$ one root is zero, which nonsingularity excludes. The contributor credits ChatGPT 6.3 Astra with the research. This additional range argument is separate from Susie Lu’s Lean verification.
 
 ### Lean proof and verification evidence
 
