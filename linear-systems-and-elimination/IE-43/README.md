@@ -86,7 +86,7 @@ operations. It does not fix an implementation and has no bound on $`d`$.
 The dimension factors of those bounds enter the precision condition and
 the error bound.
 
-**The diagonal example.** `IE43.Solution.Spir.diagonal_example` treats
+**Diagonal example.** The theorem `IE43.Solution.Spir.diagonal_example` treats
 $`A=I_{64}`$ and $`S=\mathrm{diag}(1/8,15/8,1,\ldots,1)`$ in binary64, where
 $`\kappa_2(M)=225`$ without rounding. The precision condition holds with
 $`P\kappa_2(A)u<0.78`$ for $`b\le10^6`$. CG stops within 44000 steps with
@@ -105,3 +105,25 @@ In the companion repository the build, the axiom check and the kernel
 replay of all 37 modules passed. The statements and proofs have not been
 independently reviewed, and this submission does not change the **Open**
 status.
+
+## Finite-precision CG inside SPIR
+
+The note complements the earlier CG result by Nima Sahraneshinsamani. It proposes an iteration bound of $`O(\min(n,\log(1/u)))`$ for the inner solve. It uses the stability conventions of [Epperly, Meier and Nakatsukasa, §6](https://arxiv.org/abs/2406.03468v3) and excludes underflow and overflow. The analysis requires $`\kappa_2(A)u`$ times a dimension polynomial to be small.
+
+The four-factor application error is bounded by $`\eta\|p\|`$ with $`\eta\lesssim\kappa_2(A)u`$. For instance, a backward-stable solve $`(\widehat R+D)x=p`$ exploits the bounded norm of $`A\widehat R^{-1}`$ through the identity
+
+```math
+Ax-A\widehat R^{-1}p=-A\widehat R^{-1}Dx.
+```
+
+Write $`\rho_i=\|r_i\|`$, $`\theta_i=\rho_i/\rho_{i-1}`$ and $`\epsilon=\eta+nu`$. The proposed argument first controls adjacent directions and derives geometric decay of the computed residuals with a true residual gap of order $`(\epsilon+ju)\|c\|`$ at step $`j`$. To cap the accumulation term, take $`\ell=\lceil Cn\rceil`$, set $`v_i=(-1)^ir_i/\rho_i`$, $`V=[v_0,\ldots,v_{\ell-1}]`$ and $`J=L\,\mathrm{diag}(\alpha_i^{-1})L^T`$, where $`L`$ is unit lower bidiagonal with subdiagonal $`\theta_i`$. The $`\alpha_i`$ are the CG step sizes.
+
+The key test polynomial on a common spectral interval $`[a,b]\subset(0,\infty)`$ for $`M,J`$ is
+
+```math
+P(x)=(1-x/b)^{\ell-1-n}\prod_{i=1}^n(1-x/\lambda_i(M)).
+```
+
+It annihilates $`M`$ and has bounded $`\ell\max_{[a,b]}|P'|`$ for sufficiently large fixed $`C`$. The note uses approximate intertwining of $`V`$ with $`J,M`$ and of the strictly upper part of $`V^TV`$ with $`J`$ to estimate $`w=P(J)e_1`$. Tridiagonality makes $`e_\ell^TJ^{-1}e_1=e_\ell^TJ^{-1}w`$, because $`(1-P(x))/x`$ has degree at most $`\ell-2`$. The left side has magnitude $`\alpha_{\ell-1}\rho_{\ell-1}/\rho_0`$. Thus the proposed $`\|w\|=O(\epsilon)`$ estimate would suffice for the dimension cap. The required rounding-error and commutator bounds are part of this informal argument, separate from the Lean submissions.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [IE-43 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
