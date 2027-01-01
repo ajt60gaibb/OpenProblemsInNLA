@@ -54,7 +54,7 @@ If you would like to get involved but don't know how, please email [townsend@cor
 
 | Category | Problems |
 | --- | ---: |
-| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 30 |
+| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 29 |
 | [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 57 |
 | [Matrix functions and stability](matrix-functions-and-stability/README.md) | 16 |
 | [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 60 |
