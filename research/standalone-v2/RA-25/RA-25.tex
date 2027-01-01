@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,booktabs,xcolor,microtype,fancyhdr,titlesec,caption}
+\usepackage[scale=.91]{tgheros}
+\definecolor{accent}{HTML}{654078}
+\definecolor{ink}{HTML}{182C3C}
+\definecolor{graytext}{HTML}{465A68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdfauthor={Nima Sahraneshinsamani},pdftitle={Sparse matrix recovery from dense Gaussian probes on irregular masks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}Gaussian recovery on irregular masks}
+\fancyhead[R]{\small\sffamily\color{accent}N. Sahraneshinsamani}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=accent},labelsep=period,skip=6pt,justification=raggedright,singlelinecheck=false}
+\setlength\parindent{0pt}\setlength\parskip{3.5pt}
+\setlength{\emergencystretch}{1.2em}\raggedbottom
+\linespread{1.015}
+\newcommand{\startpaper}[3]{\thispagestyle{first}
+{\small\sffamily\color{accent}Research manuscript · Second edition\hfill 1 January 2027}\par
+\vspace{-5pt}{\color{accent}\rule{\linewidth}{.8pt}}\par
+\vspace{4pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}
+\vspace{4pt}{\large Nima Sahraneshinsamani\par}\vspace{8pt}
+{\small \textbf{Abstract.} #2\par\smallskip \emph{Keywords.} #3\par}\vspace{3pt}}
+\newcommand{\plot}[3]{\par\medskip\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}\captionof{figure}{#3}\label{fig:#2}\end{minipage}\par\medskip}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}\newcommand{\E}{\mathbb E}
+\newcommand{\T}{^{\mathsf T}}\newcommand{\wh}{\widehat Q}
+\newcommand{\up}{\operatorname{up}}\newcommand{\half}{\tfrac12}
+\newcommand{\issue}[1]{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/#1}{\##1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\result}[1]{\par\medskip{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\proof}{\par\textit{Proof.}\enspace}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\refs}{\section*{References}\small\setlength{\parskip}{3.5pt}}
+\newcommand{\paperref}[2]{\hypertarget{bib#1}{}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}#2\par}
+\newcommand{\collection}{\href{https://github.com/snima/OpenProblemsInNLA/blob/f0083cdd21200b7ef3742fa86ecd36f1ac995b56/research/where-the-error-goes/article.pdf}{\emph{Where the error goes}}}
+\begin{document}
+\startpaper{Sparse matrix recovery from dense\\Gaussian probes on irregular masks}
+{Given products of a real matrix and its transpose with independent standard Gaussian vectors, we seek a relative Frobenius approximation on a prescribed mask. If the bipartite graph of the mask has degeneracy $s$ and $N$ vertices, we obtain a probe count of order $s/\varepsilon+s\min\{s,\log N\}$. A preliminary estimate of constant accuracy suffices because a single fresh batch can correct all entries simultaneously. A second construction reuses one batch throughout elimination. Its proof bounds the joint moments of successive regression coefficients along a path and separates distinct input errors by sign symmetry.}
+{matrix queries, Gaussian regression, graph degeneracy, sparse approximation}
+
+\section{Choosing the endpoint of an entry}\label{sec:1}
+A single dense row need not make a sparse matrix difficult to recover. Consider the mask in Figure~\ref{fig:mask}. Four columns have only one allowed entry each. Once these four entries have been estimated, their contributions can be subtracted from the first row. That leaves only its middle entry to estimate. The two shorter rows can be treated directly.
+
+\plot{.96}{mask}{A dot product with a dense probe mixes the entries of a row or column. The arrows point from the endpoint that estimates an entry toward its other endpoint. Panels (b) and (c) use the same reordered columns. The thick edge changes direction under simultaneous removal.}
+
+The mask is a tree. Although the maximum degree is five, one unknown per regression suffices in this order. With noise, the four initial estimates introduce four additional errors into the regression at $r_1$. This raises two questions. How often do we have to pay for each error? Can we still use the same probes when the previous errors depend on them?
+
+In the sequential order $r_1$ writes the entry at $c_3$. Under the degree-four threshold used in Section~\ref{sec:3}, all vertices except $r_1$ leave in the first layer. Now $c_3$ writes this entry. Both assignments are valid, but the local designs differ.
+The first question leads to a sum over vertices. The second requires following an error along an entire directed path. The two arguments give different query bounds and can be used separately.
+
+\clearpage
+\section{Problem and result}\label{sec:2}
+Let $A\in\mathbb R^{m\times n}$, let $\Omega$ be the set of allowed entries and let $N=m+n$. A probe returns either $Ag$ or $A\T h$ for a standard Gaussian vector of the corresponding dimension. The row and column vertices of the bipartite graph of $\Omega$ are joined exactly at allowed entries. Its degeneracy $s$ is the maximum, over nonempty row-column submatrices of the binary mask, of the least row or column sum.
+
+\hypertarget{res1}{}\result{Theorem 1} There is one polynomial-time algorithm in exact arithmetic that, given the mask, the tolerance and access to probes and their responses, works for every fixed $A,\Omega$ and $0<\varepsilon<1$. It uses
+\begin{equation}\label{total}
+ O\big(s/\varepsilon+s\min\{s,\log N\}\big)
+\end{equation}
+independent standard Gaussian probes in total. The output $C$ is supported on $\Omega$ and with probability at least $0.9$ satisfies
+\[
+ \nm{A-C}_F\le(1+\varepsilon)\min_{\operatorname{supp}(B)\subseteq\Omega}\nm{A-B}_F.
+\]
+Probability is over the probes for a fixed input and mask. This does not give a simultaneous guarantee for masks chosen after observing responses. All probes can be drawn in advance.
+
+The question in RA-25 \hyperlink{bib1}{[1]} asks for $O(s\log N/\varepsilon)$ probes. Musco and Ramesh \hyperlink{bib2}{[2]} study the distinction between dense and masked probes. The public argument in \hyperlink{bib3}{[3]} uses a fresh dense batch per layer. Section~\ref{sec:3} applies that argument at constant accuracy. Sections 4--5 give an alternative whose cost has no dependence on $N$ for fixed $s$.
+
+\subsection{One local regression}
+For a batch of width $t$, assign independent $g_v\sim N(0,I_t)$ to all vertices. We observe $y_v=\sum_w A_{vw}g_w$ at each vertex, interpreting $A_{vw}$ as the entry of the unordered row-column pair. The sum runs over the entire opposite vertex class, including the off-mask entries. This takes $t$ probes in each direction. For $d$ chosen neighbors collect their vectors as columns of $G$. For $t>d+1$, $G$ has full rank almost surely. The row of its least-squares inverse associated with $w$ is
+\[
+ d_w\T=(P g_w)\T/\nm{P g_w}^2 ,
+\]
+where $P$ projects off the other columns. It has the required pairings and lies in the column span after transposition. Conditionally on the other columns, $Z=\nm{P g_w}^2$ is chi-squared with $k=t-d+1$ degrees of freedom. Integrating its density proportional to $x^{k/2-1}e^{-x/2}$ and applying the gamma recursion gives
+\[
+ \E Z^{-a}=\prod_{j=1}^a(k-2j)^{-1}\qquad (a\text{ a positive integer},\ k>2a).
+\]
+Thus mean-zero noise independent of $G$ with covariance $\nu I$ gives expected squared coefficient error $d\nu/(t-d-1)$ by summing the row variances. We use this formula conditionally only when the batch is fresh.
+\subsection{The error to be estimated}
+Write $D=\sum_{(i,j)\notin\Omega}A_{ij}^2$ and $X(B)=\sum_{(i,j)\in\Omega}(A_{ij}-B_{ij})^2$. For a supported estimate $B$ we have $\nm{A-B}_F^2=D+X(B)$. The optimum squared error is $D$. Our first objective is only $\E X(B)\le D$.
+
+For $s=0$ return zero. If the planned total number of probes reaches $n$, take $n$ forward probes instead. The resulting square test matrix is invertible almost surely. Recover $A$ by a solve and restrict to the mask. This caps the work even for very small $\varepsilon$.
+
+\clearpage
+\section{One simultaneous correction}\label{sec:3}
+An ordering obtained by deleting a minimum-degree vertex at each step has at most $s$ later neighbors $J_v$ at any vertex $v$. Assign each edge to its earlier endpoint. The correction below is valid for any preliminary supported estimate $B$ obtained before drawing the correction probes.
+
+\hypertarget{res2}{}\result{Lemma 2} If $\E X(B)\le D$, a fresh batch of width $t'=s+2+\lceil20s/\varepsilon\rceil$ suffices for $\E X(C)\le3\varepsilon D/20$.
+
+\proof Hold $B$ fixed throughout the pass. Subtract the products of $B$ from the new observations of $A$ by linearity. At each vertex regress these residual observations on the probe vectors of $J_v$ and add the estimated differences to the outgoing entries. Empty regressions require no update.
+
+Given $B$, the design is independent of its omitted coordinates. Each off-mask square enters the noise variance of two endpoints. Each masked error enters only at its later endpoint, since its earlier endpoint estimates it. Thus the sum of noise variances is at most $2D+X(B)$. Section~\ref{sec:2} gives the bound
+\[
+ \E[X(C)\mid B]\le \frac{s}{t'-s-1}\big(2D+X(B)\big).
+\]
+Taking expectations proves the lemma.\qed
+
+The conditioning step uses a fixed $B$. Writing an updated coefficient into a later response in this pass would invalidate the conditional argument.
+
+\subsection{A preliminary estimate from fresh layers}
+Use the peeling argument of magna2645 in \issue{561}, at constant accuracy. Every induced graph on $v$ vertices has at most $sv$ edges by successive deletion of a minimum-degree vertex. Remove all vertices of degree at most $4s$ simultaneously. This removes at least half the vertices per round by the degree sum. Assign each edge to its earlier endpoint, breaking same-layer ties in favor of the row.
+
+Start at zero. At each layer use a fresh batch of width $20s+2$. Subtract the current estimates from the observations by linearity. Regress at every removed vertex on all remaining neighbors, including same-layer neighbors. Keep only the coefficients assigned to that vertex and commit all writes after the layer.
+
+Conditionally on the past, omitted coordinates are independent of the design. Their variance $\nu_v$ is the sum of incident off-mask squares and incident squared errors committed in earlier layers. The expected error committed here is at most $\nu_v/4$ by Section~\ref{sec:2}. Each off-mask square enters at most twice and each mistake enters at most once at its later endpoint. Moments are finite by induction over layers. Therefore
+\[
+ \E X(B)\le(2D+\E X(B))/4,\qquad \E X(B)\le 2D/3 .
+\]
+This costs $O(s\log N)$ probes. \hyperlink{res2}{Lemma 2} now yields the $O(s\log N+s/\varepsilon)$ alternative in \eqref{total}. In Figure~\ref{fig:mask}, panel (c), the same-layer pairs $(r_2,c_3)$ and $(r_3,c_3)$ enter both local designs, but only the rows write them. Dropping either pair from the column design could put an arbitrarily large on-mask value into the noise term.
+
+\clearpage
+\section{Reusing a single batch}\label{sec:4}
+We now use the minimum-degree order throughout the preliminary pass. Draw only one batch of width $t\ge32s^2$. At each vertex $v$, subtract the contributions of previous incident estimates from $y_v$ and regress on $J_v$ to estimate all its outgoing entries. Here the subtraction depends on earlier regressions with the same probes.
+
+\hypertarget{res3}{}\result{Proposition 3} The resulting estimate $B$ satisfies $\E X(B)\le128sD/t$.
+
+\subsection{Response to one off-mask entry}
+For fixed probes of full local design rank the map from $A$ to $B$ is linear. On a supported matrix it is exact by induction along the order. All earlier incident entries have already been recovered exactly, and all off-mask entries vanish. It remains to analyze the response to off-mask input.
+
+\plot{.96}{paths}{A fragment of the directed graph. A unit input on the missing edge between $c_1$ and $r_5$ injects $g_{r_5}$ at $c_1$ and $g_{c_1}$ at $r_5$. From $c_1$ two increasing paths reach the same output edge. The first injected vector can reappear in a later design.}
+
+For a unit off-mask input $\{a,b\}$, separate the injections $g_b$ at $a$ and $g_a$ at $b$. With $v_{-1}=b$, $v_0=a$, an increasing path to $v_\ell$ contributes to its last edge
+\[
+ (-1)^{\ell-1}\prod_{i=0}^{\ell-1} c_i,\qquad c_i=d_{v_i,v_{i+1}}\T g_{v_{i-1}} .
+\]
+Here $d_{v,w}$ is the regression dual for $w$ at $v$. Each subtraction sends the preceding estimate to the next vertex with a minus sign. Paths are used only in the proof.
+For instance, on the top path of Figure~\ref{fig:paths}, the signed contribution of the injection at $c_1$ to the last edge is
+\[
+ (d_{c_1,r_2}\T g_{r_5})
+ (d_{r_2,c_4}\T g_{c_1})
+ (d_{c_4,r_5}\T g_{r_2}).
+\]
+The last dual depends on the injected vector $g_{r_5}$. Even a single path therefore requires a joint estimate. The sign is positive here because the propagation uses two subtractions.
+
+\subsection{Separating the injection}
+Since $b$ lies outside the first design, $\E c_0^4=3\E\nm{d_{v_0,v_1}}^4\le12/t^2$ by Section~\ref{sec:2}. Cauchy--Schwarz gives
+\[
+ \E\left|\prod_{i=0}^{\ell-1} c_i\right|^2
+ \le \left(\E c_0^4\right)^{1/2}
+ \left(\E\prod_{i=1}^{\ell-1}|c_i|^4\right)^{1/2}.
+\]
+The separation is valid even if $b$ occurs again along the path. For $\ell=1$ the second factor is one.
+
+\clearpage
+\section{A joint moment estimate along a path}\label{sec:5}
+For the second factor integrate the path vectors $g_{v_0},g_{v_1},\dots,g_{v_\ell}$ in order. Tonelli's theorem applies to the nonnegative product. Fix almost every realization of the off-path vectors. At entry to step $j$, the pending inverse factors have targets at or after $v_j$. The following two roles of $g_{v_j}$ account for all its remaining occurrences.
+
+\textit{Linear factor.} The numerator of $c_{j+1}$, when present, has the form $h\T g_{v_j}$ with $h=d_{v_{j+1},v_{j+2}}$ determined by strictly later vertices.
+
+\textit{Inverse factor.} Earlier integration of a linear factor may have left $\nm{d_{v_{j-1},v_j}}^4$, when $j-1\ge1$. Its value is $\nm{P g_{v_j}}^{-4}$ with $P$ fixed given all other vectors. Any dual with a later target comes from a design at $v_j$ or later, hence excludes $v_j$. All other columns of the design at $v_{j-1}$ are off-path or strictly later than $v_j$. Integrating the numerator creates the pending inverse for target $v_{j+2}$, so the invariant persists. There are no pending factors initially or after the last target.
+
+For $g=g_{v_j}$ we have the following joint estimate conditional on the other vectors
+\[
+ \E[\nm{Pg}^{-4}|h\T g|^4]
+ \le(\E\nm{Pg}^{-8}\,\E|h\T g|^8)^{1/2}
+ \le\sqrt{16\cdot105}\,\nm h^4/t^2 .
+\]
+Indeed $t-s+1-8\ge t/2$ and the eighth standard normal moment is 105. A numerator alone costs $3\nm h^4$ and a pending factor alone at most $4/t^2$. Use 3 per numerator and $16/t^2$ per inverse factor, valid jointly since $\sqrt{1680}\le48$. Each remaining $c_i$ supplies one of each. Thus the remaining fourth moment is at most $(48/t^2)^{\ell-1}$, yielding $\E|\prod_i c_i|^2\le(8/t)^\ell$.
+\subsection{Summing the contributions}
+There are at most $s^\ell$ paths and at most $s^{\ell-1}$ ending at any one edge. By Cauchy--Schwarz on each output, the expected squared norm for length $\ell$ is at most $s^{2\ell-1}(8/t)^\ell$. Sum square roots in vector-valued $L^2$. Since $s\sqrt{8/t}\le1/2$, the result is at most $2\sqrt{8s/t}$. By the triangle inequality the two injections together give expected squared norm at most $128s/t$.
+For clarity, the geometric sum used here is
+\[
+ \sum_{\ell\ge1}\sqrt{s^{2\ell-1}(8/t)^\ell}
+  =\frac{\sqrt{8s/t}}{1-s\sqrt{8/t}} .
+\]
+Flipping $g_v$ by signs $\sigma_v$ changes the coefficient from input $\{a,b\}$ to output $\{i,j\}$ by $\sigma_a\sigma_b\sigma_i\sigma_j$, by the path formula. Each internal vertex sign cancels, leaving the endpoint signs. For distinct inputs flip one vertex of their symmetric difference. The cross term changes sign and the law is unchanged. Therefore $\E X(B)\le128sD/t$. This proves \hyperlink{res3}{Proposition 3}.\qed
+
+\subsection{Completion of Theorem 1}
+Use $t=256s^2$ for the preliminary estimate, or the cheaper fresh-layer pass of Section~\ref{sec:3}. Apply \hyperlink{res2}{Lemma 2}. If $D=0$, recovery is exact almost surely. Otherwise Markov's inequality gives $X(C)\le2\varepsilon D$ with probability at least $37/40$. Since $1+2\varepsilon\le(1+\varepsilon)^2$, this proves the required approximation. Only graph operations and least-squares solves are needed. Together with the cap in Section~\ref{sec:2}, this proves \hyperlink{res1}{Theorem 1}.\qed
+
+Alternatively, width $\lceil\max(32s^2,1280s/\varepsilon)\rceil$ in \hyperlink{res3}{Proposition 3} alone gives $\E X(B)\le\varepsilon D/10$. This single batch requires no fresh correction.
+
+\clearpage
+\section{Empirical summaries of the correction error}\label{sec:6}
+Consider the five-ary tree of depth three with its root in the row partition. The mask has 26 rows, 130 columns and 155 edges. Its degeneracy is one. The three nonempty peeling layers use width 22 each. We compare dense Gaussian off-mask entries with one unit off-mask entry in row 2, column 2. The two input matrices share their on-mask entries. Each matrix is fixed across 256 trials.
+
+We compute the first estimate once per trial and apply three separate corrections to that same estimate using independent fresh batches. Widths $43,83,163$ correspond to $\varepsilon=1/2,1/4,1/8$ in \hyperlink{res2}{Lemma 2}. We disable the full recovery cap to isolate the regression errors. The preliminary pass already uses $2\cdot3\cdot22=132$ probes, exceeding the direct cap of 130. We measure error here, not query savings.
+
+\plot{.97}{forest}{Summary statistics for $X/D$ before and after each correction. Both panels use the same logarithmic scale. A disk marks the median, a hollow diamond the mean and the right tick the 95th percentile. Vertical offsets separate coincident symbols.}
+
+The initial mean ratios are $0.105$ and $0.101$. The 95th percentiles differ more substantially, at $0.142$ and $0.308$. At width 43 the means fall to $0.051$ and $0.049$, while the 95th percentiles are $0.064$ and $0.153$. Concentrating the noise changed the observed distribution even though the expectation bound depends only on total off-mask energy.
+
+The numerical experiment concerns \hyperlink{res2}{Lemma 2}. Separate rational checks compare the path expansion with the linear response on small masks and test the sign symmetry of \hyperlink{res3}{Proposition 3}. The proof leaves open whether the $s^2$ term in the dimension-independent bound can be removed for general masks.
+
+\subsection{Why repeating a regression can fail}
+A fresh correction and a single pass with reused probes serve different purposes. For the row $[0,1]$ with only the first entry allowed, take independent standard Gaussian vectors $g,h$ of length $t>2$. Fitting the first coordinate gives $b=g\T h/(g\T g)$. Applying the identical design again changes it by
+\[
+ g\T(h-bg)/(g\T g)=0 .
+\]
+An independent refit at the same width also has mean squared error $1/(t-2)$. In \hyperlink{res2}{Lemma 2}, freshness justifies conditioning and increased width controls accuracy. \hyperlink{res3}{Proposition 3} concerns propagation through different regressions.
+
+\clearpage
+\section{When two errors reach the same edge}\label{sec:7}
+
+Start two chains of even length $k$ at a common source. Either merge their endpoints and append one final edge, or append a separate edge to each endpoint. Set the off-mask entry joining the source and the first terminal sink to one, with all other entries zero. The opposite injection is at a sink. Visit the source, then both branches in increasing distance along each branch, postponing the shared endpoint until both branches have arrived. This order has at most two later neighbors per vertex. We use that upper bound also in the disjoint case, where the actual degeneracy is one.
+
+\plot{.97}{chains}{Terminal error from a single injection. Each design has width 128 per direction. The left panel shows medians and the central 80 percent of 256 trials per setting. The right panel shows the ratio of the absolute sum to the sum of absolute contributions for the merged paths. A value of one means the signs agree.}
+
+At each of the 2,048 trials we compared direct least squares with products of dual coefficients computed from the local Gram systems. All terminal values agreed to absolute tolerance $10^{-17}$ plus relative tolerance $10^{-8}$ times the direct magnitude. For merged branches of lengths $2,4,6,8$, respectively, the two contributions had matching signs in $240,132,130,116$ of 256 trials. This is a diagnostic of dependence, not a proof of the moment estimate. The two paths have the same input and output signs under vertex flips. Symmetry alone therefore does not remove their cross term.
+\textbf{Provenance.} This paper develops the argument in \collection, pp.~8--10. The fresh-layer construction follows \hyperlink{bib3}{[3]}. We make no priority claim for the original affirmative answer. Independent review and formal verification remain outstanding.
+
+\smallskip\par{\small\href{https://github.com/snima/OpenProblemsInNLA/blob/codex/where-the-error-goes/research/standalone-v2/RA-25/geometry.html}{Interactive supplement}. Download the HTML file and open it locally.}
+\refs
+\paperref{1}{OpenProblemsInNLA. \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/522f1c6e97f8c60788e293e93635dd418167b17a/randomized-and-low-rank-approximation/RA-25/README.md}{RA-25, Can unmasked Gaussian probes handle irregular sparsity?}}
+\paperref{2}{C. Musco and I. Ramesh. \emph{Nearly Instance Optimal Sparse Matrix Approximation from Matrix-Vector Products}. Algorithm 2 and Section 5. \arx{2606.12179}.}
+\paperref{3}{magna2645. \emph{Research notes on 100 problems}, RA-25. OpenProblemsInNLA \issue{561}.}
+\end{document}

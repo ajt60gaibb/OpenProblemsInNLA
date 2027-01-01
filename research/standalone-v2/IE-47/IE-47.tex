@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,booktabs,xcolor,microtype,fancyhdr,titlesec,caption}
+\usepackage[scale=.91]{tgheros}
+\definecolor{accent}{HTML}{006A60}
+\definecolor{ink}{HTML}{182C3C}
+\definecolor{graytext}{HTML}{465A68}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdfauthor={Nima Sahraneshinsamani},pdftitle={Orthogonality of BMGS-LTS with Householder panel factorizations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{graytext}Orthogonality of BMGS-LTS}
+\fancyhead[R]{\small\sffamily\color{accent}N. Sahraneshinsamani}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf,color=accent},labelsep=period,skip=6pt,justification=raggedright,singlelinecheck=false}
+\setlength\parindent{0pt}\setlength\parskip{3.5pt}
+\setlength{\emergencystretch}{1.2em}\raggedbottom
+\linespread{1.015}
+\newcommand{\startpaper}[3]{\thispagestyle{first}
+{\small\sffamily\color{accent}Research manuscript · Second edition\hfill 1 January 2027}\par
+\vspace{-5pt}{\color{accent}\rule{\linewidth}{.8pt}}\par
+\vspace{4pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#1\par}
+\vspace{4pt}{\large Nima Sahraneshinsamani\par}\vspace{8pt}
+{\small \textbf{Abstract.} #2\par\smallskip \emph{Keywords.} #3\par}\vspace{3pt}}
+\newcommand{\plot}[3]{\par\medskip\begin{minipage}{\linewidth}\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}\captionof{figure}{#3}\label{fig:#2}\end{minipage}\par\medskip}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}\newcommand{\E}{\mathbb E}
+\newcommand{\T}{^{\mathsf T}}\newcommand{\wh}{\widehat Q}
+\newcommand{\up}{\operatorname{up}}\newcommand{\half}{\tfrac12}
+\newcommand{\issue}[1]{\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/#1}{\##1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\result}[1]{\par\medskip{\bfseries\color{accent}#1.}\enspace}
+\newcommand{\proof}{\par\textit{Proof.}\enspace}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\refs}{\section*{References}\small\setlength{\parskip}{3.5pt}}
+\newcommand{\paperref}[2]{\hypertarget{bib#1}{}\par\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{[#1]}#2\par}
+\newcommand{\collection}{\href{https://github.com/snima/OpenProblemsInNLA/blob/f0083cdd21200b7ef3742fa86ecd36f1ac995b56/research/where-the-error-goes/article.pdf}{\emph{Where the error goes}}}
+\begin{document}
+\startpaper{Orthogonality of BMGS-LTS with\\Householder panel factorizations}
+{Block modified Gram--Schmidt with a lower triangular solve computes all projection coefficients for a panel from a single block of inner products. Errors in stored cross products affect subsequent solves. We prove that the loss of orthogonality is bounded by a dimension polynomial times $u\kappa_2(X)$ under the corresponding smallness assumption. The symmetric part of the computed triangular matrix has a positive lower bound even when earlier panels are nearly linearly dependent. This separates control of the solves from the final use of the conditioning of $X$. We give explicit constants for unpivoted Householder panels of unequal widths.}
+{block Gram--Schmidt, triangular substitution, Householder QR, rounding error}
+
+\section{A singular Gram matrix and a stable solve}\label{sec:1}
+Let $q_1,q_2$ be unit vectors with inner product $r\in[0,1]$. Let $G$ be their Gram matrix and $B$ its unit lower triangular part. The mixed term in the quadratic form of $B$ is half as large as in that of $G$.
+\[
+ G=\begin{pmatrix}1&r\\r&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\r&1\end{pmatrix},\qquad
+ z\T Bz=\tfrac12\nm z^2+\tfrac12 z\T Gz .
+\]
+\textit{How can a triangular solve remain stable after the Gram matrix becomes singular?}
+At $r=1$, $G$ loses the direction $(1,-1)\T$. The solve retains at least half the squared length of every direction in its quadratic form.
+
+\plot{.98}{coercivity}{\textit{How can a triangular solve remain stable after the Gram matrix becomes singular?}
+At $r=1$, contours of $z\T Gz$ (a) and $z\T Bz$ (b) at levels $1/4,1,2$ show the lost and retained directions. Panel (c) compares the smallest eigenvalues of $G$ (dotted) and the symmetric part of $B$ (dashed) with $\sigma_{\min}(B)$ (solid).}
+
+For $0\le r\le1$, the eigenvalues at the lower ends are $1-r$ and $1-r/2$. Diagonalizing $B\T B$ gives $\sigma_{\min}(B)=(\sqrt{4+r^2}-r)/2$. At $r=1$ these three numbers are $0$, $0.5$ and approximately $0.618$. The symmetric part supplies a lower bound, even though it does not describe the entire map.
+This example isolates the estimate needed for IE-47 \hyperlink{bib1}{[1]}. The input to the full algorithm has independent columns. In a stability proof, however, independence of the \emph{computed} basis cannot be assumed in advance. We obtain the solve estimate from the diagonal blocks and positivity alone.
+
+\clearpage
+\section{Algorithm and main result}\label{sec:2}
+Let $X=[X_1,\dots,X_\ell]\in\mathbb R^{m\times n}$ have full column rank and nonempty consecutive panels. Unsubscripted norms are spectral for matrices and Euclidean for vectors. The subscript $F$ denotes the Frobenius norm. Put $\kappa_2(X)=\nm X/\sigma_{\min}(X)$. All quantities in the algorithm denote stored values. The input $X$ is representable.
+
+\subsection{The lower triangular correction}
+We analyze Algorithm 10 of Carson, Lund, Rozlo\v{z}n\'ik and Thomas \hyperlink{bib2}{[2]}. Lines 4 and 7 give the solve and the new cross block below. The outer correction returned by a Householder panel is the identity. It is distinct from a matrix used internally to apply a product of reflectors. If $P=[Q_1,\ldots,Q_{j-1}]$ denotes the previous columns and $B_{<j}$ the corresponding leading submatrix, compute in order
+\begin{align*}
+ Y&=\operatorname{fl}(P\T X_j),\qquad
+ r=\operatorname{solve}(B_{<j},Y),\qquad W=\operatorname{fl}(X_j-Pr),\\
+ (Q_j,R_{jj})&=\operatorname{HouseQR}(W),\qquad
+ R_{<j,j}=r,\qquad B_{j,<j}=\operatorname{fl}(P\T Q_j)\T,\qquad B_{jj}=I .
+\end{align*}
+The solve is unit lower forward substitution. Initially $W=X_1$. With the notation of \hyperlink{bib2}{[2]}, $B=T\T$. The strict upper blocks of $B$ and strict lower blocks of $R$ are zero.
+
+\hypertarget{res1}{}\result{Theorem 1} Let $N=m+n+1$ and $C=10^{11}N^8$. Use sequential dot products, unscaled sums of squares followed by square roots, and the substitution and Householder kernels of Section~\ref{sec:3}. Assume the usual relative error model of at most $u$ per basic operation and square root. Assume no underflow or overflow and preservation of exact zeros. If $Cu\kappa_2(X)<1$, the computed $R$ is nonsingular and
+\begin{equation}\label{claim}
+ \nm{I-Q\T Q}\le Cu\kappa_2(X).
+\end{equation}
+The constant is a sufficient one. It is deliberately conservative.
+
+\subsection{Which part of the Gram error survives?}
+For any prefix write $Q\T Q=I+D+U+U\T$ and $B=I+U\T+H$. Here $D$ is block diagonal, $U$ is strictly block upper and $H$ is strictly block lower. $H$ records errors in storing the cross products. The key distinction is that $D$ is controlled separately by each panel, whereas $U$ need not be small at this stage.
+\plot{.96}{triangle}{Three panels, with $D=H=0$ to display the block structure. $L=U\T$. Subtracting the Gram matrix removes $L$. Multiplication by a block upper triangular $R$ preserves the strict upper support. The labels denote blocks of the indicated matrices.}
+
+\clearpage
+\section{Local error estimates}\label{sec:3}
+Put $\rho=10^5N^3u$. The assumption of \hyperlink{res1}{Theorem 1} gives $\rho N^5\kappa_2(X)<10^{-6}$. In particular all elementary rounding bounds below apply.
+
+\subsection{Products and substitution}
+A sequential dot product of length at most $N$ expands into summands with at most $2N$ rounding factors. Their deviations from one are bounded by $(1+u)^{2N}-1\le4Nu$. Applying Cauchy--Schwarz to each entry and summing squares shows that a product $AB$ has Frobenius error at most $4Nu\nm A_F\nm B_F$. Including subtraction from $X_j$ costs at most $\rho(\nm{X_j}_F+\nm A_F\nm B_F)$.
+
+For the stored right side $Y$, unit lower solve matrix $B$ and computed answer $r$,
+\begin{equation}\label{solve}
+ \nm{Br-Y}_F\le\rho(\nm Y_F+\nm{B-I}_F\nm r_F).
+\end{equation}
+Indeed, expand each row's successive subtractions from $Y$ with the previously computed values of $r$ held fixed. The same factor count applies to every term. This is a residual estimate. It needs no prior bound for the inverse of $B$.
+
+\subsection{Householder panels}
+For an active nonzero column $x$, choose $\sigma=\operatorname{sign}(x_1)$, positive at zero. Form $v$ by adding $\sigma$ times the computed length to the first component. Set the transformed column to minus that signed length times $e_1$. Use $I-2vv\T/(v\T v)$ on trailing columns and in reverse order on the thin identity to form $Q_j$. Skip a zero column. The dot and square-root bounds give length error $\le6Nu\nm x$. Thus $\nm{v-w}\le10Nu\nm x$ for $w=x+\sigma\nm x e_1$, $\nm w\ge\nm x$. The unit directions differ by at most $2\nm{v-w}/\nm w$, so exact reflectors differ by at most $80Nu$. For the stored length $\ell$ and exact reflector $\mathcal H$, the overwrite error is bounded by $\nm{-\sigma\ell e_1-\mathcal H(v)x}\le|\ell-\nm x|+\nm{\mathcal H(w)-\mathcal H(v)}\nm x\le86Nu\nm x$.
+
+For another column $y$, the scalar $2(v\T y)/(v\T v)$ has absolute error $\le40Nu\nm y/\nm v$ by the two dot bounds, relative denominator error $\le4Nu$ and at most three further rounding factors. Scaling and subtraction add at most $10u\nm y$. Thus each step costs at most $200Nu$ times the current Frobenius norm.
+In particular the overwrite estimate uses $\mathcal H(w)x=-\sigma\nm x e_1$, where $\mathcal H(w)=I-2ww\T/(w\T w)$ here denotes the exact reflector.
+
+Let $\mathcal U$ be the exact product of stored-vector reflectors in elimination order and $J$ the thin coordinate embedding for the panel width. Applying the same bounds to the reverse product on $J$, and using $(1+200Nu)^N-1\le400N^2u$, gives
+\[
+ \nm{JR_{jj}-\mathcal U W}_F\le400N^2u\nm W_F,\qquad
+ \nm{Q_j-\mathcal U\T J}_F\le400N^2u\sqrt n .
+\]
+Use orthogonality of $\mathcal U$ and expand the residual and Gram products about $\mathcal U\T J$. It follows that
+\begin{equation}\label{panels}
+ \nm{R_{jj}}_F\le2\nm W_F,\quad \nm{Q_j\T Q_j-I}_F\le\rho,\quad
+ \nm{Q_jR_{jj}-W}_F\le\rho\nm W_F.
+\end{equation}
+The estimates hold even for a rank-deficient panel. A zero active column simply uses the identity reflector. No conclusion about panel rank is used to establish \eqref{panels}.
+
+\clearpage
+\section{Proof of Theorem 1}\label{sec:4}
+\subsection{A lower bound for every prefix}
+Summing squared block bounds in \eqref{panels} over at most $N$ panels gives $\nm D_F\le N\rho$ and $\nm Q_F\le2N$. Summing squared product errors over the disjoint cross blocks gives
+\[
+ \nm H_F\le4Nu\nm Q_F^2\le16N^3u\le\rho .
+\]
+The bound $\nm U_F\le\nm{Q\T Q}_F$ gives $\nm{B-I}_F\le5N^2$. The identity $B+B\T=I+Q\T Q-D+H+H\T$ now gives
+\begin{equation}\label{pos}
+ 2z\T Bz=z\T(I+Q\T Q-D+H+H\T)z
+ \ge(1-N\rho-2\rho)\nm z^2\ge0.98\nm z^2 .
+\end{equation}
+Cauchy--Schwarz yields $\sigma_{\min}(B)\ge0.49$. Earlier panels may be strongly correlated. The public argument in \hyperlink{bib3}{[3]} uses a prefix induction on the orthogonality error. Equation \eqref{pos} allows us to bound the solve before that error is known.
+
+\subsection{From one panel to the whole triangular factor}
+Write $x_j=\nm{X_j}_F$, $x=\nm X_F$. Since $\nm Y_F\le3Nx_j$, equations \eqref{solve} and \eqref{pos} give
+\[
+ (0.49-5N^2\rho)\nm r_F\le(1+\rho)3Nx_j,\qquad \nm r_F\le10Nx_j .
+\]
+Adding the dot product error to the solve residual gives $\nm{B_{<j}r-P\T X_j}_F\le60\rho N^3x_j$. The error in $W$ is at most $21\rho N^2x_j$, hence $\nm W_F\le22N^2x_j$. Define $E=QR-X$ and $K=\up(BR-Q\T X)$ where $\up$ keeps the strict block upper part. The $j$th extracted column uses only its prefix. Sum squared bounds over panels, using \eqref{panels}, to obtain
+\[
+ \nm R_F\le60N^2x,\qquad \nm E_F\le60\rho N^2x,\qquad \nm K_F\le60\rho N^3x .
+\]
+Since $UR$ is strictly block upper, substituting $X=QR-E$ gives the exact identity
+\begin{equation}\label{ur}
+ UR=\up((H-D)R+Q\T E)-K .
+\end{equation}
+To check the sign, expand $BR-Q\T X=(H-D-U)R+Q\T E$. Extraction leaves every entry of $UR$ unchanged. Extraction discards entries and thus contracts the Frobenius norm. We extract before multiplying by $R^{-1}$. This and $N\ge1$ then give
+\[
+ \nm{UR}_F\le \rho x\big[60(1+N)N^2+120N^3+60N^3\big]\le300\rho N^3x .
+\] Also $\nm E\le60\rho N^3\nm X<\sigma_{\min}(X)/2$. For any unit vector $z$, $2N\nm{Rz}\ge\nm{QRz}\ge\sigma_{\min}(X)/2$. Thus $R$ is nonsingular and $\nm{R^{-1}}\le4N/\sigma_{\min}(X)$. Using $U=(UR)R^{-1}$ and $x\le N\nm X$ yields
+\[
+ \nm{I-Q\T Q}\le N\rho+2\nm{UR}_F\nm{R^{-1}}\le2401\rho N^5\kappa_2(X)\le Cu\kappa_2(X).
+\]
+This proves \eqref{claim}.\qed
+
+\clearpage
+\section{Numerical checks and scope}\label{sec:5}
+We tested whether the two sides of the argument behave differently as the input becomes ill-conditioned. For each of 32 pairs of orthonormal frames, we formed $48\times24$ inputs with geometric singular values from $1$ to $10^{-j}$ for $j=0,\dots,6$. The frames came from Gaussian QR with diagonal sign correction. The same input rounded to binary32 was used for widths $1,2,4,8$. We assessed the stored factors in binary64.
+
+\plot{.98}{paired}{Medians and empirical 10th to 90th percentiles over 32 paired inputs at each target condition number. Squares indicate width 1 and circles width 4. Small horizontal offsets separate markers. The dashed line in (a) is $u\,10^j$. Panel (b) measures the product before removal of $R$.}
+
+For width four the median orthogonality loss rose from $9.02\cdot10^{-8}$ to $2.52\cdot10^{-2}$. Over the same endpoints, the median of $\nm{UR}/(u\nm X)$ changed from $1.26$ to $1.49$. The smallest eigenvalue of the symmetric part of $B$ stayed above $0.975$ in this sample. Equation \eqref{pos} allows much stronger correlation than the test happened to produce.
+
+These runs illustrate the distinction in \eqref{ur}. They are outside the conservative sufficient smallness condition in \eqref{claim}. The library QR and triangular kernels need not round identically to the operations of Section~\ref{sec:3}. The accompanying rational checks separately test the signs and support of \eqref{ur} using deliberately duplicated columns and unequal panel widths.
+
+\clearpage
+\section{Separating the kernel from the library}\label{sec:6}
+The experiment in Section~\ref{sec:5} measures a library implementation. We also evaluate the arithmetic of Section~\ref{sec:3} operation by operation, using a binary significand of adjustable length. Each dot product starts at zero. Each update uses a separate product and subtraction. The norm is computed from a sequential sum of squares. A unit lower solve subtracts terms in increasing column order. No fused operations are used.
+
+For zero-based indices $0\le i<8$ and $0\le j<6$ take
+\[
+ X_{ij}=\mathbf1_{i=j}+\big((3i+7j+2)\bmod 9-4\big)/32 .
+\]
+The perturbation of the first six coordinate vectors has Frobenius norm at most $\sqrt{48}/8<1$, hence the input has full rank. The panel widths are $1,3,2$. We measure both errors at 240 bits. A separate local test pairs the first column with a zero column and checks the skipped reflector. This deliberately singular panel tests only the kernel.
+
+\plot{.96}{kernels}{Left, errors divided by the unit roundoff $2^{-b}$ at precision $b$. Right, the four panel widths from Section~\ref{sec:5} on the same inputs. Each point gives a median over 32 frames. The vertical scale on the right is logarithmic.}
+
+At 24 bits the Frobenius orthogonality loss was $7.71\cdot10^{-7}$ and the relative Frobenius residual was $1.81\cdot10^{-7}$. At 160 bits they were $9.46\cdot10^{-48}$ and $2.44\cdot10^{-48}$. In contrast to the library experiment, the 96- and 160-bit cases satisfy the sufficient condition. Indeed $\kappa_2(X)\le(1+\sqrt{48}/8)/(1-\sqrt{48}/8)$ and $N=15$. These are checks on one family, not a validation of the universal constant.
+\textbf{Scope.} The argument applies to the identity outer correction. A different diagonal correction would change \eqref{pos}. It gives no claim about overflow, underflow, or conditioning of other low-synchronization variants.
+
+\textbf{Provenance.} This paper develops the IE-47 section of \collection, pp.~6--7. The earlier public proposal \hyperlink{bib3}{[3]} shares the triangular residual mechanism. No priority claim is made for the affirmative answer. Independent review and formal verification remain outstanding.
+
+\smallskip\par{\small\href{https://github.com/snima/OpenProblemsInNLA/blob/codex/where-the-error-goes/research/standalone-v2/IE-47/geometry.html}{Interactive supplement}. Download the HTML file and open it locally.}
+\refs
+\paperref{1}{OpenProblemsInNLA. \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/522f1c6e97f8c60788e293e93635dd418167b17a/linear-systems-and-elimination/IE-47/README.md}{IE-47, Does a triangular solve preserve the BMGS bound?}}
+\paperref{2}{E. Carson, K. Lund, M. Rozlo\v{z}n\'ik and S. Thomas. \emph{An overview of block Gram--Schmidt methods and their stability properties}. Algorithm 10, Section 4.6 and Table 3. \arx{2010.12058}.}
+\paperref{3}{magna2645. \emph{Final research notes on 111 additional problems in numerical linear algebra}, IE-47. OpenProblemsInNLA \issue{564}.}
+\end{document}
