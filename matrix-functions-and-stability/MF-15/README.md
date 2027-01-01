@@ -96,6 +96,22 @@ Consequently, proving the diagonal upper bound $`2n-4`$ in every
 order would give the full upper bound in every order. The sharp
 exponent for the general class remains open.
 
+## Conventional powers when all cycles are long
+
+There is an all-orders special case of the conjectured upper bound. Suppose every simple cycle of the directed graph of positive off-diagonal entries visits at least $`n-1`$ vertices. Put $`p(z)=\det(zI-A)`$, let $`p_{\bar S}`$ denote the characteristic polynomial after deleting $`S`$, and set $`D_S=\prod_{i\in S}(z-A_{ii})`$. The cofactor expansion of the $`(i,j)`$ resolvent entry sums $`w_Pp_{\bar P}/p`$ over simple paths $`P`$ from $`i`$ to $`j`$, with $`w_P`$ the product of edge weights. For $`i=j`$ take just the singleton path.
+
+Order the vertices of a path of size $`s\le n-2`$. In $`D_Pp_{\bar P}-p`$, group permutations by the cycle $`C`$ containing the first moved path vertex, at position $`a`$. The earlier vertices are fixed, and the cycle contributes its positive edge product after subtraction. Thus
+
+```math
+\frac{p_{\bar P}}p=\frac1{D_P}+
+\sum_{C\cap P\ne\varnothing}
+\frac{w_C\,p_{\overline{C\cup P_{< a}}}}{pD_{P_{\ge a}}}.
+```
+
+At most one vertex remains in each numerator. Replace any $`z-A_{kk}`$ by $`(z-\rho(A))+(\rho(A)-A_{kk})`$ to cancel a Perron factor or obtain a nonnegative multiplier. For $`s\ge n-1`$ the same step applies directly to the cofactor formula. Every resulting denominator has at most $`2n-2`$ linear factors with nonnegative nodes. Applying the contour formula to $`(z+\varepsilon)^t`$ gives divided differences through order $`2n-3`$, all nonnegative for $`t>2n-4`$ by the derivative signs, even at repeated nodes. Letting $`\varepsilon\downarrow0`$ proves the bound in this class. Shorter cycles can leave higher-degree numerators.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MF-15 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
