@@ -1,8 +1,8 @@
 # All problems and their status
 
-**281 problems with open targets:** 171 open and 110 partially resolved. **208 other retained entries**, excluded from the open count.
+**280 problems with open targets:** 170 open and 110 partially resolved. **209 other retained entries**, excluded from the open count.
 
-**Resolution evidence:** 33 solved (published or independently audited); 123 solved with Lean verification.
+**Resolution evidence:** 34 solved (published or independently audited); 123 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
@@ -261,7 +261,6 @@ Retained entries outside the open count:
 | [RA-53](randomized-and-low-rank-approximation/RA-53/README.md) | One set of edges for all token-graph Laplacians | **🔵 OPEN** | challenging | broadly interesting | [PDF](randomized-and-low-rank-approximation/RA-53/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-53/problem.tex) |
 | [RA-54](randomized-and-low-rank-approximation/RA-54/README.md) | Strong singular-value sparsification with optimal support | **🔵 OPEN** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RA-54/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-54/problem.tex) |
 | [RA-55](randomized-and-low-rank-approximation/RA-55/README.md) | Optimal support in randomized logarithmic space | **🔵 OPEN** | challenging | interesting to specialist | [PDF](randomized-and-low-rank-approximation/RA-55/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-55/problem.tex) |
-| [RA-56](randomized-and-low-rank-approximation/RA-56/README.md) | Can the connectivity threshold alone control PSD support? | **🔵 OPEN** | challenging | broadly interesting | [PDF](randomized-and-low-rank-approximation/RA-56/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-56/problem.tex) |
 | [RA-58](randomized-and-low-rank-approximation/RA-58/README.md) | The leading constant for sparsifying arbitrary graph Laplacians | **🔵 OPEN** | extreme | broadly interesting | [PDF](randomized-and-low-rank-approximation/RA-58/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-58/problem.tex) |
 | [RA-59](randomized-and-low-rank-approximation/RA-59/README.md) | A tropical certificate for generic rank constraints | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RA-59/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-59/problem.tex) |
 | [RA-60](randomized-and-low-rank-approximation/RA-60/README.md) | Sharp vertex connectivity for bipartite observation matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RA-60/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-60/problem.tex) |
@@ -307,6 +306,7 @@ Retained entries outside the open count:
 | [RA-31](randomized-and-low-rank-approximation/RA-31/README.md) | Spectral Toeplitz approximation from few entries | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RA-31/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-31/problem.tex) |
 | [RA-44](randomized-and-low-rank-approximation/RA-44/README.md) | Sparse one-sided embeddings between different norms | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](randomized-and-low-rank-approximation/RA-44/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-44/problem.tex) |
 | [RA-46](randomized-and-low-rank-approximation/RA-46/README.md) | Do computed group leverage bounds dominate the optimum? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](randomized-and-low-rank-approximation/RA-46/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-46/problem.tex) |
+| [RA-56](randomized-and-low-rank-approximation/RA-56/README.md) | Can the connectivity threshold alone control PSD support? | **✅ SOLVED** | challenging | broadly interesting | [PDF](randomized-and-low-rank-approximation/RA-56/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-56/problem.tex) |
 | [RA-57](randomized-and-low-rank-approximation/RA-57/README.md) | The Ramanujan lower bound for weighted clique sparsifiers | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](randomized-and-low-rank-approximation/RA-57/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RA-57/problem.tex) |
 | [RE-05](randomized-and-low-rank-approximation/RE-05/README.md) | Pure relative error for approximation by a linear matrix family | **✅ SOLVED** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RE-05/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RE-05/problem.tex) |
 | [RE-06](randomized-and-low-rank-approximation/RE-06/README.md) | Nonadaptive queries for finite-family matrix approximation | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](randomized-and-low-rank-approximation/RE-06/problem.pdf) · [TeX](randomized-and-low-rank-approximation/RE-06/problem.tex) |
