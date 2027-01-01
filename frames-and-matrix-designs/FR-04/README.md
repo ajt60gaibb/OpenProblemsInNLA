@@ -83,6 +83,24 @@ Searched “Balan Wang exponential conjecture solved”, “phase retrieval stab
 
 **Audit update (2026-09-10):** Rechecked Conjecture 20 and Shmalo’s July 2026 Gaussian asymptotic, then searched for universal Balan–Wang bounds. A high-probability ensemble theorem is not a deterministic bound for every full-spark matrix, so the target remains open. This is a bounded literature check, not a proof that no solution exists.
 
+## A sign condition on maximal minors
+
+Suppose the rows can be ordered and signed so that all ordered maximal minors have one sign. Then the note gives $`\omega(A)\le\sqrt2\,L(A)\,2^{-n/4}`$. In particular the Vandermonde case permits **arbitrary** invertible changes of column basis, because these multiply all maximal minors by the same determinant.
+
+Let $`R`$ be the largest log ratio of absolute minors differing in one row. Pairing the exchanged rows with a unit normal to their common rows gives $`R\le\log(L(A)/\omega(A))`$. For $`n\ge3`$, put $`p=\lfloor(n-1)/2\rfloor`$ and take successive disjoint blocks $`\{i\},B,C,D`$ of sizes $`1,p,2p-1,p`$, plus $`n-2p`$ fixed rows outside. Add to the fixed rows uniformly chosen subsets of $`B,D,C`$ of respective sizes $`b,c,2p-2-b-c`$, where $`b,c`$ are independent uniform integers from $`0`$ to $`p-1`$. Call the resulting set $`S`$. Pick unused $`j,k,l`$ uniformly in $`B,C,D`$ respectively. With $`P_{xy}=\log|\det A_{S\cup\{x,y\}}|`$, the signed Plücker relation becomes
+
+```math
+e^{-X}+e^{-Y}=1,\qquad
+\begin{aligned}
+X&=P_{ik}-P_{jk}-P_{il}+P_{jl},\\
+Y&=P_{ik}-P_{kl}-P_{ij}+P_{jl}.
+\end{aligned}
+```
+
+At fixed $`b`$, the expected difference $`P_{il}-P_{jl}`$ at $`c`$ matches $`P_{ik}-P_{jk}`$ at $`c+1`$ by uniform sampling of the common rows. Summing in $`c`$ telescopes, leaving $`\mathbb E X\le2R/p`$. Summing in $`b`$ analogously gives $`\mathbb E Y\le2R/p`$. Jensen’s inequality yields $`1\ge2e^{-2R/p}`$, implying the asserted estimate. For $`n=2`$ use $`\omega(A)\le L(A)`$. General sign patterns remain open.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [FR-04 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
