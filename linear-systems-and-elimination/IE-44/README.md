@@ -29,3 +29,9 @@ Epperly, Greenbaum & Nakatsukasa (2025), §1.3 following Thm. 1.1 and §6. [*Sta
 They obtain the bound for a Lanczos implementation of the normal-equation corrections. Rounding makes its equivalence to LSQR uncertain. The recent study [arXiv 2611.30626](https://arxiv.org/abs/2611.30626) addresses convergence delays and reorthogonalization.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed schedule recomputes the residual and takes one LSQR step from zero per correction. The first Givens solve avoids dividing by the next bidiagonalization coefficient, and the note bounds the resulting residual contraction down to a normwise backward error of $`O_C(d_nu)`$ in $`O_C(\log(1/u))`$ steps. This assumes fixed $`C`$, sufficiently small $`d_nu\kappa_2(A)`$ with $`d_n`$ accounting for dimension factors, and no overflow or underflow. It leaves uninterrupted LSQR outside the analysis.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
