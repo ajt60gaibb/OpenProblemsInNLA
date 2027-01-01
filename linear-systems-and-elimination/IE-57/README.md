@@ -27,3 +27,9 @@ Tichý, Meurant & Šimonová (2025), Algorithm 5, §8. [*Block CG algorithms rev
 **Editorial formulation.** The derivation assumes full ranks. The paper asks which orthogonalities persist and whether the direction solves always exist. The variable-width Lanczos analysis at [arXiv 2609.08066](https://arxiv.org/abs/2609.08066) uses explicit truncation instead.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed determinant invariant $`\det(W_k^\top S_k)=1`$ keeps the search Gram matrix positive definite for every orthonormal completion in exact arithmetic. A separate projection test characterizes the completions that make the next residual orthogonal to all earlier ones, and a four-dimensional example shows that some choices fail. Completing inside the orthogonal complement of the preceding basis whenever space permits, then including the entire remaining complement, gives the proposed termination bound of $`\lceil n/b\rceil`$ updates for block width $`b`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
