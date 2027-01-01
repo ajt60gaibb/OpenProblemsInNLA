@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the error goes • A four-node experiment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#142f47;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1140px,94%);margin:3vh auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid #087975;padding-bottom:12px}small,header{font-weight:650;letter-spacing:1px;color:#00716f;font-size:13px}
+h1{font:normal clamp(30px,4vw,48px)/1.15 Georgia,serif;margin:26px 0 8px}p{margin:8px 0 15px}
+article{display:grid;grid-template-columns:1fr 310px;align-items:stretch;background:white;border:1px solid #c9dbdd;border-radius:12px;overflow:hidden}
+aside{padding:26px;background:#e8f3f2}label{display:block;font-weight:600;margin:18px 0}output{float:right;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#00716f}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}figure{position:relative;margin:0;height:clamp(360px,53vh,610px);align-self:center;min-width:0}button{border:1px solid #12656a;border-radius:6px;padding:8px 12px;color:#075f60;background:white;cursor:pointer;font-size:14px;margin:2px}button:hover{background:#d6e8e7}
+strong{font:32px Georgia;display:block;margin:6px 0;color:#a93e20}footer{font-size:14px;color:#47637a;padding:15px 0}a{color:#006f6e}#reason{min-height:75px}
+@media(max-width:800px){article{grid-template-columns:1fr}figure{height:320px}aside{padding:18px}#reason{min-height:0}}
+</style>
+<main><header><span>WHERE THE ERROR GOES &nbsp; / &nbsp; MF-38</span><span>Nima Sahraneshinsamani</span></header>
+<h1>What happens when eigenvalues meet?</h1>
+<p>For A = diag(1, x, y, 2) and b = (1, 1, 1, 1)ᵀ, height measures the smallest distance from A⁻²b to span{b, Ab, A²b}.</p>
+<article><figure><canvas aria-label="Rotatable surface of the best approximation error. It vanishes when two nodes coincide."></canvas></figure>
+<aside><small>BEST ERROR IN K₃</small><strong id="value"></strong>
+<label>Eigenvalue x <output id="vx"></output><input id="x" type="range" min="1" max="2" step="0.001" value="1.22"></label>
+<label>Eigenvalue y <output id="vy"></output><input id="y" type="range" min="1" max="2" step="0.001" value="1.73"></label>
+<button id="equal">Set x = y</button> <button id="near">Paper example</button>
+<p id="reason"></p>
+<label>Rotation<input id="rot" type="range" min="-180" max="180" value="45"></label>
+<button id="reset">Reset view</button></aside></article>
+<footer><span>Drag to rotate and tilt. The orange marker follows the selected eigenvalues.</span><a href="article.pdf#page=2">Read the derivation on page 2</a></footer>
+</main><script>
+const el=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d');
+const pi=Math.PI;
+let X=1.22,Y=1.73,az=45,tilt=27;
+function best(x,y){
+ let a=[1,x,y,2],sq=0;
+ for(let i=0;i<4;i++){let d=1;for(let j=0;j<4;j++)if(j!==i)d*=a[i]-a[j];if(d===0)return 0;sq+=1/(d*d)}
+ return (1.5+1/x+1/y)/(2*x*y*Math.sqrt(sq))
+}
+let n=45,mesh=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>[i/n,j/n,best(1+i/n,1+j/n)]));
+let colors=[[20,47,71],[18,104,144],[7,146,143],[112,201,166],[243,198,87]];
+function fill(z){let v=Math.min(3.999,z*97),j=Math.floor(v);return 'rgb('+colors[j].map((c,k)=>Math.round(c+(v-j)*(colors[j+1][k]-c))).join(',')+')'}
+function draw(){
+ let w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1;cv.width=w*r;cv.height=h*r;ctx.scale(r,r);
+ let a=az*pi/180,t=tilt*pi/180,s=Math.min(w*.55,h*.67),c=Math.cos(a),d=Math.sin(a);
+ function project([x,y,z]){x-=.5;y-=.5;let dep=x*d+y*c;return [w*.5+s*(x*c-y*d),h*.61-s*(dep*Math.sin(t)+z*12*Math.cos(t)),dep]}
+ function path(pts){ctx.beginPath();for(let [x,y] of pts)ctx.lineTo(x,y)}
+ let m=mesh.map(row=>row.map(project)),cells=[];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)cells.push([m[i][j][2],i,j]);
+ cells.sort((a,b)=>b[0]-a[0]);
+ ctx.strokeStyle='#ffffff50';ctx.lineWidth=.5;
+ for(let [,i,j] of cells){path([m[i][j],m[i+1][j],m[i+1][j+1],m[i][j+1]]);ctx.closePath();ctx.fillStyle=fill(best(1+(i+.5)/n,1+(j+.5)/n));ctx.fill();ctx.stroke()}
+ ctx.fillStyle='#192e43';ctx.font='bold 14px system-ui';ctx.textAlign='center';
+ for(let [x,y,txt] of [[.5,c>0?-.12:1.12,'x → 2'],[d>0?-.12:1.12,.5,'y → 2']]){
+ let [u,v]=project([x,y,0]);ctx.fillText(txt[0]+' axis',u,Math.min(v+10,h-10))}
+ let z=best(X,Y),[i,j]=project([X-1,Y-1,z]);ctx.beginPath();ctx.arc(i,j,7,0,2*pi);ctx.fillStyle='#c34622';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke();
+ el('value').textContent=z?z.toPrecision(5):'0';el('vx').textContent=X===1+2**-21?'1 + 2⁻²¹':X.toFixed(3);el('vy').textContent=Y.toFixed(3);
+ el('reason').textContent=!z?'At most three distinct nodes remain. A quadratic interpolates every required value exactly.':z<.0001?'The nodes nearly coincide. The third Krylov vector makes an unusually accurate fit possible.':'Four distinct nodes remain. A quadratic cannot fit all four inverse squares exactly.';
+}
+function set(x,y){X=x;Y=y;el('x').value=x;el('y').value=y;el('rot').value=az;draw()}
+el('x').oninput=e=>set(+e.target.value,Y);el('y').oninput=e=>set(X,+e.target.value);el('rot').oninput=e=>{az=+e.target.value;draw()};
+el('equal').onclick=()=>set(Y,Y);el('near').onclick=()=>set(1+2**-21,1.5);el('reset').onclick=()=>{az=45;tilt=27;set(1.22,1.73)};
+let pos;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pos=[e.clientX,e.clientY]};cv.onpointermove=e=>{if(!pos)return;az=(az+540+(e.clientX-pos[0])*.65)%360-180;tilt=Math.min(62,Math.max(14,tilt+(e.clientY-pos[1])*.35));pos=[e.clientX,e.clientY];el('rot').value=az;draw()};cv.onlostpointercapture=()=>pos=null;window.onresize=draw;draw();
+</script></html>
