@@ -29,3 +29,5 @@ Dense Gaussian probes suffice for exact recovery on the pattern. With off-patter
 Exact recovery gives the required zero error when the input is supported on the mask. The difficulty is preserving relative error in the presence of unrestricted off-pattern entries.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+**Proposed bound (1 January 2027).** Nima Sahraneshinsamani’s [RA-25 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/RA-25/RA-25.pdf) builds on the RA-25 note by magna2645 in [issue #561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). Theorem 1 proposes $`O(s/\varepsilon+s\min\{s,\log(m+n)\})`$ dense Gaussian probes. A fresh batch corrects a preliminary estimate. The probability guarantee is for each fixed input and mask and need not hold simultaneously for masks selected after seeing the responses. The proof awaits independent review.

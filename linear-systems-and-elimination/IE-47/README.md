@@ -27,3 +27,5 @@ Carson et al. (2022), §4.6 and Table 3. [*An overview of block Gram-Schmidt met
 **Editorial formulation.** The survey distinguishes the proven compact Stiefel variant from the triangular-solve variant. The later classical Gram–Schmidt analysis [arXiv 2408.10109](https://arxiv.org/abs/2408.10109) changes the recurrence.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+**Proposed bound (1 January 2027).** Nima Sahraneshinsamani’s [IE-47 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/IE-47/IE-47.pdf) builds on the IE-47 note by magna2645 in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564). For the Householder and substitution kernels in §3, Theorem 1 proposes the stated bound with $`C=C'=10^{11}(m+n+1)^8`$, assuming sequential dot products and no underflow or overflow. The argument bounds the inverse of the triangular factor before estimating global orthogonality. The proof awaits independent review.
