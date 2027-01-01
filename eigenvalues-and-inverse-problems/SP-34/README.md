@@ -33,3 +33,9 @@ Levene, Oblak & Šmigoc (2025), Question 5.5 and Theorem 1.1. [arXiv 2503.20582]
 The answer is affirmative for $`k\mid\ell`$, $`k\mid(\ell+1)`$ and $`(3,4)`$, and negative for $`(5,7)`$. The join includes every edge between the two graphs.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+Writing $`u=k\psi-\ell`$, the proposed criterion is $`u\le\psi-1`$ or $`u=k-1`$. It uses the binary compatibility test of Levene, Oblak and Šmigoc to construct matching row sums in the two positive cases. For $`\psi\le u\le k-2`$, the proposed counterexamples join unions of paths of sizes $`m=(\psi,\ldots,\psi)`$ and $`n=(u+3,2,\ldots,2)`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
