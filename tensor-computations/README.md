@@ -40,7 +40,6 @@
 | [TR-58](TR-58/README.md) | A sharp spectral certificate for multiplication subrank | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](TR-58/problem.pdf) · [TeX](TR-58/problem.tex) |
 | [TR-60](TR-60/README.md) | The even-dimensional linear flattening barrier | **🔵 OPEN** | challenging | interesting to specialist | [PDF](TR-60/problem.pdf) · [TeX](TR-60/problem.tex) |
 | [TR-61](TR-61/README.md) | Recovering nearly twice as many generic cubes as variables | **🔵 OPEN** | challenging | interesting to the community | [PDF](TR-61/problem.pdf) · [TeX](TR-61/problem.tex) |
-| [TR-62](TR-62/README.md) | Can polynomial flattenings improve additive rank detection? | **🔵 OPEN** | challenging | interesting to the community | [PDF](TR-62/problem.pdf) · [TeX](TR-62/problem.tex) |
 | [TR-63](TR-63/README.md) | Distance degree for two powers of binary forms | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](TR-63/problem.pdf) · [TeX](TR-63/problem.tex) |
 | [TR-64](TR-64/README.md) | Detecting the null cone of a three-tensor | **🔵 OPEN** | extreme | broadly interesting | [PDF](TR-64/problem.pdf) · [TeX](TR-64/problem.tex) |
 | [TR-65](TR-65/README.md) | Can marginal spectra distinguish multiplication from the unit tensor? | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](TR-65/problem.pdf) · [TeX](TR-65/problem.tex) |
@@ -72,5 +71,6 @@
 | [TR-32](TR-32/README.md) | Does a symmetric tensor admit a best symmetric Tucker fit? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](TR-32/problem.pdf) · [TeX](TR-32/problem.tex) |
 | [TR-47](TR-47/README.md) | Dimension loss in products of low-rank tensors | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](TR-47/problem.pdf) · [TeX](TR-47/problem.tex) |
 | [TR-59](TR-59/README.md) | Is the dominant local mode of CP alternating least squares real? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](TR-59/problem.pdf) · [TeX](TR-59/problem.tex) |
+| [TR-62](TR-62/README.md) | Can polynomial flattenings improve additive rank detection? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](TR-62/problem.pdf) · [TeX](TR-62/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
