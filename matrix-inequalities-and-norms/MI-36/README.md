@@ -27,3 +27,9 @@ Lavault (2026), §8.1, editorial choice of square Wishart model. [Hexagon 2612.0
 **Editorial formulation.** The preprint classifies uniform inequalities, with $`A^2BAB`$ a short failure. Counting words differs from taking probability over the inputs to a fixed word.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes almost sure strict separation in the large-dimensional limit for every word other than $`A^pB^q`$ and its adjoint. Strong convergence reduces the comparison to two free Poisson variables. A noncrossing partition expansion yields log convexity in the lengths of the runs, and a character obstruction is used to make the bound strict when one letter splits a block of the other.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
