@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**22 problems with open targets.** 7 retained entries are excluded from the open count.
+**21 problems with open targets.** 8 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -22,7 +22,6 @@
 | [FR-20](FR-20/README.md) | When can hyperplanes attain the real projection count? | **🔵 OPEN** | challenging | interesting to the community | [PDF](FR-20/problem.pdf) · [TeX](FR-20/problem.tex) |
 | [FR-21](FR-21/README.md) | Asymptotically flat real circulant orthogonal matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](FR-21/problem.pdf) · [TeX](FR-21/problem.tex) |
 | [FR-22](FR-22/README.md) | How sparse can an injective window ambiguity function be? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](FR-22/problem.pdf) · [TeX](FR-22/problem.tex) |
-| [FR-23](FR-23/README.md) | Sharp strip width for strong two-window recovery | **🔵 OPEN** | hard | interesting to specialist | [PDF](FR-23/problem.pdf) · [TeX](FR-23/problem.tex) |
 | [FR-24](FR-24/README.md) | Are six phase masks enough in four dimensions? | **🔵 OPEN** | hard | interesting to the community | [PDF](FR-24/problem.pdf) · [TeX](FR-24/problem.tex) |
 | [FR-25](FR-25/README.md) | Can a local maximum of entrywise one-norm fail to be flat? | **🔵 OPEN** | challenging | interesting to the community | [PDF](FR-25/problem.pdf) · [TeX](FR-25/problem.tex) |
 | [FR-27](FR-27/README.md) | Full recovery with a single random Fourier diffuser | **🔵 OPEN** | challenging | broadly interesting | [PDF](FR-27/problem.pdf) · [TeX](FR-27/problem.tex) |
@@ -39,6 +38,7 @@
 | [FR-07](FR-07/README.md) | Zauner's conjecture on maximal complex equiangular tight frames | **🏆 LEAN VERIFIED** | extreme | broadly interesting | [PDF](FR-07/problem.pdf) · [TeX](FR-07/problem.tex) |
 | [FR-10](FR-10/README.md) | Sharp sampling complexity for Walsh restricted isometries | **✅ SOLVED** | extreme | broadly interesting | [PDF](FR-10/problem.pdf) · [TeX](FR-10/problem.tex) |
 | [FR-12](FR-12/README.md) | Counting real Hadamard matrices | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](FR-12/problem.pdf) · [TeX](FR-12/problem.tex) |
+| [FR-23](FR-23/README.md) | Sharp strip width for strong two-window recovery | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](FR-23/problem.pdf) · [TeX](FR-23/problem.tex) |
 | [FR-26](FR-26/README.md) | Star-shapedness of unistochastic matrices | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](FR-26/problem.pdf) · [TeX](FR-26/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

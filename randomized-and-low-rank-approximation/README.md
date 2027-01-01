@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**59 problems with open targets.** 23 retained entries are excluded from the open count.
+**55 problems with open targets.** 27 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -16,12 +16,9 @@
 | [RA-23](RA-23/README.md) | Can one outperform generalized Nyström on the same data? | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-23/problem.pdf) · [TeX](RA-23/problem.tex) |
 | [RA-24](RA-24/README.md) | Sparse approximation from matrix–vector products without a logarithmic loss | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-24/problem.pdf) · [TeX](RA-24/problem.tex) |
 | [RA-25](RA-25/README.md) | Can unmasked Gaussian probes handle irregular sparsity? | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](RA-25/problem.pdf) · [TeX](RA-25/problem.tex) |
-| [RA-26](RA-26/README.md) | Best prescribed-pattern approximation in operator norm | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-26/problem.pdf) · [TeX](RA-26/problem.tex) |
-| [RA-27](RA-27/README.md) | A Gaussian mean projector bound independent of conditioning | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-27/problem.pdf) · [TeX](RA-27/problem.tex) |
 | [RA-28](RA-28/README.md) | Adaptive deterministic estimation of the top singular value | **🔵 OPEN** | hard | interesting to the community | [PDF](RA-28/problem.pdf) · [TeX](RA-28/problem.tex) |
 | [RA-29](RA-29/README.md) | Deterministic reconstruction of a bounded PSD matrix | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-29/problem.pdf) · [TeX](RA-29/problem.tex) |
 | [RA-30](RA-30/README.md) | Removing the additive term for PSD Toeplitz matrices | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-30/problem.pdf) · [TeX](RA-30/problem.tex) |
-| [RA-31](RA-31/README.md) | Spectral Toeplitz approximation from few entries | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-31/problem.pdf) · [TeX](RA-31/problem.tex) |
 | [RA-32](RA-32/README.md) | Structure preservation without Toeplitz positivity | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](RA-32/problem.pdf) · [TeX](RA-32/problem.tex) |
 | [RA-33](RA-33/README.md) | Deterministic covariance tracking at optimal update cost | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-33/problem.pdf) · [TeX](RA-33/problem.tex) |
 | [RA-34](RA-34/README.md) | Parallel rounds for certifying a negative direction | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](RA-34/problem.pdf) · [TeX](RA-34/problem.tex) |
@@ -34,7 +31,6 @@
 | [RA-41](RA-41/README.md) | The transition to exponentially accurate row sparsification | **🔵 OPEN** | challenging | interesting to specialist | [PDF](RA-41/problem.pdf) · [TeX](RA-41/problem.tex) |
 | [RA-42](RA-42/README.md) | Spanning an approximately optimal subspace with few rows | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-42/problem.pdf) · [TeX](RA-42/problem.tex) |
 | [RA-43](RA-43/README.md) | Communication cost below the least-squares exponent | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-43/problem.pdf) · [TeX](RA-43/problem.tex) |
-| [RA-44](RA-44/README.md) | Sparse one-sided embeddings between different norms | **🔵 OPEN** | challenging | interesting to specialist | [PDF](RA-44/problem.pdf) · [TeX](RA-44/problem.tex) |
 | [RA-45](RA-45/README.md) | Logarithmic accuracy dependence for sums of residual norms | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-45/problem.pdf) · [TeX](RA-45/problem.tex) |
 | [RA-47](RA-47/README.md) | Distortion under entrywise finite powers above two | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-47/problem.pdf) · [TeX](RA-47/problem.tex) |
 | [RA-48](RA-48/README.md) | Huber loss with square-root rank distortion | **🔵 OPEN** | challenging | interesting to the community | [PDF](RA-48/problem.pdf) · [TeX](RA-48/problem.tex) |
@@ -86,6 +82,10 @@
 | [RA-19](RA-19/README.md) | Critical-point count for corank-one approximation with a fixed zero | **✅ SOLVED** | challenging | interesting to specialist | [PDF](RA-19/problem.pdf) · [TeX](RA-19/problem.tex) |
 | [RA-20](RA-20/README.md) | Critical-point counts for symmetric rank-two approximation with diagonal zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](RA-20/problem.pdf) · [TeX](RA-20/problem.tex) |
 | [RA-22](RA-22/README.md) | Is randomized SVD optimal given both sampled matrices? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-22/problem.pdf) · [TeX](RA-22/problem.tex) |
+| [RA-26](RA-26/README.md) | Best prescribed-pattern approximation in operator norm | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-26/problem.pdf) · [TeX](RA-26/problem.tex) |
+| [RA-27](RA-27/README.md) | A Gaussian mean projector bound independent of conditioning | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-27/problem.pdf) · [TeX](RA-27/problem.tex) |
+| [RA-31](RA-31/README.md) | Spectral Toeplitz approximation from few entries | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](RA-31/problem.pdf) · [TeX](RA-31/problem.tex) |
+| [RA-44](RA-44/README.md) | Sparse one-sided embeddings between different norms | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](RA-44/problem.pdf) · [TeX](RA-44/problem.tex) |
 | [RA-46](RA-46/README.md) | Do computed group leverage bounds dominate the optimum? | **⚪ NEEDS VERIFICATION** | hard | interesting to specialist | [PDF](RA-46/problem.pdf) · [TeX](RA-46/problem.tex) |
 | [RA-57](RA-57/README.md) | The Ramanujan lower bound for weighted clique sparsifiers | **🟠 SOLUTION CLAIMED** | extreme | interesting to the community | [PDF](RA-57/problem.pdf) · [TeX](RA-57/problem.tex) |
 | [RE-05](RE-05/README.md) | Pure relative error for approximation by a linear matrix family | **✅ SOLVED** | challenging | interesting to the community | [PDF](RE-05/problem.pdf) · [TeX](RE-05/problem.tex) |
