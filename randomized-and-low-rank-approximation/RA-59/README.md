@@ -29,3 +29,9 @@ Brakensiek et al. (2024), Def. 5.1 and Conj. 5.4. [*Rigidity matroids and linear
 For necessity the remaining dimensions are $`d\ge3`$.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed counterexample uses 60 observed entries of a $`10\times13`$ matrix with $`d=3`$. Eliminating 48 observations reduces the remaining test to a matrix of determinant $`-2`$, giving transcendence degree 60 over $`\mathbb C`$ and 59 in characteristic two. A forest certificate would yield distinct leading monomials over every field, contradicting this drop even without the coordinate-sum restriction.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
