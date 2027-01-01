@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**32 problems with open targets.** 26 retained entries are excluded from the open count.
+**30 problems with open targets.** 28 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -14,7 +14,6 @@
 | [MI-25](MI-25/README.md) | Dimension-independent Hlawka constants for Schatten norms | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MI-25/problem.pdf) · [TeX](MI-25/problem.tex) |
 | [MI-33](MI-33/README.md) | Can block tests certify a whole cone of immanant inequalities? | **🟡 PARTIAL** | extreme | interesting to the community | [PDF](MI-33/problem.pdf) · [TeX](MI-33/problem.tex) |
 | [MI-34](MI-34/README.md) | Stone’s principal-minor conjecture | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MI-34/problem.pdf) · [TeX](MI-34/problem.tex) |
-| [MI-35](MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-35/problem.pdf) · [TeX](MI-35/problem.tex) |
 | [MI-36](MI-36/README.md) | Are bad product orderings rare for Wishart inputs? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-36/problem.pdf) · [TeX](MI-36/problem.tex) |
 | [MI-37](MI-37/README.md) | The projective-plane bound under a total sparsity budget | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-37/problem.pdf) · [TeX](MI-37/problem.tex) |
 | [MI-38](MI-38/README.md) | A two-sided Ky Fan bound for a generalized commutator | **🟡 PARTIAL** | hard | interesting to the community | [PDF](MI-38/problem.pdf) · [TeX](MI-38/problem.tex) |
@@ -34,7 +33,6 @@
 | [MI-52](MI-52/README.md) | The logarithmic gap in sparse spectral certificates | **🔵 OPEN** | challenging | broadly interesting | [PDF](MI-52/problem.pdf) · [TeX](MI-52/problem.tex) |
 | [MI-53](MI-53/README.md) | Subpolynomial distortion for the two-to-four norm | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](MI-53/problem.pdf) · [TeX](MI-53/problem.tex) |
 | [MI-54](MI-54/README.md) | Best exponential decay in the trace deficit | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-54/problem.pdf) · [TeX](MI-54/problem.tex) |
-| [MI-55](MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MI-55/problem.pdf) · [TeX](MI-55/problem.tex) |
 | [MI-56](MI-56/README.md) | Where do binary Schur norms first accumulate? | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MI-56/problem.pdf) · [TeX](MI-56/problem.tex) |
 | [MI-57](MI-57/README.md) | How large a block gives relative accuracy for a Schur norm? | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-57/problem.pdf) · [TeX](MI-57/problem.tex) |
 | [MI-58](MI-58/README.md) | Normalized sparse rectangle sums | **🔵 OPEN** | challenging | interesting to the community | [PDF](MI-58/problem.pdf) · [TeX](MI-58/problem.tex) |
@@ -69,5 +67,7 @@
 | [MI-30](MI-30/README.md) | Product inequality for disjoint principal minors of Wishart matrices | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](MI-30/problem.pdf) · [TeX](MI-30/problem.tex) |
 | [MI-31](MI-31/README.md) | Sharp parameter dependence for structured Gaussian operator norms | **✅ SOLVED** | challenging | interesting to the community | [PDF](MI-31/problem.pdf) · [TeX](MI-31/problem.tex) |
 | [MI-32](MI-32/README.md) | Spectral norms of independent entries with regular moment growth | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MI-32/problem.pdf) · [TeX](MI-32/problem.tex) |
+| [MI-35](MI-35/README.md) | Is the parameter count sufficient for generic diagonal–circulant products? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MI-35/problem.pdf) · [TeX](MI-35/problem.tex) |
+| [MI-55](MI-55/README.md) | How many disjoint-rectangle patterns produce a norm interval? | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](MI-55/problem.pdf) · [TeX](MI-55/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

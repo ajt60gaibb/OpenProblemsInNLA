@@ -34,7 +34,7 @@ functions},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-26}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2027-01-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ poles for the exponential integrator functions\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} challenging\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Solution claimed\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -93,6 +93,30 @@ Theorem 4.4 proves the rate separately for every fixed function. The
 paper proposes correcting the numerator of the exponential approximant
 while leaving its poles unchanged.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Solution claim ---
+2026-12-31}\label{solution-claim-2026-12-31}
+
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/540}{Issue
+\#540} by \textit{magna2645} gives this AI-assisted proof.
+
+Write \(e_N\) for the best type \((N,N)\) error for \(e^x\) on the
+half-line. Then \(E_n\ge e_n\) by \(j=0\). For even \(0< m\le n\), take
+a type \((n-m,n-m)\) approximant \(P/Q\) with error \(\eta\) and no
+denominator zeros there. Put \(q=(1+x^m)Q\) and
+\(A_j=\sum_{i=0}^{j-1}x^i/i!\). Use
+
+\[p_j=x^{m-j}(P-A_jQ)+Q\sum_{i=0}^{m-1}\frac{x^i}{(i+j)!}\quad(0\le j< m),
+\qquad p_j=0\quad(j\ge m).\]
+
+All degrees are at most \(n\). For \(j< m\), use
+\(x^j\varphi_j=e^x-A_j\) and Taylor's remainder through degree \(m+j-1\)
+to bound the error by
+\((|x|^{m-j}\eta+|x|^m/(m+j)!)/(1+|x|^m)\le\eta+1/m!\), including at
+zero by continuity. For \(j\ge m\), Taylor's remainder gives
+\(|\varphi_j|\le1/j!\).
+
+Thus \(E_n\le e_{n-m}+1/m!\) uniformly in \(L\). For \(m\sim cn/\log n\)
+with \(c>\log H\), Stirling gives \((1/m!)^{1/n}\to e^{-c}< H^{-1}\).
+Since \(e_N^{1/N}\to H^{-1}\) and \(m=o(n)\), the two bounds give the
+same root limit.
 \end{document}

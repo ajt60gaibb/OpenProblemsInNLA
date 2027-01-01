@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**17 problems with open targets.** 10 retained entries are excluded from the open count.
+**16 problems with open targets.** 11 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -10,7 +10,6 @@
 | [NR-01](NR-01/README.md) | Exact nonnegative rank of regular polygon slack matrices | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](NR-01/problem.pdf) · [TeX](NR-01/problem.tex) |
 | [PF-01](PF-01/README.md) | Exact positive semidefinite rank of subset-intersection matrices | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](PF-01/problem.pdf) · [TeX](PF-01/problem.tex) |
 | [PF-06](PF-06/README.md) | Attainment of the maximal cp-rank bound | **🔵 OPEN** | challenging | interesting to the community | [PDF](PF-06/problem.pdf) · [TeX](PF-06/problem.tex) |
-| [PF-07](PF-07/README.md) | Real feasibility complexity of cp-rank | **🔵 OPEN** | challenging | broadly interesting | [PDF](PF-07/problem.pdf) · [TeX](PF-07/problem.tex) |
 | [PF-08](PF-08/README.md) | Approximating PSD rank within a constant | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-08/problem.pdf) · [TeX](PF-08/problem.tex) |
 | [PF-10](PF-10/README.md) | Does a five-by-four form need fourteen squares? | **🔵 OPEN** | hard | interesting to specialist | [PDF](PF-10/problem.pdf) · [TeX](PF-10/problem.tex) |
 | [PF-11](PF-11/README.md) | Minimum PSD lift of the permutahedron | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](PF-11/problem.pdf) · [TeX](PF-11/problem.tex) |
@@ -37,6 +36,7 @@
 | [PF-03](PF-03/README.md) | Rational factors for rational completely positive boundary matrices | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](PF-03/problem.pdf) · [TeX](PF-03/problem.tex) |
 | [PF-04](PF-04/README.md) | The maximum cp-rank in order six | **✅ SOLVED** | challenging | interesting to the community | [PDF](PF-04/problem.pdf) · [TeX](PF-04/problem.tex) |
 | [PF-05](PF-05/README.md) | Infinitesimal rigidity detects unique size-two factors in the presence of zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](PF-05/problem.pdf) · [TeX](PF-05/problem.tex) |
+| [PF-07](PF-07/README.md) | Real feasibility complexity of cp-rank | **🟠 SOLUTION CLAIMED** | challenging | broadly interesting | [PDF](PF-07/problem.pdf) · [TeX](PF-07/problem.tex) |
 | [PF-09](PF-09/README.md) | Five squares with separate permutation symmetry | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](PF-09/problem.pdf) · [TeX](PF-09/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

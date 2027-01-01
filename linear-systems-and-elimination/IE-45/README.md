@@ -7,8 +7,8 @@
 **Topic:** Sketch and project  
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solution claimed  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** The momentum history and the weighted residual interact through random block projections. A rate in terms of their moments would help predict when acceleration benefits weighted regression.
 
@@ -36,4 +36,22 @@ Goldshlager, Hu & Lin (2026 revision), Conj. 6.2. [*A Sketch-and-Project Analysi
 
 Theorem 5.1 bounds the iteration without momentum. Theorem 6.1 connects the unweighted problem to accelerated sketch and project. The conjecture treats the general quadratic and also permits zero regularization when sampling is defined.
 
-The literature check through 30 December 2026 found no complete resolution of the stated target.
+## Solution claim — 2026-12-31
+
+[Issue #524](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/524)
+by `magna2645` reports this AI-assisted counterexample to
+[Conjecture 6.2, (24)](https://arxiv.org/pdf/2508.21022v3#page=9).
+
+Take $`J=H=I_3`$, $`b=0`$, $`\theta_0=e_1`$, $`k=1`$ and $`\lambda=3`$.
+Each singleton has weight four. For $`S=\{i\}`$, put $`E_i=e_i e_i^\top`$.
+Then $`T_S=e_i/4`$, $`P_S=E_i/4`$ and $`P=W=I_3/12`$. The matrices
+averaged in $`\beta`$ and $`\gamma`$ both equal $`3E_i/4`$ and have mean
+$`I_3/4`$. Thus $`(\alpha,\beta,\gamma)=(1/12,3,1/4)`$ and the proposed
+factor is $`1-(1/6)/(1/4)=1/3`$.
+
+With probability $`(2/3)^t`$ the first coordinate is never sampled in $`t`$
+draws. Its velocity then stays zero and its value stays one for all
+$`\mu,\eta`$. Since $`\theta_*=0`$, we would need
+$`(2/3)^t\le\mathbb E\|\theta_t\|_2^2\le C(1/3)^t`$, forcing $`C\ge2^t`$.
+In fact $`\mu=0`$ and $`\eta=4`$ attain the lower bound by zeroing each
+sampled coordinate.
