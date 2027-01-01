@@ -24,9 +24,11 @@ and four components force $`2e_2-3e_1-e_3+4=0`$ and $`\lambda=1-e_4/(e_2-2e_1+3)
 
 The result and its proof were obtained through interaction between the author and Claude Opus 5.5 and GPT-6.3, and are verified in Lean.
 
+The IE-53 note by `magna2645` in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561) also gives examples and a test for the attainable multipliers.
+
 ### Lean proof and verification evidence
 
-Folder [`ie53-restarted-cycles/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` at commit `8a3cc4f` (Lean 4.34.1, Mathlib `d13f23b7`, all dependencies pinned). Its theorem `ie53_answer` states this page's question in Lean, including the characterization and the formulas above, and proves it with no hypotheses. `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction steps and the dated log from a successful run on 30 December 2026. The catalog did not rerun these checks.
+Folder [`ie53-restarted-cycles/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` at commit `8a3cc4f` (Lean 4.34.1, Mathlib `d13f23b7`, all dependencies pinned). Its theorem `ie53_answer` states this page's question in Lean, including the characterization and the formulas above, and proves it with no hypotheses. `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/ie53-restarted-cycles/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction steps and the dated log from a successful run on 31 December 2026. The catalog did not rerun these checks.
 
 ## Problem statement
 

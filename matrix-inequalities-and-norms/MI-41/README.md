@@ -26,6 +26,8 @@ the word $`CBCBA^2`$, with $`d=2`$ copies of each, has a larger spectral norm th
 
 The counterexample and its proof were obtained through interaction between the author and Claude Opus 5.5, and are verified in Lean.
 
+A separate six-factor witness appears in the MI-41 note by `magna2645` in [#564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564).
+
 ### Lean proof and verification evidence
 
 Folder [`mi41-counterexample/`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample) of `Susie-Lu/proofs-of-matrix-conjectures-in-lean` at commit `8a3cc4f` (Lean 4.34.1, Mathlib `d13f23b7`, all dependencies pinned). Its theorem `mi41_counterexample` states this page's question in Lean and proves it with no hypotheses. `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound`. The folder's [`LEAN_VERIFICATION.md`](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample/LEAN_VERIFICATION.md) compares the Lean statement with this page and gives the reproduction steps and the dated log. The catalog did not rerun these checks.
