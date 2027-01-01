@@ -27,3 +27,5 @@ Amsel et al. (2024 revision), Thm. 4 and §5, finite precision paragraph. [*Near
 **Editorial formulation.** Exact arithmetic gives $`C=8`$ here. Finite-precision interval approximation bounds in [arXiv 1708.07788](https://arxiv.org/abs/1708.07788) permit much larger errors than the best vector on the actual Krylov space. This is a well-conditioned double-pole test case.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+**Proposed bound (1 January 2027).** Nima Sahraneshinsamani’s [MF-38 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/MF-38/MF-38.pdf) builds on the MF-38 note by magna2645 in [issue #561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). For $`p=2`$, Theorem 1 proposes a factor of $`32/5`$ against the best approximation in $`\mathcal K_k(A,b)`$, with additive error $`B_2u(n+k+2)^7\|b\|_2`$ under the theorem’s smallness condition. Since $`\mathcal K_{k-1}\subseteq\mathcal K_k`$, this would imply the requested comparison. The proof awaits independent review.
