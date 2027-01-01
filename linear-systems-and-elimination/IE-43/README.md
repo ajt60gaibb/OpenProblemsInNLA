@@ -63,10 +63,10 @@ The statement writes out the Householder QR loop, both triangular
 solves, the products with $`A`$ and $`A^\top`$, and CG, with one relative
 error of size at most $`u`$ per operation. The accuracy of
 $`\widehat R`$ and of the solves is proved.
-[Statement](https://github.com/snima/ie43-spir-cg/blob/eafb7f5b887ee0fe2da1584395b706813684b8ba/lean-ie43/Challenge.lean) ·
-[Proof](https://github.com/snima/ie43-spir-cg/blob/eafb7f5b887ee0fe2da1584395b706813684b8ba/lean-ie43/Solution.lean) ·
-[Readable proof](https://github.com/snima/ie43-spir-cg/blob/eafb7f5b887ee0fe2da1584395b706813684b8ba/proofs/03_operation_level_theorem.md) ·
-[Scope and limits](https://github.com/snima/ie43-spir-cg/blob/eafb7f5b887ee0fe2da1584395b706813684b8ba/README.md).
+[Statement](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/lean-ie43/Challenge.lean) ·
+[Proof](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/lean-ie43/Solution.lean) ·
+[Readable proof](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/proofs/03_operation_level_theorem.md) ·
+[Scope and limits](https://github.com/snima/ie43-spir-cg/blob/21dfe8fe9560dd49a5da582f32b09abce6075d39/README.md).
 
 **Hypotheses.** The sketch has distortion at most $`0.9`$ and
 $`n\le d\le n^3`$ rows. The stored sketch $`B`$ satisfies
