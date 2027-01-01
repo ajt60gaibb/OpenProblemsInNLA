@@ -28,7 +28,6 @@
 | [IE-48](IE-48/README.md) | Lagged normalization in compact WY block orthogonalization | **🔵 OPEN** | hard | interesting to the community | [PDF](IE-48/problem.pdf) · [TeX](IE-48/problem.tex) |
 | [IE-49](IE-49/README.md) | Backward accuracy when block GMRES columns converge at different times | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-49/problem.pdf) · [TeX](IE-49/problem.tex) |
 | [IE-51](IE-51/README.md) | Can a fixed window exploit a deltoid spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-51/problem.pdf) · [TeX](IE-51/problem.tex) |
-| [IE-52](IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](IE-52/problem.pdf) · [TeX](IE-52/problem.tex) |
 | [IE-53](IE-53/README.md) | Spectral support of a four-step restarted cycle | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-53/problem.pdf) · [TeX](IE-53/problem.tex) |
 | [IE-54](IE-54/README.md) | Best intermediate iterate for a pole in a spectral gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-54/problem.pdf) · [TeX](IE-54/problem.tex) |
 | [IE-55](IE-55/README.md) | Does the polynomial obstruction really slow conjugate gradients? | **🔵 OPEN** | extreme | broadly interesting | [PDF](IE-55/problem.pdf) · [TeX](IE-55/problem.tex) |
@@ -65,6 +64,7 @@
 | [IE-28](IE-28/README.md) | Positive diagonal preconditioning with a nilpotent stiff limit | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](IE-28/problem.pdf) · [TeX](IE-28/problem.tex) |
 | [IE-45](IE-45/README.md) | Accelerated projected updates for weighted least squares | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](IE-45/problem.pdf) · [TeX](IE-45/problem.tex) |
 | [IE-50](IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](IE-50/problem.pdf) · [TeX](IE-50/problem.tex) |
+| [IE-52](IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](IE-52/problem.pdf) · [TeX](IE-52/problem.tex) |
 | [KE-01](KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](KE-01/problem.pdf) · [TeX](KE-01/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
