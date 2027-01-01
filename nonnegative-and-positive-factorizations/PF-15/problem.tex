@@ -34,7 +34,7 @@ polygon},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}PF-15}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2027-01-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -52,7 +52,7 @@ extension complexity of an arbitrary polygon\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} extreme\quad\textbf{Importance:} interesting
 to the community\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -81,9 +81,58 @@ Shitov (2026), introduction and main bound, residual growth question.
 \href{https://doi.org/10.1112/plms.70137}{DOI 10.1112/plms.70137}.
 
 The paper gives an upper bound \(147n^{2/3}\). Generic polygons give
-lower bounds of order \(\sqrt n\). No match was identified in the
-follow-up search.
+lower bounds of order \(\sqrt n\).
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Resolution --- 1 January
+2027}\label{resolution-1-january-2027}
+
+\textbf{Lean verified, square-root order.} Minrui Xu gives matching
+worst-case bounds in
+\href{https://doi.org/10.5281/zenodo.25666351}{\emph{The extension
+complexity of polygons is of square-root order in the worst case}},
+released 27 December 2026. For convex \(n\)-gons, the maximum real
+nonnegative rank of a slack matrix is \(\Theta(\sqrt n)\). The proof
+allows arbitrary geometry and the submission discloses AI assistance.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/567}{Submission
+\#567}.
+
+\subsubsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/nuodeng33/open-math-lean-studies/blob/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC/Lean/PolygonXC/GlobalColumns.lean\#L99-L104}{\textit{PolygonXC.affineWidth\_of\_chainBound}},
+  with \textit{PolygonXC.Blocks.chain\_bound} at \(C=84\), gives a
+  common nonnegative factor of width at most \(168\sqrt n+5\) for all
+  affine functions nonnegative on the given \(n\) points.
+\item
+  \href{https://github.com/nuodeng33/open-math-lean-studies/blob/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC/Lean/PolygonXC/Worst.lean}{\textit{PolygonExtensionComplexity.worst\_bounds}}
+  gives the lower bound \(\sqrt{8n}-3\) and upper bound \(168\sqrt n+6\)
+  for worst-case extension complexity over convex \(n\)-gons.
+\end{itemize}
+
+For the upper bound in PF-15, apply the first theorem to each facet
+slack function and collect its nonnegative coefficient vector as a
+column. This factors the vertex--facet matrix, and transposition gives
+the catalog convention. For the lower bound, write a polygon as
+\(P=\{x:Hx\le b\}\). A nonnegative factorization of its facet--vertex
+slack matrix as \(UV\) produces an extension \(b-Hx=Uz\), \(z\ge0\),
+with one inequality per factor column. Nonnegativity implies that each
+projected point lies in \(P\), and the columns of \(V\) lift the
+vertices, so the projection is all of \(P\). After removing zero columns
+of \(U\), each component of \(z\) is bounded by a polygon slack divided
+by a fixed positive entry of \(U\). Thus this is a bounded extension,
+and the formal lower bound also bounds the nonnegative rank from below.
+
+The catalog matched the pinned declarations to the slack-matrix target.
+The
+\href{https://github.com/nuodeng33/open-math-lean-studies/blob/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC/Verification/verify.log}{verification
+log} records a clean build and fresh replay of 64 modules with Lean
+4.37.1,
+\href{https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}{Mathlib
+\textit{58f6e1ab}}, and only \textit{propext}, \textit{Classical.choice}
+and \textit{Quot.sound}.
+\href{https://github.com/nuodeng33/open-math-lean-studies/tree/fb39ea540f57f26c4fd22ac386cad83e9af86ec9/PolygonXC\#reproduce-the-checks}{Reproduction
+commands}.
 \end{document}

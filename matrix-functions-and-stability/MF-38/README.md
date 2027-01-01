@@ -7,8 +7,8 @@
 **Topic:** Lanczos approximation  
 **Difficulty:** challenging  
 **Importance:** interesting to the community  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solution claimed  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** A small backward perturbation can destroy the spectral relations that make a particular vector easy to approximate. A near-optimality bound would explain when Lanczos retains that advantage despite loss of orthogonality.
 
@@ -28,4 +28,10 @@ Amsel et al. (2024 revision), Thm. 4 and §5, finite precision paragraph. [*Near
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
 
-**Proposed bound (1 January 2027).** Nima Sahraneshinsamani’s [MF-38 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/MF-38/MF-38.pdf) builds on the MF-38 note by magna2645 in [issue #561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). For $`p=2`$, Theorem 1 proposes a factor of $`32/5`$ against the best approximation in $`\mathcal K_k(A,b)`$, with additive error $`B_2u(n+k+2)^7\|b\|_2`$ under the theorem’s smallness condition. Since $`\mathcal K_{k-1}\subseteq\mathcal K_k`$, this would imply the requested comparison. The proof awaits independent review.
+## Solution claim — 1 January 2027
+
+Nima Sahraneshinsamani’s [MF-38 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/MF-38/MF-38.pdf) builds on the MF-38 note by magna2645 in [issue #561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). For $`p=2`$, Theorem 1 proposes a factor of $`32/5`$ against the best approximation in $`\mathcal K_k(A,b)`$, with additive error $`B_2u(n+k+2)^7\|b\|_2`$ under the theorem’s smallness condition. Since $`\mathcal K_{k-1}\subseteq\mathcal K_k`$, this would imply the requested comparison.
+
+The catalog checked the last-column transfer against the tridiagonal
+recurrence and the cofactor comparison for inverse powers. The
+finite-precision error estimates await a full independent audit. [Submission #569](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/569).

@@ -19,6 +19,26 @@ None of these statuses is counted as open. A partial result leaves the
 surviving target in the open catalog with **🟡 PARTIAL**, even if that partial
 result is formalized in Lean.
 
+## 🏆 PF-15 — Worst-case extension complexity of an arbitrary polygon
+
+**Lean verified, square-root order, 1 January 2027.** Minrui Xu's formalized nonnegative factor and worst-case lower bound give $`\Theta(\sqrt n)`$ for convex polygon slack matrices.
+[Problem and evidence](nonnegative-and-positive-factorizations/PF-15/README.md#resolution--1-january-2027) · [#567](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/567).
+
+## ✅ RA-25 — Dense Gaussian probes on a prescribed mask
+
+**Solved, affirmative, 1 January 2027.** Fresh-layer Gaussian regressions and a final independent correction give the requested relative Frobenius guarantee within the catalog probe budget.
+[Problem and evidence](randomized-and-low-rank-approximation/RA-25/README.md#resolution--1-january-2027) · [#571](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/571).
+
+## 🟠 MF-38 — Finite-precision Lanczos comparison for the inverse square
+
+**Solution claimed, 1 January 2027.** The manuscript proposes a factor of $`32/5`$ against the best vector in the full Krylov space, with an additive term linear in unit roundoff.
+[Problem and evidence](matrix-functions-and-stability/MF-38/README.md#solution-claim--1-january-2027) · [#569](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/569).
+
+## 🟠 IE-47 — Orthogonality of BMGS-LTS with Householder panels
+
+**Solution claimed, 1 January 2027.** The manuscript proposes the requested linear condition-number dependence for the specified panels and triangular substitution.
+[Problem and evidence](linear-systems-and-elimination/IE-47/README.md#solution-claim--1-january-2027) · [#570](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/570).
+
 ## 🏆 MI-41 — Can three positive definite factors beat every grouped order in dimension two?
 
 **Lean verified, 1 January 2027.** Susie Lu's [pinned Lean proof](https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample) shows that the answer is yes. For the complex Hermitian positive definite $`A=\begin{pmatrix}4&2+2i\\2-2i&4\end{pmatrix}`$, $`B=\begin{pmatrix}25&-4-i\\-4+i&24\end{pmatrix}`$, and $`C=\begin{pmatrix}22&-1-i\\-1+i&25\end{pmatrix}`$, the word $`CBCBA^2`$ has a larger spectral norm than each of the six grouped products $`X^2Y^2Z^2`$. The Lean theorems `mi41_counterexample`, `mi41_answer`, and `mi41_witness` only use `propext`, `Classical.choice`, and `Quot.sound`. The statement correspondence and verification record are on the MI-41 page.
