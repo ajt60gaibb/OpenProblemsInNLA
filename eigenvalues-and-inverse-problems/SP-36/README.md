@@ -27,3 +27,9 @@ De Terán, Dmytryshyn & Dopico (2024), Table 1 and §6. [*Even grade generic ske
 **Editorial formulation.** The Hermitian pencil case is studied in [arXiv 2209.10495](https://arxiv.org/abs/2209.10495). The cited survey table distinguishes higher grades.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed classification uses the minimal bases of SP-35 and predicts rank $`r`$, balanced left and right indices of common sum $`a`$, and $`D=rd-2a`$ simple finite real eigenvalues. For the ordered signs $`\sigma_j`$, a starting positive inertia $`p_0`$ must keep $`p_j=p_0+\sum_{i=1}^j\sigma_i`$ in $`[0,r]`$ and give $`p_D=p_0`$ in even grade or $`p_D=r-p_0`$ in odd grade. The note proposes sufficiency by distributing the sign changes among scalar polynomial entries, with constant two-dimensional blocks when odd grade leaves fewer than $`r`$ crossings.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
