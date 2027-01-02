@@ -27,3 +27,9 @@ Sarathkumar and Serra-Capizzano (2024), §5, and Serra-Capizzano (2025), RP 2–
 **Editorial formulation.** The authors seek procedures for dense nonlocal matrices. A perturbation of sublinear rank is invisible to the limiting singular-value law, leaving finite-size recovery accuracy unspecified. [arXiv 2509.19544](https://arxiv.org/abs/2509.19544)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed deterministic minimax rate is $`n^{-1}+((r+1)/n)^{1/2+\min(\alpha,1)}`$ up to constants depending on $`\alpha`$. The upper bound estimates the diameter of all consistent symbols via the rank of their sampled differences, using a maximal inequality at $`\alpha=1`$. Matching examples exploit invisible Fourier coefficients and low-rank Toeplitz samples. This is an information bound allowing arbitrary recovery maps.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
