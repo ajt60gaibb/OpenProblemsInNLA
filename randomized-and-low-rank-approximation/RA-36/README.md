@@ -27,3 +27,9 @@ L. F. Yang (2026), Thm. 1.1 and concluding discussion. [arXiv 2608.22247](https:
 The preprint bounds the dimension between $`n^2/(\log n)^{A_\varepsilon}`$ and $`O_\varepsilon(n^2(\log\log n)^2/\log n)`$. The logarithmic gap is meaningful even with exact real measurements.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For fixed $`\varepsilon`$, the note proposes a sharp dimension of $`\Theta_\varepsilon(n^2/\log^2(en))`$ for pointwise estimation with oblivious real measurements. Four Gaussian sketches separate the largest singular values from a residual whose moments estimate its nuclear norm. The proposed lower bound adds two low-rank Gaussian products to Yang’s moment-matching construction and controls the inverse covariance after measurement. The decoder has access to the map and unrestricted running time.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
