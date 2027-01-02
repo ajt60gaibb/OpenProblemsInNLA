@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**26 problems with open targets.** 29 retained entries are excluded from the open count.
+**25 problems with open targets.** 30 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,6 @@
 | [IE-54](IE-54/README.md) | Best intermediate iterate for a pole in a spectral gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-54/problem.pdf) · [TeX](IE-54/problem.tex) |
 | [IE-55](IE-55/README.md) | Does the polynomial obstruction really slow conjugate gradients? | **🔵 OPEN** | extreme | broadly interesting | [PDF](IE-55/problem.pdf) · [TeX](IE-55/problem.tex) |
 | [IE-56](IE-56/README.md) | How hard is inversion on narrow spectral intervals? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-56/problem.pdf) · [TeX](IE-56/problem.tex) |
-| [IE-57](IE-57/README.md) | Can Dubrulle’s residual basis lose a search direction? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-57/problem.pdf) · [TeX](IE-57/problem.tex) |
 | [IE-58](IE-58/README.md) | Rational compression of Arnoldi without an adjoint | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](IE-58/problem.pdf) · [TeX](IE-58/problem.tex) |
 
 ## Retained entries outside the open count
@@ -65,6 +64,7 @@
 | [IE-50](IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](IE-50/problem.pdf) · [TeX](IE-50/problem.tex) |
 | [IE-52](IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](IE-52/problem.pdf) · [TeX](IE-52/problem.tex) |
 | [IE-53](IE-53/README.md) | Spectral support of a four-step restarted cycle | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](IE-53/problem.pdf) · [TeX](IE-53/problem.tex) |
+| [IE-57](IE-57/README.md) | Redacted | **⚫ WITHDRAWN** | hard | interesting to specialist | [PDF](IE-57/problem.pdf) · [TeX](IE-57/problem.tex) |
 | [KE-01](KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](KE-01/problem.pdf) · [TeX](KE-01/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

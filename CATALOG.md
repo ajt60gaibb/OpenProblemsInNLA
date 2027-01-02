@@ -1,6 +1,6 @@
 # All problems and their status
 
-**274 problems with open targets:** 165 open and 109 partially resolved. **215 other retained entries**, excluded from the open count.
+**273 problems with open targets:** 164 open and 109 partially resolved. **216 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 35 solved (published or independently audited); 126 solved with Lean verification.
 
@@ -37,7 +37,6 @@ Each entry records its own literature-check date. Literature checks are bounded;
 | [IE-54](linear-systems-and-elimination/IE-54/README.md) | Best intermediate iterate for a pole in a spectral gap | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-54/problem.pdf) · [TeX](linear-systems-and-elimination/IE-54/problem.tex) |
 | [IE-55](linear-systems-and-elimination/IE-55/README.md) | Does the polynomial obstruction really slow conjugate gradients? | **🔵 OPEN** | extreme | broadly interesting | [PDF](linear-systems-and-elimination/IE-55/problem.pdf) · [TeX](linear-systems-and-elimination/IE-55/problem.tex) |
 | [IE-56](linear-systems-and-elimination/IE-56/README.md) | How hard is inversion on narrow spectral intervals? | **🔵 OPEN** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-56/problem.pdf) · [TeX](linear-systems-and-elimination/IE-56/problem.tex) |
-| [IE-57](linear-systems-and-elimination/IE-57/README.md) | Can Dubrulle’s residual basis lose a search direction? | **🔵 OPEN** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-57/problem.pdf) · [TeX](linear-systems-and-elimination/IE-57/problem.tex) |
 | [IE-58](linear-systems-and-elimination/IE-58/README.md) | Rational compression of Arnoldi without an adjoint | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-58/problem.pdf) · [TeX](linear-systems-and-elimination/IE-58/problem.tex) |
 
 Retained entries outside the open count:
@@ -72,6 +71,7 @@ Retained entries outside the open count:
 | [IE-50](linear-systems-and-elimination/IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-50/problem.pdf) · [TeX](linear-systems-and-elimination/IE-50/problem.tex) |
 | [IE-52](linear-systems-and-elimination/IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/IE-52/problem.pdf) · [TeX](linear-systems-and-elimination/IE-52/problem.tex) |
 | [IE-53](linear-systems-and-elimination/IE-53/README.md) | Spectral support of a four-step restarted cycle | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-53/problem.pdf) · [TeX](linear-systems-and-elimination/IE-53/problem.tex) |
+| [IE-57](linear-systems-and-elimination/IE-57/README.md) | Redacted | **⚫ WITHDRAWN** | hard | interesting to specialist | [PDF](linear-systems-and-elimination/IE-57/problem.pdf) · [TeX](linear-systems-and-elimination/IE-57/problem.tex) |
 | [KE-01](linear-systems-and-elimination/KE-01/README.md) | Exploit spectral outliers without losing input sparsity | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](linear-systems-and-elimination/KE-01/problem.pdf) · [TeX](linear-systems-and-elimination/KE-01/problem.tex) |
 
 
