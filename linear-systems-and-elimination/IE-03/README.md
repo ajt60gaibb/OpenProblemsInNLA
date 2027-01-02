@@ -105,3 +105,19 @@ audit, not the current status. Its reference to Sylvester-type matrices must
 not be read as a bound for every admissible pivot path on every permutation:
 the submitted counterexample is itself a permuted Sylvester matrix. The
 current claim and its verification level are described above.
+
+## Complete pivoting on Hadamard matrices of divisible orders
+
+The note addresses Matias Andia’s **separate asymptotic question** in [§3 of the manuscript](../../references/andia-ie03-2026-10-31/README.md). If $`\Gamma_{\mathrm{Had}}(N)`$ maximizes growth over Hadamard matrices of order $`N`$ and legal tie choices, the proposed bound is $`\log\Gamma_{\mathrm{Had}}(2^j q)\ge c j^2`$ for Hadamard orders $`q`$, including $`q=1`$. This extension is outside the scope of the Lean verification above.
+
+The construction starts with a well-conditioned growth example from the notes on [IE-34](../IE-34/README.md) and [IE-42](../IE-42/README.md), using a binary encoding adapted from [Edelman and Urschel, Theorem 3.3](https://arxiv.org/abs/2303.04892v4) to obtain a sign matrix $`B`$. The embedding uses the identity $`F_d^{-1}=F_d/d`$ for a Sylvester matrix. Give exterior rows and columns the same initial Walsh character, with modifications $`e,h`$ confined to the final $`s`$ coordinates. If the trailing square is $`\epsilon F_s`$ and the copied character is the constant one, the exterior intersection originally equal to one becomes
+
+```math
+-\epsilon e^TF_s h/d
+```
+
+after elimination of $`F_d`$, provided the tail excludes coordinate zero. The linear terms vanish by character orthogonality. Thus producing a large multiple of $`B`$ reduces to constructing binary tail matrices with $`XF_sY`$ proportional to $`B`$.
+
+A full proof also needs a Hadamard completion in which the prefix and the embedded pivots remain legal against all exterior entries. The note proposes a randomized completion and uses Andia’s doubling to reach further orders. Its extension to orders with a large power-of-two divisor invokes [Young, §3](https://arxiv.org/abs/2612.12372v1) and [Verma, §4](https://arxiv.org/abs/2612.27940v1). A uniform asymptotic lower bound over all Hadamard orders is still a separate question.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [IE-03 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. The existing Lean verification does not cover this supplementary argument.

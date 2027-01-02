@@ -201,4 +201,55 @@ Sylvester-type matrices must not be read as a bound for every admissible
 pivot path on every permutation: the submitted counterexample is itself
 a permuted Sylvester matrix. The current claim and its verification
 level are described above.
+
+\subsection{Complete pivoting on Hadamard matrices of divisible
+orders}\label{complete-pivoting-on-hadamard-matrices-of-divisible-orders}
+
+The note addresses Matias Andia's \textbf{separate asymptotic question}
+in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/andia-ie03-2026-10-31/README.md}{§3
+of the manuscript}. If \(\Gamma_{\mathrm{Had}}(N)\) maximizes growth
+over Hadamard matrices of order \(N\) and legal tie choices, the
+proposed bound is \(\log\Gamma_{\mathrm{Had}}(2^j q)\ge c j^2\) for
+Hadamard orders \(q\), including \(q=1\). This extension is outside the
+scope of the Lean verification above.
+
+The construction starts with a well-conditioned growth example from the
+notes on
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-34/README.md}{IE-34}
+and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-42/README.md}{IE-42},
+using a binary encoding adapted from
+\href{https://arxiv.org/abs/2303.04892v4}{Edelman and Urschel, Theorem
+3.3} to obtain a sign matrix \(B\). The embedding uses the identity
+\(F_d^{-1}=F_d/d\) for a Sylvester matrix. Give exterior rows and
+columns the same initial Walsh character, with modifications \(e,h\)
+confined to the final \(s\) coordinates. If the trailing square is
+\(\epsilon F_s\) and the copied character is the constant one, the
+exterior intersection originally equal to one becomes
+
+\[-\epsilon e^TF_s h/d\]
+
+after elimination of \(F_d\), provided the tail excludes coordinate
+zero. The linear terms vanish by character orthogonality. Thus producing
+a large multiple of \(B\) reduces to constructing binary tail matrices
+with \(XF_sY\) proportional to \(B\).
+
+A full proof also needs a Hadamard completion in which the prefix and
+the embedded pivots remain legal against all exterior entries. The note
+proposes a randomized completion and uses Andia's doubling to reach
+further orders. Its extension to orders with a large power-of-two
+divisor invokes \href{https://arxiv.org/abs/2612.12372v1}{Young, §3} and
+\href{https://arxiv.org/abs/2612.27940v1}{Verma, §4}. A uniform
+asymptotic lower bound over all Hadamard orders is still a separate
+question.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{IE-03
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. The existing Lean verification does not cover this supplementary
+argument.
 \end{document}
