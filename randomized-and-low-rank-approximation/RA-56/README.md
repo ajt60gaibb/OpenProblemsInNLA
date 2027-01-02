@@ -33,9 +33,12 @@ The known support guarantee has extra factors logarithmic in dimension and famil
 [Basu, Kothari, Liu and Meka, Lemma 1.10](https://arxiv.org/pdf/2508.08169v2#page=7)
 and the chain construction in
 [Lovett, Meka and Wang, Lemma 5.2](https://arxiv.org/pdf/2605.08676v2#page=22)
-give a counterexample with connectivity threshold two. The submission
-discloses AI assistance. An independent informal Codex audit checked
-the following matrix proof against the original target.
+give a counterexample with connectivity threshold two. In
+[#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561),
+`magna2645` clarified that ChatGPT 6.3 Astra in Persistent mode did the
+research for RA-56. Pro mode helped prepare the collection.
+An [independent informal Codex audit](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/563)
+checked the matrix proof below against the original question.
 
 For any positive integer $`r`$, put $`m=20^r`$. Let $`A_i`$ be the
 diagonal projection onto coordinates $`i,\ldots,m`$. In every subset
@@ -58,3 +61,7 @@ we have $`S_{20j}\ge 2j>19j/10\ge S_j`$. Each of these $`r`$
 disjoint intervals $`(j,20j]`$ contains an index with positive
 weight. The support thus has at least $`r+1`$ elements, which grows
 without bound while $`N=2`$.
+
+For any $`m\ge1`$, the same projections give a support lower bound of
+$`1+\lfloor\log_{20}m\rfloor`$. As observed in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561),
+it suffices to stop at the largest power of twenty at most $`m`$.
