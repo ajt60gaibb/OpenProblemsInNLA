@@ -29,3 +29,9 @@ The theorem obtains $`2+\varepsilon`$ under these promises. The question concern
 Here $`\mathrm{OPT}`$ is the minimum squared Frobenius residual at CP rank at most $`k`$. Theorem G.7 assumes $`O(n^\delta)`$ bits per entry, $`n^\delta\ge\log n`$, $`\varepsilon\ge2^{-n^\delta}`$ and $`\mathrm{OPT}\ge2^{-n^\delta}\|A\|_F^2`$. An optimal triple of factor matrices must have Frobenius norms at most $`2^{O(n^{\delta'_2})}`$, where $`n^{\delta'_2}=C_0 n^\delta 2^{O(k^2/\varepsilon)}`$ as specified in Lemma G.6.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed quantum algorithm samples fibers in all three orientations to approximate the mode spaces, estimates the projected tensor by leverage sampling, and imposes CP rank at most $`k`$ only in a final fixed-dimensional fit. The claimed squared error is at most $`(1+\varepsilon)\mathop{\mathrm{OPT}}\nolimits`$ with probability at least $`0.9`$, with classical output factors. The subcubic time estimate assumes fixed $`k,\varepsilon`$, coherent access and QRAM, an attained positive optimum, and a sufficiently small bit exponent for binary rational or fixed-point entries under the stated promises.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
