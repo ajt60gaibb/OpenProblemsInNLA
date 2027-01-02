@@ -96,4 +96,22 @@ convergence delays and reorthogonalization.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{Research note --- 1 January
+2027}\label{research-note-1-january-2027}
+
+The proposed schedule recomputes the residual and takes one LSQR step
+from zero per correction. The first Givens solve avoids dividing by the
+next bidiagonalization coefficient, and the note bounds the resulting
+residual contraction down to a normwise backward error of \(O_C(d_nu)\)
+in \(O_C(\log(1/u))\) steps. This assumes fixed \(C\), sufficiently
+small \(d_nu\kappa_2(A)\) with \(d_n\) accounting for dimension factors,
+and no overflow or underflow. It leaves uninterrupted LSQR outside the
+analysis.
+
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-44/research-note.md}{Full
+argument} submitted by \href{https://github.com/magna2645}{magna2645} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561}{\#561}.
+The contributor credits ChatGPT 6.3 Astra with the research. The
+argument awaits independent review.
 \end{document}
