@@ -27,3 +27,9 @@ Antolini, Montúfar and Oneto (2025), §5.2 Question C, Segre case with identifi
 **Editorial formulation.** Oneto and Vannieuwenhoven give sufficient conditions based on uniqueness after expansion. The target is a criterion beyond that range, conditional on the dimension count already holding.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed finite test normalizes the ordered CP terms by the first term of each factor. Two polynomial evaluation matrices then give the generic fiber size as a ratio of extension degrees. Uniqueness holds in this test when the ratio equals $`(\prod_i r_i!)\prod_{r\ge2}e_r!`$, where $`e_r`$ counts the factors of rank $`r`$. The note also proposes uniqueness for five rank-two factors in format $`141\times12\times2`$, where the 32-term expansion exceeds the maximum possible CP rank of 24.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
