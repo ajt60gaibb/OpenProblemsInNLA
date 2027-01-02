@@ -27,3 +27,9 @@ Y. Chen, Y. Chen & M. Yang (2026), streaming discussion. [arXiv 2611.32524](http
 Their dimension lower bound matches the linear sketch upper bound up to logarithms. The authors flag the stream length and coordinate range as obstacles to a bit-space transfer.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes an $`\Omega(n^{6/5}\log n)`$ bit lower bound for one pass over at most $`n^{400}`$ signed unit updates, with output determined by the final state and public coins. It encodes the hard distributions of Chen, Chen and Yang by rounding and adding noise, then applies the reduction of Jiang, Liu and Yu to a finite family of tests of Laplacian energies. The construction allows all intermediate edge weights to remain nonnegative.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
