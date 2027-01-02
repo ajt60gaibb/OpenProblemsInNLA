@@ -27,3 +27,9 @@ Serra-Capizzano (2025), RP 6, and Lamsahel et al. (2025), §5, tensor-coefficien
 **Editorial formulation.** Special spline subspaces remove the outliers of Laplace discretizations. Handling mixed derivatives and preserving approximation at the boundary are additional constraints. [arXiv 2505.01487](https://arxiv.org/abs/2505.01487)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed modification merges a sufficiently large fixed number of cells at each end of each coordinate interval by deleting boundary knots. A local extension and a frozen-coefficient estimate bound the largest scaled eigenvalue by the interior symbol maximum plus $`O(\sqrt h)`$, including mixed diffusion terms. A spline quasi-interpolant preserving the homogeneous boundary data gives the proposed $`O(h^p)`$ energy error for smooth solutions.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
