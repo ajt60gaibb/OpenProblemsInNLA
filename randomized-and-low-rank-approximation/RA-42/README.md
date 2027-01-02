@@ -27,3 +27,9 @@ Woodruff & Yasuda (2024), Def. 1.8 and Question 1.11. [arXiv 2406.02432](https:/
 **Editorial formulation.** The lower bound is $`\Omega(k/\varepsilon)`$. The strong uniform cost-preservation results in [arXiv 2608.26047](https://arxiv.org/abs/2608.26047) and repository [RA-05](../../randomized-and-low-rank-approximation/RA-05/README.md) concern a different guarantee.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For fixed $`p>2`$, the proposed existence proof selects $`O_p(k/\varepsilon)`$ vectors using a minimizing plane. A determinant maximization first controls each residual relative to its optimal length. A rank-one update to the map from the minimizing plane into the selected span then increases the reciprocal of the relative cost gap by at least a constant depending on $`p`$ divided by $`k`$ per step.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
