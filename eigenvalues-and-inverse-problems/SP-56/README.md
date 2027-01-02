@@ -31,3 +31,9 @@ Lailoune, Loi and Serra-Capizzano (2026), §6, extremal eigenvalue program, two-
 **Editorial formulation.** The paper provides exact complex embeddings and distribution results. The question specializes its extremal program to the constant predicted by the scalar Toeplitz model.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes that rotation of the two-dimensional low eigenspace leaves the scalar leading constant unchanged. A degree-$`p`$ Taylor approximation of its spectral projector in $`e^{it}-1`$ makes the contribution from higher eigenvalue branches negligible in the trial vector. For the lower bound, compactness of the rescaled minimizing vectors and a Fourier estimate give a limit in $`H_0^p(0,1)`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
