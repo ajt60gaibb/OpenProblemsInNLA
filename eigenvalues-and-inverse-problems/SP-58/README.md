@@ -33,3 +33,9 @@ Serra-Capizzano (2025), RP 5, operator-valued specialization of the strong limit
 **Editorial formulation.** The extension to operator-valued local symbols is a proposed program. A scalar finite-band strong limit is a starting point. [arXiv 1610.00084](https://arxiv.org/abs/1610.00084)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed limit is a series over closed paths with steps bounded by the bandwidth. At each path length, omitted boundary sites give two endpoint terms and the midpoint sampling contributes an integral of ordered products with one differentiated factor. Subtracting the scalar identity term before tracing and using uniform positivity give a summable estimate after grouping by path length.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
