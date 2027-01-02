@@ -27,3 +27,9 @@ Halikias, Hochstenbach & Townsend (2026), Schatten norm discussion and conclusio
 **Editorial formulation.** The exponent comes from nonadaptive two-sided linear sketches with one factor set to the identity. The paper proves an adaptive accuracy bound by reduction to rank one. This is a concrete version of its question about dimension dependence.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed proof hides a Haar rotation on the right, so the responses to adaptive forward queries can be simulated from a single nonadaptive frame of the same width. A second-moment comparison between a Gaussian matrix and its rank-one perturbation then gives the proposed $`\Omega_p(n^{1-4/p})`$ lower bound for fixed even $`p>4`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
