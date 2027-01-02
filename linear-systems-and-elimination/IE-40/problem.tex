@@ -92,4 +92,51 @@ Footnote 9 flags an error in an earlier positive SDP claim.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{Finding a one-sided diagonal scaling at solve
+cost}\label{finding-a-one-sided-diagonal-scaling-at-solve-cost}
+
+The note proposes solve-cost scaling \textbf{assuming that the diagonal
+of \(K\) can also be read in \(O(T)\) time}, as in
+\href{https://arxiv.org/abs/2310.18265}{Jambulapati et al., Theorem 14}.
+Let \(J_{ii}=K_{ii}^{-1/2}\) and \(G=JKJ\). An optimal scaling
+normalized by \(I\preceq D_*GD_*\preceq\kappa_*I\) satisfies
+\(I\preceq D_*^2\preceq\kappa_*I\) by the unit diagonal. Thus
+\(\kappa_*^{-1}I\preceq G\preceq\kappa_*I\), and the same scaling gives
+condition at most \(\kappa_*\) for every shifted \(G+\lambda I\),
+\(\lambda\ge0\).
+
+For \(D=\mathrm{diag}(e^{z_i})\), \(M=D(G+\lambda I)D\) and even \(p\)
+of order \(\varepsilon^{-1}\log(2d)\), use
+
+\[F(z)=p^{-1}\log(\mathrm{tr}(M^p)\mathrm{tr}(M^{-p})),\qquad
+\nabla F=2\left(\frac{\mathrm{diag}(M^p)}{\mathrm{tr}(M^p)}
+-\frac{\mathrm{diag}(M^{-p})}{\mathrm{tr}(M^{-p})}\right).\]
+
+The error above \(\log\kappa_2(M)\) is at most \(2\log(d)/p\).
+Differentiating the traces twice and applying the weighted
+arithmetic--geometric mean inequality in an eigenbasis gives
+\(0\le h^T\nabla^2Fh\le8p\|h\|_\infty^2\). Comparing diagonal entries
+bounds the distance to an optimal log scaling modulo constants by
+\(\log\kappa_2(M)\), making a small gradient in one-norm a stopping
+criterion.
+
+For a doubling guess \(B\ge\kappa_*\), halve the shift from \(B\) to
+\(1/B\) and then remove it. Each transition changes the current scaled
+matrix by at most a factor two in Loewner order. The proposal combines
+sign descent with randomized spectral tests, Chebyshev inverse
+approximation of degree \(\widetilde O(\sqrt B)\), and fresh random sign
+probes to estimate both diagonals. The claimed
+\(\widetilde O_\varepsilon(T\sqrt{\kappa_*})\) real-arithmetic cost
+depends on controlling these tests through all adaptive iterations.
+Diagonal access is an additional assumption for a matrix supplied only
+through products.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{IE-40
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
