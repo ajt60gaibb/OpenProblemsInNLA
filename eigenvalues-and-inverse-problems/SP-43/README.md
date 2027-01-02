@@ -27,3 +27,9 @@ Onatski & Kargin (2025), conclusion and Theorems 3–4. [*The smallest singular 
 The authors get faster-than-polylogarithmic decay and bounds preventing arbitrarily fast collapse. Simulations motivate the polynomial-rate question.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed bounds place $`-\log\lambda_{\min}(CC^T/n)`$ between positive multiples of $`\sqrt{\log n}`$ with probability tending to one, ruling out a positive polynomial exponent. A localized trigonometric polynomial exploits a run of small Fourier weights, while interpolation on separated groups of exceptional frequencies yields the opposite bound. The argument leaves the limiting constant undetermined.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
