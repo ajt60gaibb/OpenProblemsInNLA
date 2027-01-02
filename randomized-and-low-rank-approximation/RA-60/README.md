@@ -29,3 +29,9 @@ Theorem 8.2 establishes some threshold. In the equal case the proved sufficient 
 The end of §8.2 also records that the proposed threshold holds when $`\min(a,b)=1`$. The unresolved range includes both parameters greater than one.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed proof gives rank $`b|X|+a|Y|-ab`$ by showing that one $`a\times b`$ matrix parametrizes the entire kernel. An agreement lemma counts independent constraints on linear maps that coincide at shared generic vectors. A random ordering then bounds the remaining degrees of freedom using the $`2ab`$ boundary vertices required by connectivity.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
