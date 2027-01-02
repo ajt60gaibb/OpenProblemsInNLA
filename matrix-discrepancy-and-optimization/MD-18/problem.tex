@@ -95,4 +95,49 @@ the geometry around a uniformly sampled solution.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{Isolation from a comparison of two constrained Gaussian
+matrices}\label{isolation-from-a-comparison-of-two-constrained-gaussian-matrices}
+
+Let \(Z=|\mathcal S|\) and let \(B\) count feasible signings with
+another solution at distance at most \(cN\). The proposed estimate is
+\(\mathbb E B\le\exp(-c'd^{2/3})\mathbb E Z\) for sufficiently small
+fixed \(c>0\). This controls a planted solution. For the uniform draw
+\textbf{after} sampling the matrices, the relevant quantity is
+\(\mathbb E[\mathbf1_{\{Z>0\}}B/Z]\), interpreting the ratio as zero on
+\(Z=0\). Splitting at \(Z=e^{-c'd^{2/3}/2}\mathbb E Z\) gives the
+sufficient additional condition
+
+\[\Pr\{Z< e^{-c'd^{2/3}/2}\mathbb E Z\}=o(1).\]
+
+High-probability existence alone does not provide this lower-tail
+estimate.
+
+The pair argument writes two normalized sums at relative distance
+\(\delta\) as \(S\pm\sqrt\delta H\) with \(S=\sqrt{1-\delta}G\) and
+independent normalized GOE matrices \(G,H\). Both constraints imply
+\(\|S\|\le\kappa\). On an \(\ell\)-dimensional eigenspace of \(S\) above
+\(\kappa-Kb\), they force the compression of \(H\) to have norm at most
+\(Kb/\sqrt\delta\). Its squared Frobenius norm has law
+\((2/d)\chi^2_{\ell(\ell+1)/2}\).
+
+Taking \(b=\gamma\delta^{2/3}\) with small \(\gamma\), the key extra
+estimate is \(\ell\gtrsim d\sqrt b\) except with probability
+\(O(e^{-c_1d^2b})\) under constrained GOE. The note proposes proving it
+by a change of variables fixing the two endpoints and comparing the
+resolvent traces at \(\kappa+b\) and \(\kappa+Kb\), using
+\href{https://arxiv.org/abs/2410.17887}{Maillard, Theorem 2.2} for the
+limiting second moment. A chi-square tail would then give pair
+suppression of order \(\exp(-c_2d^2\delta^{2/3})\) relative to one
+signing, absorbing the density comparison \(\exp(O(d^2\delta))\) and the
+neighbor count for small \(\delta\). The distinction between planted and
+uniformly sampled solutions remains essential.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{MD-18
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
