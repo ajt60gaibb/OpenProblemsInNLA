@@ -210,6 +210,30 @@ EXTERNAL_PROJECTS = {
         "statement_path": "pf09-counterexample/PF09Proof/Defs.lean",
         "entry_point": "pf09-counterexample/PF09Proof/Final.lean",
     },
+    "MI-41": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a",
+        "statement_path": "mi41-counterexample/MI41Proof/Defs.lean",
+        "entry_point": "mi41-counterexample/MI41Proof/Final.lean",
+    },
+    "IE-53": {
+        "repository": "https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean",
+        "revision": "8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a",
+        "statement_path": "ie53-restarted-cycles/IE53Proof/Defs.lean",
+        "entry_point": "ie53-restarted-cycles/IE53Proof/Final.lean",
+    },
+    "PF-15": {
+        "repository": "https://github.com/nuodeng33/open-math-lean-studies",
+        "revision": "fb39ea540f57f26c4fd22ac386cad83e9af86ec9",
+        "statement_path": "PolygonXC/Lean/PolygonXC/Worst.lean",
+        "entry_point": "PolygonXC/Lean/PolygonXC/Worst.lean",
+    },
+    "MF-31": {
+        "repository": "https://github.com/akhan343/Mathematics",
+        "revision": "4d5ca7966e746489dc612896b53505b64eb3de76",
+        "statement_path": "positive-stability/Direct.lean",
+        "entry_point": "positive-stability/lean/MF31/ThroughSix.lean",
+    },
 }
 
 

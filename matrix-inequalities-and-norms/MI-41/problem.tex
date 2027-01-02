@@ -52,7 +52,7 @@ two?\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Open\par}
+{\sffamily\small\bfseries\color{accent}Status: Lean verified\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -61,6 +61,41 @@ to specialist\par}
 \textbf{Rating rationale:} Three factors permit competing
 eigendirections even in the plane. The exact threshold would clarify how
 ordering affects the norm of small positive definite products.
+
+\subsection{Resolution (Lean-verified) --- 1 January
+2027}\label{resolution-lean-verified-1-january-2027}
+
+Susie Lu proves in Lean that the answer is yes. For the complex
+Hermitian positive definite matrices
+
+\[A=\begin{pmatrix}4&2+2i\\2-2i&4\end{pmatrix},\qquad
+B=\begin{pmatrix}25&-4-i\\-4+i&24\end{pmatrix},\qquad
+C=\begin{pmatrix}22&-1-i\\-1+i&25\end{pmatrix}\]
+
+the word \(CBCBA^2\), with \(d=2\) copies of each, has a larger spectral
+norm than each of the six grouped products \(X^2Y^2Z^2\).
+
+The counterexample and its proof were obtained through interaction
+between the author and Claude Opus 5.5, and are verified in Lean.
+
+A separate six-factor witness appears in the MI-41 note by
+\textit{magna2645} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{\#564}.
+
+\subsubsection{Lean proof and verification
+evidence}\label{lean-proof-and-verification-evidence}
+
+Folder
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/tree/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample}{\textit{mi41-counterexample/}}
+of \textit{Susie-Lu/proofs-of-matrix-conjectures-in-lean} at commit
+\textit{8a3cc4f} (Lean 4.34.1, Mathlib \textit{d13f23b7}, all
+dependencies pinned). Its theorem \textit{mi41\_counterexample} states
+this page's question in Lean and proves it with no hypotheses.
+\textit{\#print axioms} reports only \textit{propext},
+\textit{Classical.choice}, and \textit{Quot.sound}. The folder's
+\href{https://github.com/Susie-Lu/proofs-of-matrix-conjectures-in-lean/blob/8a3cc4f6aa0dde8d35e2314529e3c8056e9aba9a/mi41-counterexample/LEAN_VERIFICATION.md}{\textit{LEAN\_VERIFICATION.md}}
+compares the Lean statement with this page and gives the reproduction
+steps and the dated log. The catalog did not rerun these checks.
 
 \subsection{Problem statement}\label{problem-statement}
 

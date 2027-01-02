@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**15 problems with open targets.** 25 retained entries are excluded from the open count.
+**14 problems with open targets.** 26 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,6 @@
 | [MF-35](MF-35/README.md) | Critical exponents of perfect sparsity patterns | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](MF-35/problem.pdf) · [TeX](MF-35/problem.tex) |
 | [MF-36](MF-36/README.md) | Does the rescaled lowest eigenvalue of a three-matrix Karcher mean converge? | **🔵 OPEN** | hard | interesting to specialist | [PDF](MF-36/problem.pdf) · [TeX](MF-36/problem.tex) |
 | [MF-37](MF-37/README.md) | Quantifying a Toeplitz starting guess for the Karcher iteration | **🔵 OPEN** | challenging | interesting to specialist | [PDF](MF-37/problem.pdf) · [TeX](MF-37/problem.tex) |
-| [MF-38](MF-38/README.md) | Finite-precision near-optimality for a squared resolvent | **🔵 OPEN** | challenging | interesting to the community | [PDF](MF-38/problem.pdf) · [TeX](MF-38/problem.tex) |
 | [MF-39](MF-39/README.md) | Variation diminishing at the level of density | **🟡 PARTIAL** | challenging | interesting to specialist | [PDF](MF-39/problem.pdf) · [TeX](MF-39/problem.tex) |
 
 ## Retained entries outside the open count
@@ -50,6 +49,7 @@
 | [MF-24](MF-24/README.md) | A dimension-independent polynomial norm bound from super-identical pseudospectra | **🏆 LEAN VERIFIED** | challenging | interesting to the community | [PDF](MF-24/problem.pdf) · [TeX](MF-24/problem.tex) |
 | [MF-26](MF-26/README.md) | Common poles for the exponential integrator functions | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MF-26/problem.pdf) · [TeX](MF-26/problem.tex) |
 | [MF-33](MF-33/README.md) | Stability under strict almost-principal sign constraints | **🟠 SOLUTION CLAIMED** | challenging | interesting to specialist | [PDF](MF-33/problem.pdf) · [TeX](MF-33/problem.tex) |
+| [MF-38](MF-38/README.md) | Finite-precision near-optimality for a squared resolvent | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](MF-38/problem.pdf) · [TeX](MF-38/problem.tex) |
 | [SF-01](SF-01/README.md) | Preservation of real H-matrix structure by Newton square-root iterates | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](SF-01/problem.pdf) · [TeX](SF-01/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).
