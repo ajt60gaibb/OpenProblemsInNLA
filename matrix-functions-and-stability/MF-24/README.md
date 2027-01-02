@@ -113,3 +113,21 @@ dimension-independent bounds, sharp constants and successors to the four-mean
 paper found no full solution. The current arXiv version history still ends at
 v2, 9 July 2022. This is an older-source question supported by bounded searches;
 no 2026 explicit open-status reaffirmation was located.
+
+## Reversing digits in weighted shifts
+
+For the quantitative question left by Georg Maierhofer's counterexample, a proposed refinement is $`C_N\ge(2L)^{r/2}`$ when $`N\ge[(L+2)(2L+1)]^r`$ for integers $`L\ge2,r\ge1`$. Taking $`L=13`$ would give growth at least $`26^{-1/2}N^{\log(26)/(2\log(405))}`$ with exponent above $`1/4`$. This strengthening is separate from the Lean result.
+
+For the shift $`W_{i-1,i}=t^{h(i)-h(i-1)}`$, let $`h(ki+s)=f(i)+g(s)`$ for $`m`$ identical blocks of length $`k`$. Replacing $`f(i)`$ by $`-f(m-1-i)`$ reverses the bridge weights. In the leading-minor recurrence for $`(W-zI)^*(W-zI)+\eta I`$, a squared weight $`a`$ contributes
+
+```math
+\begin{pmatrix}u+a&-\rho a\\1&0\end{pmatrix}
+=\begin{pmatrix}u\\1\end{pmatrix}(1,0)+a\begin{pmatrix}1\\0\end{pmatrix}(1,-\rho),\quad
+\rho=|z|^2,\quad u=\rho+\eta.
+```
+
+Expanding the bridges into these two rank-one terms gives binary strings with initial and final state zero. The same internal transfer occurs between bridges, so reversing a string preserves its product of transition factors since the two directions of state change occur equally often. This proves shifted singular-value invariance. Successive reversals of prefixes of the most significant digits allow a single digit reversal for additive mixed-radix heights.
+
+The note takes $`r`$ digits of radix $`D=(L+2)(2L+1)`$, each written $`(j,s)`$ with value $`(L+2)j+s`$. For $`1\le b\le L`$ put $`H_b=1-b^2/(16rL^2)`$, $`f(L+b)=g(b)=H_b`$, $`f(0)=f(L)=g(0)=g(L+1)=0`$ and $`f(j)=1/2`$ for $`0< j< L`$. The selected differences run from $`(0,0)`$ or $`(L,L+1)`$ to $`(L+b,b)`$. Summing the corresponding monomials over all digit choices with coefficients $`t^{-2\sum H_b}`$ selects maximum height increments as $`t\to\infty`$. The proposed uniqueness argument uses strict concavity of $`H_b`$ to exclude alternate endpoints and the loss of at least $`1/2`$ from the upper bound of two for any decreasing digit. Before reversing the $`j`$ digits the limiting matrix is a $`2^r`$ by $`L^r`$ rectangle of ones. After reversal it is a partial permutation. The ratio of their norms gives the proposed bound, with common zero padding for larger orders.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MF-24 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. The existing Lean verification does not cover this supplementary argument.
