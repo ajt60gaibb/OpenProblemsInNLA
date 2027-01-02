@@ -27,3 +27,9 @@ Bourget, Alvarez Loya and McMillen (2016), Problem 6, symmetric positive case. [
 **Editorial formulation.** The constant off-diagonal case already exhibits mesh-dependent oscillation. Later smooth-symbol expansions do not address such jumps. [arXiv 1609.04125](https://arxiv.org/abs/1609.04125)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed correction separates endpoint terms, quadrature errors at the jumps and factors from reconnecting the tridiagonal blocks. For $`s=\lceil n\xi\rceil-n\xi`$ at a jump $`\xi`$, the incoming edge uses the left limit of $`c`$ when $`s<1/2`$ and the right limit otherwise. The note gives a closed formula for pieces absolutely continuous up to their ends and a trace expansion under weaker endpoint regularity.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
