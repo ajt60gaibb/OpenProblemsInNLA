@@ -7,8 +7,8 @@
 **Topic:** Orthogonalization  
 **Difficulty:** hard  
 **Importance:** interesting to specialist  
-**Status:** Open  
-**Last checked:** 2026-12-30
+**Status:** Solution claimed  
+**Last checked:** 2027-01-01
 
 **Rating rationale:** The triangular correction sends rounding errors from earlier projections into later blocks. Quantifying that amplification would clarify the reliability of a low-synchronization QR kernel.
 
@@ -28,4 +28,10 @@ Carson et al. (2022), §4.6 and Table 3. [*An overview of block Gram-Schmidt met
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
 
-**Proposed bound (1 January 2027).** Nima Sahraneshinsamani’s [IE-47 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/IE-47/IE-47.pdf) builds on the IE-47 note by magna2645 in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564). For the Householder and substitution kernels in §3, Theorem 1 proposes the stated bound with $`C=C'=10^{11}(m+n+1)^8`$, assuming sequential dot products and no underflow or overflow. The argument bounds the inverse of the triangular factor before estimating global orthogonality. The proof awaits independent review.
+## Solution claim — 1 January 2027
+
+Nima Sahraneshinsamani’s [IE-47 manuscript, v2](https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/IE-47/IE-47.pdf) builds on the IE-47 note by magna2645 in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564). For the Householder and substitution kernels in §3, Theorem 1 proposes the stated bound with $`C=C'=10^{11}(m+n+1)^8`$, assuming sequential dot products and no underflow or overflow. The argument bounds the inverse of the triangular factor before estimating global orthogonality.
+
+The catalog checked the lower-solve and strict block-upper extraction
+identities against Algorithm 10. The roundoff estimates for the stated
+Householder and substitution kernels await a full independent audit. [Submission #570](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/570).

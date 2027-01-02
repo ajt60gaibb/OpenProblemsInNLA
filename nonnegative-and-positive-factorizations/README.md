@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**16 problems with open targets.** 11 retained entries are excluded from the open count.
+**15 problems with open targets.** 12 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,6 @@
 | [PF-12](PF-12/README.md) | A universal vertex bound for PSD lifts | **🔵 OPEN** | extreme | broadly interesting | [PDF](PF-12/problem.pdf) · [TeX](PF-12/problem.tex) |
 | [PF-13](PF-13/README.md) | Can a size-four PSD lift have nine polygon vertices? | **🟡 PARTIAL** | hard | interesting to specialist | [PDF](PF-13/problem.pdf) · [TeX](PF-13/problem.tex) |
 | [PF-14](PF-14/README.md) | Exact PSD rank of regular polygons | **🟡 PARTIAL** | challenging | interesting to the community | [PDF](PF-14/problem.pdf) · [TeX](PF-14/problem.tex) |
-| [PF-15](PF-15/README.md) | Worst-case extension complexity of an arbitrary polygon | **🔵 OPEN** | extreme | interesting to the community | [PDF](PF-15/problem.pdf) · [TeX](PF-15/problem.tex) |
 | [PF-16](PF-16/README.md) | Removing the logarithmic gap for spanning trees | **🔵 OPEN** | challenging | broadly interesting | [PDF](PF-16/problem.pdf) · [TeX](PF-16/problem.tex) |
 | [PF-17](PF-17/README.md) | Does a three-dimensional middle space enforce separability? | **🔵 OPEN** | challenging | interesting to the community | [PDF](PF-17/problem.pdf) · [TeX](PF-17/problem.tex) |
 | [PF-18](PF-18/README.md) | The Werner endpoint as a rank-two matrix inequality | **🟡 PARTIAL** | extreme | broadly interesting | [PDF](PF-18/problem.pdf) · [TeX](PF-18/problem.tex) |
@@ -38,5 +37,6 @@
 | [PF-05](PF-05/README.md) | Infinitesimal rigidity detects unique size-two factors in the presence of zeros | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](PF-05/problem.pdf) · [TeX](PF-05/problem.tex) |
 | [PF-07](PF-07/README.md) | Real feasibility complexity of cp-rank | **🟠 SOLUTION CLAIMED** | challenging | broadly interesting | [PDF](PF-07/problem.pdf) · [TeX](PF-07/problem.tex) |
 | [PF-09](PF-09/README.md) | Five squares with separate permutation symmetry | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](PF-09/problem.pdf) · [TeX](PF-09/problem.tex) |
+| [PF-15](PF-15/README.md) | Worst-case extension complexity of an arbitrary polygon | **🏆 LEAN VERIFIED** | extreme | interesting to the community | [PDF](PF-15/problem.pdf) · [TeX](PF-15/problem.tex) |
 
 Ratings are editorial; each entry explains both ratings and the scope of its status evidence. [Definitions](../README.md#problem-status).

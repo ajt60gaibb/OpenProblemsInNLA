@@ -2,7 +2,7 @@
 
 [← All categories](../README.md) · [Full catalog](../CATALOG.md) · [Solved and claimed solutions](../RESOLVED.md)
 
-**27 problems with open targets.** 28 retained entries are excluded from the open count.
+**26 problems with open targets.** 29 retained entries are excluded from the open count.
 
 | ID | Problem | Status | Difficulty | Impact | Read / source |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,6 @@
 | [IE-43](IE-43/README.md) | Conjugate gradients as the inner solver in SPIR | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-43/problem.pdf) · [TeX](IE-43/problem.tex) |
 | [IE-44](IE-44/README.md) | Backward stability of refined LSQR on a nonsymmetric system | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-44/problem.pdf) · [TeX](IE-44/problem.tex) |
 | [IE-46](IE-46/README.md) | Selective replacement in rank-deficient block QR | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-46/problem.pdf) · [TeX](IE-46/problem.tex) |
-| [IE-47](IE-47/README.md) | Does a triangular solve preserve the BMGS bound? | **🔵 OPEN** | hard | interesting to specialist | [PDF](IE-47/problem.pdf) · [TeX](IE-47/problem.tex) |
 | [IE-48](IE-48/README.md) | Lagged normalization in compact WY block orthogonalization | **🔵 OPEN** | hard | interesting to the community | [PDF](IE-48/problem.pdf) · [TeX](IE-48/problem.tex) |
 | [IE-49](IE-49/README.md) | Backward accuracy when block GMRES columns converge at different times | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-49/problem.pdf) · [TeX](IE-49/problem.tex) |
 | [IE-51](IE-51/README.md) | Can a fixed window exploit a deltoid spectrum? | **🔵 OPEN** | challenging | interesting to the community | [PDF](IE-51/problem.pdf) · [TeX](IE-51/problem.tex) |
@@ -62,6 +61,7 @@
 | [IE-26](IE-26/README.md) | Sharp stability bounds for perturbed Fourier interpolation | **✅ SOLVED** | challenging | interesting to the community | [PDF](IE-26/problem.pdf) · [TeX](IE-26/problem.tex) |
 | [IE-28](IE-28/README.md) | Positive diagonal preconditioning with a nilpotent stiff limit | **🏆 LEAN VERIFIED** | challenging | interesting to specialist | [PDF](IE-28/problem.pdf) · [TeX](IE-28/problem.tex) |
 | [IE-45](IE-45/README.md) | Accelerated projected updates for weighted least squares | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](IE-45/problem.pdf) · [TeX](IE-45/problem.tex) |
+| [IE-47](IE-47/README.md) | Does a triangular solve preserve the BMGS bound? | **🟠 SOLUTION CLAIMED** | hard | interesting to specialist | [PDF](IE-47/problem.pdf) · [TeX](IE-47/problem.tex) |
 | [IE-50](IE-50/README.md) | Sharp convergence with prescribed matrix preconditioners | **⚪ NEEDS VERIFICATION** | challenging | interesting to the community | [PDF](IE-50/problem.pdf) · [TeX](IE-50/problem.tex) |
 | [IE-52](IE-52/README.md) | Does a gap between spectral and numerical radii force faster convergence? | **🟠 SOLUTION CLAIMED** | challenging | interesting to the community | [PDF](IE-52/problem.pdf) · [TeX](IE-52/problem.tex) |
 | [IE-53](IE-53/README.md) | Spectral support of a four-step restarted cycle | **🏆 LEAN VERIFIED** | hard | interesting to specialist | [PDF](IE-53/problem.pdf) · [TeX](IE-53/problem.tex) |

@@ -34,7 +34,7 @@ sparsity?},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}RA-25}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2027-01-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -51,7 +51,7 @@ unmasked Gaussian probes handle irregular sparsity?\par}
 \vspace{7pt}
 {\sffamily\small\textbf{Difficulty:} hard\quad\textbf{Importance:} interesting
 to specialist\par}
-{\sffamily\small\bfseries\color{accent}Status: Partially resolved\par}
+{\sffamily\small\bfseries\color{accent}Status: Solved\par}
 \vspace{4pt}
 {\color{accent}\hrule height 0.8pt}
 \vspace{6pt}
@@ -91,16 +91,43 @@ Exact recovery gives the required zero error when the input is supported
 on the mask. The difficulty is preserving relative error in the presence
 of unrestricted off-pattern entries.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Resolution --- 1 January
+2027}\label{resolution-1-january-2027}
 
-\textbf{Proposed bound (1 January 2027).} Nima Sahraneshinsamani's
+\textbf{Solved, affirmative.} Nima Sahraneshinsamani's
 \href{https://github.com/snima/OpenProblemsInNLA/blob/f05edee64c14411ddcb0023cf07cad06344f8fae/research/standalone-v2/RA-25/RA-25.pdf}{RA-25
-manuscript, v2} builds on the RA-25 note by magna2645 in
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561}{issue
-\#561}. Theorem 1 proposes \(O(s/\varepsilon+s\min\{s,\log(m+n)\})\)
-dense Gaussian probes. A fresh batch corrects a preliminary estimate.
-The probability guarantee is for each fixed input and mask and need not
-hold simultaneously for masks selected after seeing the responses. The
-proof awaits independent review.
+manuscript, v2}, §§2--3 and Lemma 2, builds on the RA-25 note by
+\textit{magna2645} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561}{\#561}.
+Codex independently audited the fresh-batch proof. Its
+\(O(s\log(m+n)+s/\varepsilon)\) probe count meets the catalog bound for
+each fixed input and mask.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/571}{Submission
+\#571}.
+
+Write \(D\) for the off-mask energy and \(X(B)\) for the on-mask squared
+error. Fresh Gaussian regression on \(d\) neighbors with width \(t>d+1\)
+has expected squared error \(d\nu/(t-d-1)\) for omitted energy \(\nu\).
+Conditioning on the other design columns gives the reciprocal chi-square
+mean for each coefficient.
+
+The mask graph is \(s\)-degenerate. Repeatedly remove all remaining
+vertices of degree at most \(4s\), giving \(O(\log(m+n))\) layers. Use
+an independent batch of width \(20s+2\) per layer and regress on all
+remaining neighbors, including the same layer. Commit each estimate
+once, after the layer. Off-mask squares contribute noise at most twice,
+and each earlier error contributes at most once. Summing gives
+\(\mathbb E X(B)\le(2D+\mathbb E X(B))/4\), hence
+\(\mathbb E X(B)\le2D/3\).
+
+Freeze \(B\) and subtract its products from a fresh batch of width
+\(s+2+\lceil20s/\varepsilon\rceil\). In a minimum-degree order, assign
+each edge to its earlier endpoint, with at most \(s\) design neighbors.
+Omitted residual energy sums to at most \(2D+X(B)\). Thus the corrected
+output \(C\) satisfies \(\mathbb E X(C)\le3\varepsilon D/20\). Markov
+gives \(D+X(C)\le(1+\varepsilon)^2D\) with probability at least \(0.9\).
+The algorithm uses polynomial work and is exact when \(D=0\).
+
+The manuscript separately proposes
+\(O(s/\varepsilon+s\min\{s,\log(m+n)\})\) probes.
 \end{document}

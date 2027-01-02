@@ -34,7 +34,7 @@ stability?},pdfauthor={Open Problems in Numerical Linear Algebra}}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{muted}OPEN PROBLEMS IN NUMERICAL LINEAR ALGEBRA}
 \fancyhead[R]{\sffamily\bfseries\footnotesize\color{accent}MF-31}
-\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2026-12-30}}
+\fancyfoot[L]{\parbox[b]{0.9\textwidth}{\sffamily\fontsize{8}{10}\selectfont\color{muted}Editorial ratings; a bounded search cannot certify that a problem remains unsolved.\\Literature check: 2027-01-01}}
 \fancyfoot[R]{\sffamily\footnotesize\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
@@ -87,6 +87,33 @@ The 2026 EACA proceedings, p.~151, still identify the question as open.
 See
 \href{https://www.ugr.es/~eaca2026/EACA2026_proceedings.pdf\#page=151}{paper}.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+\subsection{Lean-verified cases through order six --- 1 January
+2027}\label{lean-verified-cases-through-order-six-1-january-2027}
+
+Ashhad Khan's
+\href{https://github.com/akhan343/Mathematics/blob/4d5ca7966e746489dc612896b53505b64eb3de76/positive-stability/stability.pdf}{\emph{Positive
+stability of P²-matrices through order six}} proves that the two strict
+principal-minor conditions imply positive stability in every order
+through six. The unrestricted question remains open from order seven.
+The
+\href{https://github.com/akhan343/Mathematics/blob/4d5ca7966e746489dc612896b53505b64eb3de76/positive-stability/Direct.lean}{direct
+Lean statement} \textit{direct\_through\_six} takes the full matrix
+square before restricting its principal minors and tests each complex
+eigenvector for positive real part.
+
+The paper also shows that deleting any one principal index preserves the
+number of eigenvalues in the closed left half-plane, counted with
+multiplicity. It gives sharp sector bounds for rank-two perturbations of
+a scalar matrix. A separate result, \textit{MF31.stable\_seven\_cubic},
+covers order seven under a cubic matrix identity.
+
+The catalog checked the scope of the pinned declarations and reviewed
+the
+\href{https://github.com/akhan343/Mathematics/blob/4d5ca7966e746489dc612896b53505b64eb3de76/positive-stability/logs/axioms.txt}{axiom
+audit} and
+\href{https://github.com/akhan343/Mathematics/blob/4d5ca7966e746489dc612896b53505b64eb3de76/positive-stability/logs/kernel.txt}{fresh
+kernel replay} with Lean 4.37.0-rc1 and Mathlib \textit{31ce06ea}. The
+submission discloses AI assistance.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/568}{Submission
+\#568}.
 \end{document}
