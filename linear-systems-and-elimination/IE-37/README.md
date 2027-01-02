@@ -29,3 +29,9 @@ Gunawan, Peca-Medlin & Zhong (2026), §4.1, Conj. 2. [*Random permutations using
 The simple case repeats the same child and has a closed formula. Experiments support the claim with independent children, where the row operations on the trailing block depend on the other child.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed order-128 butterfly has a Schur complement after 15 eliminations whose entry in the original position $`(32,65)`$ exceeds $`\|U\|_{\max}`$ in magnitude. The construction tracks the preserved sum of rows 16 and 32 in that column. Perturbing the boundary rotations preserves the strict gap and makes every pivot unique, giving a positive-probability event for independent uniform angles.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

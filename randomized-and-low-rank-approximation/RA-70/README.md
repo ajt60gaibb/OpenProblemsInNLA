@@ -27,3 +27,9 @@ Liu et al. (2025), Thm. 4.1 and §6, second question. [*Quantum Speedup for Hype
 The upper bound matches the graph lower bound for bounded rank. The support improvement in [arXiv 2607.09074](https://arxiv.org/abs/2607.09074) concerns existence, leaving the quantum time question.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For $`n`$ a sufficiently large power of four, $`m=n^3`$, $`r=n/2`$ and $`\varepsilon=n^{-1/2}`$, the note proposes $`\widetilde O(n^3)`$ worst-case quantum time, below the conjectured $`\widetilde\Omega(n^{7/2})`$. The algorithm combines recursive sampling with effective resistance estimates and searches one endpoint position at a time. This challenges a uniform lower bound under the oracle convention that a padded endpoint list can be queried and uncomputed at unit cost per call.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

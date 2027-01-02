@@ -27,3 +27,9 @@ Seelmann (2013), Theorem 3.1 and Remark 3.2, finite-dimensional form. [*Notes on
 **Editorial formulation.** The sharp self-adjoint constant is $`\pi/2`$. The source records a universal upper bound below $`2.91`$ for normal coefficients and asks for the optimum.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed enclosure is $`A_N\le C\le A_N+48/N`$ for $`N\ge4`$. Here $`A_N`$ maximizes a weighted Cauchy matrix nuclear norm times the spectral separation over two disjoint finite grid sets and quantized probability weights. Localization and rounding would give arbitrary accuracy at the cost of a large enumeration. Whether a fixed lattice is extremal remains open.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

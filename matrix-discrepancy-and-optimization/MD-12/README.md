@@ -27,3 +27,9 @@ Ling (2026), Conjecture 2.11 and (1.3). [*Improved Global Landscape Guarantees f
 The paper proves a smaller sufficient threshold. A twisted configuration at equality precludes raising the proposed strict bound. The scalar-block threshold is known.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed counterexample to Ling’s threshold takes $`d=128`$, $`p=130`$ and a stack of blocks with a small nonzero mean. It places the positive spectrum in $`[1,651/323]`$, with the upper endpoint $`1/41667`$ below $`260/129`$. The argument reduces the second-order condition to four scalar quadratics and replaces Haar averages by a finite distribution matching moments through degree four.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

@@ -148,4 +148,57 @@ and Appendix B.1} and its \href{https://doi.org/10.1137/25M176622X}{2026
 journal record}. Constant-factor polynomial-time HSS approximation
 remains unresolved. Constant-factor and later HSS searches found no
 solution; the known depth-dependent factor is weaker than this target.
+
+\subsection{Random deletion of singular directions in HSS
+approximation}\label{random-deletion-of-singular-directions-in-hss-approximation}
+
+A proposed randomized deletion algorithm works with output cut rank
+\(r\ge k\) on the original tree and yields
+
+\[\mathbb E\|A-B\|_F^2\le\frac{r+1}{r+1-k}\,E_{L,k}(A).\]
+
+For a current cut \(X=U\Sigma V^\top\) of rank \(m>r\) choose one
+positive singular direction \(j\) with probability \(\sigma_j^{-2}/Z\),
+where \(Z=\sum_i\sigma_i^{-2}\). This is implemented by minimizing
+\(\sigma_i^2(g_i^2+h_i^2)\) over independent standard Gaussian pairs,
+using the exponential race. Apply \(I-u_ju_j^\top\) on the cut and, for
+analysis only, to the matching cut \(Y\) of a comparison matrix
+initially in \(\mathcal S_{L,k}\). If \(Y\) has rank at most \(k\), the
+expected squared losses satisfy
+
+\[\mathbb E\|u_j^\top X\|^2=m/Z,\qquad
+\mathbb E\|u_j^\top(X-Y)\|^2
+=Z^{-1}\|V^\top-\Sigma^{-1}U^\top Y\|_F^2
+\ge(m-k)/Z.\]
+
+The inequality uses the \(m\) unit singular values of \(V^\top\).
+Process all row cuts with descendants first, then do the same on the
+transpose. Earlier descendant projections act on a later ancestor cut by
+a common row map. On an opposite cut each projection either misses the
+rectangle or applies a common row map, by nesting or disjointness. Hence
+the required comparison ranks hold. On an already processed cut, a later
+ancestor's deleted left singular vector restricts to the retained column
+space because the ancestor complement is smaller. This preserves the
+rank bound and orthogonality to every past deletion. The transpose pass
+preserves these spaces by column combinations or leaves them untouched.
+
+Consequently the squared output error is the sum of the squared
+deletions, while the squared losses on the comparison difference
+telescope to at most its initial squared norm. The ratio \(m/(m-k)\) is
+at most \((r+1)/(r+1-k)\), giving the proposed bound. Even recomputing
+SVDs at every deletion costs \(O(N^5)\) in the stated model. The factor
+is \(k+1\) at the required rank, including two for \(k=1\), and below
+two at rank \(2k\). The latter relaxes the rank constraint. For
+\(X=I_{k+1}\), some unit \(v\) has \(\mathbb E|u^\top v|^2\le1/(k+1)\)
+for any random unit deletion direction \(u\). Taking \(Y=I-vv^\top\)
+shows the limitation of this local comparison, leaving the uniform
+constant at rank \(k\) open.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{RE-01
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}

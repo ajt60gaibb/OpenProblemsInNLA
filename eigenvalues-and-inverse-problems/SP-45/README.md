@@ -35,3 +35,9 @@ Han withdrew Theorem 2.1. The conjectured local law would imply this count. A gl
 The circular law in [arXiv 2611.25547](https://arxiv.org/abs/2611.25547) concerns global eigenvalue measures. The present question asks for fine singular-value counts under moment assumptions alone on the standardized entries.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+At a fixed admissible shift $`z`$, the note proposes to bound the first and reciprocal moments of $`\det((X-zI)^*(X-zI)+t^2I)`$ at $`t=2/W`$ and $`4/W`$. Each singular value below $`2/W`$ after truncation contributes a factor of at least $`5/2`$ to the determinant ratio. The proposed count uses only the moment and variance-profile hypotheses and would leave Han’s entrywise local law open.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

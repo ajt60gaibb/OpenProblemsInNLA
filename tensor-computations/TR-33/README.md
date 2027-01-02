@@ -27,3 +27,9 @@ Bachmayr, Eisenmann, Kieri and Uschmajew (2020), Problem 2.1 and final paragraph
 **Editorial formulation.** The subsequent spatial convergence result at prescribed rank leaves the rank limit untreated. [DOI 10.1007/s00211-025-01465-8](https://doi.org/10.1007/s00211-025-01465-8)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed sufficient condition uses the minimum $`a_q`$ of the $`q`$th Schmidt value over time and the maximum $`b_q`$ of the Hilbert–Schmidt tail after rank $`q`$. For infinite rank at every time and the stated Sobolev regularity, the note requires $`\sum_{q\ge1}a_q\log(b_{q-1}/b_q)=\infty`$. Testing with the negative Laplacian gives a rank-independent residual estimate, and a comparison inequality then yields convergence in $`C([0,T];L^2)`$ and $`L^2(0,T;H^1_0)`$ for the assumed flows. Ordinary exponential decay alone does not imply this tail condition.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

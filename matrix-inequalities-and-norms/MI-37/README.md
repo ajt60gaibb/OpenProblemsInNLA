@@ -27,3 +27,9 @@ Tripodo (2026), Cor. 2 and Remark 7, extension to larger sparsity budgets. [*Pro
 **Editorial formulation.** The preprint proves the bound for $`3\le r\le14`$ and identifies why its auxiliary inequality fails at 15. Projective planes give sharp examples when available.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed extension of Tripodo’s determinant bound allows nonuniform row and column degrees. Normalizing both sets of degrees gives two local spectral moment estimates. A scalar convexity argument controls the cost of reversing the normalization, yielding a proposed bound in terms of mean degree $`R\ge14`$ and hence the stated integer budgets $`r\ge15`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

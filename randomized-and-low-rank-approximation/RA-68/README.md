@@ -33,3 +33,9 @@ Menon (2024), §14.1 equations (14.1)–(14.5), Gaussian specialization. [*The g
 **Editorial formulation.** Shin and Yun (2026) analyze a deterministic family of factor initializations and report numerical evidence for Gaussian factors. Gaussian initialization of the product itself is a different distribution. [arXiv 2603.04703](https://arxiv.org/abs/2603.04703)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+Using a signed singular value, the note predicts a symmetric limit with diagonal entries one and a common off-diagonal entry $`X`$. For either determinant sign, $`X`$ is uniform on $`\{-1,1\}`$ except when $`N=2`$ and $`\det G>0`$, in which case its proposed density is $`1/(\sqrt{2}(1+x^2)^{3/2})`$ on $`(-1,1)`$. This law assumes Gaussian initialization of the product and takes the infinite-time limit before sending the scale to zero.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

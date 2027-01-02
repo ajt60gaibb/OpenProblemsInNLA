@@ -27,3 +27,9 @@ Garamvölgyi et al. (2025), §8.4, extension of Lemma 1.5(a). [*Sufficient condi
 The real framework version concerns real Gram representations. The authors propose complex uniqueness, where transpose is used without conjugation. This uses a different variety from the alternating-matrix conjecture.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed proof specializes the bilinear argument of RA-62 to the symmetric form $`J=I_d`$ over $`\mathbb C`$. A diagonal observation contributes the constraint $`2p_i^\top\dot p_i=0`$ and forces the local change of basis to preserve the form. Agreement of the local maps would give $`Q=BP`$ with $`B^\top B=I_d`$ for every competing factorization, including those initially allowed to have lower rank.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

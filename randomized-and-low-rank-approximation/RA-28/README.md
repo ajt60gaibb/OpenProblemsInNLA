@@ -27,3 +27,9 @@ Bhattacharjee et al. (2024 version), Thms. 6–7. [*Universal Matrix Sparsifiers
 **Editorial formulation.** The adaptive lower bound is $`\Omega(n/\varepsilon^2)`$. The nonadaptive complexity is $`\widetilde\Theta(n/\varepsilon^4)`$. Randomized eigenvalue estimates do not resolve the deterministic oracle problem.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed lower bound follows the deterministic algorithm on zero and fills the unread positions in the $`\lceil9\varepsilon^2 n\rceil`$ least queried rows with ones. For at most $`n/(4096\varepsilon^4)`$ queries, this binary matrix has nuclear norm at most $`n`$ and top singular value above $`2\varepsilon n`$, yet yields the same transcript. Together with the nonadaptive upper bound of Bhattacharjee et al., this would give $`\widetilde\Theta(n/\varepsilon^4)`$ even with adaptivity.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

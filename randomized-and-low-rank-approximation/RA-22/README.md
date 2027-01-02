@@ -73,3 +73,24 @@ Taking the supremum over $`C`$ and applying [Epperly–Webber, Theorem 3.3](http
 The matching upper bound is their Theorem 3.2 for a full-rank rotation-invariant sketch: writing $`Y=A\Omega`$ and $`Z=A^\top A\Omega`$, the projection estimator is available from the given data as $`Y(Y^\top Y)^\dagger Z^\top`$. The reflection argument also applies over the complex field using the conjugate transpose, unitary Haar measure, and the complex constant in Theorem 3.3.
 
 **Lean evidence and scope:** [Reflection certificate](../../references/ra22-reflection-2026-12-30/README.md). Lean 4.33.1 checks the new real-matrix reduction through the normalized minimax comparison, with only the standard axioms. The published sharp lower bound (Theorem 3.3), existence and selection of the orthogonal projector and normalized Haar law, and positivity of the rank-tail denominator are used separately in the written argument; these are not formalized end-to-end here. The catalog status is **Solution claimed**, not **Lean verified**, pending independent review of the complete target.
+
+## A minimax formula for Schatten losses
+
+An extension of the [reflection argument in PR #514](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/514) concerns expected powers of Schatten loss. Put $`d=r-\ell`$, $`k=r-q`$. For a uniform $`r\times d`$ orthonormal frame $`N`$ let $`N_b`$ be its bottom $`k`$ rows and $`W=N_b^*N_b`$. For $`2\le p<\infty`$ and $`1\le t\le p`$, the proposed minimax value of $`\mathbb E(\|A-\widehat A\|_{S_p}/\|A-A_q\|_{S_p})^t`$ is
+
+```math
+\mathbb E\left(k^{-1}\mathrm{tr}\,W^{-p/2}\right)^{t/p}.
+```
+
+For the operator norm the proposed value is $`\mathbb E\lambda_{\min}(W)^{-t/2}`$ for finite $`t\ge1`$. Infinite expectations are allowed. The two reflected inputs have the same observations and opposite residuals about $`P_{A\Omega}A`$. Convexity of the powered norm therefore makes projection optimal on average for uniform singular frames at each fixed spectrum. The projection is computable from the two samples, and a Haar sketch achieves that averaged risk for every orientation.
+
+In singular coordinates write $`\Sigma`$ for the nonzero singular values and $`D`$ for their bottom $`k`$ entries as a diagonal matrix. The unscaled sketch complement has frame $`N`$, so the projected left complement has range $`\Sigma^{-1}N`$. The residual squared singular values are the eigenvalues of $`M=(N^*\Sigma^{-2}N)^{-1}`$. With $`N_b=JW^{1/2}`$, the frame $`J`$ is uniform independently of $`W`$. Dropping the top block and applying the inverse-compression inequality gives
+
+```math
+M\preceq W^{-1/2}(J^*D^{-2}J)^{-1}W^{-1/2}
+\preceq W^{-1/2}J^*D^2J W^{-1/2}.
+```
+
+For $`s=p/2`$ apply Araki–Lieb–Thirring to the last term. Rotation invariance and scalar Jensen on the compression eigenvectors give $`\mathbb E_J (J^*D^2J)^s\preceq k^{-1}\mathrm{tr}(D^{2s})I`$. Conditional Jensen for $`t/p`$ gives the proposed bound. Taking $`\Sigma=\mathrm{diag}(aI_q,I_k)`$ and sending $`a`$ to infinity gives $`M\uparrow W^{-1}`$ and sharpness by monotone convergence. The original question concerns the real $`p=t=2`$ case.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [RA-22 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.

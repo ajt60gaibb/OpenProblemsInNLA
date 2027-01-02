@@ -27,3 +27,9 @@ Kothari, Moitra and Wein (2024), §2.4, third bullet. [*Overcomplete Tensor Deco
 Dastidar, Weicht and Wein raise the generic guarantee to roughly $`n^2/2`$. Even the conjectured threshold for their subspace algorithm stops near $`n^2/\sqrt2`$. [arXiv 2504.17947](https://arxiv.org/abs/2504.17947)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes deterministic recovery in $`n^{O_\epsilon(1)}`$ exact operations for fixed $`\epsilon>0`$ and sufficiently large $`n`$. A block specialization is used to show that the separately symmetric part of a bounded tensor power of the flattening column space has dimension exactly $`r`$. Contractions then reduce recovery to simultaneous diagonalization. The note also gives a small-size obstruction for $`n=2`$ and $`\epsilon=1/4`$, where the rank-three parametrization has positive-dimensional generic fibers.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

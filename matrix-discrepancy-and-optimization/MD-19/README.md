@@ -27,3 +27,9 @@ Maillard (2024), Open Question 1.1 and equation (34). [*Average-case matrix disc
 **Editorial formulation.** The first moment uses a single constrained spectrum. Theorem 1.9 gives conditional evidence that the second-moment technique can fail before signings disappear. Subsequent algorithmic bounds do not evaluate this moment. [arXiv 2610.01591](https://arxiv.org/abs/2610.01591)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note groups pairs of signings by their absolute overlap $`q`$ and proposes a variational formula balancing the joint GOE confinement exponent against the entropy cost. The predicted equality region in $`\tau`$ is a closed half-line. The maximization includes the limiting value $`(1-\kappa^2/4)^4/2`$ at zero overlap. This threshold concerns the second moment alone and leaves the probability of finding a feasible signing open.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

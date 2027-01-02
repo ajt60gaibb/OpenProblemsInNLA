@@ -44,9 +44,15 @@ We welcome counterexamples, proofs and pointers to earlier formulations.
 
 ## Special thanks
 
-Special thanks to **George Stepaniants**, **Matthew J. Colbrook**, and **Sidney Holden** for their substantial contributions to this repository so far, and to everyone else who has contributed to the repository or emailed additions and corrections.
+Special thanks to **George Stepaniants**, **Matthew J. Colbrook**, and **Sidney Holden** for their substantial contributions throughout the collection.
 
-We also thank **Sergei Grudsky** for his careful reading and important contribution to [MF-21](matrix-functions-and-stability/MF-21/README.md).
+**Marcus Webb** showed that the exact maximum degree in [MF-14](matrix-functions-and-stability/MF-14/README.md) is 47. **Wenqi Zhu** and **Ping Nie** resolved several problems in tensor computations, including [TR-29](tensor-computations/TR-29/README.md).
+
+On [SP-08](eigenvalues-and-inverse-problems/SP-08/README.md), **Nima Sahraneshinsamani** developed a Perron moment bound. **Ezzeri Esa** built on this work and Sidney Holden’s earlier analysis to prove the spectral spread conjecture in all dimensions.
+
+We also thank **Emiel Lorist** and **Mark Veraar** for their work on [MF-17](matrix-functions-and-stability/MF-17/README.md), for recognizing that the result goes beyond the original conjecture, and for developing a new functional calculus.
+
+We thank **Sergei Grudsky** for his careful reading and important contribution to [MF-21](matrix-functions-and-stability/MF-21/README.md), and everyone who has contributed to the repository or sent additions and corrections by email.
 
 If you would like to get involved but don't know how, please email [townsend@cornell.edu](mailto:townsend@cornell.edu).
 
@@ -163,7 +169,10 @@ See the [licensing guide](docs/licensing/README.md) for Apache 2.0 coverage of s
 
 ## Citing this collection
 
-If you use this collection, please cite:
+If you use this repository in any way to derive or reproduce an answer, **you must cite it in the answer itself.**
+This requirement applies to chat conversations too. Whether a person or an AI assistant writes the response, include the collection’s title and a link to the relevant problem page.
+
+For a bibliography, use the following BibTeX entry.
 
 ```bibtex
 @misc{townsend2026openproblemsnla,

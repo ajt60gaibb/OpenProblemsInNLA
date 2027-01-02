@@ -27,3 +27,9 @@ Serra-Capizzano (2025), RP 1, Definition 3 and proposed Theorem 3, finite-partit
 **Editorial formulation.** The paper proposes a stochastic transfer principle. Here the construction asks for simultaneous algebra operations and recovery of the full random symbol, which is stronger than recovering a scalar limiting law.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed isometry uses $`\sum_j\min(1,s_j(X))=\min_{X=R+N}(\mathrm{rank}(R)+\|N\|_*)`$ to identify stochastic approximation with convergence in the stated distance. Refining finite probability partitions gives the distance identity from deterministic block GLT theory, and completion yields all jointly measurable fields on the same probability space. A singular-value truncation argument handles multiplication even for unbounded symbols.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

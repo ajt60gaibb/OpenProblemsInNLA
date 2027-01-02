@@ -27,3 +27,9 @@ Yin et al. (2026), Problem 2, Thm. 3.1 and §6. [*AeroSketch: Near-Optimal Time 
 AeroSketch gives a randomized update with an extra logarithmic factor for bounded row norms. This is the normalized sliding-window version of the authors’ deterministic target.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed deterministic algorithm extracts large rows by a Cholesky test, timestamps them and periodically compresses the residual by congruence elimination. Charging each compression to the discarded trace or to the number of arrivals gives $`O(d/\varepsilon)`$ words and amortized work per arrival. This counts a real number or timestamp as one word and assumes unit-cost exact arithmetic, comparisons and square roots.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

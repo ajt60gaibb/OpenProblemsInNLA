@@ -27,3 +27,9 @@ Li, Lin & Woodruff (2023), p. 3, Open Problems. [arXiv 2307.05117](https://arxiv
 **Editorial formulation.** The authors obtain $`\Omega(sd^2+sd/\varepsilon)`$ versus $`\widetilde O(sd^2/\varepsilon+sd/\mathop{\mathrm{poly}}\nolimits(\varepsilon))`$. The high-dimensional regime alone leaves an inverse-accuracy factor.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For fixed $`1< p<2`$ and $`n\ge d/\varepsilon`$, the proposed bit complexity is $`\widetilde\Theta_p(sd^2+sd/\varepsilon)`$ for $`s\ge2`$ and $`\widetilde\Theta_p(d^2)`$ for one server. The protocol exchanges indices and probabilities for $`\widetilde O_p(d/\varepsilon)`$ rows, then requests full data for only $`\widetilde O_p(d)`$ rows per iteration to approximate the nonlinear remainder. The model allows public randomness and unrestricted local computation.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

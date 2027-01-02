@@ -27,3 +27,9 @@ Laikhuram & Lin (2025), §5, p. 19. [*Inverse eigenvalue problem for discrete Sc
 Ordinary spectral realizability on a cycle is characterized by alternating interlacing. The extra commutator condition is left open.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed construction puts each distinct eigenvalue on one Jacobi path and each repeated eigenvalue on a second path. Flipping an edge sign gives a parity constraint that allows the endpoint weights to be matched. With unrestricted real edge signs, an implicit function argument then joins the paths while preserving the spectrum and making the supported variations span all symmetric eigenspace blocks.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

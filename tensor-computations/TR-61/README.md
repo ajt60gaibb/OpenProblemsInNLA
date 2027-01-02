@@ -29,3 +29,9 @@ Their generic guarantee for three independent lists does not include the diagona
 The asymptotic guarantee is required for all sufficiently large $`n`$ at each fixed $`\epsilon`$.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed algorithm splits each vector into a fixed number of leading coordinates and a tail, then applies the Koszul–Young flattening of Kothari, Moitra and Wein to the resulting partially symmetric subtensor. The key observation is that the row and column rank conditions involve separate pairs of lists and remain generically compatible when the two tail lists coincide. A matrix pencil recovers the tail lines, and a linear solve restores the individual cubes for fixed $`\epsilon`$ and sufficiently large $`n`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

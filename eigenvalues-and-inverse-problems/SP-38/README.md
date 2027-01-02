@@ -27,3 +27,9 @@ Baragaña, Dopico, Marcaida & Roca (2025), §7. [*Polynomial and rational matric
 **Editorial formulation.** Symmetric specialization of the authors’ structured realization question. Their unrestricted theorem handles all four lists. This is exact prescription, beyond classifying generic bundles.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed exact test first matches the row and column lists and the two null-space lists, requiring the same degree sum for all four. Using the SP-35 factorization $`P=ESE^T`$, it reduces realization to a symmetric matrix $`S`$ of order equal to the normal rank, with $`\deg S_{ij}\le d-\mu_i-\mu_j`$ for column degrees $`\mu_i`$. A Gröbner basis test imposes the minimum orders of vanishing of minors at each specified root and at infinity. The null-space indices enter this final test only through their sum.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

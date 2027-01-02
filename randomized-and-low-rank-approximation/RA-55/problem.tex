@@ -89,4 +89,51 @@ this logarithm and permits additional restored memory.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{Optimal support with polylogarithmic
+workspace}\label{optimal-support-with-polylogarithmic-workspace}
+
+The proposed algorithm uses \((\log n)^{O(1)}\) work bits and
+quasipolynomial time. With \(m\) current edges, put \(C=L+P\) for the
+kernel projector \(P\) of \(L\) and
+\(A_i=w_i C^{-1/2}b_i b_i^\top C^{-1/2}\). Choose a power of two
+\(\sigma\) with \(64n/m\le\sigma^2<256n/m\). Since \(\sum_i A_i=I-P\),
+at most \(m/64\) edges have trace above \(\sigma^2\). Freeze those
+edges. On the remainder \(M_i=A_i/\sigma\) satisfies
+\(\sum_i M_i^2\preceq I\) by rank one.
+
+For \(R=\lceil\log_2(2n)\rceil\) and \(X=\sum_i z_i M_i\), the proposed
+barrier uses \(B_\pm=(uI\mp X)^{-1}\) and
+
+\[\Phi=\frac1n\sum_{\pm}\sum_{j=1}^R(j+1)^5\mathrm{tr}(B_\pm^j),
+\qquad \Psi=\Phi-\|z\|^2/m .\]
+
+Start at \(z=0,u=1024\). Try sign increments of size
+\(\delta=2^{-30}R^{-6}\) on unsaturated, unfrozen coordinates passing
+\(\mathrm{tr}(M_iB_\pm^l)\le\sigma/(l+1)^2\) for \(1\le l\le R\),
+raising \(u\) by \(256\delta^2\). The local tests control the expected
+quadratic coefficient because
+\(\mathrm{tr}(B^lM_i B^kM_i)=\mathrm{tr}(M_iB^l)\mathrm{tr}(M_iB^k)\).
+The notes use \(2R\)-wise independent signs for a trace moment estimate
+and average the two orientations to cancel linear terms.
+
+If \(\Psi\) decreases by \(\delta^2/4\) per step with positive barriers
+until half the coordinates saturate, \(\Psi\ge-1\) bounds the step count
+by \(8/\delta^2\) and \(u\le3072\). Flipping signs globally then deletes
+at least a quarter of the edges under reweighting by \(1+z_i\), with
+relative error at most \(3072\sigma\). These errors sum geometrically
+backwards until \(m=O(n/\varepsilon^2)\). The proposed implementation
+keeps successful seeds and orientations and recursively recomputes each
+weight for the output scan. The barrier decrease and circuit-space
+estimates need audit. A stricter workspace bound
+\(O(\log n\,(\log\log n)^{O(1)})\) does not follow from a
+polylogarithmic bound alone.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{RA-55
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}

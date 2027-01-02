@@ -27,3 +27,9 @@ Park (2026), §1.3, irrational remainder of the discreteness question. [*Finite-
 Finite-rank rigidity gives conditional results for irrational powers. Rational exponents admit polynomial identities unavailable here. See also [arXiv 2609.32973](https://arxiv.org/abs/2609.32973)
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes a stronger statement for every irrational $`p>0`$. Any subset of the real unit sphere on which $`|x^Ty|^p`$ is a positive semidefinite kernel would be finite. The second variation puts the support of a minimizer in this class. The proposed proof extends an accumulating set to a complex analytic germ, then uses the impossibility of a zero of irrational order to continue the germ beyond a purported bound.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

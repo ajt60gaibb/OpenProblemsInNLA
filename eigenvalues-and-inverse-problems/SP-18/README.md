@@ -27,3 +27,9 @@ Amsel et al. (2023), Theorem 4, §§4.1 and 5. [*Nearly Optimal Approximation of
 **Editorial formulation.** The exponential product estimate is far above observed losses. The Stieltjes result [arXiv 2608.07160](https://arxiv.org/abs/2608.07160) does not include general repeated poles.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed exact-arithmetic estimate bounds the ratio by $`1+\mathrm e\sqrt{K/q}`$ for every $`K>1`$ using nonnegative resolvent coefficients in a signed Lanczos basis. It predicts sharp order $`1+\sqrt{K/q}`$ for $`K\ge4`$ and exponential decay in $`q`$ for fixed $`1< K<4`$. The latter estimate reduces the worst case to relative polynomial approximation of $`\sum_{j=1}^q K^{j-1}x^{-j}`$ on $`[1,K]`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

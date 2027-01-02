@@ -27,3 +27,9 @@ Bhattacharjee et al. (2024 version), question following Thm. 10. [*Universal Mat
 **Editorial formulation.** The paper attains this scale for binary PSD inputs and proves a lower bound even for estimating the spectrum. A general deterministic reconstruction would be stronger than eigenvalue estimation alone.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed deterministic construction merges lists of Gram vectors up a balanced tree, preserving a one-sided bound on each regularized covariance. A matrix exponential potential guarantees a small sublist at every merge, and a final Nyström projection uses $`O(n\log^3(2n)/\varepsilon)`$ entry queries in total. The bound concerns queries only, since selecting a sublist can involve exhaustive search.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

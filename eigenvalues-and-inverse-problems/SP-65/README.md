@@ -33,3 +33,9 @@ Shapiro (2026), §11, explicit quadratic test case. [*The enigma of locally Toep
 **Editorial formulation.** The preprint asks about switching at junctions and successive piecewise-linear approximations. This test isolates the order of limits. Uniform convergence of potentials supplies only an operator-norm estimate.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes that all limits exist and that the interpolants yield the law of $`2\cos T+i(X+X^2)`$ for independent uniform $`T\in[0,\pi]`$ and $`X\in[0,1]`$. On each affine piece it uses modified Bessel functions to show that mode coupling at a slope change has order $`1/N`$ for almost every energy. Shapiro’s Main Theorem for the smooth potential then gives a different logarithmic potential on an open set.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

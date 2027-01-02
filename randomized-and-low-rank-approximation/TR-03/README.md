@@ -64,3 +64,22 @@ Searches included `"minimax" "volume sampling" "2026"`, `"volume sampling" "wors
 ## Audit — 2026-09-10
 
 Rechecked [workshop Problem 4.7 and equations (15)–(16)](https://arxiv.org/html/2602.05394v3). They support the stated spectral-minimax subquestion. Volume-sampling, worst-spectrum, and tightness searches found no sharp joint estimate for the displayed ratio; generic subset guarantees leave its quantifier order unresolved.
+
+## A complementary bound for coordinate selection
+
+The proposed complementary estimate is $`R_{n,k}\le C\sqrt{n-k}`$. With Sidney Holden’s Theorem 1.1 above, this would give $`O(\sqrt{\min(k,n-k)})`$. The argument builds on his repeated rows and common rotation. A matching lower bound remains open.
+
+Order the spectrum decreasingly, normalize $`e_{k+1}/e_k=1`$ and put $`m=n-k`$. For omitted indices $`J`$, the error is $`\mathrm{tr}(((K^{-1})_{JJ})^{-1})`$ by Schur complementation. Rotate the first $`k+p`$ precision eigenvalues to a constant diagonal, leaving the others separate. At least $`p`$ omitted coordinates occur in this block. The harmonic mean bound gives
+
+```math
+x_k\ge \frac{(k+p)p}{\sum_{i\le k+p}\lambda_i^{-1}},
+\qquad 1\le p\le m.
+```
+
+In particular $`p=1`$ gives $`R_{n,k}\le m`$, since weighting each $`(k+1)`$-subset by its eigenvalue product and summing the reciprocals within it yields $`m e_k`$ in total.
+
+The proposed improvement uses $`T=\sum_{i>k}\min(1,\lambda_i)`$. For $`T\ge\sqrt m`$, take $`p`$ equal to the number of tail eigenvalues at least $`1/(2\sqrt m)`$. Product-weighted sampling gives $`\sum_{i\le k}(1+\lambda_i)^{-1}\le T`$ by counting exclusions in the head and inclusions in the tail, using log-concavity of the elementary symmetric functions. Since $`p\min(1,\lambda_k)\ge T/2`$, the denominator above is at most $`4p+2p\sqrt m`$. This proves the desired order in this range.
+
+For the difficult regime $`1\le T<\sqrt m`$, the note caps the small eigenvalues at $`T/\sqrt m`$ and repeats the rows of a normalized Gaussian frame. Many repeated or zero rows among the omitted coordinates give a large kernel on which to compress the precision matrix. With nearly all rows distinct, the required estimate is a lower bound on an inverse trace after discarding $`O(\sqrt m)`$ leading eigenvalues. The simultaneous rotation estimate in the note is crucial here. The rotation must work for every omitted set before the minimization over coordinates.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [TR-03 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.

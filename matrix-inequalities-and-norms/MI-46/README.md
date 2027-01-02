@@ -27,3 +27,9 @@ Levene (2026), Question 6.1(b). [arXiv 2611.08419](https://arxiv.org/abs/2611.08
 Theorem 1.1 proves a half-line starting at a much larger threshold. The off-diagonal mask attains two.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed construction covers an interval starting at two by varying the branching numbers of rooted trees attached to three choices of a bipartite core, extending Levene’s method. For larger values it uses Shearer’s caterpillar construction to approximate the desired spectral radius from below. Binary masks built from the finite graphs can then be combined by a countable direct sum to attain the supremum.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

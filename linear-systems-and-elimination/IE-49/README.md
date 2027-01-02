@@ -27,3 +27,9 @@ Buttari et al., §6, block GMRES discussion around (6.19). [paper](https://www-p
 **Editorial formulation.** This version specifies the orthogonalization and error criterion. The paper identifies the difficulty after the first right-hand side converges. The open issue is reiterated in [arXiv 2408.10109](https://arxiv.org/abs/2408.10109).
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed block GMRES policy continues to a square basis, using selective reorthogonalization and replacing a failed direction with a projected coordinate vector. Two block sweeps reduce the projection error to order $`u`$ up to polynomial dimension factors, allowing a separate backward error estimate for each right-hand side. The argument assumes sufficiently small $`p(n)u\kappa_2(A)`$ for a fixed polynomial $`p`$ and requires no condition bound on $`B`$. It gives a worst-case termination guarantee without a claim of early convergence.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.

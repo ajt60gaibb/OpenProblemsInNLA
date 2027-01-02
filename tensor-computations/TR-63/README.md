@@ -27,3 +27,9 @@ Gesmundo (2023), Problem 14, invariant metric. [*Geometry of Tensors: Open probl
 **Editorial formulation.** The middle catalecticant case at $`d=4`$ gives seven in [arXiv 2306.13464](https://arxiv.org/abs/2306.13464). Increasing the secant order with the degree addresses a different sequence.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed count for the bilinear Bombieri–Weyl metric is $`3\binom{d-1}{2}-2`$ for $`d\ge4`$, agreeing with Panah’s value of seven at $`d=4`$. A Thom–Porteous calculation counts the degeneracy locus over unordered pairs of points of the projective line. The note uses a weighted Hilbert–Burch calculation to subtract the local contribution $`\tfrac32(d-2)(d-3)`$ at each of the two doubled isotropic points.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
