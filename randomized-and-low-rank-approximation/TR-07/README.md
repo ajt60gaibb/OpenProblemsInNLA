@@ -59,3 +59,24 @@ Searches included `"unrestricted deterministic sparse sketches" conjecture` and 
 ## Audit — 2026-09-10
 
 Rechecked [Huang–Rudelson–Tikhomirov, Theorem 1.3 and Conjecture 7.1](https://arxiv.org/html/2607.05384v2): a structural subclass is proved, while arbitrary deterministic supports remain conjectural. Title and sparse-subset follow-up searches found no full resolution. [Tikhomirov's later embedding paper](https://arxiv.org/html/2607.23017v1) studies random models and spectral-norm estimates, not all deterministic support patterns.
+
+## Sampling columns with slowly growing sparsity
+
+Sidney Holden’s theorem settles arbitrary fixed sparsity. The note proposes an extension to growing $`s`$ for deterministic real $`k\times n`$ matrices with $`k\le Kr`$, column norms at most $`B\sqrt s`$ and at most $`s`$ nonzeros per column, where $`B,K`$ are fixed. If $`r,n/r\to\infty`$ and
+
+```math
+s^3\log(es)=o(\log r),\qquad s^2\log(es)=o(\log(n/r)),
+```
+
+the proposed conclusion is convergence in probability of the least singular value of a uniform $`r`$-column subset to zero, without dividing it by $`\sqrt s`$.
+
+Quantize each nonzero toward zero in steps of $`\delta/\sqrt s`$ so that each column changes by at most $`\delta`$. Partition the resulting coordinate-value symbols within each column into blocks. For the probability $`p_A`$ that a uniform column contains block $`A`$, minimize the total cost $`\sum_A p_A\sqrt{W+\log_+(s/(rp_A))}`$ with $`W=C\log(es)`$. Merging blocks whenever they co-occur would lower the cost if $`rp_Ap_B\le se^W p_{AB}`$, where $`p_{AB}>0`$ is their joint probability. Thus
+
+```math
+\sum_{A\ne B}\frac{p_{AB}^2}{p_Ap_B}
+\le \frac{re^{-W}}s\sum_{A\ne B}p_{AB}\le rse^{-W}.
+```
+
+This limits overlap in a reconstruction using a common random sample for frequent blocks and a Poisson sample for rare ones. The two rate conditions enter separately. The first makes the relative entropy cost of tilting the local sample $`o(\log r)`$, while the second makes the span of block indicators have dimension $`o(n)`$. The final concentration and uniform sampling arguments in the note are needed to obtain a successful center within a uniformly chosen subset. This extension has separate proof obligations from the fixed-sparsity result.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [TR-07 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. The existing Lean verification does not cover this supplementary argument.
