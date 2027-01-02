@@ -81,3 +81,17 @@ matrices open beyond the settled cases.
 3. E. Esa, *Dimension-independent Hlawka constants for Schatten norms*, September 2026 proof release, pinned at commit `1829591140522193a81ae721330e4d775c81123e`; general existence and diagonal construction are separate declarations. [Source](https://github.com/savarin/hlawka-schatten/tree/1829591140522193a81ae721330e4d775c81123e). The diagonal construction is recorded as PALOMAR-2026-09-25-000006, version 1. [Registry record](https://palomar-registry.org/entry?id=PALOMAR-2026-09-25-000006&version=1).
 
 Status check (2026-09-10): the source gives $`C_2=1`$ and demonstrates nonexistence of a finite constant for the operator norm, while posing the Schatten constants generally. Current source records and searches for “Hlawka Schatten constant”, “Hlawka operators Audenaert Kittaneh”, and 2025/2026 found no determination of all $`C_p`$. Later determinantal Hlawka inequalities concern a different inequality and do not answer this norm-deficit question. The search is bounded; individual $`p`$-cases should be rechecked before treating them as new results.
+
+## A dimension-free bound on cancellation losses
+
+A direct estimate complementary to the finiteness arguments of Esa and [Lee, Theorem 2.3](https://arxiv.org/abs/2611.30356), is $`C_p\le4\max(p,p/(p-1))`$ for $`1< p<\infty`$. It is weaker in order near one than the logarithmically improved endpoint result above. A Hermitian dilation scaled by $`2^{-1/p}`$ preserves all relevant norms. For Hermitian $`X,U`$ of unit Schatten $`p`$- and conjugate $`q`$-norm, respectively, put $`F=\mathrm{diag}(X_+^{p/2},X_-^{p/2})`$, $`A=\mathrm{diag}(U_+^{q/2},U_-^{q/2})`$, $`\alpha=1/p`$, $`\beta=\min(\alpha,1-\alpha)`$. Then
+
+```math
+\beta\|A-F\|_F^2\le1-\mathrm{tr}(XU)\le2\|A-F\|_F^2.
+```
+
+Indeed, the weighted arithmetic-geometric mean gap for $`a^2,f^2`$ with weights $`1-\alpha,\alpha`$ lies between $`\beta(a-f)^2`$ and $`(a-f)^2`$. Sum over eigenbases with squared overlap weights. Opposite signs add a nonnegative term bounded by Young's inequality by the weighted sum of the squared norms of $`A`$ and $`F`$ restricted to opposite-sign supports of the other. Each restriction has squared norm at most $`\|A-F\|_F^2`$ because the other matrix vanishes there.
+
+Normalize the three inputs as $`a_iX_i`$ with unit $`X_i`$ and nonnegative weights summing to one. Testing each nonzero pair with a norming functional and minimizing a weighted squared distance gives defect at least $`\beta a_i a_j\|F_i-F_j\|_F^2/(a_i+a_j)`$. For the triple average the norming functionals of $`X_j`$ with weights $`a_j`$. Their images $`A`$ are $`F_j`$, so the defect is at most $`2\sum_{i,j}a_i a_j\|F_i-F_j\|_F^2`$. Comparison gives the bound, omitting any zero inputs.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MI-25 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
