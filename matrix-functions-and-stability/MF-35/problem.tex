@@ -87,4 +87,51 @@ the old clique-based formula.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{A variational formula using signed cycle
+covers}\label{a-variational-formula-using-signed-cycle-covers}
+
+The note proposes a continuous variational description for any finite
+graph. A failure at \(p>0\) can be witnessed by a positive definite
+input of unit diagonal with all permitted edges positive and negative
+full output determinant. Indeed, isolate a negative principal minor of
+the output, replace the remaining block by the identity and the cross
+block by zero, then perturb the input by a small positive multiple of
+\(I+\gamma\,\mathrm{Adj}(G)\) for sufficiently small \(\gamma>0\).
+Diagonal normalization preserves the output determinant sign.
+
+Write each edge as \(e^{-z_e/p}\). On each leading subgraph \(G_j\)
+separate permutation cycle covers into positive and negative signs,
+allowing loops. For a distribution \(\xi\) on covers, write \(a(\xi)\)
+for its mean vector of edge multiplicities, ignoring loops, and
+\(H(\xi)\) for entropy. Each determinant is a difference of two
+exponential sums. By the log-sum-exp variational identity, Sylvester's
+criterion and negative output determinant are equivalent to choosing
+positive-cover distributions \(\nu_j\) and a full negative-cover
+distribution \(\mu\) such that, for every competing negative \(\pi_j\)
+and full positive \(\sigma\),
+
+\[\begin{aligned}
+(a(\nu_j)-a(\pi_j))^\top z&< p(H(\nu_j)-H(\pi_j)),\\
+(a(\mu)-a(\sigma))^\top z&< H(\mu)-H(\sigma).
+\end{aligned}\]
+
+Skip leading subgraphs lacking negative covers. For fixed \(\nu_j,\mu\),
+a common \(z\) exists precisely when every convex combination canceling
+the left coefficient vectors has strictly positive right side. This
+follows by separating the compact convex hull of coefficient and
+right-side pairs from the nonpositive vertical ray. The resulting tests
+are linear in \(p\), so each fixed choice gives an open interval of
+failures, possibly empty. The supremum of the right endpoints together
+with zero gives the critical exponent. Positive integers never fail by
+the Schur product theorem. This leaves the outer continuous optimization
+and a discrete graph classification unresolved.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{MF-35
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
