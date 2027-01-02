@@ -27,3 +27,9 @@ Grande, Padrol and Sanyal (2016), Conjecture 2. [*Extension complexity and reali
 **Editorial formulation.** The authors prove openness and nonemptiness, and density at $`k=2`$ and its dual parameter by complementation. The remaining density statement ranges over deformed realizations.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed conclusion is that every realization in the stated range has nonnegative rank $`2n`$. The key case is $`k=3`$, where a factorization with too few terms would force a rank deficit in one family of facet rows. The argument studies the principal triples of their slack forms to exclude that deficit, then uses facet restriction, complementation and induction starting from Grande, Padrol and Sanyal’s bound for $`\Delta_{6,3}`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
