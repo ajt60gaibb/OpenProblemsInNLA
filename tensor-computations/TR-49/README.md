@@ -31,3 +31,9 @@ Commuting extensions work with at least four slices. The generic Koszul–Young 
 The asymptotic target concerns all sufficiently large $`n`$. Recovery means finding the rank-one tensors $`a_i\otimes b_i\otimes c_i`$, independent of the scalings of the three factors.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed exact algorithm treats $`r=n+k`$ with $`k=0`$ or $`n\ge4k+2`$, covering the specified rank. An incidence argument identifies the third-factor directions as the only points where a matrix built from the left kernel of a Koszul flattening loses column rank. Wronskian evaluations, polynomial gcds and companion eigendecompositions enumerate the directions in polynomial time, leaving a linear solve for the remaining factors.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
