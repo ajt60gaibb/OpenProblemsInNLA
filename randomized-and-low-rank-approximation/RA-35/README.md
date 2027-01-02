@@ -27,3 +27,9 @@ Meyer, Swartworth & Woodruff (2025), Thm. 6 and §6. [*Understanding the Kroneck
 **Editorial formulation.** The exponential lower bound assumes suitably conditioned probes. The September 2026 notes for [RA-11](../../randomized-and-low-rank-approximation/RA-11/README.md) report a counterexample to auxiliary Conjecture 23 and address PSD trace estimation. Here the local dimension $`q`$ and the constant-factor norm estimate specify a separate case of the conditioning question.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+With $`N=q^q`$, the proposed lower bound is $`\Omega(\sqrt N/(q^2\log(2N)))`$ adaptive product queries. Counting sign patterns gives a uniform bound on how much of a random sign vector can lie in any possible query span, even if the probes are arbitrarily ill-conditioned. The argument then compares transcript likelihoods for symmetric Gaussian noise with and without a rank-one signal.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
