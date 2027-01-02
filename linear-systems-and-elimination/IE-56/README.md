@@ -27,3 +27,9 @@ Musco, Musco & Sidford (2024 revision), Thm. 3 and discussion after Cor. 4. [*St
 **Editorial formulation.** Their construction gives an exponent of at least $`1/5`$. They propose $`1/2`$ up to logarithms. This is a minimax approximation problem independent of whether an actual floating-point run follows the polynomial bound.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed negative answer gives, for each fixed $`C`$, an approximant of degree $`O_C(\kappa^{1/2-\delta_C})`$ for some $`\delta_C>0`$ for every choice of at most $`C\log^2\kappa`$ centers. The construction redistributes a positive density of zeros of $`1-xp(x)`$ in logarithmic coordinates toward the interval centers, then discretizes it by cumulative mass. The key estimate is uniform over the entire union of intervals of radius $`\kappa^{-4}`$, including overlapping intervals.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
