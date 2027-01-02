@@ -29,3 +29,9 @@ Bipartite graphs explain why a larger rank is impossible in general. The spannin
 As explained in §8.1, Theorem 1.3 suffices if the graph contains a sufficiently connected spanning bipartite subgraph. The threshold sought here depends only on $`d`$ for arbitrary graphs.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed threshold $`k_d=2d^2`$ would give rank at least $`dn-d^2`$ for both signs. For sign $`\tau`$ the proof groups local maps into pairs under $`A\mapsto-\tau A^\top`$, applies the agreement lemma from RA-60 at shared vertices and counts the remaining independent constraints in a random vertex order. For $`d=1`$ a spanning tree already suffices.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
