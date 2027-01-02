@@ -29,3 +29,9 @@ Kapralov et al. (2022), §5, Question 4, modeled on Thm. 2. [*Toeplitz Low-Rank 
 The PSD result covers a full subclass. The general question includes matrices with both positive and negative eigenvalues and no frequency separation.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed construction reverses the columns to form a Hankel matrix, selects Fourier bands on dyadic rectangles and averages smoothly along antidiagonals. Approximating the resulting amplitudes by exponential sums gives a proposed rank bound of $`O((k/\varepsilon)\log^3(2n)\log(2n/\delta))`$ with the stated additive allowance. The construction permits both signs of the eigenvalues and requires no frequency separation.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
