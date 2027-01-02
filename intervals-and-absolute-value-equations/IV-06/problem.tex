@@ -260,4 +260,55 @@ the previous partial-resolution label for the displayed
 independent-entry target. Targeted later component-count and
 exact-conjecture searches found no proof or counterexample; the explicit
 openness statement is historical.
+
+\subsection{Exponentially many components of an interval
+spectrum}\label{exponentially-many-components-of-an-interval-spectrum}
+
+Beyond Matthew J. Colbrook's counterexample, the note proposes
+exponential bounds for the maximum number \(N(n)\) of components of an
+independent-entry real interval spectrum. For \(n\ge5\) they are
+
+\[2^{\lfloor(n-3)/2\rfloor}+1\le N(n)\le n2^{2n-1}.\]
+
+For \(n=2m+3\), put \(w_i=2^{-i}\), \(\delta=2^{-2m-1}\) and
+\(M=16\cdot2^{2m}\). Vary \(d,e\in[-1,1]^m\) independently in
+
+\[A=\begin{pmatrix}
+-M&d^T&Mw^T&-M(2m-\delta)&0\\
+Mw&0&M(2I-ww^T)&0&0\\
+e&0&0&0&0\\
+0&0&0&0&1\\
+1&0&0&0&0
+\end{pmatrix}.\]
+
+Deleting the first row and column leaves a square-zero block. The Schur
+complement gives \(\det(xI-A)=x^{2m}F\) with
+\(F=x^3+M[(x-w^Td)(x-w^Te)+2(m-d^Te)-\delta]\). For \(|x|\le1\) the
+extrema occur at sign vertices by separate affinity. Unequal vertices
+\(d\ne e\) give \(F>0\), while \(d=e\) gives \(F<0\) at each
+corresponding \(x=w^Td=(2j+1)2^{-m}-1\), \(0\le j<2^m\). Continuity
+gives a witness for every such \(x\), plus the eigenvalue zero. All
+vertices give \(F>0\) at nonzero consecutive midpoints and at
+\(\pm2^{-m}/4\), separating the witnesses. Appending the scalar \(3\)
+handles even orders. Compactness at finitely many separators permits a
+small rational widening to positive widths throughout.
+
+For center \(C\) and radius \(R\), a real eigenpair requires
+\(|(C-xI)v|\le R|v|\), hence \((C-xI)v=D_tRD_sv\) for diagonal signs
+\(D_s\) and \(t\in[-1,1]^n\). The determinant is separately affine in
+\(t\). Thus membership is equivalent to bracketing zero among the
+determinants for sign pairs, with sufficiency by interpolation in the
+box. Simultaneous sign reversal leaves at most \(2^{2n-1}\) degree-\(n\)
+polynomials. Each component has a left endpoint among their roots. These
+asymptotic bounds are outside the Lean verification of the original
+counterexample.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{IV-06
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. The existing Lean verification does not cover this supplementary
+argument.
 \end{document}
