@@ -15,13 +15,13 @@ If one of your favorite open problems is solved here, we strongly encourage you 
 On 30 December 2026, we [added 262 open targets from the literature](https://github.com/ajt60gaibb/OpenProblemsInNLA/pull/511) across ten categories.
 
 <!-- catalog-summary -->
-**274 problems with open targets:** 165 open and 109 partially resolved. **215 other retained entries**, excluded from the open count.
+**273 problems with open targets:** 164 open and 109 partially resolved. **216 other retained entries**, excluded from the open count.
 
 **Resolution evidence:** 35 solved (published or independently audited); 126 solved with Lean verification.
 
 Each entry records its own literature-check date. Literature checks are bounded; ratings are editorial. “Impact” uses the canonical `Importance` field.
 
-**[Browse all 274 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
+**[Browse all 273 open targets →](CATALOG.md)** · **[Solved and claimed solutions →](RESOLVED.md)**
 <!-- /catalog-summary -->
 
 ## AI-generated conjectures
@@ -60,7 +60,7 @@ If you would like to get involved but don't know how, please email [townsend@cor
 
 | Category | Problems |
 | --- | ---: |
-| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 26 |
+| [Linear systems and elimination](linear-systems-and-elimination/README.md) | 25 |
 | [Eigenvalues and inverse problems](eigenvalues-and-inverse-problems/README.md) | 49 |
 | [Matrix functions and stability](matrix-functions-and-stability/README.md) | 14 |
 | [Randomized and low-rank approximation](randomized-and-low-rank-approximation/README.md) | 53 |
