@@ -27,3 +27,9 @@ Carson et al. (2022), §4.3, Table 3. [*An overview of block Gram-Schmidt method
 **Editorial formulation.** The authors give experiments and flag the role of the orthogonalization-fault check. Bounds for ordinary reorthogonalization without replacement do not cover this branch.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed bound for Algorithm 5 is $`100(m+n+1)^3 2^{48n}u`$ when this quantity is at most $`10^{-3}`$, uniformly in the replacement tolerance on successful return. The proof uses the final accepted projection and the orthogonalization-fault check to control correlations with earlier blocks. A width-one example in binary round-to-nearest arithmetic gives $`|q_1^\top q_n|/u\to(4/3)^{n-1}/4`$ as precision increases through even values, ruling out a polynomial dimension factor even without replacement.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
