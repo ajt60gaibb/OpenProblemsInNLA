@@ -29,3 +29,9 @@ Onatski (2025), §6, equations (45)–(46). [*Precise asymptotics for the norm o
 The shifted law is proved for a lower bound, yielding stochastic domination. The matching upper tail is missing.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The note proposes that $`\|C\|_2^2/p`$ exceeds Onatski’s Fourier lower bound $`B_{p,n}/p`$ by only $`o_{\mathbb P}(1)`$ at fixed aspect ratio. It groups large Fourier weights by circular distance and estimates interactions between groups using a resolvent expansion. Excluding groups with several large weights from attaining the maximum would transfer the shifted Gumbel limit from Onatski’s Lemma 21.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
