@@ -193,4 +193,65 @@ pending.
 The manuscript reports that Lean 4.36.0 checks the signed cubic
 identities, stored table comparisons, and the assembly theorem with the
 analytic bounds as hypotheses.
+
+\subsection{Critical rank-one approximations of Gaussian
+tensors}\label{critical-rank-one-approximations-of-gaussian-tensors}
+
+For \(a_m\) the expectation in format \(2\times3\times m\), the note
+proposes a computer-assisted bound for every \(m\ge4\),
+
+\[a_m-a_{m+1}>\frac{43}{800}
+\frac{m-1}{(m-3/2)(m-1/2)(m+1/2)}.\]
+
+This would cover a different family from the earlier
+\(2\times2\times m\) results. It does not handle all formats in Draisma
+and Horobeţ's conjecture.
+
+The proposed analytic reduction uses \(r=m-3\) and two functions
+\(\mathcal H,\mathcal J\) independent of \(m\). In the notation of the
+note's section on the beta-prime law, the formula is
+
+\[a_m=\mathbb E_r[\mathcal H(V)+\mathcal J(V)/(r+1)],\qquad
+p_r(v)=\frac{v^{-1/2}(1+v)^{-r-3/2}}{\mathrm B(1/2,r+1)}.\]
+
+Taking the ratio of successive densities makes the coefficient of
+\(\mathcal H\) in \((r+1)(a_m-a_{m+1})\) equal to
+\(((r+1)v-1/2)/(1+v)\). It can be negative only for
+\(v<1/(2r+2)\le1/4\). This is why the certificate needs a separate upper
+bound near zero and lower bounds on \([0,16]\). Global signs handle the
+remaining tail.
+
+The supplied
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-16/check_tr16_poly.py}{polynomial
+check} and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/tensor-computations/TR-16/check_tr16_23.cpp}{interval
+check} both passed on rerun. The four expansions had \(114,114,92,94\)
+nonzero coefficients. The interval test gave
+
+\[10.12537767646\le\mathcal H(0)\le10.12537767649.\]
+
+The minimum lower endpoints in the three tests exceeded \(0.000138\),
+\(0.000116\) and \(0.0408\), respectively. Reproduce from this directory
+with SymPy and GCC on IEEE binary64 with round-to-nearest, correctly
+rounded square root and gradual underflow.
+
+\begin{verbatim}
+python3 -B check_tr16_poly.py
+g++ -std=c++20 -O3 -fno-fast-math -ffp-contract=off \
+    -fopenmp check_tr16_23.cpp -o tr16int
+OMP_NUM_THREADS=3 ./tr16int
+\end{verbatim}
+
+These runs repeat the supplied implementation. The derivation of the
+integral formula, the analytical comparison for every \(m\), and the
+correctness of the interval implementation still require independent
+review.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{TR-16
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
