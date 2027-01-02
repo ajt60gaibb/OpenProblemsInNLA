@@ -103,6 +103,32 @@ The source proves $`c_1^{\rm sym}=1`$ and $`c_\infty^{\rm sym}=\sqrt2`$ when $`n
 
 **Audit update (2026-09-10):** Rechecked Zhang Problem 1.17, including its endpoint values, and the June hybrid estimates. Searches for exact arithmetic-symmetric Schatten constants found no all-parameter answer; the displayed target includes the proved endpoints. This is a bounded literature check, not a proof that no solution exists.
 
+## A two-term test for the symmetric modulus
+
+In dimension three a perturbation of the benchmark $`L_p=(2^{(p-3)/2}+2^{-(p+1)/2})^{1/p}`$ from Hernandez's lower bound works for some $`p>1`$. Set $`r=2^{-1+1/p}`$. The sufficient condition is
+
+```math
+D=(p-1)\left(\frac{(1+r)^2}{1+2^{p-1}}-2r^2\right)-(1-r)^2>0.
+```
+
+It holds just to the right of one since $`D=(\log 2)(1-\log 2)(p-1)^2+O((p-1)^3)`$. Take $`b=1+h`$, $`d=1-h`$, $`\tau=1-r`$, $`|h|< r`$ and
+
+```math
+M=[\sqrt{b-\tau}\,e_2,\sqrt d\,e_3],\qquad
+N=[\sqrt b\,e_1,\sqrt{d-\tau}\,e_2].
+```
+
+Let $`E_\pm`$ project onto $`(1,\pm1)`$ and take $`A_\pm=ME_\pm N^*`$. On either generating unit vector, $`M`$ and $`N`$ give equal lengths. Consequently $`2\sum_\pm S(A_\pm)=MM^*+NN^*`$. The sum of the two matrices is a weighted shift with weights $`x=\sqrt{b(b-\tau)}`$, $`y=\sqrt{d(d-\tau)}`$. Its ratio raised to power $`p`$ is
+
+```math
+\frac{(x+y)^p+x^p+y^p}{(2r)^p+b^p+d^p}
+=L_p^p\left(1+\frac{pD}{8r^2}h^2+O(h^4)\right).
+```
+
+Small nonzero $`h`$ therefore gives a strict improvement with two real rank-one summands. This does not determine the sharp value or challenge the known Frobenius equality.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MI-09 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
