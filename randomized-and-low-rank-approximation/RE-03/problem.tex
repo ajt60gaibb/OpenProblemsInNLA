@@ -162,4 +162,63 @@ Theorems 1.1--1.2 and §8}. The gap in logarithmic and accuracy factors
 remains. HODLR query-complexity and later hierarchical-approximation
 searches found no matching characterization, including the
 near-full-recovery regime.
+
+\subsection{Simultaneous coefficient estimation and HODLR
+refinement}\label{simultaneous-coefficient-estimation-and-hodlr-refinement}
+
+Building on
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/holden-re03-2026-09-13/submission/manuscript/re03_extended_results.pdf}{Sidney
+Holden's Theorem 1.1}, the notes propose a proper approximation using
+
+\[O\!\left(\min\{n,\ kL\log(2L)+kL/\varepsilon+k/\varepsilon^2\}\right)\]
+
+queries in the model allowing arbitrary measurable internal computation.
+This would match Holden's lower bound for \(\varepsilon\le1/\log(2L)\).
+The extra logarithm at coarse accuracy and verification of the upper
+bound remain separate issues.
+
+One ingredient estimates many coefficients of a residual \(R\)
+simultaneously. For each ordered sibling or diagonal leaf block \(b\),
+let \(U_b,V_b\) be supported orthonormal bases of width \(r_b\le s\).
+Split each entry functional \(uv^\top=X+Y\) and estimate the two terms
+on \(Rgg^\top\) and \(cc^\top R\) with independent standard Gaussian
+vectors. For fixed covariance surrogates \(P,Q\succeq0\) with total
+trace one, use their eigenbases and assign each coordinate pair to the
+smaller eigenvalue. Integrate this minimum as the product of two
+spectral threshold indicators. If \(a,b'\) are the sibling masses from
+the diagonals of the two projectors combined, the integrand is bounded
+by \(\min(s,a)\min(s,b')\). Summing costs only \(O(s)\) after
+integration, by telescoping the inequality
+
+\[f(x+y)-f(x)-f(y)\ge\tfrac14\min(1,x)\min(1,y),
+\qquad f(x)=x-\log(1+x)\]
+
+on masses divided by \(s\). The proposed minimax step makes the split
+uniform in \(R\), giving total expected squared coefficient error
+\(O(s\|R\|_F^2/q)\) from \(O(q)\) products.
+
+To initialize, recursively bisect intervals of levels. For an interval
+ending at depth \(b\) the mask \((DZ-ZD)/2\) with independent signs
+constant on depth-\(b\) nodes kills finer blocks, retaining each
+eligible entry up to sign with probability one half. A width
+proportional to \(k\) times the interval length leads to the proposed
+\(O(kL\log(2L))\) initialization cost. The refinement uses width of
+order \(kL/\varepsilon\), reduces it to order \(k/\varepsilon\), then
+estimates and truncates the cores. The key additional claim for \(q\) of
+order \(k/\varepsilon^2\) is a weighted bound
+\(\sum_b r_b^{-1}\mathbb E\sum_{i\le k}\sigma_i(E_b)^2=O(\|R\|_F^2/q)\)
+for coefficient errors \(E_b\). This weighted estimate assumes
+\(r_b\ge k\) for every block and
+\(q\ge k(1+\lceil\log_2(s/k)\rceil)^4\). It allows a different estimator
+from the first bound. This requires the proposed variance selection and
+fourth-moment argument. The Frobenius estimate alone does not establish
+the refinement or the final success guarantee.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{RE-03
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
