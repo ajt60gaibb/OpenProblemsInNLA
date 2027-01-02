@@ -29,3 +29,9 @@ Amsel et al. (2026), Simons workshop, Problem 3.5. [*Linear Systems and Eigenval
 The v3 update singles out normal inputs after a badly conditioned nonnormal obstruction. The repository’s [IE-10](../../eigenvalues-and-inverse-problems/IE-10/README.md) has a solution for the cyclic shift. A general normal matrix can have eigenvalues anywhere in the plane. Randomizing the projection changes the algorithm, as in [arXiv 2604.01037](https://arxiv.org/abs/2604.01037).
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed counterexample uses diagonal matrices of order $`n=O(t^{14})`$ and Krylov dimension $`4(t+1)^2+t`$. It places closely spaced eigenvalue pairs on concentric rings and repeats each eigenvalue so that a random start reproduces prescribed spectral weights with high probability. A large spectral projection in the limiting compression would force every eigenbasis to have condition number above $`e^{2t}`$ with probability $`1-O(t^{-4})`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
