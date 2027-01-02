@@ -97,3 +97,24 @@ The source's Table 7 reports values matching its formulas through order ten, but
 - K. Kubjas, L. Sodomaco and E. Tsigaridas, *Exact solutions in low-rank approximation with zeros*, Linear Algebra and its Applications 641 (2022), 67–97. [DOI](https://doi.org/10.1016/j.laa.2022.01.021); [current author manuscript](https://arxiv.org/abs/2010.15636v2), 29 January 2022. Conjecture 5.6 and Table 7, manuscript p.21; §2 and §5 supply the distance convention.
 
 The initial literature search on 2026-09-11 found no later resolution and compared the formulas with Table 7. The subsequent independent maintainer audit supplied the counterexample above, superseding the initial Open classification. Excluding $`n=2`$ does not remove the admissible counterexample $`n=s=3`$. The separate nonsymmetric formulas in Conjecture 5.2 have a table/label discrepancy and are not imported here. The permanent ID, original target and canonical path are retained.
+
+## A component count for prescribed diagonal zeros
+
+A proposed replacement count, separate from the Lean-verified counterexample above, uses $`t=n-s`$ and the same bilinear full Frobenius metric. The proposal is
+
+```math
+e_{n,s}=2^{s-1}t^2+
+\frac{4t+1}{2}\sum_{j=0}^s\binom sj\min(j,s-j).
+```
+
+It gives three at $`n=s=3`$ and predicts $`9,17,19,10`$ for $`n=4`$ in increasing order of $`s`$. For $`t=0`$ each nontrivial unordered split of the constrained coordinates into parts of sizes $`a\ge b`$ contributes $`b`$. In fact the quadratic form factors over $`\mathbb C`$, giving $`uv^\top+vu^\top`$ with disjoint supports on the two parts. The resulting rectangular rank-one approximation has $`b`$ generic singular pairs. The Frobenius factor of two from the two off-diagonal blocks does not change these critical points.
+
+For $`t>0`$ let both factors also use the free coordinates. Restrict the data and identity to the corresponding rectangular row and column sets, giving $`D,E`$. With $`v^\top v=1`$, $`g=u^\top Ev`$ and $`X=D-gE`$, stationarity requires $`Xv=u`$ and $`X^\top u=(u^\top u)v`$. Put
+
+```math
+F(g,y)=\det\bigl(yI-X^\top X-g^2I\bigr).
+```
+
+On a simple eigenvalue branch its derivative is $`y'=2(g-u^\top Ev)`$, leading to $`F=F_g=0`$. The proposed degree of the resultant in $`g`$ is $`t^2+(4t+1)b`$ per split. At infinity $`t`$ branches have leading term $`2g^2`$ with distinct linear terms, and $`b`$ branches have leading term $`g^2`$ with distinct constant corrections. Derivatives contribute $`t+b`$ to the degree, squared fast-branch differences contribute $`t(t-1)`$, and mixed pairs contribute $`4tb`$. Interpreting the degree as a smooth critical count requires the notes' genericity checks on isotropic eigenvectors, corank, simplicity and component intersections. The existing formal verification does not cover this proposed formula.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [RA-20 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. The existing Lean verification does not cover this supplementary argument.
