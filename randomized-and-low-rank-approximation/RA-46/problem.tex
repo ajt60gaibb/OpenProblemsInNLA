@@ -103,4 +103,38 @@ hence \(x_t=1/(2t)\) from the uniform start. At \(T=3\) the reported
 first score is \(2^{1/3}(2/3+4/5+6/7)/3=2^{1/3}244/315<1\). This
 concerns the comparison with the optimum. Theorem 4 bounds scores for
 the averaged weights.
+
+\subsection{Failure with strictly positive optimal
+weights}\label{failure-with-strictly-positive-optimal-weights}
+
+The catalogue example extends to one matrix that works for every
+\(T\ge3\) with strictly positive optimal weights. Replace the second row
+by \(\sqrt b\,e_1^\top\) for \(b=101/100\). The determinant
+\((1+bx)(1-x)\) is maximal at \(x_*=(b-1)/(2b)=1/202\). The optimal
+first-group score is \(2/(1+b)\). Exact weighted leverages give the
+update \(x_{t+1}=bx_t/(1+2bx_t)\), so from \(x_1=1/2\),
+
+\[x_t^{-1}=2\sum_{j=0}^{t-1}b^{-j},\qquad
+R_t=\frac{1+b}{2(1+bx_t)}<1.\]
+
+Here \(R_t\) is the first-group score divided by its optimal value.
+Since \(x_t\ge1/(2t)\), one has \(R_t\le(201/200)\,2t/(2t+1)\). At
+\(T=3\) the mean is at most \((201/200)(244/315)<39/50\) and
+\(2(39/50)^3<1\). At \(T\ge4\) the first four deficits alone satisfy
+
+\[\sum_{t=1}^4(1-R_t)\ge
+4-\frac{201}{200}\left(\frac23+\frac45+\frac67+\frac89\right)>\frac34>\log2.\]
+
+Thus \(2^{1/T}T^{-1}\sum_tR_t<1\) throughout. This failure of groupwise
+comparison with the determinant optimum leaves
+\href{https://arxiv.org/abs/2209.10539}{Jambulapati, Liu and Sidford's
+Theorem 4} for averaged weights intact.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{RA-46
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
