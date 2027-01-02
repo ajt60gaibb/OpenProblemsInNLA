@@ -33,3 +33,9 @@ Adriani and Schiavoni-Piazza (2026), §8(c)–(d), common-node comparison. [arXi
 **Editorial formulation.** The authors treat fixed-domain exhaustions and ask for convergence when both domains and symbols vary. Matching the physical grid points specifies the comparison used here.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed estimate bounds the limiting fraction above $`\varepsilon`$ by the sum of two terms divided by the union volume. The first is twice the volume of the symmetric difference of the domains, from the rank cost of omitting unmatched rows and columns. The second is the phase-space measure on the intersection where $`|f_t-f|\ge\varepsilon`$, obtained by applying Adriani and Schiavoni-Piazza’s restriction theorem on bounded subsets with common physical nodes.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
