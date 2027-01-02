@@ -27,3 +27,25 @@ Arhancet (2026), Question 9.5. [Hexagon 2612.00960v1](https://hexagonmath.org/pd
 Compactness gives finiteness. The separation examples give qualitative lower bounds without an explicit dependence on the requested tolerance. Exact attainment at a finite block size is a different question.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## From near attainment to a dimension bound for games
+
+Fixed tolerance and shrinking tolerance are linked by tensor powers. Write $`\nu_*(A)=\sup_m\nu_m(A)`$ and $`m_p(n,\varepsilon)`$ for the uniform level in the question. For an order-$`n`$ symbol $`A`$ and an integer $`j\ge1`$,
+
+```math
+\nu_m(A^{\otimes j})\le\nu_{n^{j-1}m}(A)^j,\qquad
+\nu_*(A^{\otimes j})=\nu_*(A)^j.
+```
+
+The first bound applies the multiplier one tensor coordinate at a time, treating all other coordinates as block indices. Tensor products of near-optimal inputs give the reverse bound for the supremum. Consequently, for any fixed $`0<\varepsilon_0<1`$,
+
+```math
+m_p(n,\varepsilon)\le n^{j-1}m_p(n^j,\varepsilon_0)
+\quad\text{if}\quad j\ge-\log(1-\varepsilon_0)/\varepsilon.
+```
+
+Indeed $`(1-\varepsilon_0)^{1/j}\ge1-\varepsilon`$. Thus any computable bound at a fixed tolerance would also bound inverse-polynomial tolerances, albeit at much larger orders.
+
+The note proposes combining this observation with [MI-48](../MI-48/README.md) and [Ji, Natarajan, Vidick, Wright and Yuen, Theorem 12.6](https://arxiv.org/pdf/2001.04383). That theorem supplies finite perfect strategies in the halting case and value at most one half otherwise. The proposed noncomputability conclusion requires a quantitative transfer from near-maximizing blocks to low-loss strategies, including inverse-polynomial control of the perturbation and loss constants and compatibility with the synchronous game encoding. Those steps require further verification.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [MI-57 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
