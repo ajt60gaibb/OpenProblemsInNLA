@@ -88,4 +88,61 @@ access.
 
 The literature check through 30 December 2026 found no complete
 resolution of the stated target.
+
+\subsection{A multiscale quantum query bound for spectral
+density}\label{a-multiscale-quantum-query-bound-for-spectral-density}
+
+The proposed multiscale construction targets
+\(\widetilde O(\varepsilon^{-2})\) queries with unrestricted
+input-independent gates. First zero the rows and columns of vertices of
+degree above \(D=\lceil128/\varepsilon^2\rceil\), keeping the original
+normalization elsewhere. In each row the squared mass toward high-degree
+neighbors is at most \(1/D\). By symmetry and Hoffman--Wielandt the
+resulting spectral measure moves by at most \(\sqrt{2/D}\) in
+Wasserstein distance.
+
+Let \(h=2^{-J}\) and randomize the dyadic band boundaries by a common
+multiplier \(c\) uniform on the mesh of step \(h\) in \([1,2)\). For
+each sign, \(\lambda=1,1/2,\ldots,h\) and
+\(s=\lambda,\lambda/2,\ldots,h\), split \([c\lambda,2c\lambda)\) into
+\(\lambda/s\) cells, with a separate outside label. The crucial proposed
+sampler would return a coherent label distribution \(\nu\) with
+\(\mathbb E_c\|\nu-p\|_1=O(h/s)\) for the true cell masses \(p\), using
+\(\widetilde O(1/(\lambda h))\) queries.
+
+The suggested approach uses state conversion as in
+\href{https://arxiv.org/abs/2301.02003}{Belovs and Yolcu}. Ignore
+eigenvectors within \(h\) of a boundary, costing expected mass
+\(O(h/s)\). For retained eigenpairs \((x_i,u_i)\) of different inputs,
+the desired Gram difference is
+\(\mathbf1_{\{b_i\ne b_j\}}\langle u_i,u_j\rangle\) for cell labels
+\(b_i\). Decompose \((x_i-x_j)\langle u_i,u_j\rangle\) into differences
+of neighbor-oracle responses grouped by degree. For eigenvalues on
+opposite sides of a separating boundary \(a\), the reciprocal gap
+factors via
+
+\[\frac1{|x_i-x_j|}=\int_0^\infty e^{-t|x_i-a|}e^{-t|x_j-a|}\,dt.\]
+
+The resulting query-factor norms and simultaneous conversion error are
+the main estimates needing audit.
+
+Conditional on the sampler, Joran van Apeldoorn's Theorem 9 (2021),
+quoted in \href{https://arxiv.org/abs/2608.22769v2}{Li, Liao and Yang,
+Lemma 36}, is invoked to estimate cell masses to additive
+\(h/(4\lambda)\) in \(\widetilde O(\lambda/h)\) calls. Minimize the sum
+over levels of \(s\) times the absolute mass discrepancies over the
+non-outside cells, using a probability vector at the finest centers and
+zero. Moving mass up the nested cells bounds transport cost by a
+constant times this objective plus rounding error. Each level
+contributes \(O(h)\) in expectation on successful estimation, giving the
+proposed rate with \(h\) of order \(\varepsilon/\log^2(2/\varepsilon)\).
+The gap to the lower bound would remain.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{RA-71
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
