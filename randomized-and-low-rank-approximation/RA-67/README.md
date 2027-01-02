@@ -33,3 +33,9 @@ Anderson, Bakshi and Hopkins (2026), abstract and introduction, first uncovered 
 **Editorial formulation.** The new relative-error scheme covers even $`p>2`$. Earlier constant-factor, additive-error and increased-rank guarantees give different outputs. No later extension to cubic loss surfaced.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+For fixed $`k`$ and accuracy, the proposed polynomial-time scheme describes a near-optimal fit through two rounds of sampled cubic regression, first on columns and then on rows. Taking the median of loss differences across five blocks controls the cost of atypical responses. Quantifier elimination in a fixed number of parameters and rounding the two factors separately would yield rational output of rank at most $`k`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
