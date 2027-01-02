@@ -27,3 +27,9 @@ Dereziński, Epperly & Meyer (2026), §2.4 following Cor. 2.7. [arXiv 2602.04842
 The paper obtains this order for $`n\gtrsim\kappa^{6+\delta}`$ with fixed $`\delta>0`$. The cubic dimension isolates a case inside the unresolved regime. More recent linear-solve lower bounds such as [arXiv 2609.10874](https://arxiv.org/abs/2609.10874) target a different output.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed $`\Omega(\kappa\log n)`$ lower bound at $`n=\lceil\kappa^3\rceil`$ uses two spectra with nonuniform integer multiplicities and disjoint admissible inverse-trace intervals. A Chebyshev construction cancels the low moments before rounding. A direct Hellinger distance estimate for shifted Wishart matrices controls the resulting rounding errors in the simulation of adaptive queries.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
