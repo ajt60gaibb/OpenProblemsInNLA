@@ -33,3 +33,9 @@ Amsel et al. (2024 revision), §5 and Appendix E.2. [*Nearly Optimal Approximati
 **Editorial formulation.** The authors propose a best-iterate guarantee for interior poles. This tests a double pole with one step of slack from Thm. 4. The 2026 estimates in [arXiv 2608.07160](https://arxiv.org/abs/2608.07160) assume positive definiteness and a different function class.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed comparison factor is $`1+\kappa^2(\kappa+\sqrt{1+\kappa^2})^2`$, independent of $`k`$. The Lanczos recurrence and the shared leading block preclude both $`T_{k-1}`$ and $`T_k`$ from having a Ritz value of modulus below $`\sqrt{1+\beta_k^2}-\beta_k`$, where $`\beta_k`$ is the next subdiagonal. A residual identity for the better-separated compression then compares its inverse-square iterate with every vector in $`\mathcal K_{k-1}`$.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
