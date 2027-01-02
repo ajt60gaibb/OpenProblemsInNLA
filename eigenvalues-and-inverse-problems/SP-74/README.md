@@ -46,3 +46,20 @@ This addresses the full symbol-quotient reading. To use it for an axiomatic form
 - V. Loi and S. Serra-Capizzano, *Uniqueness conjectures on maximal GLT star-algebras*, §3, block, multilevel and reduced settings (2026 manuscript).
 
 Related questions include [SP-72](../../eigenvalues-and-inverse-problems/SP-72/README.md) and [SP-73](../../eigenvalues-and-inverse-problems/SP-73/README.md).
+
+## Fixed block sizes and multiple indices
+
+A block-specific step concerns a possible reversal of multiplication. Suppose one has obtained a unital isometric complex Jordan star isomorphism $`T`$ from the full symbol space onto the sequence quotient. For any scalar indicator, its image $`P`$ satisfies $`[P,[P,X]]=0`$ for every $`X`$, an identity expressible using Jordan products. Since $`P^2=P`$, multiplication on either side by $`P`$ shows that $`P`$ is central. Thus $`T(gf)=T(gI)T(f)`$ for scalar $`g`$ by simple approximation. This argument also identifies central projections in the reverse direction.
+
+For constant units define $`P_i=T(e_{ii})`$, $`X_{ij}=T(e_{ij})`$. The $`P_i`$ are orthogonal and sum to the identity. For $`i\ne j`$ the Jordan relations give
+
+```math
+X_{ij}=u_{ij}+v_{ji},\qquad
+u_{ij}=P_iX_{ij}P_j,\qquad v_{ij}=P_iX_{ji}P_j.
+```
+
+Compressing $`X_{ij}^2=0`$ and $`X_{ij}X_{ji}+X_{ji}X_{ij}=P_i+P_j`$ gives $`u_{ij}v_{ji}=v_{ij}u_{ji}=0`$ and $`u_{ij}u_{ji}+v_{ij}v_{ji}=P_i`$. These latter summands are complementary projections. For distinct indices $`u_{ij}u_{jk}=u_{ik}`$ and similarly for $`v`$ by the Jordan product. Hence the range projection $`u_{ii}=u_{ij}u_{ji}`$ is independent of $`j\ne i`$ by mutual range inclusion, with only one choice for $`r=2`$. Setting $`v_{ii}=P_i-u_{ii}`$ gives two mutually annihilating systems of matrix units.
+
+Their diagonal sums are central since they commute with both constant units and scalar symbols. Their preimages define a partition $`D_+,D_-`$. The map $`f\mapsto T(1_{D_+}f+1_{D_-}f^\top)`$ now preserves multiplication and distance, since transposition reverses products and preserves singular values. This supplies the orientation correction for the matching argument above. Deriving the initial Jordan isomorphism from the precise axioms remains a separate step.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [SP-74 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. This summary carries no claim of formal verification.
