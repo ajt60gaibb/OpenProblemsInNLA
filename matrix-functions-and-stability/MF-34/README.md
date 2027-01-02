@@ -27,3 +27,9 @@ Fallat, Manjegani and Saeidi Dahaki (2026), §11.4, editorial semialgebraic form
 **Editorial formulation.** Proposition 11.8 gives a finite test using at most eleven positive critical points. A nonprincipal minor can fail even when the principal minors pass.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed negative answer uses an affine slice in which a nonprincipal solid minor has a double zero at a positive time. This contact traces a boundary arc. If the arc were semialgebraic, the argument would make the exponential $`e^{-t/10}`$ algebraic over $`\mathbb R(t)`$, a contradiction.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
