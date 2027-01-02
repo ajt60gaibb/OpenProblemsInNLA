@@ -86,9 +86,49 @@ reshuffling case.
 the Random Osborne algorithm for Matrix Balancing}}.
 
 \textbf{Editorial formulation.} Independent uniform updates have the
-proposed bound. The proved bound for random reshuffling loses a factor
-of \(n\) in the worst case. No matching sweep result surfaced.
+proposed bound. The original reshuffling analysis lost a factor of \(n\)
+in the worst case. The subsequent sweep bound below addresses this loss.
 
-The literature check through 30 December 2026 found no complete
-resolution of the stated target.
+The December 2026 literature check missed the result of Cai, Altschuler
+and Diakonikolas cited below.
+
+\subsection{An edge count for shuffled Osborne
+sweeps}\label{an-edge-count-for-shuffled-osborne-sweeps}
+
+\href{https://arxiv.org/pdf/2503.16312v1\#page=15}{Xufeng Cai, Jason M.
+Altschuler and Jelena Diakonikolas, Corollary 1, p.~15} already give the
+requested result. They allow the permutation to change arbitrarily
+between sweeps and prove
+\(O(m\epsilon^{-1}\log\kappa\min\{\epsilon^{-1},d\})\) arithmetic
+operations, with \(d\) the directed graph diameter. Irreducibility
+supplies balanceability. In particular the bound holds for every
+sequence of reshuffles.
+
+The note gives a short proof without the diameter refinement. Let \(M\)
+and \(B\) denote the entry sum and one-norm imbalance at the start of a
+sweep. Take \(r_i,c_i\) immediately before visiting \(i\) and set
+
+\[L=\sum_i|r_i-c_i|,\qquad T=\sum_i(r_i+c_i),\qquad
+D=\sum_i(\sqrt{r_i}-\sqrt{c_i})^2.\]
+
+Updating replaces both sums by \(\sqrt{r_ic_i}\), so the sweep decreases
+\(M\) by \(D\) and changes entries by a total absolute amount \(L\)
+counted update by update. Each edge is read at each endpoint. Its first
+reading equals its initial weight and its second differs only by the
+change at the first endpoint. Thus \(B\le2L\) and \(T\le2M+L\).
+Cauchy--Schwarz gives \(L^2\le2DT\le D(4M+2L)\). If \(B>\epsilon M\) and
+\(0<\epsilon\le2\), then
+\(D/M>\epsilon^2/(16+4\epsilon)\ge\epsilon^2/24\). The product around
+any positive directed cycle is invariant, so \(M\) stays above the
+smallest initial positive entry. There are at most
+\(24\epsilon^{-2}\log\kappa\) unsuccessful sweeps, each costing \(O(m)\)
+using adjacency lists.
+
+\textbf{Source.} \href{https://github.com/magna2645}{magna2645}
+submitted the
+\href{https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf}{MD-14
+note} in
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564}{issue
+\#564} on 1 January 2027 and credits ChatGPT 6.3 Astra for the research
+draft. This summary carries no claim of formal verification.
 \end{document}
