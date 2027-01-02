@@ -27,3 +27,9 @@ Garamvölgyi et al. (2025), Prop. 8.4 and Conj. 8.5. [*Sufficient conditions for
 The paper proves the interpretation through alternating products. Parallel arguments for real Gram matrices use different symmetry. The size restriction excludes vacuous tiny patterns.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed proof derives generic uniqueness among skew-symmetric completions of rank at most $`2d`$ from the deletion tests. After deleting vertex $`i`$, maximal Jacobian rank makes every competing submatrix algebraic over the observations that omit $`i`$. Independence of the omitted vector then yields local changes of basis on its neighbors, which the original kernel equations force to agree globally.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
