@@ -40,6 +40,16 @@ The conjecture specifies the range in which a generic low-rank tensor model has 
 
 Rechecked [Chiantini–Ottaviani–Vannieuwenhoven, Conjecture 6 and Remark 7](https://arxiv.org/pdf/1609.00123), including all six exceptions. The source records proof for formats with product of dimensions at most 15000. Targeted searches for later Segre identifiability and classification results found additional nondefectivity/identifiability bounds, but no unrestricted classification. The displayed family therefore has substantive proved cases and an unresolved general remainder; a fresh primary reaffirmation of the entire list was not located.
 
+## A subcritical exception from two flattenings
+
+For $`2\times2\times n\times n`$ tensors with $`n\ge2`$, the candidate rank $`r=2n-1`$ is strictly subcritical, yet the generic sum of $`r`$ terms is not identifiable. This explains exception 3 in the list of Chiantini, Ottaviani and Vannieuwenhoven. The argument is over $`\mathbb C`$.
+
+The affine rank-one cone has dimension $`2n+1`$. Hence the addition map on ordered nonzero terms has source dimension $`(2n-1)(2n+1)=4n^2-1`$, one below ambient dimension. The two flattenings pairing the first mode with either of the two large modes are square matrices of order $`2n`$. Their determinants both vanish on the image.
+
+These polynomials are irreducible by the generic determinant theorem, since each rearrangement uses each tensor entry exactly once. They are nonproportional. Take the permutation tensor that swaps the first two values of a large index with the binary index as follows. Index rows by $`(a,i)`$ and columns by $`(b,j)`$, with $`a,b\in\{1,2\}`$. For $`i\le2`$ let the unique nonzero entry in the row be at $`(b,j)=(i,a)`$, and for $`i>2`$ set $`(b,j)=(a,i)`$. This is a permutation matrix. In the other flattening the rows $`(a,j)`$ with $`j\le2`$ and $`j\ne a`$ vanish. Thus the common zero set has codimension at least two. The first flattening of a general sum has rank $`2n-1`$, as is seen by choosing that many distinct coordinate pairs on each side. Thus the tensor rank is indeed $`2n-1`$. The generic fiber of addition is positive-dimensional even after permutations. The argument detects this exceptional family without deciding general subcritical identifiability.
+
+**Source.** [magna2645](https://github.com/magna2645) submitted the [TR-11 note](https://github.com/user-attachments/files/37080944/OpenProblemsInNLA-111-notes.pdf) in [issue #564](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/564) on 1 January 2027 and credits ChatGPT 6.3 Astra for the research draft. The argument above is adapted from that note and has not been formally verified.
+
 <!-- navigation -->
 [All categories](../../README.md) · [Category index](../README.md) · [Read PDF](problem.pdf) · [LaTeX source](problem.tex)
 <!-- /navigation -->
