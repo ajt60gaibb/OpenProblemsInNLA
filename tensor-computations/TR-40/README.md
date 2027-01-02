@@ -27,3 +27,9 @@ Gesmundo (2023), Problem 12. [*Geometry of Tensors: Open problems and research d
 **Editorial formulation.** Symmetric eigenconfigurations admit a fully real construction. That result controls a single shared vector, whereas here the vectors vary independently.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed construction realizes the full Friedland–Ottaviani count with a strictly positive real tensor. A regular unimodular triangulation of a product of simplices supplies nondegenerate real critical points on nested affine sections. A second scaling transfers these points to products of spheres, where their distinct limits and nonsingular Hessians allow a small generic perturbation preserving all the real projective solutions.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
