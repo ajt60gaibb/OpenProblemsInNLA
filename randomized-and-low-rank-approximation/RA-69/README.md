@@ -27,3 +27,9 @@ Gribling & Nieuwboer (2021), §1.3, Thm. 1.2. [*Improved quantum lower and upper
 **Editorial formulation.** The bounds include $`\Omega(n/\varepsilon)`$ and, at small constant error, $`\Omega(n^{3/2})`$, against $`\widetilde O(\min(n^2,n^{3/2}/\varepsilon))`$. The issue is varying accuracy.
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed query complexity is $`\widetilde\Theta(n^{3/2}/\sqrt{\varepsilon})`$ throughout the stated accuracy range. The algorithm selects the largest $`\lceil1/\varepsilon\rceil`$ entries in each row and applies amplitude estimation to the remaining mass. The lower bound encodes one bit per row pair by moving a single marked entry between the rows and tracks the resulting change in quantum state overlaps.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
