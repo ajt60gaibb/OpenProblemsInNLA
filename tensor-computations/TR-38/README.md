@@ -27,3 +27,9 @@ Bernardi, De Lazzari and Gesmundo (2021), Conjecture 5.4, long cycles. [*Dimensi
 **Editorial formulation.** The authors check lengths five through seven. The conjecture deliberately treats triangles and squares separately. A later triangular classification appears in [arXiv 2602.15114](https://arxiv.org/abs/2602.15114).
 
 The literature check through 30 December 2026 found no complete resolution of the stated target.
+
+## Research note — 1 January 2027
+
+The proposed Jacobian argument starts at five binary sites, where a specified $`21\times21`$ minor has determinant $`2`$. Adding a site with identity as its first symbol, or a zero matrix for an additional symbol, preserves this minor and supplies four independent directions per extra nonidentity symbol. The resulting rank $`4\sum_i(n_i-1)+1`$ matches the upper bound obtained from the infinitesimal gauge action.
+
+[Full argument](research-note.md) submitted by [magna2645](https://github.com/magna2645) in [#561](https://github.com/ajt60gaibb/OpenProblemsInNLA/issues/561). The contributor credits ChatGPT 6.3 Astra with the research. The argument awaits independent review.
